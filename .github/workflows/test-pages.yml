@@ -1,0 +1,69 @@
+name: Publish isolated FCM test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: fcm-test-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: develop/stability-1.1
+          persist-credentials: false
+          path: source
+      - name: Prepare isolated test site
+        shell: bash
+        run: |
+          mkdir -p site
+          cp source/*.js source/*.html source/*.css source/logo.png site/
+          cp -r source/Data site/
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('site')
+          for p in list(root.glob('*.js')) + list(root.glob('*.html')):
+              s = p.read_text(encoding='utf-8')
+              s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
+              s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
+              if p.suffix == '.html':
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION</div>', s, count=1)
+              p.write_text(s, encoding='utf-8')
+          storage = (root/'storage.js').read_text()
+          assert "'fcm27_test'" in storage
+          assert "'fcm_test_slots'" in storage
+          assert "'fcm_test_savegame_v1'" in storage
+          for p in root.glob('*.html'):
+              assert 'TESTVERSION' in p.read_text()
+          assert len(list((root/'Data').glob('*.json'))) == 20
+          for p in root.glob('*.html'):
+              for asset in re.findall(r'(?:src|href)="([^"]+)"', p.read_text()):
+                  asset = asset.split('?')[0]
+                  if asset.endswith(('.js','.css','.png')) and '://' not in asset:
+                      assert (root/asset).is_file(), asset
+          PY
+          for file in site/*.js; do node --check "$file"; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy test only
+        id: deployment
+        uses: actions/deploy-pages@v4
