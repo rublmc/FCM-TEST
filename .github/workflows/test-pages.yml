@@ -152,8 +152,27 @@ jobs:
           const league=fs.readFileSync('site/league.js','utf8').split('function finishSeasonAndAdvance()')[1];
           assert.ok(league.indexOf('settleSponsorsAtSeasonEnd(')<league.indexOf('postSeasonFinanceReport()'));
           assert.ok(league.indexOf('settleAiSeasonFinances()')<league.indexOf('commitPromotionRelegation(plan)'));
+          assert.equal(run('bookMoney("tickets",50,"c","fixture-a")'),true);
+          const booked=run('GameState.clubs.c.budget');
+          assert.equal(run('bookMoney("tickets",50,"c","fixture-a")'),true);
+          assert.equal(run('GameState.clubs.c.budget'),booked);
+          assert.equal(run('bookMoney("tickets",50,"c","fixture-b")'),true);
+          assert.equal(run('GameState.clubs.c.budget'),booked+50);
           console.log('Finance assertions passed');
           JS
+      - name: Create versioned source ZIP backups
+        run: |
+          mkdir -p backups
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.3.zip" HEAD
+          git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
+          unzip -tq backups/FC_Manager_27_v1.36.2.zip
+          unzip -tq backups/FC_Manager_27_v1.36.3.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FC_Manager_27_versioned_backups
+          path: backups/*.zip
+          retention-days: 90
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
