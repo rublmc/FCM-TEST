@@ -53,6 +53,50 @@ jobs:
                       assert (root/asset).is_file(), asset
           PY
           for file in site/*.js; do node --check "$file"; done
+      - name: Storage regression tests
+        shell: bash
+        run: |
+          node <<'JS'
+          const vm = require('node:vm');
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const map = new Map();
+          let fail = false;
+          const ctx = vm.createContext({alert(){}, console, localStorage:{
+            getItem:k=>map.get(k)??null,
+            setItem(k,v){if(fail && k==='fcm_test_slots'){fail=false;throw Error('quota');}map.set(k,v);},
+            removeItem:k=>map.delete(k)
+          }});
+          vm.runInContext(fs.readFileSync('site/storage.js','utf8'),ctx);
+          vm.runInContext(`
+          const fixture = {meta:{managerName:'Test'},activeClubId:'c',clubs:{c:{name:'Club',leagueId:'l'}},leagues:{l:{name:'Liga'}},players:[{id:'p',name:'Player',rating:60}],schedule:{}};
+          `,ctx);
+          const run = s=>vm.runInContext(s,ctx);
+          (async()=>{
+            assert.equal(run('validateSaveObject(fixture)'), '');
+            assert.equal(run('validateSaveObject({...fixture,saveFmt:2,players:[["p","c","ST","Player",20,60,1,2028,70,80]]})'), '');
+            assert.notEqual(run('validateSaveObject({...fixture,players:[null]})'), '');
+            assert.notEqual(run('validateSaveObject({...fixture,players:[fixture.players[0],fixture.players[0]]})'), '');
+            assert.notEqual(run('validateSaveObject({...fixture,saveFmt:99})'), '');
+            assert.notEqual(run('validateSaveObject({...fixture,schedule:{l:{matchdays:[{}]}}})'), '');
+            assert.equal(await run('saveSlotAtomic("original",JSON.stringify(fixture),fixture,{activate:true})'),true);
+            const before = JSON.stringify([...map]);
+            assert.equal(await run('importSlotBackup(JSON.stringify({...fixture,players:[null]}))'),null);
+            assert.equal(JSON.stringify([...map]),before);
+            fail=true;
+            assert.equal(await run('saveSlotAtomic("failed",JSON.stringify(fixture),fixture)'),false);
+            assert.equal(JSON.stringify([...map]),before);
+            assert.equal(await run('storeFlush()'),false);
+            assert.equal(await run('storeFlush()'),true);
+            const imported=await run('importSlotBackup(JSON.stringify({fcmBackup:2,save:JSON.stringify(fixture)}))');
+            assert.ok(imported);
+            assert.equal(run('getActiveSlotId()'),'original');
+            assert.equal(await run('deleteSlot("original")'),true);
+            assert.equal(run('getActiveSlotId()'),null);
+            assert.equal(run('storeGet(slotKey("original"))'),null);
+            console.log('Storage regression assertions passed');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
