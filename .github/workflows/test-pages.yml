@@ -97,6 +97,33 @@ jobs:
             console.log('Storage regression assertions passed');
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
+      - name: IndexedDB transaction regression tests
+        run: |
+          npm install --no-save --ignore-scripts fake-indexeddb@6.2.4
+          node <<'JS'
+          const vm=require('node:vm'), fs=require('node:fs'), assert=require('node:assert/strict');
+          const {indexedDB}=require('fake-indexeddb');
+          const ctx=vm.createContext({indexedDB,console,alert(){},localStorage:{getItem(){return null},removeItem(){}}});
+          vm.runInContext(fs.readFileSync('site/storage.js','utf8'),ctx);
+          const run=s=>vm.runInContext(s,ctx);
+          (async()=>{
+            assert.equal(await run('storeInit()'),'idb');
+            assert.equal(await run('storeSet("test-key","old")'),true);
+            run('const originalDb=FCMStore.db; FCMStore.db={transaction(...args){const tx=originalDb.transaction(...args);tx.abort();return tx;}}');
+            assert.equal(await run('storeSet("test-key","new")'),false);
+            assert.equal(run('storeGet("test-key")'),'old');
+            assert.equal(await run('storeRemove("test-key")'),false);
+            assert.equal(run('storeGet("test-key")'),'old');
+            assert.equal(await run('storeFlush()'),false);
+            run('FCMStore.db=originalDb');
+            assert.equal(await run('storeSet("test-key","new")'),true);
+            assert.equal(run('storeGet("test-key")'),'new');
+            assert.equal(await run('storeFlush()'),true);
+            assert.equal(await run('storeRemove("test-key")'),true);
+            assert.equal(run('storeGet("test-key")'),null);
+            console.log('IndexedDB regression assertions passed');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
       - name: Finance regression tests
         run: |
           node <<'JS'
