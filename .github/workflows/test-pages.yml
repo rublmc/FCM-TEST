@@ -97,6 +97,27 @@ jobs:
             console.log('Storage regression assertions passed');
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
+      - name: Finance regression tests
+        run: |
+          node <<'JS'
+          const vm=require('node:vm'), fs=require('node:fs'), assert=require('node:assert/strict');
+          const ctx=vm.createContext({console});
+          vm.runInContext(fs.readFileSync('site/finance.js','utf8'),ctx);
+          vm.runInContext(`
+            const FINANCE_CATEGORIES={other:{label:'Other',icon:''},tickets:{label:'Tickets',icon:''}};
+            const GameState={activeClubId:'c',clubs:{c:{budget:1000}},meta:{season:2027}};
+          `,ctx);
+          const run=s=>vm.runInContext(s,ctx);
+          for(const bad of ['NaN','Infinity','"50"','null']) assert.equal(run('bookMoney("tickets",'+bad+')'),false);
+          assert.equal(run('GameState.clubs.c.budget'),1000);
+          assert.equal(run('bookMoney("tickets",100)'),true);
+          assert.equal(run('bookMoney("tickets",-40)'),true);
+          assert.equal(run('GameState.clubs.c.budget'),1060);
+          assert.equal(run('buildSeasonFinanceSummary().income'),100);
+          assert.equal(run('buildSeasonFinanceSummary().expense'),-40);
+          assert.equal(run('buildSeasonFinanceSummary().net'),60);
+          console.log('Finance assertions passed');
+          JS
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
