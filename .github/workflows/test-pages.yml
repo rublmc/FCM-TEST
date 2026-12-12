@@ -143,6 +143,15 @@ jobs:
           assert.equal(run('buildSeasonFinanceSummary().income'),100);
           assert.equal(run('buildSeasonFinanceSummary().expense'),-40);
           assert.equal(run('buildSeasonFinanceSummary().net'),60);
+          run('computeLeagueStandings=()=>[{clubId:"c"}]; getAnnualTvMoney=()=>1000; getAnnualMerchMoney=()=>500; getAnnualOperatingCosts=()=>200;');
+          assert.equal(run('bookLeagueMatchdayIncome("l",10,1).tv'),100);
+          const balance=run('GameState.clubs.c.budget');
+          assert.equal(run('bookLeagueMatchdayIncome("l",10,1).tv'),0);
+          assert.equal(run('GameState.clubs.c.budget'),balance);
+          assert.equal(run('bookLeagueMatchdayIncome("l",10,2).tv'),100);
+          const league=fs.readFileSync('site/league.js','utf8').split('function finishSeasonAndAdvance()')[1];
+          assert.ok(league.indexOf('settleSponsorsAtSeasonEnd(')<league.indexOf('postSeasonFinanceReport()'));
+          assert.ok(league.indexOf('settleAiSeasonFinances()')<league.indexOf('commitPromotionRelegation(plan)'));
           console.log('Finance assertions passed');
           JS
       - uses: actions/configure-pages@v5
