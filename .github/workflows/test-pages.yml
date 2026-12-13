@@ -198,14 +198,53 @@ jobs:
           assert.equal(first.size,20);
           console.log('Transfer and fixture assertions passed');
           JS
+      - name: Multi-season schedule and rollback regression tests
+        run: |
+          node <<'JS'
+          const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+          const league=fs.readFileSync('site/league.js','utf8');
+          const code=league.slice(league.indexOf('function ensureLeagueSchedule('),league.indexOf('function getLeagueTotalMatchdays('));
+          let seed=123456;
+          const math=Object.create(Math);
+          math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+          let seasons=0;
+          for(const n of [3,5,10,18,20,24]){
+            const state={clubs:Object.fromEntries(Array.from({length:n},(_,i)=>['c'+i,{id:'c'+i,leagueId:'l'}])),schedule:{}};
+            const c=vm.createContext({GameState:state,Math:math});
+            vm.runInContext(code,c);
+            for(let year=0;year<50;year++){
+              vm.runInContext('ensureLeagueSchedule("l",true)',c);
+              const days=state.schedule.l.matchdays;
+              const pairs=new Set();
+              for(const day of days){
+                const seen=new Set();
+                for(const m of day.matches){
+                  assert.notEqual(m.homeId,m.awayId);
+                  assert.ok(!seen.has(m.homeId)&&!seen.has(m.awayId));
+                  seen.add(m.homeId);seen.add(m.awayId);
+                  const key=m.homeId+'|'+m.awayId;
+                  assert.ok(!pairs.has(key));pairs.add(key);
+                }
+              }
+              assert.equal(pairs.size,n*(n-1));seasons++;
+            }
+          }
+          const guard=league.slice(league.indexOf('let seasonAdvanceRunning'),league.indexOf('function finishSeasonAndAdvanceInner()'));
+          const state={meta:{phase:'season'},clubs:{c:{budget:100}}};
+          const c=vm.createContext({GameState:state,console:{error(){}},setStatus(){},finishSeasonAndAdvanceInner(){state.clubs.c.budget=0;throw Error('injected');}});
+          vm.runInContext(guard,c);
+          assert.equal(vm.runInContext('finishSeasonAndAdvance()',c),false);
+          assert.equal(state.clubs.c.budget,100);
+          console.log('Schedule seasons checked:',seasons,'; rollback passed');
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.5.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.6.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.36.5.zip
+          unzip -tq backups/FC_Manager_27_v1.36.6.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
