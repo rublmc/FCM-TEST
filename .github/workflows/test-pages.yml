@@ -19,14 +19,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: 0bd7e5bd1653acfc97561bb25540fc864e7da793
+          ref: 8835cd0705482ec219fbf1e893764ea155f052a5
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
         shell: bash
         run: |
           mkdir -p site
-          cp source/*.js source/*.html source/*.css source/logo.png site/
+          cp source/*.js source/*.html source/*.css source/logo.png source/manifest.webmanifest site/
           cp -r source/Data site/
           python3 - <<'PY'
           from pathlib import Path
@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=ai1391"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=ai1391')
-                  assert '?build=ai1391' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=pwa1400"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=pwa1400')
+                  assert '?build=pwa1400' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.39.1</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.40.0</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=ai1391' in src, src
+                  assert '?build=pwa1400' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -366,8 +366,8 @@ jobs:
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.39.1.zip" HEAD
-          unzip -tq backups/FC_Manager_27_v1.39.1.zip
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.40.0.zip" HEAD
+          unzip -tq backups/FC_Manager_27_v1.40.0.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
