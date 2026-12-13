@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: bf5581208981df012bd8357f63b255bb126cf06a
+          ref: 2253d5d575163d2942c6d384a231227bd0e4fa16
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=modern1381"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=modern1381')
-                  assert '?build=modern1381' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=balance1390"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=balance1390')
+                  assert '?build=balance1390' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.38.1</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.39.0</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=modern1381' in src, src
+                  assert '?build=balance1390' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -314,14 +314,37 @@ jobs:
             console.log('Local crest regression passed');
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
+      - name: Goal model balancing baseline
+        run: |
+          node <<'JS'
+          const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+          const source=fs.readFileSync('site/league.js','utf8');
+          const start=source.indexOf('function getGoalRates(');
+          const code=source.slice(start,source.indexOf('\n}',start)+2);
+          const c=vm.createContext({});
+          vm.runInContext(code,c);
+          const rates=d=>{c.d=d;return vm.runInContext('getGoalRates(d)',c);};
+          let seed=1390;
+          function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+1)/4294967297;}
+          function poisson(l){let k=0,p=1;do{k++;p*=rnd();}while(p>Math.exp(-l));return k-1;}
+          for(const d of [-3,-1,0,1,3]){
+            const r=rates(d);let h=0,a=0,w=0,draw=0;
+            for(let i=0;i<20000;i++){const x=poisson(r.lh),y=poisson(r.la);h+=x;a+=y;w+=x>y;draw+=x===y;}
+            assert.ok(Math.abs(h/20000-r.lh)<.06);
+            assert.ok(Math.abs(a/20000-r.la)<.06);
+            console.log(JSON.stringify({diff:d,homeGoals:h/20000,awayGoals:a/20000,homeWin:w/20000,draw:draw/20000}));
+          }
+          assert.equal(rates(NaN).lh,rates(0).lh);
+          assert.ok(rates(3).lh>rates(0).lh && rates(3).la<rates(0).la);
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.38.1.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.39.0.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.38.1.zip
+          unzip -tq backups/FC_Manager_27_v1.39.0.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
