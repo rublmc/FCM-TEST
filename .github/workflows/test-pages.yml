@@ -37,6 +37,7 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
+                  s = re.sub(r'(src="[^"?]+\\.js)(?:\\?[^" ]*)?"', r'\1?build=countryfix2"', s)
                   s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           storage = (root/'storage.js').read_text()
@@ -61,6 +62,24 @@ jobs:
                       assert (root/asset).is_file(), asset
           PY
           for file in site/*.js; do node --check "$file"; done
+      - name: Actual country import regression
+        run: |
+          node <<'JS'
+          const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+          const source=fs.readFileSync('site/data.js','utf8');
+          const code=source.slice(source.indexOf('function validateDataPackage('),source.indexOf('// Ist ein Land selbst spielbar?'));
+          let db=null;
+          const c=vm.createContext({console,deepCopy:x=>JSON.parse(JSON.stringify(x)),loadDatabaseSnapshot:()=>db,saveDatabaseSnapshot:async x=>{db=x;return true;},fetch:async p=>({ok:fs.existsSync('site/'+p),json:async()=>JSON.parse(fs.readFileSync('site/'+p,'utf8'))})});
+          vm.runInContext(code,c);
+          (async()=>{
+            const r=await vm.runInContext('syncServerPacks()',c);
+            console.log(JSON.stringify(r));
+            assert.equal(r.ok,true);assert.equal(r.loaded,20);assert.equal(r.missing.length,0);
+            assert.ok(db.players.length>0);
+            const again=await vm.runInContext('syncServerPacks()',c);
+            assert.equal(again.loaded,0);
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
       - name: Storage regression tests
         shell: bash
         run: |
