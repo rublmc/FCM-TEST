@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: 2253d5d575163d2942c6d384a231227bd0e4fa16
+          ref: 098613fd526bbb1cdea10bd37dfea7945753d7b6
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=balance1390"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=balance1390')
-                  assert '?build=balance1390' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=design1382"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=design1382')
+                  assert '?build=design1382' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.39.0</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.38.2</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=balance1390' in src, src
+                  assert '?build=design1382' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -337,14 +337,25 @@ jobs:
           assert.equal(rates(NaN).lh,rates(0).lh);
           assert.ok(rates(3).lh>rates(0).lh && rates(3).la<rates(0).la);
           JS
+      - name: Screenshot layout regression
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const menu=fs.readFileSync('site/menu.js','utf8'),css=fs.readFileSync('site/style.css','utf8'),flow=fs.readFileSync('site/gameflow.js','utf8');
+          for(const token of ['modern-club-card','modern-quick','modern-more','modernMenuIcon','buildDashboardHtml()','bindActionBox']) assert.ok(menu.includes(token),token);
+          assert.ok(flow.includes('modern-versus'));
+          assert.ok(flow.includes('clubCrestSource(c)'));
+          assert.ok(css.includes('#233529') && css.includes('#416c49'));
+          console.log('Screenshot layout structure passed');
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.39.0.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.38.2.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.39.0.zip
+          unzip -tq backups/FC_Manager_27_v1.38.2.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
