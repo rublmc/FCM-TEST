@@ -367,9 +367,6 @@ jobs:
         run: |
           mkdir -p backups
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.39.1.zip" HEAD
-          git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
-          unzip -tq backups/FC_Manager_27_v1.36.2.zip
           unzip -tq backups/FC_Manager_27_v1.39.1.zip
       - uses: actions/upload-artifact@v4
         with:
