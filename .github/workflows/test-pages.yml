@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: 4d07329802b78e02f45f82cb6c9f471fa99b3c62
+          ref: f14e6ed841db8f038664f2276a149fb917ccc73c
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
