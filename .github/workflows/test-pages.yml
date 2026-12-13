@@ -160,14 +160,31 @@ jobs:
           assert.equal(run('GameState.clubs.c.budget'),booked+50);
           console.log('Finance assertions passed');
           JS
+      - name: Season transition regression tests
+        run: |
+          node <<'JS'
+          const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+          const flow=fs.readFileSync('site/gameflow.js','utf8').split('function flushAllPendingEvents()')[1].split('// Ist ein Verein')[0];
+          const ctx=vm.createContext({getPendingEvents:()=>[],resolveCatchUpSilently:()=>{}});
+          vm.runInContext('function flushAllPendingEvents()'+flow,ctx);
+          assert.equal(vm.runInContext('flushAllPendingEvents()',ctx),true);
+          ctx.getPendingEvents=()=>[{type:'catchup',ref:{}}];
+          assert.equal(vm.runInContext('flushAllPendingEvents()',ctx),false);
+          const league=fs.readFileSync('site/league.js','utf8');
+          const guard=league.slice(league.indexOf('let seasonAdvanceRunning'),league.indexOf('function finishSeasonAndAdvanceInner()'));
+          const c=vm.createContext({GameState:{meta:{phase:'preseason'}},finishSeasonAndAdvanceInner:()=>{throw Error('must not run')}});
+          vm.runInContext(guard,c);
+          assert.equal(vm.runInContext('finishSeasonAndAdvance()',c),false);
+          console.log('Season guard assertions passed');
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.3.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.4.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.36.3.zip
+          unzip -tq backups/FC_Manager_27_v1.36.4.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
