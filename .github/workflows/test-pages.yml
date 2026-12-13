@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: 8835cd0705482ec219fbf1e893764ea155f052a5
+          ref: b23568cdddc804ec77e91ed4559aa2eddfc65eb9
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=pwa1400"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=pwa1400')
-                  assert '?build=pwa1400' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=perf1401"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=perf1401')
+                  assert '?build=perf1401' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.40.0</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.40.1</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=pwa1400' in src, src
+                  assert '?build=perf1401' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -363,11 +363,22 @@ jobs:
           assert.ok(l.includes('Math.floor((pot + 0.15 + 1e-8) * 10)'));
           console.log('AI empty squad and source guards passed');
           JS
+      - name: Top scorer equivalence
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const s=fs.readFileSync('site/league.js','utf8'),i=s.indexOf('function getLeagueTopScorers(');
+          const players=Array.from({length:20000},(_,i)=>({id:i,clubId:i%3?'a':'b',seasonGoals:i%37,rating:i%10}));
+          const c=vm.createContext({GameState:{players,clubs:{a:{id:'a',leagueId:'l'},b:{id:'b',leagueId:'m'}}}});
+          vm.runInContext(s.slice(i,s.indexOf('\n}',i)+2),c);
+          const expected=players.filter(p=>p.clubId==='a'&&p.seasonGoals>0).sort((a,b)=>b.seasonGoals-a.seasonGoals||b.rating-a.rating).slice(0,15);
+          assert.equal(JSON.stringify(vm.runInContext('getLeagueTopScorers("l")',c)),JSON.stringify(expected));
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.40.0.zip" HEAD
-          unzip -tq backups/FC_Manager_27_v1.40.0.zip
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.40.1.zip" HEAD
+          unzip -tq backups/FC_Manager_27_v1.40.1.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
