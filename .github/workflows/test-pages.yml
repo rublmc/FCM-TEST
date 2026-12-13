@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: c82d0aa42ab35c31bf7f8dd3920a4e47da8352a9
+          ref: bf5581208981df012bd8357f63b255bb126cf06a
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=modern1380b"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=modern1380b')
-                  assert '?build=modern1380b' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=modern1381"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=modern1381')
+                  assert '?build=modern1381' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.38.0</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.38.1</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=modern1380b' in src, src
+                  assert '?build=modern1381' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -292,14 +292,36 @@ jobs:
           assert.ok(fs.readFileSync('site/menu.js','utf8').includes('class="modern-hero"'));
           console.log('Theme compatibility passed');
           JS
+      - name: Local crest regression
+        run: |
+          node <<'JS'
+          const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+          const source=fs.readFileSync('site/settings.js','utf8');
+          let stored='{}';
+          const c=vm.createContext({storeGet:()=>stored,storeSet:async(k,v)=>{stored=v;return true;}});
+          vm.runInContext(source.slice(0,source.indexOf('const SETTINGS_KEY')),c);
+          const run=s=>vm.runInContext(s,c);
+          assert.ok(run('clubCrestSource({id:"c",name:"FC Test"})').startsWith('data:image/svg+xml,'));
+          assert.throws(()=>run('validateCrestPack({version:1,crests:{c:"https://example.com/a.png"}})'));
+          assert.throws(()=>run('validateCrestPack({version:1,crests:{c:"data:image/svg+xml;base64,AAAA"}})'));
+          (async()=>{
+            const pack=JSON.stringify({version:1,crests:{c:'data:image/png;base64,AAAA'}});
+            c.file={size:pack.length,text:async()=>pack};
+            assert.equal(await run('importCrestFile(file)'),1);
+            assert.equal(run('clubCrestSource({id:"c",name:"FC Test"})'),'data:image/png;base64,AAAA');
+            assert.ok(run('clubCrestSource({id:"other",name:"Other"})').startsWith('data:image/svg+xml,'));
+            assert.ok(source.includes('id="crest-import"'));
+            console.log('Local crest regression passed');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.38.0.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.38.1.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.38.0.zip
+          unzip -tq backups/FC_Manager_27_v1.38.1.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
