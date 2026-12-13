@@ -1,0 +1,45 @@
+name: Sound preview v1.42.0
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sound-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and prepare CC0 recordings
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/eventanilha82/arena-ai.git source
+          git -C source sparse-checkout set assets/sounds/candidates/freesound
+          mkdir -p preview
+          base=source/assets/sounds/candidates/freesound
+          pack="$base/sandermotions_soccer_match_stadium_sounds_pack_27815"
+          cp "$pack/_readme_and_license.txt" preview/LICENSE-stadium.txt
+          git -C source rev-parse HEAD > preview/source-commit.txt
+          convert() { ffmpeg -nostdin -v error -y -i "$1" -t "$2" -af "loudnorm=I=-20:TP=-2:LRA=11" -ar 44100 -b:a 128k "preview/$3.mp3"; }
+          convert "$pack/494350__sandermotions__soccer-stadium-02.wav" 60 stadium
+          convert "$pack/494352__sandermotions__goal.wav" 14 home-goal
+          convert "$pack/494359__sandermotions__soccer-stadium-booohh.wav" 10 conceded-goal
+          convert "$pack/494362__sandermotions__soccer-stadium-oehh.wav" 9 chance
+          convert "$pack/494361__sandermotions__soccer-stadium-oehh-2.wav" 4 reaction
+          convert "$base/218318__splicesound__referee-whistle-blow-gymnasium.wav" 4 whistle-long
+          convert "$base/538422__rosa-orenes256__referee-whistle-sound.wav" 1 whistle-short
+          for card in yellow red; do
+            duration=4
+            if [ "$card" = red ]; then duration=9; fi
+            ffmpeg -nostdin -v error -y -i preview/whistle-short.mp3 -i preview/conceded-goal.mp3 -filter_complex "[1:a]atrim=duration=$duration,volume=0.7,adelay=300:all=1[b];[0:a][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.8" -b:a 128k "preview/card-$card.mp3"
+          done
+          printf '%s\n' 'Whistles: CC0 according to upstream manifest; https://freesound.org/s/218318/ and https://freesound.org/s/538422/' 'Preview only: event assignments and excerpts require listening approval.' > preview/README.txt
+          for f in preview/*.mp3; do ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FCM-v1.42.0-Sound-Hoerproben
+          path: preview/
+          retention-days: 7
