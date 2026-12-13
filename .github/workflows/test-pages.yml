@@ -177,14 +177,35 @@ jobs:
           assert.equal(vm.runInContext('finishSeasonAndAdvance()',c),false);
           console.log('Season guard assertions passed');
           JS
+      - name: Transfer and fixture regression tests
+        run: |
+          node <<'JS'
+          const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+          const source=fs.readFileSync('site/transfers.js','utf8');
+          const guard=source.slice(source.indexOf('let pendingTransfersRunning'),source.indexOf('function executePendingTransfersInner()'));
+          let calls=0;
+          const c=vm.createContext({executePendingTransfersInner(){calls++;vm.runInContext('executePendingTransfers()',c);}});
+          vm.runInContext(guard,c);
+          vm.runInContext('executePendingTransfers()',c);
+          assert.equal(calls,1);
+          vm.runInContext('executePendingTransfers()',c);
+          assert.equal(calls,2);
+          const league=fs.readFileSync('site/league.js','utf8');
+          const shuffle=league.slice(league.indexOf('const teamIds = clubsInLeague.map'),league.indexOf('[teamIds[i], teamIds[j]] = [teamIds[j], teamIds[i]];')+'[teamIds[i], teamIds[j]] = [teamIds[j], teamIds[i]];'.length)+'}';
+          const run=()=>vm.runInNewContext(shuffle+';JSON.stringify(teamIds)',{clubsInLeague:Array.from({length:20},(_,id)=>({id}))});
+          const first=new Set();
+          for(let i=0;i<1000;i++){const ids=JSON.parse(run());assert.equal(ids.length,20);assert.equal(new Set(ids).size,20);first.add(ids[0]);}
+          assert.equal(first.size,20);
+          console.log('Transfer and fixture assertions passed');
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.4.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.5.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.36.4.zip
+          unzip -tq backups/FC_Manager_27_v1.36.5.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
