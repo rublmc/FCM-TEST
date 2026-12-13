@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: 27757175c6876592e6631c603e41c157d4c5aa57
+          ref: c7948a9f77f12d517d1285abdca3395486e74ae8
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=design1412"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=design1412')
-                  assert '?build=design1412' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=win311413"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=win311413')
+                  assert '?build=win311413' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.41.2</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.41.3</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=design1412' in src, src
+                  assert '?build=win311413' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -280,17 +280,13 @@ jobs:
           let stored='{}';
           const c=vm.createContext({storeGet:()=>stored});
           vm.runInContext(code,c);
-          assert.equal(vm.runInContext('getTheme()',c),'modern');
-          stored=JSON.stringify({theme:'classic'});
-          assert.equal(vm.runInContext('getTheme()',c),'modern');
-          assert.equal(vm.runInContext('Object.keys(THEMES).includes("classic")',c),false);
-          for(const theme of ['win31','modern']){
+          for(const theme of ['classic','modern','win31',null]){
             stored=JSON.stringify({theme});
-            assert.equal(vm.runInContext('getTheme()',c),theme);
+            assert.equal(vm.runInContext('getTheme()',c),'win31');
           }
-          assert.ok(fs.readFileSync('site/style.css','utf8').includes('html[data-theme="modern"]'));
-          assert.ok(fs.readFileSync('site/menu.js','utf8').includes('class="modern-hero modern-club-card"'));
-          console.log('Theme compatibility passed');
+          assert.ok(!source.includes('btn-theme'));
+          assert.ok(!fs.readFileSync('site/style.css','utf8').includes('html[data-theme="modern"]'));
+          console.log('Fixed Win31 theme passed');
           JS
       - name: Local crest regression
         run: |
@@ -337,16 +333,12 @@ jobs:
           assert.equal(rates(NaN).lh,rates(0).lh);
           assert.ok(rates(3).lh>rates(0).lh && rates(3).la<rates(0).la);
           JS
-      - name: Screenshot layout regression
+      - name: Fixed retro layout regression
         run: |
           node <<'JS'
           const fs=require('node:fs'),assert=require('node:assert/strict');
-          const menu=fs.readFileSync('site/menu.js','utf8'),css=fs.readFileSync('site/style.css','utf8'),flow=fs.readFileSync('site/gameflow.js','utf8');
-          for(const token of ['modern-club-card','modern-quick','modern-more','modernMenuIcon','buildDashboardHtml()','bindActionBox']) assert.ok(menu.includes(token),token);
-          assert.ok(flow.includes('modern-versus'));
-          assert.ok(flow.includes('clubCrestSource(c)'));
-          assert.ok(css.includes('#233529') && css.includes('#416c49'));
-          console.log('Screenshot layout structure passed');
+          for(const file of ['index.html','start.html']) assert.ok(fs.readFileSync('site/'+file,'utf8').includes('data-theme="win31"'));
+          assert.ok(fs.readFileSync('site/settings.js','utf8').includes('crest-import'));
           JS
       - name: AI and development regression
         run: |
@@ -404,27 +396,18 @@ jobs:
               assert.equal(await page.locator('link[rel=manifest]').count(),1);
               assert.deepEqual(errors,[]);
               await page.screenshot({path:'start-mobile.png',fullPage:true});
-              const result=await page.evaluate(()=>{
-                document.documentElement.dataset.theme='modern';
-                const host=document.createElement('div');host.className='bmh-box';document.body.append(host);
-                host.innerHTML='<div class="slot-card">Slot</div><div class="sponsor-card">Sponsor</div><div class="calendar-week-card current-week">Calendar</div><div style="background:#fff; color:#444;">Staff</div><div style="background:#fff9db; color:#7c5800;">Transfer</div><div class="iv-meter neg">Negative</div><div class="ticker-item sub">Ticker</div>';
-                const lum=c=>{const a=c.match(/[0-9.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
-                const ratios=[...host.children].map(e=>{const s=getComputedStyle(e),a=lum(s.color),b=lum(s.backgroundColor);return {text:e.textContent,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};});
-                document.documentElement.dataset.theme='win31';
-                const win=getComputedStyle(host.firstElementChild).backgroundColor;
-                host.remove();return {ratios,win};
-              });
-              console.log(JSON.stringify(result));
-              assert.ok(result.ratios.every(x=>x.ratio>=4.5));
-              assert.equal(result.win,'rgb(255, 255, 255)');
+              assert.equal(await page.locator('html').getAttribute('data-theme'),'win31');
+              await page.evaluate(()=>localStorage.setItem('fcm_test_theme','modern'));
+              await page.reload();
+              assert.equal(await page.locator('html').getAttribute('data-theme'),'win31');
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.41.2.zip" HEAD
-          unzip -tq backups/FC_Manager_27_v1.41.2.zip
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.41.3.zip" HEAD
+          unzip -tq backups/FC_Manager_27_v1.41.3.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
