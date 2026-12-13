@@ -45,7 +45,15 @@ jobs:
           assert "'fcm_test_savegame_v1'" in storage
           for p in root.glob('*.html'):
               assert 'TESTVERSION' in p.read_text()
-          assert len(list((root/'Data').glob('*.json'))) == 20
+          import json
+          packs = json.loads((root/'Data/packs.json').read_text())['packs']
+          assert len(packs) == 20
+          assert len({p['id'] for p in packs}) == 20
+          assert {p['file'] for p in packs} == {p.name for p in (root/'Data').glob('update_*.json')}
+          for p in packs:
+              pkg = json.loads((root/'Data'/p['file']).read_text())
+              assert pkg['type'] == 'LEAGUE_PACK' and pkg['leagues'] and pkg['clubs'] and pkg['players']
+          assert "SERVER_PACK_DIR = 'Data/'" in (root/'data.js').read_text()
           for p in root.glob('*.html'):
               for asset in re.findall(r'(?:src|href)="([^"]+)"', p.read_text()):
                   asset = asset.split('?')[0]
