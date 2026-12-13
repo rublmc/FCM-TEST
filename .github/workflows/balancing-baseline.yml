@@ -1,0 +1,82 @@
+name: Balancing baseline v1.43.0
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/balancing-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: d060627313b9258e4cf7b20c143b700f521b7536
+          persist-credentials: false
+          path: source
+      - name: Run reproducible baseline against actual German league data
+        run: |
+          mkdir -p report
+          node <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const pkg=JSON.parse(fs.readFileSync('source/Data/update_de_bl1_bl2_bl3.json','utf8'));
+          const byId=x=>Object.fromEntries(Object.values(x).map(v=>[v.id,v]));
+          const clubs=byId(pkg.clubs), leagues=byId(pkg.leagues), players=Object.values(pkg.players);
+          const squads=new Map();
+          for(const p of players){if(!squads.has(p.clubId))squads.set(p.clubId,[]);squads.get(p.clubId).push(p);}
+          const ratings=new Map(Object.keys(clubs).map(id=>{const a=(squads.get(id)||[]).map(p=>p.rating).sort((a,b)=>b-a);return [id,{avg:a.length?a.reduce((s,x)=>s+x,0)/a.length:6,top:a.length?a.slice(0,11).reduce((s,x)=>s+x,0)/Math.min(a.length,11):6}];}));
+          const state={clubs,leagues,players,schedule:{},prevStandings:{},activeClubId:'__none__',meta:{},tactics:{}};
+          const c=vm.createContext({console,GameState:state,getClubAverageRating:id=>ratings.get(id).avg,getClubTop11Strength:id=>ratings.get(id).top});
+          const run=s=>vm.runInContext(s,c);
+          const src=f=>fs.readFileSync('source/'+f,'utf8');
+          run(src('utils.js'));
+          run(src('league.js').split('function getLeagueTopScorers')[0]);
+          const league=src('league.js');
+          run(league.slice(league.indexOf('function getGoalRates('),league.indexOf('const MENTALITY_STR_BONUS')));
+          run(src('finance.js'));
+          run('Math.random=seededRng(142043); computeRevenueCalibration()');
+          const years=[],titles={},all={matches:0,goals:0,home:0,draw:0,away:0};
+          for(let year=1;year<=20;year++){
+            const row={year,leagues:{},finance:{}};
+            for(const lid of Object.keys(leagues)){
+              run('ensureLeagueSchedule('+JSON.stringify(lid)+', true)');
+              const sched=state.schedule[lid]; if(!sched)continue;
+              const n=Object.values(clubs).filter(x=>x.leagueId===lid).length;
+              const pairs=new Set();let goals=0,matches=0;
+              for(const md of sched.matchdays){
+                const seen=new Set();
+                for(const m of md.matches){
+                  assert(!seen.has(m.homeId)&&!seen.has(m.awayId));seen.add(m.homeId);seen.add(m.awayId);
+                  const key=m.homeId+'|'+m.awayId;assert(!pairs.has(key));pairs.add(key);
+                  c.diff=ratings.get(m.homeId).top-ratings.get(m.awayId).top+0.25;
+                  const [h,a]=run('(()=>{const r=getGoalRates(diff+gaussRandom()*0.38);return [poissonSample(Math.max(.25,Math.min(4.6,r.lh))),poissonSample(Math.max(.2,Math.min(4.3,r.la)))];})()');
+                  m.homeGoals=h;m.awayGoals=a;matches++;goals+=h+a;
+                  all.matches++;all.goals+=h+a;all[h>a?'home':h===a?'draw':'away']++;
+                }
+                md.played=true;
+              }
+              assert.equal(pairs.size,n*(n-1));
+              const table=run('computeLeagueStandings('+JSON.stringify(lid)+')');
+              assert(table.every(r=>r.played===2*(n-1)));
+              assert.equal(table.reduce((s,r)=>s+r.gf-r.ga,0),0);
+              state.prevStandings[lid]=table.map(r=>r.clubId);
+              const winner=table[0];titles[lid]??={};titles[lid][winner.name]=(titles[lid][winner.name]||0)+1;
+              row.leagues[lid]={matches,goalsPerMatch:goals/matches,champion:winner.name,points:winner.points};
+            }
+            row.finance=run('settleAiSeasonFinances()');
+            const bs=Object.values(clubs).map(x=>x.budget);assert(bs.every(Number.isFinite));
+            row.finance.atCap=bs.filter(b=>b===400000000).length;
+            row.finance.inDebt=bs.filter(b=>b<0).length;
+            row.finance.total=bs.reduce((s,b)=>s+b,0);
+            years.push(row);
+          }
+          const summary={source:'d060627313b9258e4cf7b20c143b700f521b7536',seed:142043,scope:'20 fixed-roster seasons, German league package, actual fixture/table/goal-rate/Poisson/AI finance functions; strength proxy top-11 raw ratings, no transfers, aging, promotions or full career engine',clubs:Object.keys(clubs).length,players:players.length,all,titles,years};
+          fs.writeFileSync('report/baseline.json',JSON.stringify(summary,null,2));
+          console.log(JSON.stringify({...summary,years:undefined,first:years[0],last:years.at(-1)},null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FCM-v1.43.0-balancing-baseline
+          path: report/
+          retention-days: 90
