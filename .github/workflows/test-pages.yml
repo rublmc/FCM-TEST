@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: a78c996169d154543f99114cfe84dfc476203768
+          ref: 949439a8a7464b21dace3eccee5fb303d3282d8b
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=design1382contrast4"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=design1382contrast4')
-                  assert '?build=design1382contrast4' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=balance1390b"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=balance1390b')
+                  assert '?build=balance1390b' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.38.2</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.39.0</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=design1382contrast4' in src, src
+                  assert '?build=balance1390b' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -351,11 +351,11 @@ jobs:
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.38.2.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.39.0.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.38.2.zip
+          unzip -tq backups/FC_Manager_27_v1.39.0.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
