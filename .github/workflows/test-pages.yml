@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths: ['.github/workflows/test-pages.yml']
   schedule:
     - cron: '17 */6 * * *'
 permissions:
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: 3fe9965f547ff5324c2c3bf257d5334cffc37458
+          ref: 4d07329802b78e02f45f82cb6c9f471fa99b3c62
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -37,16 +38,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=balance1430"', s)
-                  s = s.replace('style.css?v=47.0', 'style.css?build=balance1430')
-                  assert '?build=balance1430' in s
-                  assert '?v=47.0' not in s or 'src="data.js?v=47.0"' not in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=career1440"', s)
+                  s = s.replace('style.css?v=48.0', 'style.css?build=career1440')
+                  assert '?build=career1440' in s
+                  assert '?v=48.0' not in s or 'src="data.js?v=48.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.43.0</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.44.0</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=balance1430' in src, src
+                  assert '?build=career1440' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -74,7 +75,7 @@ jobs:
           test "$(find site/audio -name '*.mp3' | wc -l)" -eq 9
           test -s site/audio/LICENSE-stadium.txt
           grep -q 'audio/stadium.mp3' site/sound.js
-          grep -q 'GAME_VERSION = "1.43.0"' site/data.js
+          grep -q 'GAME_VERSION = "1.44.0"' site/data.js
       - name: Actual country import regression
         run: |
           node <<'JS'
@@ -418,12 +419,105 @@ jobs:
             } finally {await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
+      - name: Career world integration with real storage and rollback
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('dialog',d=>d.dismiss());
+              await page.route('http://fcm.test/**',async route=>{
+                const name=new URL(route.request().url()).pathname.slice(1);
+                if(!name)return route.fulfill({contentType:'text/html',body:'<!doctype html><html><body><main id="target"></main><div id="status-message"></div></body></html>'});
+                if(!/^[a-z_0-9]+[.]js$/i.test(name))return route.abort();
+                return route.fulfill({contentType:'application/javascript',body:fs.readFileSync('site/'+name,'utf8')});
+              });
+              await page.goto('http://fcm.test/');
+              for(const m of fs.readFileSync('site/index.html','utf8').matchAll(/<script src="([^"?]+[.]js)/g))await page.addScriptTag({url:'http://fcm.test/'+m[1]});
+              const pkg=JSON.parse(fs.readFileSync('site/Data/update_de_bl1_bl2_bl3.json','utf8'));
+              const result=await page.evaluate(async pkg=>{
+                const check=(v,m)=>{if(!v)throw Error(m)};
+                const byId=x=>Object.fromEntries(Object.values(x).map(v=>[v.id,v]));
+                Object.assign(GameState,{clubs:byId(pkg.clubs),leagues:byId(pkg.leagues),players:Object.values(pkg.players)});
+                resetCareerFields('fcb');
+                Object.assign(GameState.meta,{season:'2027/28',phase:'preseason',preseasonWeek:1,matchday:1,managerName:'Testtrainer',playableCountries:['DE'],tick:50,currentDate:getPreseasonWeekDate(1)});
+                GameState.career={stations:[{clubId:'fcb',club:GameState.clubs.fcb.name,league:'Bundesliga',from:'2026/27',to:null,games:34,w:20,d:8,l:6,gf:65,ga:30,seasons:[{season:'2026/27',rank:3,size:18}],titles:[]}],titles:[]};
+                await storeInit();
+                const slot=createSlotId();
+                check(await saveSlotAtomic(slot,JSON.stringify(GameState),GameState,{activate:true}),'initial save failed');
+                initGameWorld();
+                check(await saveGameNow(),'initialized save failed');
+                const profile=careerProfile(GameState.career),exp=ensureCareerSeasonExpectation();
+                check(profile.rep>40 && exp.rank>=1,'career stats');
+                check(ensureCareerSeasonExpectation()===exp,'expectation is not stable');
+                check(!careerSwitchBlockReason(),'unexpected switch blocker: '+careerSwitchBlockReason());
+                const offers=getCareerContractOffers();check(offers.length>0,'no eligible offers');
+                const offer=offers[0],target=offer.clubId;
+                check(offers.every(o=>o.clubId!=='fcb' && !GameState.clubs[o.clubId].reserve && o.salary>0 && getLeagueCountry(GameState.clubs[o.clubId].leagueId)==='DE'),'invalid contract offers');
+                check(JSON.stringify(offers)===JSON.stringify(getCareerContractOffers()),'unstable offers');
+                UI.trainerSubTab='market';renderTrainerView(document.getElementById('target'));
+                check(document.querySelectorAll('.career-accept').length===offers.length,'market rendering');
+                GameState.credit={active:{balance:100000},history:[]};
+                check(!(await acceptCareerOffer(target)).ok,'credit guard failed');GameState.credit={active:null,history:[]};
+                check(!(await acceptCareerOffer('__invalid__')).ok,'invalid target accepted');
+                GameState.coach.untilYear=getCurrentSeasonEndYear();GameState.board.mood=8;
+                processCoachContractAtSeasonEnd(getCurrentSeasonEndYear());
+                check(GameState.career.dismissal?.clubId==='fcb','dismissal missing');
+                const ids=Object.fromEntries(GameState.players.map(p=>[p.id,p.clubId]));
+                const budgets=Object.fromEntries(Object.values(GameState.clubs).map(c=>[c.id,c.budget]));
+                const season=GameState.meta.season,oldFinance=GameState.finance.openingBalance;
+                const realSave=saveGameNow;let calls=0;
+                saveGameNow=async()=>{calls++;return calls===2?false:realSave();};
+                let failed;
+                try{failed=await acceptCareerOffer(target);}finally{saveGameNow=realSave;}
+                check(!failed.ok && GameState.activeClubId==='fcb' && GameState.career.stations.length===1,'rollback after failed save');
+                check(JSON.parse(storeGet(slotKey(slot))).activeClubId==='fcb','rollback not persisted');
+                const switched=await acceptCareerOffer(target);
+                check(switched.ok,'switch failed: '+switched.error);
+                check(GameState.activeClubId===target && GameState.meta.season===season,'wrong club or season');
+                check(GameState.career.stations.length===2 && GameState.career.stations[0].to===season,'career station lost');
+                check(GameState.career.clubArchives.fcb.finance.openingBalance===oldFinance,'old club finance archive missing');
+                check(GameState.finance.openingBalance===GameState.clubs[target].budget,'new finance inherited old club balance');
+                check(GameState.players.filter(p=>ids[p.id]!==undefined).every(p=>ids[p.id]===p.clubId),'player moved during coach change');
+                check(Object.values(GameState.clubs).every(c=>c.budget===budgets[c.id]),'club budget changed during coach change');
+                check(GameState.tactics.lineup.filter(Boolean).every(id=>GameState.players.find(p=>p.id===id)?.clubId===target),'old lineup carried across');
+                check(GameState.career.expectation.clubId===target,'new board expectation missing');
+                check(GameState.career.dismissal===null && !!careerSwitchBlockReason(),'repeat move guard failed');
+                check(getActiveSlotId()===slot,'save slot changed');
+                check(loadGame()!==false && GameState.activeClubId===target && GameState.career.stations.length===2,'reload after switch failed');
+                GameState.meta.phase='season';GameState.meta.tick=60;
+                const lid=GameState.clubs[target].leagueId,md=GameState.schedule[lid].matchdays[0];
+                md.matches.forEach(m=>{m.homeGoals=2;m.awayGoals=1;});md.played=true;
+                check(publishLeagueWorldNews() && !publishLeagueWorldNews(),'newspaper dedupe failed');
+                const listed=GameState.players.find(p=>p.clubId!==target && GameState.clubs[p.clubId] && !p.loanFrom && !p.pendingMove);
+                check(!!listed,'no AI transfer candidate');listed.aiListed=true;
+                check(publishWorldRumour() && !publishWorldRumour(),'transfer rumour dedupe failed');
+                GameState.board.mood=10;
+                check(publishCoachRumour() && !publishCoachRumour(),'coach rumour dedupe failed');
+                const unhappy=getClubPlayers().slice(0,2);check(unhappy.length===2,'no squad');
+                unhappy.forEach(p=>{p.unhappyWeeks=3;p.motivation=45;p.motF=45;p.trait='normal';});
+                check(processCareerTeamEvent() && !processCareerTeamEvent(),'team event duplicate or absent');
+                check(getActiveCareerTeamDecision()?.players.length>=2,'team decision missing');
+                UI.trainerSubTab='world';renderTrainerView(document.getElementById('target'));
+                check(document.querySelectorAll('[data-team-choice]').length===2,'team decision buttons missing');
+                check(resolveCareerTeamDecision('talk') && !resolveCareerTeamDecision('talk'),'decision not single-use');
+                check(unhappy.every(p=>p.motivation===49),'incorrect motivation effect');
+                check(await saveGameNow(),'final save failed');
+                check(loadGame()!==false && !getActiveCareerTeamDecision(),'resolved event reappeared after reload');
+                return {from:'fcb',to:target,profile:profile.rep,offers:offers.length,stations:GameState.career.stations.length,rollback:true,storage:FCMStore.mode,news:GameState.inbox.filter(m=>m.action?.type==='newspaper').length,teamDecision:true};
+              },pkg);
+              assert.deepEqual(errors,[]);console.log(JSON.stringify(result));
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          (cd source && zip -q -r ../backups/FC_Manager_27_v1.43.0.zip *.js *.html *.css logo.png manifest.webmanifest Data audio MODULE.md)
-          (cd site && zip -qr ../backups/FC_Manager_27_v1.43.0_TEST.zip .)
-          unzip -tq backups/FC_Manager_27_v1.43.0.zip
+          (cd source && zip -q -r ../backups/FC_Manager_27_v1.44.0.zip *.js *.html *.css logo.png manifest.webmanifest Data audio MODULE.md)
+          (cd site && zip -qr ../backups/FC_Manager_27_v1.44.0_TEST.zip .)
+          unzip -tq backups/FC_Manager_27_v1.44.0.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
