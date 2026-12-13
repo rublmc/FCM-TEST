@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: rublmc/FCM
-          ref: develop/stability-1.1
+          ref: e269b81b036d3aa04ba640ad2273a88ae6aa9454
           persist-credentials: false
           path: source
       - name: Prepare isolated test site
@@ -273,11 +273,11 @@ jobs:
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.6.zip" HEAD
+          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.37.0.zip" HEAD
           git -C source fetch --depth=1 origin dd1cffa6556709eac76ac02a2d199613f9e58a31
           git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.36.2.zip" FETCH_HEAD
           unzip -tq backups/FC_Manager_27_v1.36.2.zip
-          unzip -tq backups/FC_Manager_27_v1.36.6.zip
+          unzip -tq backups/FC_Manager_27_v1.37.0.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
