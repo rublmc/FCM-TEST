@@ -37,16 +37,16 @@ jobs:
               s = re.sub(r"""(['"])fcm_(?!test_)""", r'\1fcm_test_', s)
               s = re.sub(r"""(['"])fcm27\1""", r'\1fcm27_test\1', s)
               if p.suffix == '.html':
-                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=retro1414"', s)
-                  s = s.replace('style.css?v=46.0', 'style.css?build=retro1414')
-                  assert '?build=retro1414' in s
+                  s = re.sub(r'(src="[^"?]+[.]js)(?:[?][^" ]*)?"', r'\1?build=sound1420"', s)
+                  s = s.replace('style.css?v=46.0', 'style.css?build=sound1420')
+                  assert '?build=sound1420' in s
                   assert '?v=46.0' not in s or 'src="data.js?v=46.0"' not in s
                   s = s.replace('FC MANAGER 27 – TESTVERSION', 'FC MANAGER 27 – TESTVERSION')
-                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.41.4</div>', s, count=1)
+                  s = re.sub(r'<body([^>]*)>', r'<body\1><div style="background:#ffd54f;color:#222;text-align:center;font:bold 14px sans-serif;padding:6px;position:relative;z-index:1000">FC MANAGER 27 – TESTVERSION · 1.42.0</div>', s, count=1)
               p.write_text(s, encoding='utf-8')
           for p in root.glob('*.html'):
               for src in re.findall(r'src="([^"]+[.]js[^"]*)"', p.read_text()):
-                  assert '?build=retro1414' in src, src
+                  assert '?build=sound1420' in src, src
           storage = (root/'storage.js').read_text()
           assert "'fcm27_test'" in storage
           assert "'fcm_test_slots'" in storage
@@ -69,6 +69,48 @@ jobs:
                       assert (root/asset).is_file(), asset
           PY
           for file in site/*.js; do node --check "$file"; done
+      - uses: actions/download-artifact@v4
+        with:
+          name: FCM-v1.42.0-Sound-Hoerproben
+          run-id: 49102296809
+          github-token: ${{ github.token }}
+          path: approved-audio
+      - name: Integrate approved sound previews
+        run: |
+          mkdir -p site/audio
+          cp approved-audio/* site/audio/
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('site/sound.js')
+          s=p.read_text()
+          mapping={'ambience':'stadium','roar':'home-goal','groan':'conceded-goal','ooh':'chance','jeers':'conceded-goal','applause':'reaction','chantClap':'reaction','chantOle':'reaction','yellow':'card-yellow','red':'card-red','short':'whistle-short','long':'whistle-long'}
+          s,n=re.subn(r'REAL_SFX: \{.*?\n    \},','REAL_SFX: {\n'+',\n'.join("        "+k+": 'audio/"+v+".mp3'" for k,v in mapping.items())+'\n    },',s,count=1,flags=re.S)
+          assert n==1
+          s=s.replace("typeof Audio !== 'undefined' && typeof navigator !== 'undefined' && navigator.onLine !== false","typeof Audio !== 'undefined'")
+          s=s.replace('Boolean(this.crowd[n])','Boolean(this.REAL_SFX[n] || this.crowd[n])')
+          s=s.replace("this.whistleTone(0, 0.5);","if (this.playRemoteSfx('red')) { this.bump(0.75); return; }")
+          s=s.replace("this.whistleTone(0, 0.28);","if (this.playRemoteSfx('yellow')) { this.bump(0.45); return; }")
+          s=s.replace("this.whistleTone(0, 0.22);","this.playRemoteSfx('short');")
+          s=s.replace("if (!buf || !this.crowd[buf]) return 'wait';","if (!buf || !(this.REAL_SFX[buf] || this.crowd[buf])) return 'wait';")
+          s=s.replace("this.whistleTone(0, 0.35);\n            this.whistleTone(0.5, 0.35);\n            this.whistleTone(1.0, 1.1, 0.24, true);","this.playWhistle('fulltime');")
+          start=s.index('    playWhistle(kind) {')
+          end=s.index('\n    // ---------- Kabinen',start)
+          s=s[:start]+"""    playWhistle(kind) {
+                  if (!this.ensure()) return;
+                  const play = name => { if (this.enabled() && !this.eventsMuted) this.playRemoteSfx(name); };
+                  if (kind === 'kickoff') play('long');
+                  else if (kind === 'halftime') { play('short'); setTimeout(() => play('long'), 650); }
+                  else if (kind === 'fulltime') { play('short'); setTimeout(() => play('short'), 650); setTimeout(() => play('long'), 1300); }
+              },
+          """+s[end:]
+          p.write_text(s)
+          p=Path('site/data.js'); s=p.read_text(); assert '1.41.4' in s; p.write_text(s.replace('1.41.4','1.42.0'))
+          p=Path('site/sw.js'); p.write_text(p.read_text().replace('1414','1420').replace('1.41.4','1.42.0'))
+          for v in mapping.values(): assert (Path('site/audio')/(v+'.mp3')).stat().st_size>0
+          PY
+          node --check site/sound.js
+          node --check site/data.js
       - name: Actual country import regression
         run: |
           node <<'JS'
@@ -415,8 +457,8 @@ jobs:
       - name: Create versioned source ZIP backups
         run: |
           mkdir -p backups
-          git -C source archive --format=zip --output="$PWD/backups/FC_Manager_27_v1.41.4.zip" HEAD
-          unzip -tq backups/FC_Manager_27_v1.41.4.zip
+          (cd site && zip -qr ../backups/FC_Manager_27_v1.42.0.zip .)
+          unzip -tq backups/FC_Manager_27_v1.42.0.zip
       - uses: actions/upload-artifact@v4
         with:
           name: FC_Manager_27_versioned_backups
