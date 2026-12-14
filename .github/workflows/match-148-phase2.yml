@@ -1,0 +1,46 @@
+name: v1.48.0 – phase 2 away and cup integration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/match-148-phase2.yml'
+      - 'candidates/v1.48.0-a/**'
+      - 'tests/match-148-phase2.cjs'
+permissions:
+  contents: read
+jobs:
+  live-match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: 50c8a9100f470b957206561b0bbee001ea623227
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply isolated candidate
+        run: |
+          cp candidates/v1.48.0-a/*.js source/
+          for f in source/*.js; do node --check "$f"; done
+          node --check tests/match-148-phase2.cjs
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Away match, aggregate, extra time and penalties
+        run: |
+          python3 -m http.server 8765 --directory source > /tmp/fcm-server.log 2>&1 &
+          node tests/match-148-phase2.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.48.0-phase2
+          path: report/
+          retention-days: 90
