@@ -1068,6 +1068,16 @@ function liveAiCoachTick(minLabel, userHome) {
     getLiveSideXI(t.oppId); // Bank und Startelf auch ohne vorherige Tickerszene initialisieren.
     const style = getAiCoachStyleInfo(t.oppId) || { goalsFor: 1, goalsAgainst: 1, key: 'none' };
     const min = st.minute || 0;
+    // Das zusätzliche Kontingent gilt schon bei der ersten Entscheidung in
+    // der Verlängerung. Ein noch ungenutzter Wechsel wird bei Bedarf eingeplant.
+    if (st.etStage && st.mode !== 'friendly') {
+        t.maxSubs = Math.max(t.maxSubs, 6);
+        if (!t.etPlanAdded) {
+            t.etPlanAdded = true;
+            t.plan = t.plan.filter(m => m > 90);
+            t.plan.push(96, 108);
+        }
+    }
     const oppGoals = userHome ? um.awayGoals : um.homeGoals;
     const myGoals = userHome ? um.homeGoals : um.awayGoals;
     const lead = oppGoals - myGoals;                     // aus Sicht des Gegners
@@ -1105,7 +1115,6 @@ function liveAiCoachTick(minLabel, userHome) {
     }
     // 2. Geplante Wechsel (frische Beine)
     if (st.phase === 'SECOND_HALF' && !st.penState) {
-        if (st.etStage && st.mode !== 'friendly') t.maxSubs = Math.max(t.maxSubs,6);
         while (t.plan.length && t.plan[0] <= min && t.subs < t.maxSubs) {
             t.plan.shift();
             liveAiSubstitute(t, oppName, minLabel, 'fresh', t.mood > 0 ? 'att' : (t.mood < 0 ? 'def' : null));
@@ -1122,7 +1131,7 @@ function liveAiCoachTick(minLabel, userHome) {
             if (!liveAiSubstitute(t, oppName, minLabel, 'injury', v.name)) {
                 st.oppSentOff = sent.concat([v.name]);           // kein Wechsel mehr: Gegner in Unterzahl
                 st.oppReds = (st.oppReds || 0) + 0.5;
-                addLiveTickerEntry(minLabel, 'system', 'opp-injury', `⚠️ ${oppName} hat kein Wechselkontingent mehr und spielt in Unterzahl weiter.`);
+                addLiveTickerEntry(minLabel, 'system', 'opp-injury', `⚠️ ${oppName} kann nicht mehr passend wechseln und spielt in Unterzahl weiter.`);
             }
         }
     }
