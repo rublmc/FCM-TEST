@@ -94,7 +94,7 @@ function calculateAiSeasonBalance(budget, revenue, costs, tier, noise = 1) {
     const surplus = Math.max(0, operatingNet - revenue * 0.05);
     const excess = Math.max(0, budget - reserveTarget);
     const available = Math.max(0, budget + operatingNet - reserveTarget);
-    const capitalInvestment = Math.min(available, revenue * 0.35, surplus * 0.60 + excess * 0.20);
+    const capitalInvestment = operatingNet > 0 ? Math.min(available, revenue * 0.35, surplus * 0.60 + excess * 0.20) : 0;
     const beforeSupport = operatingNet - capitalInvestment;
     // Begrenzte Solidaritätsmittel für untere Ligen: nur bei echtem Defizit und
     // niedrigen Rücklagen. Verluste bleiben möglich, Überschüsse werden nicht belohnt.
