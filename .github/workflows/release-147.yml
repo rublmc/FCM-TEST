@@ -1,0 +1,64 @@
+name: v1.47.0 – final Retro Modern release verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release-147.yml'
+      - 'candidates/v1.47.0-release/**'
+      - 'tests/release-147-upgrade.cjs'
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: 8cecd344ad656543eeffa704a85c5459854cd070
+          persist-credentials: false
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble exact release
+        run: |
+          mkdir source
+          git -C baseline archive HEAD | tar -x -C source
+          cp candidates/v1.47.0-release/* source/
+          grep -q 'GAME_VERSION = "1.47.0"' source/data.js
+          grep -q 'ASSET_VERSION = "50.0"' source/data.js
+          grep -q 'style.css?v=50.0' source/index.html
+          grep -q 'style.css?v=50.0' source/start.html
+          grep -q -- '-1470' source/sw.js
+          for f in source/*.js; do node --check "$f"; done
+          node --check tests/release-147-upgrade.cjs
+          test ! -e source/tests
+          test ! -e source/.github/workflows/fcm-smoke.yml
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Run existing save upgrade and shipped CSS tests
+        run: node tests/release-147-upgrade.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.47.0-release-report
+          path: report/
+          retention-days: 90
+      - name: Create exact named game ZIP
+        run: |
+          mkdir -p backup
+          (cd source && zip -q -r ../backup/FC_Manager_27_v1.47.0.zip .)
+          unzip -tq backup/FC_Manager_27_v1.47.0.zip
+          sha256sum backup/FC_Manager_27_v1.47.0.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FC_Manager_27_v1.47.0
+          path: backup/FC_Manager_27_v1.47.0.zip
+          retention-days: 90
