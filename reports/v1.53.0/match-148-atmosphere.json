@@ -1,0 +1,37 @@
+{
+  "source": "50c8a9100f470b957206561b0bbee001ea623227",
+  "scope": "v1.48 phase 4: contextual commentary and bounded coach hints",
+  "seasons": [],
+  "fixtures": {
+    "sceneCount": 59,
+    "newScenes": 10,
+    "uniqueSampled": 58,
+    "sampled": 1000,
+    "coachHints": [
+      "🧑‍🏫 Co-Trainer: „Wir führen – mit dieser offensiven Ausrichtung öffnen wir unnötige Räume. Eine defensivere Mentalität könnte den Vorsprung sichern.“",
+      "🧑‍🏫 Co-Trainer: „Wir brauchen ein Tor. Aus der tiefen Grundordnung kommen wir seltener zu Abschlüssen – offensiver spielen, wenn du mehr Risiko eingehen willst.“",
+      "🧑‍🏫 Co-Trainer: „Alles nach vorne erhöht unsere Chancen, aber auch die Gefahr eines Gegentors. Entscheide, ob du den Punkt riskieren willst.“"
+    ],
+    "tags": [
+      "counter",
+      "attack",
+      "possession",
+      "press",
+      "late",
+      "protect"
+    ]
+  },
+  "live": {
+    "distinct": 47,
+    "scenes": 80,
+    "home": false,
+    "lines": [
+      "<strong>Robin Koch</strong> schaltet nach Ballgewinn sofort um. Der Pass in die Tiefe wird von Joshua Kimmich <span class=\"tk-other\">(Bayern München)</span> abgefangen.",
+      "<strong>Mario Götze</strong> bringt die Ecke von links mit viel Effet – Min-jae Kim <span class=\"tk-other\">(Bayern München)</span> köpft knapp vor <strong>Robin Koch</strong> weg.",
+      "Gefährlicher Freistoß aus 22 Metern zentral! <strong>Jonathan Burkardt</strong> probiert es direkt – knapp über den Winkel!",
+      "Schneller Konter über <strong>Jeremiah Maluze</strong> – Joshua Kimmich <span class=\"tk-other\">(Bayern München)</span> grätscht im letzten Moment dazwischen.",
+      "Kurz ausgeführte Ecke von <strong>Mario Götze</strong> auf <strong>Robin Koch</strong> – der Abschluss wird geblockt."
+    ]
+  },
+  "passed": true
+}

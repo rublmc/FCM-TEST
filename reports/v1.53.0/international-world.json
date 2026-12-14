@@ -1,0 +1,58 @@
+{
+  "source": "486d88eda77694af9204e54bf9d63c68a7229e6f",
+  "scope": "v1.53.0 German league accelerated real season-close integration, not full daily user play",
+  "seasons": [
+    {
+      "season": "2026/27",
+      "youthOk": true,
+      "stats": {
+        "leagues": 37,
+        "rows": 670,
+        "balanced": true,
+        "count": 1,
+        "bytes": 262654,
+        "expectedRows": 670,
+        "beforeBytes": 2845481,
+        "afterBytes": 4467514,
+        "elapsedMs": 14850
+      },
+      "intl": {
+        "leagueCount": 37,
+        "updated": 16,
+        "bounded": true,
+        "news": 22
+      },
+      "next": "2027/28",
+      "club": "fcb",
+      "phase": "preseason",
+      "history": 1,
+      "clubsUnchanged": true,
+      "leagueSizesUnchanged": true,
+      "uniquePlayers": true,
+      "validPlayers": true,
+      "finance": {
+        "opening": 149430000,
+        "sum": 17970000,
+        "budget": 167400000,
+        "diff": 0
+      },
+      "cupsSeason": "2027/28",
+      "aiWorldValid": true,
+      "aiCoachEvents": 100,
+      "saved": true,
+      "reloadMs": 4916
+    }
+  ],
+  "foreignSwitch": {
+    "ok": true,
+    "clubId": "br1_clubedoremo",
+    "country": "BR",
+    "before": "fcb",
+    "target": "br1_clubedoremo",
+    "europePreserved": true,
+    "domesticValid": true,
+    "balance": 0,
+    "assignments": true
+  },
+  "passed": true
+}

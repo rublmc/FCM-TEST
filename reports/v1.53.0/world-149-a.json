@@ -1,0 +1,38 @@
+{
+  "source": "d2fc09ff02cee0892245975db578aec9c8084e73",
+  "scope": "v1.49 AI trainer performance and persistence",
+  "seasons": [],
+  "result": {
+    "clubs": 53,
+    "events": [
+      {
+        "type": "dismissal",
+        "season": "2026/27",
+        "clubId": "b04",
+        "coachId": "ai-coach-1",
+        "coach": "Sam Keller (1)",
+        "rank": 18,
+        "expected": 1
+      },
+      {
+        "type": "move",
+        "season": "2026/27",
+        "clubId": "b04",
+        "fromId": "sve",
+        "coachId": "ai-coach-49",
+        "coach": "André Hofmann (49)"
+      },
+      {
+        "type": "hire",
+        "season": "2026/27",
+        "clubId": "sve",
+        "coachId": "ai-coach-54",
+        "coach": "Martin Weber (54)",
+        "fromId": null
+      }
+    ],
+    "style": "konter",
+    "rep": 68
+  },
+  "passed": true
+}
