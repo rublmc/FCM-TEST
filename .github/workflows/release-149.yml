@@ -1,0 +1,80 @@
+name: v1.49.0 – exact release validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release-149.yml'
+      - 'candidates/v1.49.0-release/**'
+      - 'tests/release-149-*.cjs'
+      - 'tests/world-149-b.cjs'
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: d2fc09ff02cee0892245975db578aec9c8084e73
+          persist-credentials: false
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble clean exact release
+        run: |
+          mkdir source
+          git -C baseline archive HEAD | tar -x -C source
+          cp candidates/v1.49.0-release/* source/
+          grep -q 'GAME_VERSION = "1.49.0"' source/data.js
+          grep -q 'ASSET_VERSION = "52.0"' source/data.js
+          grep -q 'style.css?v=52.0' source/index.html
+          grep -q 'style.css?v=52.0' source/start.html
+          grep -q -- '-1490' source/sw.js
+          for f in source/*.js; do node --check "$f"; done
+          test ! -e source/tests
+          test ! -e source/candidates
+          test ! -e source/.github/workflows/fcm-smoke.yml
+          for f in academy.js squad.js transfers.js life.js motivation.js trainer.js interview.js matchplan.js liveticker_ui.js league.js world.js; do cmp source/"$f" candidates/v1.49.0-world-b/"$f"; done
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Replay transfer, club life, compact ticker and career tests
+        run: |
+          python3 -m http.server 8765 --directory source > /tmp/fcm-server.log 2>&1 &
+          for t in transfer-149-a transfer-149-b transfer-149-c life-149-a life-149-b life-149-c life-149-d world-149-a world-149-season; do
+            sed "s/'1.48.0'/'1.49.0'/g" tests/"$t".cjs > tests/"$t"-release.cjs
+            node tests/"$t"-release.cjs
+          done
+          node tests/world-149-b.cjs
+      - name: Replay 1.48 match engine suite
+        run: |
+          for t in match-148-a match-148-phase2 match-148-balance match-148-atmosphere; do
+            sed "s/'1.47.0'/'1.49.0'/g" tests/"$t".cjs > tests/"$t"-release.cjs
+            node tests/"$t"-release.cjs
+          done
+      - name: Existing save upgrade and full world load
+        run: node tests/release-149-upgrade.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.49.0-release-report
+          path: report/
+          retention-days: 90
+      - name: Create exact named game ZIP
+        run: |
+          mkdir -p backup
+          (cd source && zip -q -r ../backup/FC_Manager_27_v1.49.0.zip .)
+          unzip -tq backup/FC_Manager_27_v1.49.0.zip
+          sha256sum backup/FC_Manager_27_v1.49.0.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FC_Manager_27_v1.49.0
+          path: backup/FC_Manager_27_v1.49.0.zip
+          retention-days: 90
