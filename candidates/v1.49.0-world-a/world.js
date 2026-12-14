@@ -716,7 +716,7 @@ function aiCareerNewCoach(w,club,season){
     return coach;
 }
 function ensureAiCoachWorld(){
-    if(GameState.natCtx||!GameState.clubs[GameState.activeClubId])return null;
+    if(GameState.natCtx||!GameState.activeClubId)return null;
     const w=GameState.aiWorld||(GameState.aiWorld={serial:0,jobs:{},coaches:{},expect:{},season:null,news:[],lastReview:null});
     const clubs=aiCareerClubList(),ids=new Set(clubs.map(c=>c.id)),uid=GameState.activeClubId,season=GameState.meta.season;
     for(const [cid,id] of Object.entries(w.jobs)){
@@ -730,7 +730,7 @@ function ensureAiCoachWorld(){
     }
     if(w.season!==season||clubs.some(c=>!w.expect[c.id])){
         const groups={};
-        for(const c of clubs)(groups[c.leagueId]||(groups[c.leagueId]=[])).push(c);
+        for(const c of Object.values(GameState.clubs).filter(c=>GameState.leagues[c.leagueId]))(groups[c.leagueId]||(groups[c.leagueId]=[])).push(c);
         const snapshot=withClubIndex(()=>Object.fromEntries(Object.values(groups).flatMap(cs=>{
             const ordered=cs.map(c=>({id:c.id,rating:getClubTop11Strength(c.id)})).sort((a,b)=>b.rating-a.rating||String(a.id).localeCompare(String(b.id)));
             return ordered.map((c,i)=>[c.id,{rank:i+1,size:ordered.length}]);
@@ -805,7 +805,7 @@ function reviewAiCoachSeason(plan,nextSeason){
     w.lastReview=season;
     aiStrCache.clear();aiFormationPick.clear();
     const local=events.filter(e=>getLeagueCountry(GameState.clubs[e.clubId]?.leagueId)===getLeagueCountry(GameState.clubs[GameState.activeClubId]?.leagueId));
-    if(local.length)addInbox('🗞️','Trainerkarussell '+season,local.slice(0,12).map(e=>e.coach+' – '+getAnyClubName(e.clubId)+': '+(e.type==='dismissal'?'entlassen (Platz '+e.rank+', Ziel '+e.expected+')':e.type==='move'?'wechselt von '+getAnyClubName(e.fromId):'übernimmt')).join('\n'),'press');
+    if(GameState.clubs[GameState.activeClubId]&&local.length)addInbox('🗞️','Trainerkarussell '+season,local.slice(0,12).map(e=>e.coach+' – '+getAnyClubName(e.clubId)+': '+(e.type==='dismissal'?'entlassen (Platz '+e.rank+', Ziel '+e.expected+')':e.type==='move'?'wechselt von '+getAnyClubName(e.fromId):'übernimmt')).join('\n'),'press');
     return events;
 }
 function buildAiCoachWorldHtml(){
