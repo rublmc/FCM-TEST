@@ -1,0 +1,73 @@
+name: v1.51.0 – Nachwuchsarbeit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release-151.yml'
+      - 'candidates/v1.51.0-release/**'
+      - 'tests/*-151-*.cjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: 486d88eda77694af9204e54bf9d63c68a7229e6f
+          persist-credentials: false
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble v1.50.0 baseline and v1.51.0 release
+        run: |
+          mkdir baseline source report
+          git -C live archive HEAD | tar -x -C baseline --exclude=.github --exclude=Data/Test.txt
+          cp candidates/v1.50.0-release/* baseline/
+          grep -q 'GAME_VERSION = "1.50.0"' baseline/data.js
+          cp -a baseline/. source/
+          cp candidates/v1.51.0-release/* source/
+          grep -q 'GAME_VERSION = "1.51.0"' source/data.js
+          grep -q 'ASSET_VERSION = "54.0"' source/data.js
+          grep -q -- '-1510' source/sw.js
+          for f in source/*.js; do node --check "$f"; done
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Browser, save upgrade, seasons and regressions
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source &
+          node tests/release-151-upgrade.cjs
+          node tests/release-151-season.cjs
+          sed "s/'1.50.0'/'1.51.0'/g" tests/release-150-transfer-rivals.cjs > tests/release-151-transfer-rivals-check.cjs
+          node tests/release-151-transfer-rivals-check.cjs
+          for name in transfer-149-a transfer-149-c life-149-a life-149-b life-149-c life-149-d world-149-a world-149-b match-148-a match-148-phase2 match-148-balance match-148-atmosphere; do
+            sed -E "s/'1\.(47|48|49)\.0'/'1.51.0'/g" "tests/$name.cjs" > "tests/$name-check.cjs"
+            node "tests/$name-check.cjs"
+          done
+      - name: Three ten-season combined youth and AI simulations
+        run: |
+          for seed in 146001 146002 146003; do
+            FCM_SEED="$seed" node tests/release-151-simulation.cjs
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.51.0-test-results
+          path: report/
+      - name: Create game-only ZIP
+        run: |
+          (cd source && zip -qr ../FC_Manager_27_v1.51.0.zip .)
+          unzip -tq FC_Manager_27_v1.51.0.zip
+          sha256sum FC_Manager_27_v1.51.0.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FC_Manager_27_v1.51.0
+          path: FC_Manager_27_v1.51.0.zip

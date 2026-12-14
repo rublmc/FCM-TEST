@@ -1,0 +1,14 @@
+{
+  "source": "d2fc09ff02cee0892245975db578aec9c8084e73",
+  "scope": "v1.49 reputation progression and transfer effects",
+  "seasons": [],
+  "result": {
+    "clubs": 54,
+    "before": 84,
+    "after": 93,
+    "otherBefore": 79,
+    "otherAfter": 70,
+    "bidGain": 0.019500000000000073
+  },
+  "passed": true
+}

@@ -1,0 +1,150 @@
+{
+  "from": "1.49.0",
+  "to": "1.51.0",
+  "passed": true,
+  "packs": {
+    "sync": {
+      "ok": true,
+      "loaded": 20,
+      "missing": [],
+      "total": 20
+    },
+    "leagues": 37
+  },
+  "before": {
+    "club": "fcb",
+    "season": "2026/27",
+    "manager": "Upgrade 149",
+    "players": 18404,
+    "budget": 116810000,
+    "history": 1
+  },
+  "finance": {
+    "budget": 116810000,
+    "unchanged": true,
+    "soldMissing": false,
+    "current": 60000,
+    "extended": 80000,
+    "contractLast": null,
+    "plan": [
+      [
+        {
+          "end": 2027,
+          "home": 17,
+          "games": 34,
+          "seasonRank": 9,
+          "tickets": 48416000,
+          "sponsors": 918000,
+          "tvAndMerch": 90476855.72603838,
+          "fixed": 219920000,
+          "matchCosts": 33881748,
+          "debtService": 0,
+          "net": -113990892,
+          "cash": 2819108
+        },
+        {
+          "end": 2028,
+          "home": 17,
+          "games": 34,
+          "seasonRank": 9,
+          "tickets": 48416000,
+          "sponsors": 1360000,
+          "tvAndMerch": 90476855.72603838,
+          "fixed": 219990000,
+          "matchCosts": 33881748,
+          "debtService": 0,
+          "net": -113618892,
+          "cash": -110799784
+        },
+        {
+          "end": 2029,
+          "home": 17,
+          "games": 34,
+          "seasonRank": 9,
+          "tickets": 48416000,
+          "sponsors": 0,
+          "tvAndMerch": 90476855.72603838,
+          "fixed": 219990000,
+          "matchCosts": 33881748,
+          "debtService": 8863982.72,
+          "net": -123842875,
+          "cash": -234642659
+        }
+      ],
+      [
+        {
+          "end": 2027,
+          "home": 17,
+          "games": 34,
+          "seasonRank": 12,
+          "tickets": 43588000,
+          "sponsors": 901000,
+          "tvAndMerch": 82091326.31427367,
+          "fixed": 219920000,
+          "matchCosts": 27783675,
+          "debtService": 0,
+          "net": -121123349,
+          "cash": -4313349
+        },
+        {
+          "end": 2028,
+          "home": 17,
+          "games": 34,
+          "seasonRank": 12,
+          "tickets": 43588000,
+          "sponsors": 1360000,
+          "tvAndMerch": 82091326.31427367,
+          "fixed": 219990000,
+          "matchCosts": 27783675,
+          "debtService": 345067.92,
+          "net": -121079417,
+          "cash": -125392766
+        },
+        {
+          "end": 2029,
+          "home": 17,
+          "games": 34,
+          "seasonRank": 12,
+          "tickets": 43588000,
+          "sponsors": 0,
+          "tvAndMerch": 82091326.31427367,
+          "fixed": 219990000,
+          "matchCosts": 27783675,
+          "debtService": 10031421.28,
+          "net": -132125770,
+          "cash": -257518536
+        }
+      ]
+    ],
+    "fair": {
+      "occupancyPct": 90,
+      "totalVisitors": 67500,
+      "totalMatchRevenue": 2848000
+    },
+    "expensive": {
+      "occupancyPct": 23,
+      "totalVisitors": 16962,
+      "totalMatchRevenue": 1585000
+    },
+    "capacity": 75000
+  },
+  "world": {
+    "clubs": 647,
+    "jobs": 646,
+    "expectedJobs": 646,
+    "countries": 20,
+    "unique": true,
+    "allRep": true,
+    "allCoaches": true,
+    "noUser": true
+  },
+  "youth": {
+    "played": 4,
+    "teamSize": 17,
+    "proId": "pro_yth27_fcb_12",
+    "fee": 750000,
+    "minutes": 360,
+    "age": 16,
+    "legacyPlayers": 6
+  }
+}
