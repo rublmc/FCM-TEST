@@ -1,0 +1,37 @@
+{
+  "source": "50c8a9100f470b957206561b0bbee001ea623227",
+  "scope": "v1.48 phase 4: contextual commentary and bounded coach hints",
+  "seasons": [],
+  "fixtures": {
+    "sceneCount": 59,
+    "newScenes": 10,
+    "uniqueSampled": 58,
+    "sampled": 1000,
+    "coachHints": [
+      "🧑‍🏫 Co-Trainer: „Wir führen – mit dieser offensiven Ausrichtung öffnen wir unnötige Räume. Eine defensivere Mentalität könnte den Vorsprung sichern.“",
+      "🧑‍🏫 Co-Trainer: „Wir brauchen ein Tor. Aus der tiefen Grundordnung kommen wir seltener zu Abschlüssen – offensiver spielen, wenn du mehr Risiko eingehen willst.“",
+      "🧑‍🏫 Co-Trainer: „Alles nach vorne erhöht unsere Chancen, aber auch die Gefahr eines Gegentors. Entscheide, ob du den Punkt riskieren willst.“"
+    ],
+    "tags": [
+      "counter",
+      "attack",
+      "possession",
+      "press",
+      "late",
+      "protect"
+    ]
+  },
+  "live": {
+    "distinct": 43,
+    "scenes": 80,
+    "home": false,
+    "lines": [
+      "Freistoß aus 18 Metern! <strong>Angelo Stiller</strong> schießt – Pfosten! Der Nachschuss von <strong>Deniz Undav</strong> wird geblockt.",
+      "<strong>Harry Kane</strong> läuft an, stoppt, läuft wieder an – und zirkelt den Freistoß knapp über die Latte.",
+      "Fallrückzieher von <strong>Jarzinho Malanga</strong>! Spektakulär – aber zwei Meter am Tor vorbei.",
+      "<strong>Ermedin Demirović</strong> fordert lautstark den Ball – <strong>Jeff Chabot</strong> spielt ihn lieber quer. Kleines Wortgefecht.",
+      "Dan-Axel Zagadou <span class=\"tk-other\">(Stuttgart)</span> klärt mit der Brust, <strong>Harry Kane</strong> setzt nach – Einwurf."
+    ]
+  },
+  "passed": true
+}

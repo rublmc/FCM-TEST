@@ -1,0 +1,22 @@
+{
+  "source": "d2fc09ff02cee0892245975db578aec9c8084e73",
+  "scope": "v1.49 club life hierarchy and climate",
+  "seasons": [],
+  "result": {
+    "leaders": [
+      "fcb_k20",
+      "fcb_k23",
+      "fcb_k24"
+    ],
+    "normal": 78,
+    "leaderUnrest": 68,
+    "memberUnrest": 75,
+    "poor": 18,
+    "good": 100,
+    "delta": [
+      -3,
+      2
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,46 @@
+{
+  "source": "d2fc09ff02cee0892245975db578aec9c8084e73",
+  "scope": "v1.49 board commitments and club-specific fan reactions",
+  "seasons": [],
+  "result": {
+    "identity": {
+      "key": "ambition",
+      "label": "Spitzenanspruch",
+      "rank": 1,
+      "size": 18,
+      "tier": 1,
+      "homegrown": 0,
+      "seasons": 0,
+      "fanSensitivity": 1.12
+    },
+    "finance": {
+      "choice": "finance",
+      "label": "Finanzkurs: Kontostand nach 4 Runden mindestens 87,61 Mio",
+      "target": 87607500,
+      "value": 87607500,
+      "success": true,
+      "season": "2026/27",
+      "tick": 104
+    },
+    "sport": {
+      "choice": "sport",
+      "label": "Sportlicher Kurs: 6 Punkte aus 3 neuen Ligaspielen",
+      "target": 6,
+      "value": 9,
+      "success": true,
+      "season": "2026/27",
+      "tick": 112
+    },
+    "expired": {
+      "choice": "sport",
+      "label": "Sportlicher Kurs: 6 Punkte aus 3 neuen Ligaspielen",
+      "target": 6,
+      "value": null,
+      "success": null,
+      "season": "2026/27",
+      "tick": 124
+    },
+    "history": 5
+  },
+  "passed": true
+}
