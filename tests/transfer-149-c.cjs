@@ -69,9 +69,9 @@ const fs = require('node:fs');
     });
     report.result=result;console.log(JSON.stringify(result));
     // Open actual scouting UI and use the real controls, then verify save persistence.
-    await page.evaluate(id=>{UI.squadSubTab='scout';UI.viewedPlayerId=id;switchToView('squad');},result.id);
+    await page.evaluate(id=>{UI.squadSubTab='scout';switchToView('squad');UI.viewedPlayerId=id;renderSquadAndMarketView(document.getElementById('main-viewport'));},result.id);
     const add=page.locator('.btn-scout-shortlist').filter({hasText:'AUF MERKLISTE'});
-    await add.click();
+    await add.click({timeout:10000});
     assert.ok(await page.evaluate(id=>getScoutShortlist().includes(id),result.id));
     await page.waitForFunction(()=>getScoutShortlist().length>0);
     assert.ok(await page.evaluate(()=>saveGameNow()));
