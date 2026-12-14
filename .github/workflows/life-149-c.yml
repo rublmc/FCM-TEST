@@ -1,0 +1,55 @@
+name: v1.49.0 – club life candidate C
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/life-149-c.yml'
+      - 'candidates/v1.49.0-life-c/**'
+      - 'tests/transfer-149-a.cjs'
+      - 'tests/transfer-149-b.cjs'
+      - 'tests/transfer-149-c.cjs'
+      - 'tests/life-149-a.cjs'
+      - 'tests/life-149-b.cjs'
+      - 'tests/life-149-c.cjs'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: d2fc09ff02cee0892245975db578aec9c8084e73
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply isolated transfer candidate
+        run: |
+          cp candidates/v1.49.0-life-c/*.js source/
+          for f in source/*.js; do node --check "$f"; done
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Test shortlist and financial safety in the game
+        run: |
+          python3 -m http.server 8765 --directory source > /tmp/fcm-server.log 2>&1 &
+          node tests/transfer-149-a.cjs
+          node tests/transfer-149-b.cjs
+          node tests/transfer-149-c.cjs
+          node tests/life-149-a.cjs
+          node tests/life-149-b.cjs
+          node tests/life-149-c.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.49.0-life-c
+          path: report/
+          retention-days: 90

@@ -539,9 +539,18 @@ function buildDressingRoomHtml(){
 // v1.49: Vereinsprofil basiert auf der simulierten Saisonerwartung und der eigenen Historie.
 function getClubIdentityProfile(){
     const club=GameState.clubs[GameState.activeClubId];
+    if(!club)return null;
     const c=ensureChronicle();
-    if(!club||!c)return null;
-    const exp=ensureCareerSeasonExpectation();
+    if(!c)return null;
+    // In der Vorbereitung die offizielle Saisonerwartung nicht vorzeitig festschreiben.
+    const existing=GameState.career?.expectation;
+    const exp=existing?.season===GameState.meta.season&&existing.clubId===club.id?existing:
+        GameState.meta.phase==='season'?ensureCareerSeasonExpectation():withClubIndex(()=>{
+            const ranked=Object.values(GameState.clubs).filter(x=>x.leagueId===club.leagueId)
+                .map(x=>({id:x.id,rating:getClubTop11Strength(x.id)}))
+                .sort((a,b)=>b.rating-a.rating||String(a.id).localeCompare(String(b.id)));
+            return {rank:Math.max(1,ranked.findIndex(x=>x.id===club.id)+1),size:ranked.length};
+        });
     const tier=GameState.leagues[club.leagueId]?.tier||1;
     const rank=exp?.rank||1,size=Math.max(1,exp?.size||1),frac=rank/size;
     const key=frac<=.22?'ambition':frac>=.72?'survival':'stability';
@@ -593,10 +602,11 @@ function startBoardMeeting(choice){
     m.active={choice,target:opt.target,label:opt.label,clubId:GameState.activeClubId,season:GameState.meta.season,tick,
         seen:boardMeetingMatches().map(x=>x.key),youth:youth.map(p=>({id:p.id,minutes:p.seasonMinutes||0}))};
     m.lastTick=tick;
-    addInbox('🤝','Präsidium: Kurs vereinbart',opt.label+'. Nach vier Runden wird die Zusage überprüft; sportliche Ziele benötigen drei neue Ligaspiele.','board');
+    addInbox('🤝','Präsidium: Kurs vereinbart',opt.label+'. Nach vier Runden wird die Zusage überprüft; der sportliche Kurs benötigt drei neue Ligaspiele, spätestens nach acht Runden.','board');
     saveGame();return true;
 }
 function reviewBoardMeeting(){
+    if(GameState.natCtx||!GameState.clubs[GameState.activeClubId])return null;
     const m=getBoardMeetingState(),a=m.active,tick=Number(GameState.meta.tick)||0;
     if(!a)return null;
     let value=null,success=null;
