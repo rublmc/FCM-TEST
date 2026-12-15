@@ -1020,8 +1020,9 @@ function liveAiSubstitute(t, oppName, minLabel, reason, preferPos) {
     const sent = st.oppSentOff || [];
     const benchIds = (st.oppBench && st.oppBench[t.oppId]) || [];
     const activeIds = new Set(xi.map(x => x.id).filter(Boolean));
-    const bench = benchIds.map(id => GameState.players.find(p => p.id === id))
-        .filter(p => p && p.clubId === t.oppId && !activeIds.has(p.id) && !isPlayerUnavailable(p) && !sent.includes(p.name));
+    const squad = new Map(getClubPlayers(t.oppId).map(player=>[player.id,player]));
+    const bench = benchIds.map(id => squad.get(id))
+        .filter(p => p && !activeIds.has(p.id) && !isPlayerUnavailable(p) && !sent.includes(p.name));
     // Ohne modellierte Ersatzbank gibt es keinen erfundenen Einwechselspieler.
     if (!bench.length) return false;
     const att = ['ST','LA','RA','OM'], def = ['IV','DM','LV','RV'];
@@ -1030,7 +1031,7 @@ function liveAiSubstitute(t, oppName, minLabel, reason, preferPos) {
         !sent.includes(x.name) && (reason === 'injury' ? x.name === preferPos : x.pos !== 'TW' && !x.subIn));
     let best = null;
     for (const {x,i} of outgoing) {
-        const p = GameState.players.find(p => p.id === x.id);
+        const p = squad.get(x.id);
         const elapsed = x.subIn ? Math.max(0, st.minute - (x.subMinute || st.minute)) : st.minute;
         const fatigue = Math.max(0, 100 - (p ? getFitness(p) : 90)) + elapsed * 0.28;
         for (const bp of bench) {

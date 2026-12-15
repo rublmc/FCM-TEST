@@ -22,7 +22,7 @@ function resolveModelledChance(homeGoal,awayGoal,draw,homeKind,awayKind) {
 
 const MATCH_CHANCE_LABEL = {counter:'Konter',cross:'Flanke',central:'Angriff durchs Zentrum',open:'Angriff aus dem Spiel',standard:'Standard'};
 
-function modelPossessionAction(st,metrics,draw,home,away,duel) {
+function modelPossessionAction(st,metrics,draw,home,away) {
     // One representative build-up action per non-shot minute. The outcome
     // feeds the following minute's attacking probability and pressure.
     const roll = salt => ((Math.imul(Math.floor(draw*1e8)^salt,2654435761) >>> 0) % 10000)/10000;
@@ -73,7 +73,7 @@ function modelLiveChance(st,rates,draw,duel) {
     bucket.poss += st.stats.homePossession;
     bucket.pressure += st.mp?.mom || 0;
     bucket.fit += getUserAbsStamina();
-    if (!chance) { modelPossessionAction(st,metrics,draw,home,away,duel); return null; }
+    if (!chance) { modelPossessionAction(st,metrics,draw,home,away); return null; }
     st.buildUpControl = null;
     const i = chance.side === 'home' ? 0 : 1, stats = metrics.teams[i];
     stats.shots = (stats.shots || 0)+1;

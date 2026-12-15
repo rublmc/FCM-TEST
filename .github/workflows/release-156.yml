@@ -58,6 +58,7 @@ jobs:
         run: |
           python3 -m http.server 8755 --bind 127.0.0.1 &
           node tests/release-156-benchmark.cjs http://127.0.0.1:8755/baseline http://127.0.0.1:8755/source
+          node tests/release-156-balance.cjs
       - name: Ten seasons with all 37 leagues
         if: matrix.group == 'baseline' || matrix.group == 'long-run'
         env:

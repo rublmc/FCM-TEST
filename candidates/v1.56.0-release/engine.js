@@ -435,6 +435,7 @@ function setupNavigation() {
               else toggleLivePause();
               return;
           }
+        if (UI.currentView==='matchprep') { startFromMatchPreparation(); return; }
         if (GameState.meta.phase === 'preseason' || GameState.meta.phase === 'winter') {
             advanceBreakWeek();
         } else {

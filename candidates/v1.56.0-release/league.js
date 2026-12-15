@@ -161,10 +161,14 @@ function matchUserMentalityFactors(homeId, awayId) {
 }
 
 // Gemeinsame Torerwartung für Live-, Schnell-, Pokal- und Play-off-Spiele.
-function getTacticalGoalRates(diff, homeId, awayId, duel = tacticalDuel(homeId,awayId)) {
+function getTacticalGoalRates(diff, homeId, awayId, duel) {
     const rates = getGoalRates(diff);
-    const m = matchUserMentalityFactors(homeId, awayId);
-    return { lh: rates.lh * m.home * (duel?.home || 1), la: rates.la * m.away * (duel?.away || 1) };
+    const mentality = matchUserMentalityFactors(homeId, awayId);
+    if (duel === undefined && (GameState.tactics.instructions || GameState.tactics.roles)) {
+        duel = tacticalDuel(homeId,awayId);
+    }
+    const home = rates.lh * mentality.home, away = rates.la * mentality.away;
+    return duel ? {lh:home*duel.home,la:away*duel.away} : {lh:home,la:away};
 }
 
 // Motivation der Startelf, Co-Trainer, Führungsspieler, Training, Spielmacher, Schwierigkeit

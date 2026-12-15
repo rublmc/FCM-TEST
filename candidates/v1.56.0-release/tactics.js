@@ -460,6 +460,7 @@ function renderTacticsView(viewport) {
     }
 
     const armbandId = getArmbandId();
+    const plan = tacticalPlan();
     const pitchNodesHtml = slots.map((slotPos, idx) => {
         const pid = GameState.tactics.lineup[idx];
         const player = squad.find(p => p.id === pid);
@@ -467,6 +468,7 @@ function renderTacticsView(viewport) {
         const effRating = player ? calculateSlotEffectiveRating(player, slotPos) : 0;
         const isMismatch = player && !playsPosition(player, slotPos);
         const role = UI.tacticsExpert && tacticalRole(GameState.tactics,idx,slotPos);
+        const arrow = role && UI.tacticalArrows ? ({attack:'↑',hold:'↓',press:'↑'}[role.duty] || (role.id==='overlap'?'↑':'')) : '';
         const isSelected = UI.selectedSwapSource && UI.selectedSwapSource.zone === 'pitch' && UI.selectedSwapSource.index === idx;
 
         return `
@@ -478,7 +480,7 @@ function renderTacticsView(viewport) {
                  data-playerid="${player ? player.id : ''}"
                  title="${escAttr(player?.name || 'Freie Position')}${role?' · '+escAttr(TACTICAL_ROLES[role.id][0]):''}${isMismatch?' · Ungewohnte Position':''}">
                 <div class="pitch-node-top">
-                    <span class="pitch-node-pos">${slotPos}</span>
+                    <span class="pitch-node-pos">${slotPos} ${arrow}</span>
                     <span class="pitch-node-form">${isMismatch ? '! ' : ''}${player ? getFormArrow(player) : ''}</span>
                     <span class="pitch-node-rating">${player ? effRating.toFixed(1) : '--'}</span>
                 </div>
@@ -625,9 +627,10 @@ function renderTacticsView(viewport) {
         </div>
         <p class="form-legend"><span class="form-up">▲</span> in Form &nbsp; <span class="form-flat">►</span> normal &nbsp; <span class="form-down">▼</span> Formtief – die Form ändert sich nach jedem Spiel</p>
 
-        ${UI.tacticsExpert ? '<p class="tactical-pitch-legend">Gestrichelt: Defensivlinie · Schattiert: Pressingzone · Seitenlinien: Angriffsbreite</p>' : ''}
+        ${UI.tacticsExpert ? `<p class="tactical-pitch-legend">Gestrichelt: Defensivlinie · Schattiert: Pressingzone · Seitenlinien: Angriffsbreite</p>
+            <label class="tactical-delegate"><input type="checkbox" id="tactical-arrows" ${UI.tacticalArrows?'checked':''}> Rollenanweisungen auf dem Feld anzeigen</label>` : ''}
         <div class="pitch-board ${UI.tacticsEditMode ? 'edit-mode' : ''}">
-            ${UI.tacticsExpert ? `<div aria-hidden="true" class="tactical-pitch-layer line-${tacticalPlan().line} press-${getPressing()} width-${tacticalPlan().width}"><i></i><b></b><span></span></div>` : ''}
+            ${UI.tacticsExpert ? `<div aria-hidden="true" class="tactical-pitch-layer line-${escAttr(plan.line)} press-${getPressing()} width-${escAttr(plan.width)}"><i></i><b></b><span></span></div>` : ''}
             <div class="pitch-halfline"></div>
             <div class="pitch-circle"></div>
             <div class="pitch-box-top"></div>
@@ -708,6 +711,9 @@ function renderTacticsView(viewport) {
     }
 
     bindTacticalPanel(viewport, () => renderTacticsView(viewport));
+    viewport.querySelector('#tactical-arrows')?.addEventListener('change',event=>{
+        UI.tacticalArrows=event.target.checked; renderTacticsView(viewport);
+    });
     bindSetPieces(() => renderTacticsView(viewport));
     bindCaptainBox(() => renderTacticsView(viewport));
 

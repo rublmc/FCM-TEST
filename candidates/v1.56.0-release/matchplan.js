@@ -621,6 +621,15 @@ function maybeShowMatchPrep(ev) {
     switchToView('matchprep');
     return true;
 }
+function startFromMatchPreparation() {
+    const event = UI.prepEv || getNextUserEvent();
+    if (event && !isPrepPendingFor(event)) {
+        GameState.meta.prepKey = getEventKey(event);
+        if (getSetting('coLineup')) coTrainerLineup();
+        if (getSetting('coRoles')) assignTacticalRoles();
+    }
+    startLiveMatchday(true);
+}
 function isPrepPendingFor(ev) {
     return Boolean(ev) && GameState.meta.prepKey === getEventKey(ev);
 }
@@ -646,7 +655,7 @@ function coTrainerLineup() {
 }
 
 function renderMatchPrepView(viewport) {
-    const ev = UI.prepEv || getNextUserEvent();
+    const ev = getNextUserEvent() || UI.prepEv;
     const desc = describeUserEvent(ev);
     const uid = GameState.activeClubId;
     const oppId = getEventOpponent(ev);
@@ -718,7 +727,7 @@ function renderMatchPrepView(viewport) {
     document.getElementById('btn-prep-co').addEventListener('click', () => { coTrainerLineup(); setStatus('🧑‍🏫 Der Co-Trainer hat aufgestellt (mit Rotation).'); rerender(); });
     const rb = document.getElementById('btn-prep-rotate');
     if (rb) rb.addEventListener('click', () => { applyRotationSuggestions(getRotationSuggestions()); rerender(); });
-    document.getElementById('btn-prep-go').addEventListener('click', () => startLiveMatchday(true));
+    document.getElementById('btn-prep-go').addEventListener('click', startFromMatchPreparation);
     document.getElementById('prep-mode').addEventListener('change', (e) => { setSetting('matchPrep', e.currentTarget.value); setStatus('Einstellung gespeichert.'); });
     renderHeader();
 }

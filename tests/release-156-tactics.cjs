@@ -106,7 +106,30 @@ const { chromium } = require('playwright');
         await page.evaluate(()=>finalizeLiveMatchday());
         await page.evaluate(()=>{UI.statisticsStartTab='tactics'; UI.statisticsFilters=null; switchToView('statistics');});
         assert.match(await page.locator('#main-viewport').innerText(),/xGA/);
+        const national = await page.evaluate(() => {
+            const club = GameState.activeClubId;
+            const clubState = JSON.stringify(GameState.tactics);
+            GameState.intl.offers = [{nat:'DE',until:'2030-07-01',wage:0}];
+            if (!intlAcceptOffer('DE')) throw Error('National offer could not be accepted');
+            if (!natCtxEnter({kind:'window',h:'DE',a:'FR',date:'2027-01-05',label:'Test-Länderspiel',others:[]})) throw Error('National lineup not opened');
+            applyTacticalPhilosophy('counter');
+            assignTacticalRoles();
+            natCtxKickoff();
+            stopLiveTickerTimer();
+            const match = liveMatchState;
+            const opponent = ensureLiveAiTac();
+            const before = new Set(getLiveSideXI(opponent.oppId).all.map(p=>p.id));
+            match.minute=70;
+            const substituted = liveAiSubstitute(opponent,'Frankreich',"70'",'fresh',null);
+            const next = getLiveSideXI(opponent.oppId).all.map(p=>p.id);
+            liveMatchState=null;
+            natCtxExit();
+            return {substituted, valid:next.some(id=>id && !before.has(id)), distinct:new Set(next).size===next.length,
+                clubIntact:GameState.activeClubId===club && clubState===JSON.stringify(GameState.tactics),
+                nationalPlan:GameState.intl.tactics.philosophy};
+        });
+        assert.deepEqual(national,{substituted:true,valid:true,distinct:true,clubIntact:true,nationalPlan:'counter'});
         assert.deepEqual(errors,[]);
-        fs.writeFileSync('reports/tactics-match.json',JSON.stringify({passed:true,saved,calibration,match},null,2));
+        fs.writeFileSync('reports/tactics-match.json',JSON.stringify({passed:true,saved,calibration,match,national},null,2));
     } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

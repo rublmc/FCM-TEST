@@ -245,8 +245,8 @@ function tacticalStrengthProfile(tactic,live) {
     return buildTacticalStrengthProfile(tactic);
 }
 
-function buildTacticalStrengthProfile(tactic) {
-    const xi = tacticalLineup(tactic), attrs = tacticalAttributes(xi);
+function buildTacticalStrengthProfile(tactic,xi = tacticalLineup(tactic)) {
+    const attrs = tacticalAttributes(xi);
     const roles = {build:0,run:0,cover:0,wide:0,central:0,aggressive:0};
     for (const {player,position,role} of xi) {
         if (!role) continue;
@@ -274,11 +274,14 @@ function tacticalDuel(homeId,awayId,live = null) {
     const response = live?.aiTac?.shapeResponse;
     const opponent = response ? {...original,...overrides[response]} : original;
     const profile = tacticalStrengthProfile(tactic,live);
-    const own = profile.plan, attrs = profile.attrs, roles = profile.roles;
-    const pressing = getPressing();
     const opponentMood = live?.aiTac?.mood || 0;
     const oppLine = response==='deep' || opponentMood<0 ? 'deep' : opponentMood>0 ? 'high' : opponent.line;
-    const stamina = live?.mp ? getUserRelStamina() : 93;
+    return evaluateTacticalDuel(profile,opponent,{userHome,pressing:getPressing(),opponentMood,
+        oppLine,response,stamina:live?.mp?getUserRelStamina():93});
+}
+
+function evaluateTacticalDuel(profile,opponent,{userHome,pressing,opponentMood=0,oppLine=opponent.line,response,stamina=93}) {
+    const {plan:own,attrs,roles} = profile;
     const pressStyle = opponent.tempo==='fast' || opponentMood>0;
     let attack = 0, risk = 0, possession = 0;
     if (own.passing==='short') {

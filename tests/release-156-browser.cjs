@@ -38,6 +38,19 @@ const { chromium } = require('playwright');
         assert.equal(await page.locator('#market-name-search').inputValue(),'Müller');
         assert.equal(await page.locator('html').getAttribute('data-theme'),'modern-dark');
         const result = [];
+        const contrast = await page.evaluate(() => {
+            const css = getComputedStyle(document.documentElement);
+            function luminance(value) {
+                const components = value.trim().slice(1).match(/../g).map(c=>parseInt(c,16)/255);
+                return components.map((v,i)=>(v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4))*[.2126,.7152,.0722][i]).reduce((a,b)=>a+b,0);
+            }
+            const background = luminance(css.getPropertyValue('--ui-surface'));
+            return ['--ui-ink','--ui-muted','--accent-red','--accent-gold','--ic-green2'].map(key=>{
+                const fg=luminance(css.getPropertyValue(key));
+                return [key,(Math.max(fg,background)+.05)/(Math.min(fg,background)+.05)];
+            });
+        });
+        assert.ok(contrast.every(([,value])=>value>=4.5));
         fs.mkdirSync('reports/screenshots',{recursive:true});
         const views = ['menu','office','squad','tactics','market','inbox','finance','admin'];
         for (const width of [320,375,390,430,768,1440]) {
@@ -46,14 +59,18 @@ const { chromium } = require('playwright');
                 await page.evaluate(v => v==='market' ? openNavigationItem(v) : v==='squad' ? openNavigationItem(v) : switchToView(v),view);
                 const geometry = await page.evaluate(() => ({width:innerWidth, document:document.documentElement.scrollWidth,
                     panel:document.querySelector('#main-viewport').scrollWidth, available:document.querySelector('#main-viewport').clientWidth}));
-                assert.ok(geometry.document<=geometry.width+1, JSON.stringify({view,...geometry}));
+                assert.ok(geometry.document<=geometry.width+1 && geometry.panel<=geometry.available+1, JSON.stringify({view,...geometry}));
                 result.push({view,...geometry});
                 if ([320,390,768,1440].includes(width)) await page.screenshot({path:'reports/screenshots/'+view+'-'+width+'.png'});
             }
         }
+        const routes = ['training','deals','youth','scout','contracts','sponsors','stadium','staff','profile','jobs','titles','league','cups','intl','statistics','chronicle','calendar','life'];
+        for (const view of routes) await page.evaluate(v=>openNavigationItem(v),view);
+        await page.evaluate(() => { switchToView('menu'); openNavigationItem('calendar'); goBack(); });
+        assert.equal(await page.evaluate(()=>UI.currentView),'menu');
         await page.evaluate(() => { selectTheme('win31'); switchToView('menu'); });
         assert.equal(await page.locator('html').getAttribute('data-theme'),'win31');
         assert.deepEqual(errors,[]);
-        fs.writeFileSync('reports/browser.json',JSON.stringify({passed:true,checks:result},null,2));
+        fs.writeFileSync('reports/browser.json',JSON.stringify({passed:true,checks:result,contrast,routes},null,2));
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
