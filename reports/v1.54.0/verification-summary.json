@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "interface": {
+    "measurements": 172,
+    "screenshots": 38,
+    "packLoadMs": 2500,
+    "reloadMs": 795
+  },
+  "fullWorld": {
+    "leagues": 37,
+    "clubs": 670,
+    "elapsedMs": 8523,
+    "reloadMs": 4399
+  },
+  "browserReports": [
+    "upgrade",
+    "season-integration",
+    "international-world",
+    "transfer-149-a",
+    "transfer-149-b",
+    "transfer-149-c",
+    "life-149-a",
+    "life-149-b",
+    "life-149-c",
+    "life-149-d",
+    "world-149-a",
+    "world-149-b",
+    "match-148",
+    "match-148-atmosphere",
+    "match-148-balance",
+    "match-148-phase2"
+  ],
+  "runs": [
+    {
+      "seed": 146001,
+      "completedSeasons": 10,
+      "matches": 9920,
+      "transfers": 429,
+      "identical": true
+    },
+    {
+      "seed": 146002,
+      "completedSeasons": 10,
+      "matches": 9920,
+      "transfers": 466,
+      "identical": true
+    },
+    {
+      "seed": 146003,
+      "completedSeasons": 10,
+      "matches": 9920,
+      "transfers": 461,
+      "identical": true
+    }
+  ]
+}

@@ -1,0 +1,2223 @@
+{
+  "passed": true,
+  "checks": [
+    "Alle 16 Menüpunkte und direkte Kader-Unterbereiche",
+    "Büro-Reiter, Nachrichtenfilter und alle Statistikbereiche",
+    "Zurück, Scrollposition, Kopfverlinkungen, Schnellzugriffe und Reiter nach erneutem Laden",
+    "Liveticker im laufenden Spiel mit Druckbalken, Spielstand und Navigationssperren"
+  ],
+  "measurements": [
+    {
+      "view": "win31/menu",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [
+        [
+          62,
+          62,
+          62
+        ],
+        [
+          49,
+          49,
+          49
+        ],
+        [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        [
+          62,
+          62,
+          62,
+          62
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/menu",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [
+        [
+          49,
+          49,
+          49
+        ],
+        [
+          49,
+          49,
+          49
+        ],
+        [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        [
+          49,
+          49,
+          49,
+          49
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/menu",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [
+        [
+          49,
+          49,
+          49
+        ],
+        [
+          49,
+          49,
+          49
+        ],
+        [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        [
+          49,
+          49,
+          49,
+          49
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/menu",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [
+        [
+          50,
+          50,
+          50
+        ],
+        [
+          50,
+          50,
+          50
+        ],
+        [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        [
+          50,
+          50,
+          50,
+          50
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/menu",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/menu",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/menu",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/menu",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56,
+          56,
+          56
+        ],
+        [
+          56,
+          56,
+          56,
+          56
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/office",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/inbox",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/statistics",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/squad",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/profile",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/tactics",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/market",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/finance",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/admin",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/vergrößerte-schrift",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [
+        [
+          105,
+          105,
+          105
+        ],
+        [
+          106,
+          106,
+          106
+        ],
+        [
+          105,
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        [
+          125,
+          125,
+          125,
+          125
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/start",
+      "width": 390,
+      "height": 664,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [
+        [
+          64,
+          64,
+          64
+        ],
+        [
+          51,
+          51,
+          51
+        ],
+        [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          64,
+          64,
+          64,
+          64
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [
+        [
+          51,
+          51,
+          51
+        ],
+        [
+          51,
+          51,
+          51
+        ],
+        [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          51,
+          51,
+          51,
+          51
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 375,
+      "height": 812,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [
+        [
+          51,
+          51,
+          51
+        ],
+        [
+          51,
+          51,
+          51
+        ],
+        [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        [
+          51,
+          51,
+          51,
+          51
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [
+        [
+          52,
+          52,
+          52
+        ],
+        [
+          52,
+          52,
+          52
+        ],
+        [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+        ],
+        [
+          52,
+          52,
+          52,
+          52
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 430,
+      "height": 932,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 768,
+      "height": 1024,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 1024,
+      "height": 768,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 1440,
+      "height": 1000,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/menu",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        [
+          58,
+          58,
+          58,
+          58
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/office",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/inbox",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/statistics",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/squad",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/profile",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/tactics",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/market",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/finance",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/admin",
+      "width": 844,
+      "height": 390,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/vergrößerte-schrift",
+      "width": 320,
+      "height": 780,
+      "hits": [],
+      "gridRows": [
+        [
+          107,
+          107,
+          107
+        ],
+        [
+          108,
+          108,
+          108
+        ],
+        [
+          107,
+          107,
+          107,
+          107,
+          107,
+          107
+        ],
+        [
+          127,
+          127,
+          127,
+          127
+        ]
+      ],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/start",
+      "width": 390,
+      "height": 664,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/liveticker",
+      "width": 320,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/liveticker",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/liveticker",
+      "width": 768,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "win31/liveticker",
+      "width": 1024,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/liveticker",
+      "width": 320,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/liveticker",
+      "width": 390,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/liveticker",
+      "width": 768,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    },
+    {
+      "view": "modern-dark/liveticker",
+      "width": 1024,
+      "height": 844,
+      "hits": [],
+      "gridRows": [],
+      "rootOverflow": 0,
+      "panelOverflow": 0,
+      "dockGap": 0
+    }
+  ],
+  "screenshots": [
+    "win31-320-menu.png",
+    "win31-320-office.png",
+    "win31-390-menu.png",
+    "win31-390-office.png",
+    "win31-390-inbox.png",
+    "win31-390-statistics.png",
+    "win31-390-squad.png",
+    "win31-390-profile.png",
+    "win31-390-tactics.png",
+    "win31-390-market.png",
+    "win31-390-finance.png",
+    "win31-390-admin.png",
+    "win31-768-menu.png",
+    "win31-768-office.png",
+    "win31-1440-menu.png",
+    "win31-1440-office.png",
+    "win31-390-start.png",
+    "modern-dark-320-menu.png",
+    "modern-dark-320-office.png",
+    "modern-dark-390-menu.png",
+    "modern-dark-390-office.png",
+    "modern-dark-390-inbox.png",
+    "modern-dark-390-statistics.png",
+    "modern-dark-390-squad.png",
+    "modern-dark-390-profile.png",
+    "modern-dark-390-tactics.png",
+    "modern-dark-390-market.png",
+    "modern-dark-390-finance.png",
+    "modern-dark-390-admin.png",
+    "modern-dark-768-menu.png",
+    "modern-dark-768-office.png",
+    "modern-dark-1440-menu.png",
+    "modern-dark-1440-office.png",
+    "modern-dark-390-start.png",
+    "win31-390-liveticker.png",
+    "win31-1024-liveticker.png",
+    "modern-dark-390-liveticker.png",
+    "modern-dark-1024-liveticker.png"
+  ],
+  "packLoadMs": 2500,
+  "reloadMs": 795
+}

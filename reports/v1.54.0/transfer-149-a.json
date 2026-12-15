@@ -1,0 +1,18 @@
+{
+  "source": "d2fc09ff02cee0892245975db578aec9c8084e73",
+  "scope": "v1.49 transfer shortlist and rival signing safety",
+  "seasons": [],
+  "result": {
+    "shortlist": [
+      "best",
+      "s0",
+      "s1",
+      "s10",
+      "s11"
+    ],
+    "validDeal": "b04_k04",
+    "feeConserved": true,
+    "rejectedInvalidDeals": 5
+  },
+  "passed": true
+}

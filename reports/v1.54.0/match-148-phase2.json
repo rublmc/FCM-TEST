@@ -1,0 +1,65 @@
+{
+  "source": "50c8a9100f470b957206561b0bbee001ea623227",
+  "scope": "v1.48 phase 2: away match, real substitution rules, aggregate and controlled extra time",
+  "seasons": [],
+  "fixtures": {
+    "aggregate": [
+      {
+        "userHome": true,
+        "aggregate": "2:0",
+        "attackingFactors": {
+          "home": 1.2075,
+          "away": 1.2508
+        },
+        "extraTimeSubs": 6,
+        "bench": 7
+      },
+      {
+        "userHome": false,
+        "aggregate": "0:2",
+        "attackingFactors": {
+          "home": 1.2508,
+          "away": 1.2075
+        },
+        "extraTimeSubs": 6,
+        "bench": 7
+      }
+    ],
+    "keeperSub": "b04_k03",
+    "logs": 7
+  },
+  "away": {
+    "minute": 90,
+    "home": 1,
+    "away": 2,
+    "subs": 5,
+    "ticker": 31,
+    "stats": {
+      "homeShots": 7,
+      "awayShots": 6,
+      "homeCorners": 2,
+      "awayCorners": 1,
+      "homePossession": 58,
+      "homeYellows": 3,
+      "awayYellows": 1,
+      "homeReds": 0,
+      "awayReds": 0,
+      "homeBallWins": 11,
+      "awayBallWins": 13
+    }
+  },
+  "cup": {
+    "minute": 120,
+    "home": 0,
+    "away": 0,
+    "pens": "3:5",
+    "winner": "b04",
+    "subs": 6,
+    "maxSubs": 6,
+    "sawET": true,
+    "sawETBreak": true,
+    "sawPens": true,
+    "ticker": 40
+  },
+  "passed": true
+}

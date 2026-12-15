@@ -1,0 +1,37 @@
+{
+  "source": "50c8a9100f470b957206561b0bbee001ea623227",
+  "scope": "v1.48 phase 4: contextual commentary and bounded coach hints",
+  "seasons": [],
+  "fixtures": {
+    "sceneCount": 59,
+    "newScenes": 10,
+    "uniqueSampled": 58,
+    "sampled": 1000,
+    "coachHints": [
+      "🧑‍🏫 Co-Trainer: „Wir führen – mit dieser offensiven Ausrichtung öffnen wir unnötige Räume. Eine defensivere Mentalität könnte den Vorsprung sichern.“",
+      "🧑‍🏫 Co-Trainer: „Wir brauchen ein Tor. Aus der tiefen Grundordnung kommen wir seltener zu Abschlüssen – offensiver spielen, wenn du mehr Risiko eingehen willst.“",
+      "🧑‍🏫 Co-Trainer: „Alles nach vorne erhöht unsere Chancen, aber auch die Gefahr eines Gegentors. Entscheide, ob du den Punkt riskieren willst.“"
+    ],
+    "tags": [
+      "counter",
+      "attack",
+      "possession",
+      "press",
+      "late",
+      "protect"
+    ]
+  },
+  "live": {
+    "distinct": 39,
+    "scenes": 80,
+    "home": true,
+    "lines": [
+      "Kurz ausgeführte Ecke von <strong>Jamal Musiala</strong> auf <strong>Jonathan Tah</strong> – der Abschluss wird geblockt.",
+      "Eckball von der rechten Seite durch <strong>Santiago Castañeda</strong> – Dayot Upamecano <span class=\"tk-other\">(Bayern München)</span> köpft die Kugel aus der Gefahrenzone.",
+      "<strong>Michael Olise</strong> legt den Ball mit der Hacke auf <strong>Dayot Upamecano</strong> – schöne Kombination, doch der Abschluss misslingt.",
+      "Freistoß aus halblinker Position: <strong>Harry Kane</strong> legt sich den Ball zurecht – Markus Schubert <span class=\"tk-other\">(Paderborn 07)</span> faustet ihn sicher weg.",
+      "Gefährlicher Abschluss von <strong>Luis Díaz</strong> – die Latte rettet für SC Paderborn 07!"
+    ]
+  },
+  "passed": true
+}

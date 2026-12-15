@@ -1,0 +1,32 @@
+{
+  "source": "d2fc09ff02cee0892245975db578aec9c8084e73",
+  "scope": "v1.49 personality and rival budget checks",
+  "seasons": [],
+  "result": {
+    "weights": {
+      "diva": {
+        "priority": "salary",
+        "delta": 0.08399999999999996
+      },
+      "loyal": {
+        "priority": "loyal",
+        "delta": 0.04559999999999986
+      },
+      "pro": {
+        "priority": "playtime",
+        "delta": 0.04200000000000004
+      },
+      "leader": {
+        "priority": "ambition",
+        "delta": 0.045600000000000085
+      },
+      "normal": {
+        "priority": "balanced",
+        "delta": 0.06599999999999984
+      }
+    },
+    "generatedRivals": 40,
+    "feeCapVerified": true
+  },
+  "passed": true
+}

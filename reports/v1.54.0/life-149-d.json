@@ -1,0 +1,38 @@
+{
+  "source": "d2fc09ff02cee0892245975db578aec9c8084e73",
+  "scope": "v1.49 compact live ticker and measured newspaper report",
+  "seasons": [],
+  "media": {
+    "target": 87607500,
+    "body": "Das Präsidium hat die vereinbarte Ausrichtung überprüft. Ziel: 87,61 Mio. Erreicht: 87,61 Mio. Die Zusage wurde erfüllt."
+  },
+  "dimensions": [
+    {
+      "width": 320,
+      "barHeight": 6,
+      "feedTop": 419,
+      "scoreboardHeight": 227,
+      "stats": "\n                Ballbesitz 63:37%\n                Schüsse 1:0\n                Ecken 1:0\n                ⚡ 1:1\n            "
+    },
+    {
+      "width": 390,
+      "barHeight": 6,
+      "feedTop": 417,
+      "scoreboardHeight": 225,
+      "stats": "\n                Ballbesitz 63:37%\n                Schüsse 1:0\n                Ecken 1:0\n                ⚡ 1:1\n            "
+    },
+    {
+      "width": 1024,
+      "barHeight": 6,
+      "feedTop": 378,
+      "scoreboardHeight": 225,
+      "stats": "\n                Ballbesitz 63:37%\n                Schüsse 1:0\n                Ecken 1:0\n                ⚡ 1:1\n            "
+    }
+  ],
+  "match": {
+    "minute": 90,
+    "score": "3:1",
+    "tickerRows": 31
+  },
+  "passed": true
+}
