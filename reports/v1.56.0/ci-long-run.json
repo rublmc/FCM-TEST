@@ -1,0 +1,30 @@
+{
+  "run": 49677937241,
+  "commit": "7713594e5005a4e7910a59eb8c480845aeddb57c",
+  "seasonsPerVersion": 10,
+  "seed": 156001,
+  "countryPacks": 20,
+  "leagues": 37,
+  "versions": {
+    "1.55.0": {
+      "job": 153019210782,
+      "leagueMatches": 117640,
+      "goals": 312206,
+      "homeWins": 54442,
+      "draws": 29096,
+      "awayWins": 34102,
+      "transfers": 4623,
+      "fees": 19635250000
+    },
+    "1.56.0": {
+      "job": 153019210735,
+      "leagueMatches": 117640,
+      "goals": 312206,
+      "homeWins": 54442,
+      "draws": 29096,
+      "awayWins": 34102,
+      "transfers": 4623,
+      "fees": 19635250000
+    }
+  }
+}

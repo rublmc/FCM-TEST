@@ -1,0 +1,2 @@
+7ba66f3f0a0848214f7f899205377bb738648022fdd4a03a13ef85f9987c575f  FC_Manager_27_v1.56.0.zip
+93 byteidentische Spieldateien, 2972585 Bytes. Data/Test.txt ausgeschlossen. ZIP-CRC erfolgreich.

@@ -34,70 +34,79 @@
     "modifiers": [
       {
         "id": "balanced",
-        "home": 1.02422,
-        "away": 0.979,
+        "home": 0.979,
+        "away": 1.02422,
         "possession": 0
       },
       {
         "id": "possession",
-        "home": 1.09278,
-        "away": 0.961,
-        "possession": 5.720000000000001
+        "home": 0.961,
+        "away": 1.09278,
+        "possession": -5.720000000000001
       },
       {
         "id": "counter",
-        "home": 1.154655,
-        "away": 0.951,
-        "possession": -5
+        "home": 0.951,
+        "away": 1.037655,
+        "possession": 5
       },
       {
         "id": "gegenpress",
-        "home": 1.16,
-        "away": 0.9445600000000001,
-        "possession": 7
+        "home": 0.9445600000000001,
+        "away": 1.16,
+        "possession": -7
       },
       {
         "id": "defence",
-        "home": 0.98022,
-        "away": 0.933,
-        "possession": -2
+        "home": 0.933,
+        "away": 0.98022,
+        "possession": 2
       },
       {
         "id": "wings",
-        "home": 1.11154,
-        "away": 1.005,
+        "home": 1.005,
+        "away": 1.11154,
         "possession": 0
       }
     ]
   },
   "match": {
     "score": [
-      1,
-      0
+      2,
+      3
     ],
     "shots": [
-      13,
-      4
+      10,
+      12
     ],
     "metrics": {
-      "home": true,
+      "home": false,
       "philosophy": "gegenpress",
       "formation": "4-4-2",
       "teams": [
         {
-          "shots": 13,
-          "xg": 3,
-          "counter": 10,
-          "big": 10,
+          "passes": 21,
+          "turnovers": 6,
+          "complete": 15,
+          "shots": 10,
+          "xg": 2.02,
+          "open": 4,
+          "big": 4,
           "onTarget": 6,
-          "open": 3
+          "standard": 2,
+          "counter": 4
         },
         {
-          "shots": 4,
-          "xg": 0.8,
-          "open": 4,
+          "passes": 51,
+          "complete": 44,
+          "shots": 12,
+          "xg": 2.4,
+          "open": 12,
           "big": 0,
-          "onTarget": 0
+          "onTarget": 5,
+          "turnovers": 7,
+          "duels": 2,
+          "recoveries": 2
         }
       ],
       "players": [
@@ -105,7 +114,7 @@
           "name": "Manuel Neuer",
           "role": "Mitspielender Torwart",
           "suitability": 80,
-          "used": 16,
+          "used": 15,
           "shots": 0,
           "xg": 0
         },
@@ -113,7 +122,7 @@
           "name": "Min-jae Kim",
           "role": "Defensiver Außenverteidiger",
           "suitability": 89,
-          "used": 45,
+          "used": 44,
           "shots": 0,
           "xg": 0
         },
@@ -121,57 +130,57 @@
           "name": "Dayot Upamecano",
           "role": "Innenverteidiger",
           "suitability": 89,
-          "used": 46,
-          "shots": 0,
-          "xg": 0
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
         },
         {
           "name": "Jonathan Tah",
           "role": "Abräumer",
           "suitability": 91,
           "used": 45,
-          "shots": 1,
-          "xg": 0.24
+          "shots": 0,
+          "xg": 0
         },
         {
           "name": "Joshua Kimmich",
           "role": "Offensiver Außenverteidiger",
           "suitability": 88,
-          "used": 45,
+          "used": 44,
           "shots": 2,
-          "xg": 0.44
+          "xg": 0.4
         },
         {
           "name": "Alphonso Davies",
           "role": "Flügelspieler",
           "suitability": 86,
-          "used": 45,
-          "shots": 2,
-          "xg": 0.48
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
         },
         {
           "name": "Jamal Musiala",
           "role": "Spielmacher",
           "suitability": 96,
-          "used": 46,
+          "used": 44,
           "shots": 3,
-          "xg": 0.68
+          "xg": 0.6
         },
         {
           "name": "Aleksandar Pavlović",
           "role": "Spielmacher",
           "suitability": 86,
-          "used": 45,
-          "shots": 0,
-          "xg": 0
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
         },
         {
           "name": "Michael Olise",
           "role": "Inverser Flügelspieler",
           "suitability": 94,
-          "used": 45,
-          "shots": 1,
-          "xg": 0.2
+          "used": 44,
+          "shots": 0,
+          "xg": 0
         },
         {
           "name": "Harry Kane",
@@ -179,7 +188,7 @@
           "suitability": 95,
           "used": 45,
           "shots": 3,
-          "xg": 0.72
+          "xg": 0.6
         },
         {
           "name": "Luis Díaz",
@@ -187,21 +196,21 @@
           "suitability": 91,
           "used": 45,
           "shots": 1,
-          "xg": 0.24
+          "xg": 0.2
         }
       ],
       "phases": [
         {
           "label": "1–15",
           "xg": [
-            0.72,
-            0
+            0,
+            0.2
           ],
           "shots": [
-            3,
-            0
+            0,
+            1
           ],
-          "poss": 72,
+          "poss": 32,
           "pressure": 49,
           "fit": 96,
           "n": 15
@@ -209,35 +218,65 @@
         {
           "label": "16–30",
           "xg": [
-            0.48,
-            0
+            0.4,
+            0.4
           ],
           "shots": [
             2,
-            0
+            2
           ],
-          "poss": 72,
-          "pressure": 50,
+          "poss": 31,
+          "pressure": 51,
           "fit": 89,
           "n": 15
         },
         {
           "label": "31–45",
           "xg": [
-            0.24,
-            0.2
+            0.46,
+            0.4
           ],
           "shots": [
-            1,
-            1
+            3,
+            2
           ],
-          "poss": 72,
-          "pressure": 37,
+          "poss": 31,
+          "pressure": 43,
           "fit": 82,
-          "n": 18
+          "n": 17
         },
         {
           "label": "46–60",
+          "xg": [
+            0.2,
+            0.4
+          ],
+          "shots": [
+            1,
+            2
+          ],
+          "poss": 32,
+          "pressure": 38,
+          "fit": 74,
+          "n": 15
+        },
+        {
+          "label": "61–75",
+          "xg": [
+            0.24,
+            0.6
+          ],
+          "shots": [
+            1,
+            3
+          ],
+          "poss": 39,
+          "pressure": 33,
+          "fit": 68,
+          "n": 15
+        },
+        {
+          "label": "76–90",
           "xg": [
             0.72,
             0.4
@@ -246,42 +285,19 @@
             3,
             2
           ],
-          "poss": 71,
-          "pressure": 38,
-          "fit": 74,
-          "n": 15
-        },
-        {
-          "label": "61–75",
-          "xg": [
-            0.44,
-            0
-          ],
-          "shots": [
-            2,
-            0
-          ],
-          "poss": 66,
-          "pressure": 32,
-          "fit": 68,
-          "n": 15
-        },
-        {
-          "label": "76–90",
-          "xg": [
-            0.4,
-            0.2
-          ],
-          "shots": [
-            2,
-            1
-          ],
-          "poss": 65,
-          "pressure": 25,
-          "fit": 61,
-          "n": 19
+          "poss": 40,
+          "pressure": -1,
+          "fit": 62,
+          "n": 17
         }
       ]
     }
+  },
+  "national": {
+    "substituted": true,
+    "valid": true,
+    "distinct": true,
+    "clubIntact": true,
+    "nationalPlan": "counter"
   }
 }

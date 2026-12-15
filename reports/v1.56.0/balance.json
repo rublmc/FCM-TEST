@@ -1,0 +1,4553 @@
+{
+  "baseline": {
+    "version": "1.55.0",
+    "cases": [
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      }
+    ]
+  },
+  "source": {
+    "version": "1.56.0",
+    "cases": [
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.0101184944579644,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1532,
+          2546
+        ],
+        "home": 326,
+        "draw": 382,
+        "away": 792,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.867669073730678,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1290,
+          2023
+        ],
+        "home": 360,
+        "draw": 405,
+        "away": 735,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2801872463870367,
+          "la": 2.015485873585873
+        },
+        "goals": [
+          1913,
+          3048
+        ],
+        "home": 343,
+        "draw": 327,
+        "away": 830,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4511661818181816,
+          "la": 1.15876
+        },
+        "goals": [
+          2232,
+          1729
+        ],
+        "home": 675,
+        "draw": 388,
+        "away": 437,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.2465191199999999,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1875,
+          1378
+        ],
+        "home": 660,
+        "draw": 435,
+        "away": 405,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8391549590909089,
+          "la": 1.4029265439999998
+        },
+        "goals": [
+          2740,
+          2125
+        ],
+        "home": 709,
+        "draw": 349,
+        "away": 442,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.084788367708077,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3133,
+          1236
+        ],
+        "home": 995,
+        "draw": 311,
+        "away": 194,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.790786330374467,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2679,
+          1015
+        ],
+        "home": 958,
+        "draw": 342,
+        "away": 200,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.642184550029535,
+          "la": 0.9765401552321648
+        },
+        "goals": [
+          3944,
+          1475
+        ],
+        "home": 1088,
+        "draw": 239,
+        "away": 173,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.0101184944579644,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1532,
+          2546
+        ],
+        "home": 326,
+        "draw": 382,
+        "away": 792,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.867669073730678,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1290,
+          2023
+        ],
+        "home": 360,
+        "draw": 405,
+        "away": 735,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2999870889260121,
+          "la": 1.9314706221957756
+        },
+        "goals": [
+          1974,
+          2911
+        ],
+        "home": 377,
+        "draw": 338,
+        "away": 785,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4511661818181816,
+          "la": 1.15876
+        },
+        "goals": [
+          2232,
+          1729
+        ],
+        "home": 675,
+        "draw": 388,
+        "away": 437,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.2465191199999999,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1875,
+          1378
+        ],
+        "home": 660,
+        "draw": 435,
+        "away": 405,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8675999999999997,
+          "la": 1.3444457439999997
+        },
+        "goals": [
+          2765,
+          2059
+        ],
+        "home": 730,
+        "draw": 339,
+        "away": 431,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.084788367708077,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3133,
+          1236
+        ],
+        "home": 995,
+        "draw": 311,
+        "away": 194,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.790786330374467,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2679,
+          1015
+        ],
+        "home": 958,
+        "draw": 342,
+        "away": 200,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6830495392700873,
+          "la": 0.9358332131942206
+        },
+        "goals": [
+          4009,
+          1449
+        ],
+        "home": 1104,
+        "draw": 224,
+        "away": 172,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.0101184944579644,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1532,
+          2546
+        ],
+        "home": 326,
+        "draw": 382,
+        "away": 792,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.9680039093197502,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1417,
+          2042
+        ],
+        "home": 380,
+        "draw": 420,
+        "away": 700,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2999870889260121,
+          "la": 1.9314706221957756
+        },
+        "goals": [
+          1974,
+          2911
+        ],
+        "home": 377,
+        "draw": 338,
+        "away": 785,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4511661818181816,
+          "la": 1.15876
+        },
+        "goals": [
+          2232,
+          1729
+        ],
+        "home": 675,
+        "draw": 388,
+        "away": 437,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.39066312,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          2067,
+          1405
+        ],
+        "home": 718,
+        "draw": 402,
+        "away": 380,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8675999999999997,
+          "la": 1.3444457439999997
+        },
+        "goals": [
+          2765,
+          2059
+        ],
+        "home": 730,
+        "draw": 339,
+        "away": 431,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.084788367708077,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3133,
+          1236
+        ],
+        "home": 995,
+        "draw": 311,
+        "away": 194,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.9978678750245782,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          3005,
+          1027
+        ],
+        "home": 1026,
+        "draw": 305,
+        "away": 169,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6830495392700873,
+          "la": 0.9358332131942206
+        },
+        "goals": [
+          4009,
+          1449
+        ],
+        "home": 1104,
+        "draw": 224,
+        "away": 172,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 0.98770492395924,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1493,
+          2547
+        ],
+        "home": 315,
+        "draw": 380,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.867669073730678,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1290,
+          2023
+        ],
+        "home": 360,
+        "draw": 405,
+        "away": 735,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2801872463870367,
+          "la": 1.9314706221957756
+        },
+        "goals": [
+          1948,
+          2916
+        ],
+        "home": 373,
+        "draw": 335,
+        "away": 792,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8001059966205496,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1192,
+          2003
+        ],
+        "home": 340,
+        "draw": 413,
+        "away": 747,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4189661818181818,
+          "la": 1.15876
+        },
+        "goals": [
+          2171,
+          1733
+        ],
+        "home": 652,
+        "draw": 395,
+        "away": 453,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.2465191199999999,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1875,
+          1378
+        ],
+        "home": 660,
+        "draw": 435,
+        "away": 405,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8391549590909089,
+          "la": 1.3444457439999997
+        },
+        "goals": [
+          2726,
+          2031
+        ],
+        "home": 724,
+        "draw": 342,
+        "away": 434,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.149456,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1746,
+          1355
+        ],
+        "home": 643,
+        "draw": 431,
+        "away": 426,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.038528892893076,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3073,
+          1234
+        ],
+        "home": 979,
+        "draw": 319,
+        "away": 202,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.790786330374467,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2679,
+          1015
+        ],
+        "home": 958,
+        "draw": 342,
+        "away": 200,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.642184550029535,
+          "la": 0.9358332131942206
+        },
+        "goals": [
+          3972,
+          1428
+        ],
+        "home": 1106,
+        "draw": 231,
+        "away": 163,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6513425740047323,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2445,
+          975
+        ],
+        "home": 922,
+        "draw": 352,
+        "away": 226,
+        "games": 1500
+      },
+      {
+        "formation": "4-4-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.0074767052394982,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1532,
+          2543
+        ],
+        "home": 327,
+        "draw": 383,
+        "away": 790,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.8673860780405551,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1290,
+          2023
+        ],
+        "home": 360,
+        "draw": 405,
+        "away": 735,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2767793648725718,
+          "la": 2.0148257537535224
+        },
+        "goals": [
+          1910,
+          3051
+        ],
+        "home": 341,
+        "draw": 326,
+        "away": 833,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.447370909090909,
+          "la": 1.15876
+        },
+        "goals": [
+          2223,
+          1730
+        ],
+        "home": 671,
+        "draw": 391,
+        "away": 438,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.24611256,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1875,
+          1378
+        ],
+        "home": 660,
+        "draw": 435,
+        "away": 405,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8342590954545455,
+          "la": 1.402467052
+        },
+        "goals": [
+          2739,
+          2120
+        ],
+        "home": 711,
+        "draw": 340,
+        "away": 449,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.0793359663682223,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3127,
+          1236
+        ],
+        "home": 997,
+        "draw": 309,
+        "away": 194,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.7902022542228901,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2679,
+          1015
+        ],
+        "home": 958,
+        "draw": 342,
+        "away": 200,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6351510071542545,
+          "la": 0.9762203149732952
+        },
+        "goals": [
+          3939,
+          1474
+        ],
+        "home": 1090,
+        "draw": 237,
+        "away": 173,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.0074767052394982,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1532,
+          2543
+        ],
+        "home": 327,
+        "draw": 383,
+        "away": 790,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.8673860780405551,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1290,
+          2023
+        ],
+        "home": 360,
+        "draw": 405,
+        "away": 735,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2969515783214236,
+          "la": 1.9308105023634248
+        },
+        "goals": [
+          1975,
+          2910
+        ],
+        "home": 380,
+        "draw": 334,
+        "away": 786,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.447370909090909,
+          "la": 1.15876
+        },
+        "goals": [
+          2223,
+          1730
+        ],
+        "home": 671,
+        "draw": 391,
+        "away": 438,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.24611256,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1875,
+          1378
+        ],
+        "home": 660,
+        "draw": 435,
+        "away": 405,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8632390954545452,
+          "la": 1.3439862519999999
+        },
+        "goals": [
+          2751,
+          2045
+        ],
+        "home": 729,
+        "draw": 339,
+        "away": 432,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.0793359663682223,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3127,
+          1236
+        ],
+        "home": 997,
+        "draw": 309,
+        "away": 194,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.7902022542228901,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2679,
+          1015
+        ],
+        "home": 958,
+        "draw": 342,
+        "away": 200,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6767845344877554,
+          "la": 0.9355133729353512
+        },
+        "goals": [
+          4005,
+          1448
+        ],
+        "home": 1103,
+        "draw": 226,
+        "away": 171,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.0074767052394982,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1532,
+          2543
+        ],
+        "home": 327,
+        "draw": 383,
+        "away": 790,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.9677209136296272,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1417,
+          2042
+        ],
+        "home": 380,
+        "draw": 420,
+        "away": 700,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2999870889260121,
+          "la": 1.9308105023634248
+        },
+        "goals": [
+          1976,
+          2909
+        ],
+        "home": 378,
+        "draw": 337,
+        "away": 785,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.447370909090909,
+          "la": 1.15876
+        },
+        "goals": [
+          2223,
+          1730
+        ],
+        "home": 671,
+        "draw": 391,
+        "away": 438,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.3902565599999999,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          2067,
+          1405
+        ],
+        "home": 718,
+        "draw": 402,
+        "away": 380,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8675999999999997,
+          "la": 1.3439862519999999
+        },
+        "goals": [
+          2766,
+          2053
+        ],
+        "home": 731,
+        "draw": 341,
+        "away": 428,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.0793359663682223,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3127,
+          1236
+        ],
+        "home": 997,
+        "draw": 309,
+        "away": 194,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.9972837988730012,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          3005,
+          1027
+        ],
+        "home": 1026,
+        "draw": 305,
+        "away": 169,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6830495392700873,
+          "la": 0.9355133729353512
+        },
+        "goals": [
+          4009,
+          1449
+        ],
+        "home": 1104,
+        "draw": 224,
+        "away": 172,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 0.9850631347407737,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1487,
+          2553
+        ],
+        "home": 312,
+        "draw": 382,
+        "away": 806,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.8673860780405551,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1290,
+          2023
+        ],
+        "home": 360,
+        "draw": 405,
+        "away": 735,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2767793648725718,
+          "la": 1.9308105023634248
+        },
+        "goals": [
+          1954,
+          2906
+        ],
+        "home": 373,
+        "draw": 335,
+        "away": 792,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8001059966205496,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1192,
+          2003
+        ],
+        "home": 340,
+        "draw": 413,
+        "away": 747,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 1.0290752368109963,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1586,
+          2670
+        ],
+        "home": 300,
+        "draw": 395,
+        "away": 805,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4151709090909088,
+          "la": 1.15876
+        },
+        "goals": [
+          2160,
+          1744
+        ],
+        "home": 645,
+        "draw": 399,
+        "away": 456,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.24611256,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1875,
+          1378
+        ],
+        "home": 660,
+        "draw": 435,
+        "away": 405,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8342590954545455,
+          "la": 1.3439862519999999
+        },
+        "goals": [
+          2719,
+          2025
+        ],
+        "home": 724,
+        "draw": 337,
+        "away": 439,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.149456,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1746,
+          1355
+        ],
+        "home": 643,
+        "draw": 431,
+        "away": 426,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4784,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2249,
+          1801
+        ],
+        "home": 672,
+        "draw": 380,
+        "away": 448,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.0330764915532202,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3054,
+          1229
+        ],
+        "home": 978,
+        "draw": 318,
+        "away": 204,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.7902022542228901,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2679,
+          1015
+        ],
+        "home": 958,
+        "draw": 342,
+        "away": 200,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6351510071542545,
+          "la": 0.9355133729353512
+        },
+        "goals": [
+          3968,
+          1427
+        ],
+        "home": 1107,
+        "draw": 230,
+        "away": 163,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6513425740047323,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2445,
+          975
+        ],
+        "home": 922,
+        "draw": 352,
+        "away": 226,
+        "games": 1500
+      },
+      {
+        "formation": "4-3-3",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.123913278462678,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3160,
+          1334
+        ],
+        "home": 985,
+        "draw": 302,
+        "away": 213,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.007718559182034,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1531,
+          2544
+        ],
+        "home": 327,
+        "draw": 382,
+        "away": 791,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.8710493000293698,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1292,
+          2024
+        ],
+        "home": 361,
+        "draw": 401,
+        "away": 738,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2818446620055068,
+          "la": 2.0137255540329377
+        },
+        "goals": [
+          1917,
+          3044
+        ],
+        "home": 344,
+        "draw": 329,
+        "away": 827,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 0.9978911387258145,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1531,
+          2657
+        ],
+        "home": 297,
+        "draw": 387,
+        "away": 816,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4477183636363637,
+          "la": 1.15876
+        },
+        "goals": [
+          2228,
+          1729
+        ],
+        "home": 673,
+        "draw": 390,
+        "away": 437,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.2513752533333333,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1884,
+          1375
+        ],
+        "home": 663,
+        "draw": 437,
+        "away": 400,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8415360515151513,
+          "la": 1.401701232
+        },
+        "goals": [
+          2749,
+          2114
+        ],
+        "home": 713,
+        "draw": 343,
+        "away": 444,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4336,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2181,
+          1811
+        ],
+        "home": 644,
+        "draw": 395,
+        "away": 461,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.079835129871167,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3133,
+          1236
+        ],
+        "home": 997,
+        "draw": 310,
+        "away": 193,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.7977627955183064,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2677,
+          1017
+        ],
+        "home": 961,
+        "draw": 341,
+        "away": 198,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.645605298011878,
+          "la": 0.9756872478751792
+        },
+        "goals": [
+          3955,
+          1469
+        ],
+        "home": 1090,
+        "draw": 238,
+        "away": 172,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "konter",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.0595522700244153,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3052,
+          1337
+        ],
+        "home": 964,
+        "draw": 313,
+        "away": 223,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.007718559182034,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1531,
+          2544
+        ],
+        "home": 327,
+        "draw": 382,
+        "away": 791,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.8710493000293698,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1292,
+          2024
+        ],
+        "home": 361,
+        "draw": 401,
+        "away": 738,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2999870889260121,
+          "la": 1.9297103026428402
+        },
+        "goals": [
+          1976,
+          2902
+        ],
+        "home": 380,
+        "draw": 337,
+        "away": 783,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 0.9978911387258145,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1531,
+          2657
+        ],
+        "home": 297,
+        "draw": 387,
+        "away": 816,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4477183636363637,
+          "la": 1.15876
+        },
+        "goals": [
+          2228,
+          1729
+        ],
+        "home": 673,
+        "draw": 390,
+        "away": 437,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.2513752533333333,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1884,
+          1375
+        ],
+        "home": 663,
+        "draw": 437,
+        "away": 400,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8675999999999997,
+          "la": 1.3432204319999999
+        },
+        "goals": [
+          2771,
+          2048
+        ],
+        "home": 732,
+        "draw": 341,
+        "away": 427,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4336,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2181,
+          1811
+        ],
+        "home": 644,
+        "draw": 395,
+        "away": 461,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.079835129871167,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3133,
+          1236
+        ],
+        "home": 997,
+        "draw": 310,
+        "away": 193,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.7977627955183064,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2677,
+          1017
+        ],
+        "home": 961,
+        "draw": 341,
+        "away": 198,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6830495392700873,
+          "la": 0.9349803058372351
+        },
+        "goals": [
+          4012,
+          1446
+        ],
+        "home": 1104,
+        "draw": 225,
+        "away": 171,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "ballbesitz",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.0595522700244153,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3052,
+          1337
+        ],
+        "home": 964,
+        "draw": 313,
+        "away": 223,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 1.007718559182034,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1531,
+          2544
+        ],
+        "home": 327,
+        "draw": 382,
+        "away": 791,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.971384135618442,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1428,
+          2035
+        ],
+        "home": 381,
+        "draw": 425,
+        "away": 694,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2999870889260121,
+          "la": 1.9297103026428402
+        },
+        "goals": [
+          1976,
+          2902
+        ],
+        "home": 380,
+        "draw": 337,
+        "away": 783,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8198299386594269,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1225,
+          2011
+        ],
+        "home": 351,
+        "draw": 406,
+        "away": 743,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 0.9978911387258145,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1531,
+          2657
+        ],
+        "home": 297,
+        "draw": 387,
+        "away": 816,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4477183636363637,
+          "la": 1.15876
+        },
+        "goals": [
+          2228,
+          1729
+        ],
+        "home": 673,
+        "draw": 390,
+        "away": 437,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.3955192533333334,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          2078,
+          1403
+        ],
+        "home": 724,
+        "draw": 398,
+        "away": 378,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8675999999999997,
+          "la": 1.3432204319999999
+        },
+        "goals": [
+          2771,
+          2048
+        ],
+        "home": 732,
+        "draw": 341,
+        "away": 427,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.177792,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1758,
+          1367
+        ],
+        "home": 642,
+        "draw": 434,
+        "away": 424,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4336,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2181,
+          1811
+        ],
+        "home": 644,
+        "draw": 395,
+        "away": 461,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.079835129871167,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3133,
+          1236
+        ],
+        "home": 997,
+        "draw": 310,
+        "away": 193,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 2.0048443401684177,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          3015,
+          1027
+        ],
+        "home": 1024,
+        "draw": 309,
+        "away": 167,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.6830495392700873,
+          "la": 0.9349803058372351
+        },
+        "goals": [
+          4012,
+          1446
+        ],
+        "home": 1104,
+        "draw": 225,
+        "away": 171,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6920509118419336,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2526,
+          975
+        ],
+        "home": 941,
+        "draw": 343,
+        "away": 216,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "offensiv",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.0595522700244153,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3052,
+          1337
+        ],
+        "home": 964,
+        "draw": 313,
+        "away": 223,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 0.9745030651619282,
+          "la": 1.6952229901149622
+        },
+        "goals": [
+          1477,
+          2598
+        ],
+        "home": 299,
+        "draw": 380,
+        "away": 821,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 0.9853049886833094,
+          "la": 1.6647089762928928
+        },
+        "goals": [
+          1487,
+          2553
+        ],
+        "home": 312,
+        "draw": 382,
+        "away": 806,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 0.8710493000293698,
+          "la": 1.3511605320412294
+        },
+        "goals": [
+          1292,
+          2024
+        ],
+        "home": 361,
+        "draw": 401,
+        "away": 738,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.2818446620055068,
+          "la": 1.9297103026428402
+        },
+        "goals": [
+          1950,
+          2910
+        ],
+        "home": 375,
+        "draw": 334,
+        "away": 791,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 0.8001059966205496,
+          "la": 1.3261390407071325
+        },
+        "goals": [
+          1192,
+          2003
+        ],
+        "home": 340,
+        "draw": 413,
+        "away": 747,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": -1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 0.9978911387258145,
+          "la": 1.7715080246701354
+        },
+        "goals": [
+          1531,
+          2657
+        ],
+        "home": 297,
+        "draw": 387,
+        "away": 816,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "balanced",
+        "rates": {
+          "lh": 1.4,
+          "la": 1.18
+        },
+        "goals": [
+          2152,
+          1752
+        ],
+        "home": 657,
+        "draw": 388,
+        "away": 455,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "possession",
+        "rates": {
+          "lh": 1.4155183636363635,
+          "la": 1.15876
+        },
+        "goals": [
+          2160,
+          1744
+        ],
+        "home": 645,
+        "draw": 399,
+        "away": 456,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "counter",
+        "rates": {
+          "lh": 1.2513752533333333,
+          "la": 0.9405071999999999
+        },
+        "goals": [
+          1884,
+          1375
+        ],
+        "home": 663,
+        "draw": 437,
+        "away": 400,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 1.8415360515151513,
+          "la": 1.3432204319999999
+        },
+        "goals": [
+          2733,
+          2019
+        ],
+        "home": 726,
+        "draw": 343,
+        "away": 431,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "defence",
+        "rates": {
+          "lh": 1.149456,
+          "la": 0.9230903999999999
+        },
+        "goals": [
+          1746,
+          1355
+        ],
+        "home": 643,
+        "draw": 431,
+        "away": 426,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 0,
+        "id": "wings",
+        "rates": {
+          "lh": 1.4336,
+          "la": 1.2330999999999999
+        },
+        "goals": [
+          2181,
+          1811
+        ],
+        "home": 644,
+        "draw": 395,
+        "away": 461,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "balanced",
+        "rates": {
+          "lh": 2.011281513695718,
+          "la": 0.8213668692079109
+        },
+        "goals": [
+          3006,
+          1249
+        ],
+        "home": 960,
+        "draw": 325,
+        "away": 215,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "possession",
+        "rates": {
+          "lh": 2.0335756550561648,
+          "la": 0.8065822655621685
+        },
+        "goals": [
+          3054,
+          1229
+        ],
+        "home": 978,
+        "draw": 318,
+        "away": 204,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "counter",
+        "rates": {
+          "lh": 1.7977627955183064,
+          "la": 0.6546622494334733
+        },
+        "goals": [
+          2677,
+          1017
+        ],
+        "home": 961,
+        "draw": 341,
+        "away": 198,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "gegenpress",
+        "rates": {
+          "lh": 2.645605298011878,
+          "la": 0.9349803058372351
+        },
+        "goals": [
+          3982,
+          1423
+        ],
+        "home": 1108,
+        "draw": 228,
+        "away": 164,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "defence",
+        "rates": {
+          "lh": 1.6513425740047323,
+          "la": 0.6425388744439645
+        },
+        "goals": [
+          2445,
+          975
+        ],
+        "home": 922,
+        "draw": 352,
+        "away": 226,
+        "games": 1500
+      },
+      {
+        "formation": "5-3-2",
+        "style": "defensiv",
+        "diff": 1.4,
+        "id": "wings",
+        "rates": {
+          "lh": 2.0595522700244153,
+          "la": 0.8583283783222668
+        },
+        "goals": [
+          3052,
+          1337
+        ],
+        "home": 964,
+        "draw": 313,
+        "away": 223,
+        "games": 1500
+      }
+    ]
+  },
+  "winners": {
+    "counter": 15,
+    "gegenpress": 21
+  },
+  "passed": true
+}

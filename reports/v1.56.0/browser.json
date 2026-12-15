@@ -337,5 +337,47 @@
       "panel": 1280,
       "available": 1280
     }
+  ],
+  "contrast": [
+    [
+      "--ui-ink",
+      15.631611037444465
+    ],
+    [
+      "--ui-muted",
+      8.311286143858323
+    ],
+    [
+      "--accent-red",
+      6.160945356127954
+    ],
+    [
+      "--accent-gold",
+      10.208718697674852
+    ],
+    [
+      "--ic-green2",
+      9.780021918887467
+    ]
+  ],
+  "routes": [
+    "training",
+    "deals",
+    "youth",
+    "scout",
+    "contracts",
+    "sponsors",
+    "stadium",
+    "staff",
+    "profile",
+    "jobs",
+    "titles",
+    "league",
+    "cups",
+    "intl",
+    "statistics",
+    "chronicle",
+    "calendar",
+    "life"
   ]
 }

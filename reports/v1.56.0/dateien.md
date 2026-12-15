@@ -44,3 +44,28 @@
 - `tests/release-156-tactics.cjs`
 - `tests/release-156-transitions.cjs`
 - `tests/release-156-upgrade.cjs`
+
+## Prüfergebnisse und Sicherungen
+
+- `backups/FC_Manager_27_v1.56.0_Browser-Screenshots.zip`
+- `reports/v1.56.0/abschlussbericht.md`
+- `reports/v1.56.0/archive-verification.txt`
+- `reports/v1.56.0/balance.json`
+- `reports/v1.56.0/benchmark-optimized.json`
+- `reports/v1.56.0/benchmark-release.json`
+- `reports/v1.56.0/benchmark.json`
+- `reports/v1.56.0/browser.json`
+- `reports/v1.56.0/changelog.md`
+- `reports/v1.56.0/ci-long-run.json`
+- `reports/v1.56.0/dateien.md`
+- `reports/v1.56.0/international-world.json`
+- `reports/v1.56.0/long-155.json`
+- `reports/v1.56.0/long-156.json`
+- `reports/v1.56.0/match-148-phase2.json`
+- `reports/v1.56.0/season-integration.json`
+- `reports/v1.56.0/storage.json`
+- `reports/v1.56.0/tactics-match.json`
+- `reports/v1.56.0/transitions.json`
+- `reports/v1.56.0/upgrade-153.json`
+- `reports/v1.56.0/upgrade-154.json`
+- `reports/v1.56.0/upgrade.json`

@@ -1,0 +1,42 @@
+{
+  "initial": {
+    "active": "smxpcvmnodx",
+    "season": "2026/27",
+    "bytes": 2848008,
+    "players": 18404
+  },
+  "atomicAbort": {
+    "results": [
+      false,
+      true
+    ],
+    "flushed": false,
+    "original": true,
+    "active": "smxpcvmnodx",
+    "failedMissing": true,
+    "successPresent": true
+  },
+  "invalidImports": {
+    "expected": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "unchanged": true
+  },
+  "exportRestore": {
+    "backupBytes": 4967450,
+    "afterWriteFailure": true,
+    "id": "smxpcvqt876",
+    "activated": true,
+    "db": true
+  },
+  "fallbackQuota": [
+    false,
+    "letzter gültiger Stand",
+    "letzter gültiger Index"
+  ],
+  "corruptReloadAndRecovery": true,
+  "passed": true
+}
