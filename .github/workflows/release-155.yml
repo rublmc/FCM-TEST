@@ -50,6 +50,7 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory source &
           node tests/release-155-storage.cjs
+          node tests/release-155-transitions.cjs
           node tests/release-155-upgrade.cjs
           node tests/release-155-season.cjs
           FCM_ALL_COUNTRIES=1 node tests/release-155-season.cjs

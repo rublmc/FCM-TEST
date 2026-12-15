@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 (async()=>{
-  let root=path.resolve('baseline');
+  const previousVersion=process.env.FCM_BASELINE_VERSION || '1.54.0';
+  let root=path.resolve(process.env.FCM_BASELINE_PATH || 'baseline');
   const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
   const server=http.createServer((req,res)=>{
     const u=new URL(req.url,'http://127.0.0.1');
@@ -32,7 +33,7 @@ const path = require('node:path');
     await page.locator('.club-pick-btn[data-club="fcb"]').click();
     await page.waitForURL('**/index.html',{timeout:120000});
     await page.waitForFunction(()=>window.FCM_APP_LOADED&&GameState.activeClubId,null,{timeout:120000});
-    assert.equal(await page.evaluate(()=>GAME_VERSION),'1.54.0');
+    assert.equal(await page.evaluate(()=>GAME_VERSION),previousVersion);
     const snapshot=()=>page.evaluate(()=>({club:GameState.activeClubId,season:GameState.meta.season,manager:GameState.meta.managerName,players:GameState.players.length,budget:GameState.clubs[GameState.activeClubId].budget,history:GameState.career.stations.length}));
     assert.ok(await page.evaluate(()=>saveGameNow()));
     const before=await snapshot();
@@ -251,7 +252,7 @@ const path = require('node:path');
         [2,true,true,true,true,true]);
     console.log(JSON.stringify({world,finance,youth,scope}));
     fs.mkdirSync('report',{recursive:true});
-    fs.writeFileSync('report/upgrade.json',JSON.stringify({passed:true,packs,before,finance,world,youth,scope,international,national},null,2));
-    console.log('20 packs, 37 leagues: v1.54.0 save migrated to v1.55.0 and reloaded successfully');
+    fs.writeFileSync(process.env.FCM_UPGRADE_REPORT || 'report/upgrade.json',JSON.stringify({passed:true,previousVersion,packs,before,finance,world,youth,scope,international,national},null,2));
+    console.log(`20 packs, 37 leagues: v${previousVersion} save migrated to v1.55.0 and reloaded successfully`);
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(err=>{console.error(err);process.exitCode=1;});

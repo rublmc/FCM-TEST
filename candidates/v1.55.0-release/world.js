@@ -425,7 +425,9 @@ function postponeMatch(leagueId, md, idx, weatherKey) {
     const sched = GameState.schedule[leagueId];
     const mdObj = sched && sched.matchdays.find(x => x.matchday === md);
     const m = mdObj && mdObj.matches[idx];
-    if (!m) return null;
+    if (!m || m.homeGoals != null || m.awayGoals != null) return null;
+    const pending = GameState.catchUps.find(cu => cu.leagueId === leagueId && cu.md === md && cu.idx === idx);
+    if (pending) return pending;
     m.postponed = true;
     m.weather = weatherKey;
     m.homeGoals = null;
@@ -448,11 +450,13 @@ function getCatchUpMatch(cu) {
 
 function resolveCatchUpSilently(cu) {
     const m = getCatchUpMatch(cu);
-    if (m) {
-        simulateSingleMatch(m, true);
-        m.postponed = false;
-        m.wasPostponed = true;
+    if (!m || (m.homeGoals != null && m.awayGoals != null)) {
+        GameState.catchUps = GameState.catchUps.filter(c => c !== cu);
+        return null;
     }
+    simulateSingleMatch(m, true);
+    m.postponed = false;
+    m.wasPostponed = true;
     GameState.catchUps = GameState.catchUps.filter(c => c !== cu);
     return m;
 }

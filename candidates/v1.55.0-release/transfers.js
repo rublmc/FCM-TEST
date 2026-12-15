@@ -208,7 +208,7 @@ function executePendingTransfersInner() {
 // KI: TRANSFERLISTEN (laufend das ganze Jahr – nur diese Spieler landen auf dem Transfermarkt)
 // Außerhalb des Fensters kannst du über sie verhandeln (Vorvertrag), der Wechsel erfolgt zum Fensterstart.
 // ==========================================
-function aiListingWeight(p, club, core, seasonEnd) {
+function aiListingWeight(p, club, squad, core, seasonEnd) {
     let w = 0.02;
     if (!core.has(p.id)) w += 0.30;
     const age = p.age || 25;
@@ -218,7 +218,7 @@ function aiListingWeight(p, club, core, seasonEnd) {
     else if (p.contractUntil === seasonEnd + 1) w += 0.06;
     if ((club.budget || 0) < 0) w += 0.12;                                // Geldnot
     if ((p.motivation || 78) < 55) w += 0.10;                             // unzufrieden
-    if (club && aiIsSurplus(getClubPlayers(club.id), p)) w += 0.45;      // v1.35: überzählig auf der Position
+    if (club && aiIsSurplus(squad, p)) w += 0.45;      // v1.35: überzählig auf der Position
     return w;
 }
 
@@ -256,7 +256,7 @@ function updateAiTransferListings(big = false) {
         const pool = sq.filter(p => !p.aiListed && !p.pendingMove && !p.loanFrom);
         let add = big ? target - listed : 1;
         while (add-- > 0 && pool.length > 0) {
-            const p = pickWeighted(pool, x => aiListingWeight(x, club, core, seasonEnd));
+            const p = pickWeighted(pool, x => aiListingWeight(x, club, sq, core, seasonEnd));
             pool.splice(pool.indexOf(p), 1);
             p.aiListed = true;
             p.aiUntil = tick + 6 + Math.floor(Math.random() * 6);
