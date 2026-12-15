@@ -1,0 +1,104 @@
+name: v1.56.0 – Browser, Taktik, Langzeittest und ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v1.56.0]
+    paths:
+      - '.github/workflows/release-156.yml'
+      - 'candidates/v1.56.0-release/**'
+      - 'tests/release-156-*.cjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [browser, benchmark, baseline, long-run]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: 28d9b8e08244a0ac279d85bd4a6ba316dc12cb30
+          path: live
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble baseline and candidate
+        run: |
+          mkdir -p baseline source report reports
+          git -C live archive HEAD | tar -x -C baseline --exclude=.github --exclude=Data/Test.txt
+          cp -a baseline/. source/
+          cp candidates/v1.56.0-release/* source/
+          grep -q 'GAME_VERSION = "1.56.0"' source/data.js
+          grep -q 'ASSET_VERSION = "59.0"' source/data.js
+          grep -q -- '-1560' source/sw.js
+          for file in source/*.js tests/release-156-*.cjs; do node --check "$file"; done
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Browser, save recovery, migration and play
+        if: matrix.group == 'browser'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source &
+          for check in browser tactics phase2 storage transitions upgrade season; do node "tests/release-156-$check.cjs"; done
+          FCM_ALL_COUNTRIES=1 node tests/release-156-season.cjs
+          mkdir -p tmp-tls
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -keyout tmp-tls/key.pem -out tmp-tls/cert.pem >/dev/null 2>&1
+          node tests/release-156-cache.cjs
+      - name: Comparative full-world browser measurements
+        if: matrix.group == 'benchmark'
+        run: |
+          python3 -m http.server 8755 --bind 127.0.0.1 &
+          node tests/release-156-benchmark.cjs http://127.0.0.1:8755/baseline http://127.0.0.1:8755/source
+      - name: Ten seasons with all 37 leagues
+        if: matrix.group == 'baseline' || matrix.group == 'long-run'
+        env:
+          FCM_WORLD: all
+          FCM_SEASONS: 10
+          FCM_SEED: 156001
+        run: |
+          if [ '${{ matrix.group }}' = baseline ]; then export FCM_SOURCE=baseline; fi
+          FCM_SIM_OUTPUT=reports/long-156001.json node tests/release-156-long-run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.56.0-${{ matrix.group }}
+          path: |
+            report/
+            reports/*.json
+            reports/screenshots/
+  package:
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: 28d9b8e08244a0ac279d85bd4a6ba316dc12cb30
+          path: live
+          persist-credentials: false
+      - name: Verify the game-only package
+        run: |
+          mkdir source extracted
+          git -C live archive HEAD | tar -x -C source --exclude=.github --exclude=Data/Test.txt
+          cp candidates/v1.56.0-release/* source/
+          (cd source && zip -qrX ../FC_Manager_27_v1.56.0.zip .)
+          unzip -tq FC_Manager_27_v1.56.0.zip
+          unzip -q FC_Manager_27_v1.56.0.zip -d extracted
+          diff -qr source extracted
+          sha256sum FC_Manager_27_v1.56.0.zip | tee FC_Manager_27_v1.56.0.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FC_Manager_27_v1.56.0
+          path: FC_Manager_27_v1.56.0.zip*
