@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "played": [
+    {
+      "season": "2026/27",
+      "done": true,
+      "windows": 3,
+      "completedWindows": 3,
+      "tournament": null,
+      "tournamentDone": null
+    },
+    {
+      "season": "2027/28",
+      "done": true,
+      "windows": 3,
+      "completedWindows": 3,
+      "tournament": "EM",
+      "tournamentDone": true
+    },
+    {
+      "season": "2028/29",
+      "done": true,
+      "windows": 3,
+      "completedWindows": 3,
+      "tournament": null,
+      "tournamentDone": null
+    },
+    {
+      "season": "2029/30",
+      "done": true,
+      "windows": 3,
+      "completedWindows": 3,
+      "tournament": "WM",
+      "tournamentDone": true
+    }
+  ],
+  "history": [
+    {
+      "year": 2028,
+      "comp": "EM",
+      "winner": "ES",
+      "runnerUp": "NO"
+    },
+    {
+      "year": 2030,
+      "comp": "WM",
+      "winner": "BR",
+      "runnerUp": "DE"
+    }
+  ],
+  "season": "2029/30",
+  "cashUnchanged": true
+}

@@ -1,0 +1,26 @@
+{
+  "catchup": {
+    "score": [
+      0,
+      1
+    ],
+    "wasPostponed": true,
+    "saved": true,
+    "repeated": null,
+    "rescheduled": null,
+    "pending": 0,
+    "statsPreserved": true,
+    "budgetPreserved": true
+  },
+  "national": {
+    "accepted": true,
+    "saved": true,
+    "closed": true,
+    "station": "DE",
+    "end": "2026/27",
+    "seasonsMatch": true,
+    "clubCareerUnchanged": true,
+    "cashUnchanged": true
+  },
+  "passed": true
+}
