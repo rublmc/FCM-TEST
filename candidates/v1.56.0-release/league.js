@@ -390,6 +390,7 @@ function pickScorerForClub(clubId) {
     if (candidates.length === 0) return null;
 
     const weighted = [];
+    let total = 0;
     candidates.forEach(p => {
         const pos = (slotPosOf && slotPosOf.get(p.id)) || p.pos;
         let w = 2;
@@ -406,11 +407,12 @@ function pickScorerForClub(clubId) {
             const fit = roleSuitability(p,row.position,row.role.id) / 100;
             w = Math.max(1,Math.round(w*(attack ? 1+.28*fit : restraint ? .80 : 1)));
         }
-        for (let i = 0; i < w; i++) weighted.push(p);
+        if (w>0) { total += w; weighted.push([total,p]); }
     });
 
-    if (weighted.length === 0) return candidates[0];
-    return weighted[Math.floor(Math.random() * weighted.length)];
+    if (!total) return candidates[0];
+    const index = Math.floor(Math.random()*total);
+    return weighted.find(([limit])=>index<limit)?.[1] || candidates[0];
 }
 
 function simulateSingleMatch(match, isOfficialLeagueMatch = true) {

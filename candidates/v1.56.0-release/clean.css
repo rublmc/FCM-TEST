@@ -145,3 +145,9 @@ html[data-theme="modern-dark"] #app-container :is(p,label,summary):is([style*="f
 html[data-theme="modern-dark"] #app-container :is(.setup-booking,.negotiation-box,.dayrun-card,.iv-card,.inbox-item,.calendar-week-card,.player-card) {
     overflow-wrap: anywhere;
 }
+.match-metrics .bmh-table th:first-child { width: 54%; }
+.match-metrics .bmh-table th:not(:first-child) { width: 23%; }
+.match-metrics .bmh-table :is(th,td) { hyphens: auto; overflow-wrap: normal; }
+html[data-theme="modern-dark"] #app-container .bmh-nav.nav-locked::after {
+    background: #1c1c1cf2; color: var(--ui-muted);
+}

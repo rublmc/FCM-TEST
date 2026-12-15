@@ -81,6 +81,15 @@ const { chromium } = require('playwright');
             liveMatchState.isPaused=true;
             renderView('liveticker');
         });
+        await page.evaluate(()=>{
+            const st=liveMatchState;
+            if (st.phase==='PREMATCH') { startMatchFromPrematch(); stopLiveTickerTimer(); }
+            st.autoPause=false;
+            for (let i=0;i<18;i++) { st.isPaused=false; st.inAppAlert=null; tickLiveMatchday(true); stopLiveTickerTimer(); }
+            st.isPaused=true;
+            renderHeader();
+            renderView('liveticker');
+        });
         await page.screenshot({path:'reports/screenshots/liveticker-390.png'});
         const match = await page.evaluate(() => {
             const st=liveMatchState;
@@ -96,6 +105,7 @@ const { chromium } = require('playwright');
             if (st.phase!=='FULLTIME') throw Error(st.phase);
             const m=st.userMatch, analysis=buildMatchAnalysis(st);
             const out={score:[m.homeGoals,m.awayGoals],shots:[st.stats.homeShots,st.stats.awayShots],metrics:analysis.metrics};
+            renderHeader();
             renderView('liveticker');
             return out;
         });

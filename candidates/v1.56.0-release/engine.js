@@ -92,15 +92,20 @@ const PLAYER_DEFAULTS = {
     unhappyWeeks: 0, wantsOut: false
 };
 
-function compactPlayer(p) {
-    const o = {};
-    for (const k in p) {
-        if (k === 'birthday' && p.birthday === generateBirthday(p.id)) continue;
-        if (Object.prototype.hasOwnProperty.call(PLAYER_DEFAULTS, k) && p[k] === PLAYER_DEFAULTS[k]) continue;
-        if (k === 'nat' && p.nat === natClubCountry(p)) continue;      // Staatsbürgerschaft = Vereinsland wird nicht gespeichert
-        o[k] = p[k];
+function compactPlayerTuple(player) {
+    // Kompakte Pflichtfelder und Extras direkt schreiben. Das Tupelformat bleibt gleich.
+    const tuple = SAVE_PLAYER_KEYS.map(key => key === 'motivation' && player.motivation === PLAYER_DEFAULTS.motivation ? null : player[key] ?? null);
+    let extra;
+    for (const key in player) {
+        if (SAVE_PLAYER_KEY_SET.has(key)) continue;
+        const value = player[key];
+        if (Object.hasOwn(PLAYER_DEFAULTS,key) && value === PLAYER_DEFAULTS[key]) continue;
+        if (key === 'birthday' && value === generateBirthday(player.id)) continue;
+        if (key === 'nat' && value === natClubCountry(player)) continue;
+        (extra ??= {})[key] = value;
     }
-    return o;
+    if (extra) tuple.push(extra);
+    return tuple;
 }
 
 // v1.29: Während der Aufstellung/des Spiels einer Nationalmannschaft wird immer der echte Vereinsstand gespeichert
@@ -112,7 +117,7 @@ function natSaveView() {
     return { ...GameState, activeClubId: c.realClubId, tactics: c.realTactics, natCtx: null, clubs, players: GameState.players.filter(p => !p.virtual) };
 }
 function serializeGameState() {
-    return encodeSaveState(natSaveView(), compactPlayer);
+    return encodeSaveState(natSaveView(), compactPlayerTuple);
 }
 
 let saveWarnedFull = false;
