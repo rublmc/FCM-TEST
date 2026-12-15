@@ -322,17 +322,18 @@ function backupFileName(meta) {
     return `FCM27_Backup_${clean(meta.club) || 'Spielstand'}.json`;
 }
 
-function exportSlotBackup(id) {
-    const save = storeGet(slotKey(id));
+function exportSlotBackup(id, snapshot) {
+    // Listenexport liest den letzten bestätigten Stand, auch während eines Autosaves.
+    const save = snapshot?.save ?? (FCMStore.mode === 'idb' ? FCMStore.committed[slotKey(id)] : storeGet(slotKey(id)));
     if (!save) { alert('Spielstand nicht gefunden.'); return Promise.resolve(false); }
-    const meta = getSlotIndex().find(s => s.id === id) || {};
+    const meta = snapshot?.meta ?? (getSlotIndex().find(s => s.id === id) || {});
     const payload = JSON.stringify({
         fcmBackup: 2,
         version: typeof GAME_VERSION !== 'undefined' ? GAME_VERSION : '',
         exportedAt: new Date().toISOString(),
         slot: meta,
         save,
-        db: storeGet(DB_KEY_NAME) || null
+        db: (FCMStore.mode === 'idb' ? FCMStore.committed[DB_KEY_NAME] : storeGet(DB_KEY_NAME)) || null
     });
     const name = backupFileName(meta);
     const blob = new Blob([payload], { type: 'application/json' });

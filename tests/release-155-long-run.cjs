@@ -18,11 +18,16 @@ const fs=require('node:fs'),{chromium}=require('playwright');
     for(const f of files)await page.addScriptTag({url:'http://fcm.test/'+f});
     if(errors.length)throw Error(errors.join('\n'));
     const seasons=Number(process.env.FCM_SEASONS || 30);
+    const output=process.env.FCM_SIM_OUTPUT || 'reports/finance-'+process.env.FCM_SEED+'.json';
+    if (process.env.FCM_SIM_PROGRESS) {
+      fs.writeFileSync(process.env.FCM_SIM_PROGRESS, '');
+      await page.exposeFunction('saveSimulationCheckpoint', row => fs.appendFileSync(process.env.FCM_SIM_PROGRESS, JSON.stringify(row)+'\n'));
+    }
     const names=process.env.FCM_WORLD === 'all' ? JSON.parse(fs.readFileSync(source+'/Data/packs.json','utf8')).packs.map(p=>p.file) : ['update_de_bl1_bl2_bl3.json'];
     if(process.env.FCM_MULTI_COUNTRY)names.push('update_fr_fr1_fr2.json','update_nl_nl1_nl2.json');
     const packs=names.map(name=>JSON.parse(fs.readFileSync(source+'/Data/'+name,'utf8')));
     
-    const result=await page.evaluate(({packs,seed,seasons})=>{
+    const result=await page.evaluate(async ({packs,seed,seasons})=>{
       const check=(v,m)=>{if(!v)throw Error(m)};
       const db={clubs:{},leagues:{},players:[]};
       packs.forEach(pkg=>mergePackIntoDb(db,pkg));
@@ -79,7 +84,7 @@ const fs=require('node:fs'),{chromium}=require('playwright');
           // Weekly recovery; calendar grouping is simplified, not a full daily agenda.
           recoverAiFitness('2026-08-01','2026-08-08');
           GameState.meta.currentDate=mds[0].date;
-          for(const md of mds){
+          withClubIndex(() => { for(const md of mds){
             const seen=new Set();
             for(const m of md.matches){
               check(!seen.has(m.homeId)&&!seen.has(m.awayId),'Duplicate club on matchday');seen.add(m.homeId);seen.add(m.awayId);
@@ -88,7 +93,7 @@ const fs=require('node:fs'),{chromium}=require('playwright');
               row.matches++;row.goals+=h+a;all[h>a?'home':h===a?'draw':'away']++;
             }
             md.played=true;
-          }
+          } });
         }
         GameState.prevStandings={};
         for(const lid of Object.keys(GameState.leagues)){
@@ -220,10 +225,11 @@ const fs=require('node:fs'),{chromium}=require('playwright');
         console.log('Season '+row.year+' complete');
         all.matches+=row.matches;all.goals+=row.goals;all.transfers+=row.transfers;all.fees+=row.fees;
         years.push(row);
+        if (typeof saveSimulationCheckpoint === 'function') await saveSimulationCheckpoint(row);
       }
       return {version:GAME_VERSION,scope:'Actual engine fixtures with scheduled league and (multi-country) European cup matches, weekly transfer and fitness, birthdays and squad maintenance with simplified contract/reset orchestration, one control club excluded from AI youth maintenance, no live ticker, domestic cups or persistence',packs:packs.length,leagues:Object.keys(GameState.leagues).length,clubs:clubs().length,seed,control,initial,all,titles,years};
     },{packs,seed:Number(process.env.FCM_SEED),seasons});
-    fs.writeFileSync(process.env.FCM_SIM_OUTPUT || 'reports/finance-'+process.env.FCM_SEED+'.json',JSON.stringify(result,null,2));
+    fs.writeFileSync(output,JSON.stringify(result,null,2));
     console.log(JSON.stringify({version:result.version,seed:result.seed,leagues:result.leagues,all:result.all}));
     if(errors.length)throw Error(errors.join('\n'));
   }finally{await browser.close();}

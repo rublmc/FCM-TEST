@@ -15,6 +15,8 @@ const fs = require('node:fs');
                     const page = await context.newPage();
                     const errors = [];
                     page.on('pageerror', e => errors.push(e.message));
+                    page.on('console', message => { if (message.type() === 'error') console.error(message.text()); });
+                    page.on('dialog', async dialog => { console.error(dialog.message()); await dialog.dismiss(); });
                     await page.addInitScript(() => {
                         let seed = 146001;
                         Math.random = () => {
@@ -36,7 +38,11 @@ const fs = require('node:fs');
                     await page.locator('.club-pick-btn[data-club="fcb"]').click();
                     await ready();
                     const newGameMs = Date.now() - begin;
-                    assert.ok(await page.evaluate(() => saveGameNow()));
+                    const first = await page.evaluate(async () => ({
+                        ok: await saveGameNow(), version: GAME_VERSION, mode: FCMStore.mode,
+                        id: getActiveSlotId(), slotCount: getSlotIndex().length
+                    }));
+                    assert.ok(first.ok, JSON.stringify(first));
                     const reloadStart = Date.now();
                     await page.reload();
                     await ready();
@@ -53,12 +59,12 @@ const fs = require('node:fs');
                         const validateMs = sample(() => { if (validateSaveObject(JSON.parse(save))) throw Error('Invalid save'); });
                         GameState.meta.phase = 'season';
                         const days = Object.values(GameState.schedule).map(s => s.matchdays[0]).filter(Boolean);
-                        const [matchdayMs] = t(() => {
+                        const [matchdayMs] = t(() => withClubIndex(() => {
                             for (const day of days) {
                                 for (const match of day.matches) simulateSingleMatch(match);
                                 day.played = true;
                             }
-                        });
+                        }));
                         ensureCareerSeasonExpectation();
                         flushRemainingLeagueMatchdays();
                         GameState.meta.matchday = getLeagueTotalMatchdays(getUserLeagueId()) + 1;

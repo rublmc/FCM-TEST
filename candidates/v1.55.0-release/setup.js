@@ -96,7 +96,7 @@ function saveGameState() {
     const id = getActiveSlotId();
     if (setupNewGame || !id || !GameState.activeClubId) return Promise.resolve();
     try {
-        return saveSlotAtomic(id, JSON.stringify(GameState), GameState).then(ok => {
+        return saveSlotAtomic(id, encodeSaveState(GameState), GameState).then(ok => {
             if (!ok) alert("⚠️ Der Spielstand konnte nicht gespeichert werden (Speicher voll oder privater Modus).");
             return ok;
         });
@@ -348,7 +348,7 @@ function renderSetup() {
                 let pSave;
                 try {
                     resetCareerFields(clubId);
-                    pSave = saveSlotAtomic(newId, JSON.stringify(GameState), GameState, { activate: true });
+                    pSave = saveSlotAtomic(newId, encodeSaveState(GameState), GameState, { activate: true });
                 }
                 catch (err) { pSave = Promise.resolve(false); }
                 pSave.then(ok => {

@@ -70,6 +70,21 @@ const fs = require('node:fs');
         });
         assert.deepEqual(corrupt, { expected: [null, null, null, null], unchanged: true });
         report.invalidImports = corrupt;
+        const following = await page.evaluate(async () => {
+            const db = FCMStore.db;
+            const tx = db.transaction.bind(db);
+            db.transaction = (...args) => {
+                const transaction = tx(...args);
+                if (args[1] === 'readwrite') transaction.abort();
+                return transaction;
+            };
+            GameState.meta.managerName = 'Unveröffentlichter Fortschritt';
+            try {
+                const saved = await saveGameNow();
+                return [saved, JSON.parse(FCMStore.committed[slotKey(getActiveSlotId())]).meta.managerName];
+            } finally { db.transaction = tx; }
+        });
+        assert.deepEqual(following, [false, 'Spielstandsprüfung']);
         const downloadPromise = page.waitForEvent('download');
         await page.evaluate(() => exportCurrentBackup());
         const download = await downloadPromise;
@@ -92,8 +107,13 @@ const fs = require('node:fs');
         await restored.goto('http://127.0.0.1:8765/index.html');
         await ready(restored);
         assert.deepEqual(await restored.evaluate(() => [GameState.meta.managerName, GameState.meta.season, GameState.players.length]),
-            ['Spielstandsprüfung', report.initial.season, report.initial.players]);
-        report.exportRestore = { backupBytes: Buffer.byteLength(exported), ...imported };
+            ['Unveröffentlichter Fortschritt', report.initial.season, report.initial.players]);
+        report.exportRestore = { backupBytes: Buffer.byteLength(exported), afterWriteFailure: true, ...imported };
+        await page.evaluate(async () => {
+            GameState.meta.managerName = 'Spielstandsprüfung';
+            await saveGameNow();
+            await storeFlush();
+        });
         await backupContext.close();
 
         const fallback = await page.evaluate(async () => {

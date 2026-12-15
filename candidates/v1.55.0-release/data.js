@@ -928,6 +928,16 @@ function packSchedule(schedule) {
     return out;
 }
 
+// Auch die Vereinswahl speichert bereits im bestehenden kompakten Format.
+function encodeSaveState(state, preparePlayer = player => player) {
+    return JSON.stringify({
+        ...state,
+        saveFmt: 2,
+        players: state.players.map(player => packPlayerTuple(preparePlayer(player))),
+        schedule: packSchedule(state.schedule)
+    });
+}
+
 // Gespeicherten Spielstand (altes oder kompaktes Format) in Objekte zurückwandeln
 function expandSavedState(parsed) {
     if (!parsed) return parsed;

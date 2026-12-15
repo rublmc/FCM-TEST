@@ -1,0 +1,61 @@
+{
+  "1.54.0": [
+    {
+      "version": "1.54.0",
+      "leagues": 37,
+      "clubs": 670,
+      "players": 18742,
+      "bytes": 2850987,
+      "firstSerializeMs": 86.09999999403954,
+      "serializeMs": 50.399999998509884,
+      "validateMs": 48.899999998509884,
+      "matchdayMs": 951.8999999985099,
+      "matchesFirstDay": 334,
+      "seasonMs": 8617.20000000298,
+      "statisticsMs": 14.199999995529652,
+      "archiveSeasons": 1,
+      "startMs": 1265.3999999985099,
+      "newGameMs": 13371,
+      "loadMs": 413,
+      "heapBytes": 18401584
+    },
+    {
+      "version": "1.54.0",
+      "leagues": 37,
+      "clubs": 670,
+      "players": 18742,
+      "bytes": 2850987,
+      "firstSerializeMs": 67.40000000596046,
+      "serializeMs": 53.19999999552965,
+      "validateMs": 70.5,
+      "matchdayMs": 903.8999999985099,
+      "matchesFirstDay": 334,
+      "seasonMs": 9187.29999999702,
+      "statisticsMs": 14.400000005960464,
+      "archiveSeasons": 1,
+      "startMs": 795.3999999985099,
+      "newGameMs": 15054,
+      "loadMs": 378,
+      "heapBytes": 18583268
+    },
+    {
+      "version": "1.54.0",
+      "leagues": 37,
+      "clubs": 670,
+      "players": 18742,
+      "bytes": 2850987,
+      "firstSerializeMs": 86.10000000149012,
+      "serializeMs": 56.600000001490116,
+      "validateMs": 75,
+      "matchdayMs": 1020.5,
+      "matchesFirstDay": 334,
+      "seasonMs": 10382.70000000298,
+      "statisticsMs": 18.700000002980232,
+      "archiveSeasons": 1,
+      "startMs": 888.7000000029802,
+      "newGameMs": 13125,
+      "loadMs": 411,
+      "heapBytes": 18398988
+    }
+  ]
+}

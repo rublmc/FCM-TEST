@@ -297,7 +297,7 @@ function geometry(view) {
         report.passed=true;
         console.log(JSON.stringify({passed:true,measurements:report.measurements.length,screenshots:report.screenshots.length}));
     } finally {
-        fs.writeFileSync(path.join(output,'interface-154.json'),JSON.stringify(report,null,2));
+        fs.writeFileSync(path.join(output,'interface-155.json'),JSON.stringify(report,null,2));
         if(browser) await browser.close();
         await new Promise(resolve=>server.close(resolve));
     }

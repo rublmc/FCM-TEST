@@ -1,0 +1,58 @@
+{
+  "source": "bb0c5e728e2738c9ce77089184548cccbb78cc53",
+  "scope": "v1.55.0 German league accelerated real season-close integration, not full daily user play",
+  "seasons": [
+    {
+      "season": "2026/27",
+      "youthOk": true,
+      "stats": {
+        "leagues": 37,
+        "rows": 670,
+        "balanced": true,
+        "count": 1,
+        "bytes": 262716,
+        "expectedRows": 670,
+        "beforeBytes": 2845661,
+        "afterBytes": 4465162,
+        "elapsedMs": 36317
+      },
+      "intl": {
+        "leagueCount": 37,
+        "updated": 16,
+        "bounded": true,
+        "news": 22
+      },
+      "next": "2027/28",
+      "club": "fcb",
+      "phase": "preseason",
+      "history": 1,
+      "clubsUnchanged": true,
+      "leagueSizesUnchanged": true,
+      "uniquePlayers": true,
+      "validPlayers": true,
+      "finance": {
+        "opening": 140070000,
+        "sum": 2540000,
+        "budget": 142610000,
+        "diff": 0
+      },
+      "cupsSeason": "2027/28",
+      "aiWorldValid": true,
+      "aiCoachEvents": 100,
+      "saved": true,
+      "reloadMs": 13684
+    }
+  ],
+  "foreignSwitch": {
+    "ok": true,
+    "clubId": "br1_mirassolfc",
+    "country": "BR",
+    "before": "fcb",
+    "target": "br1_mirassolfc",
+    "europePreserved": true,
+    "domesticValid": true,
+    "balance": 0,
+    "assignments": true
+  },
+  "passed": true
+}

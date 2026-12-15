@@ -1,0 +1,2540 @@
+{
+  "version": "1.55.0",
+  "scope": "Actual engine fixtures with scheduled league and (multi-country) European cup matches, weekly transfer and fitness, birthdays and squad maintenance with simplified contract/reset orchestration, one control club excluded from AI youth maintenance, no live ticker, domestic cups or persistence",
+  "packs": 3,
+  "leagues": 7,
+  "clubs": 130,
+  "seed": 146005,
+  "control": "fcb",
+  "initial": {
+    "budget": 1910600000,
+    "players": 3561,
+    "rating": 5.849480483010401
+  },
+  "all": {
+    "matches": 68700,
+    "goals": 181201,
+    "home": 31859,
+    "draw": 17128,
+    "away": 19713,
+    "transfers": 3120,
+    "fees": 12976000000
+  },
+  "titles": {
+    "bl1": {
+      "FC Bayern München": 4,
+      "RB Leipzig": 5,
+      "Eintracht Frankfurt": 4,
+      "Bayer 04 Leverkusen": 3,
+      "Borussia Dortmund": 9,
+      "SC Freiburg": 4,
+      "VfL Wolfsburg": 1
+    },
+    "bl2": {
+      "VfL Osnabrück": 1,
+      "1. FC Heidenheim": 1,
+      "FC St. Pauli": 2,
+      "Rot-Weiss Essen": 2,
+      "VfL Bochum": 1,
+      "DSC Arminia Bielefeld": 5,
+      "1. FC Köln": 2,
+      "Hertha BSC": 3,
+      "TSG 1899 Hoffenheim": 1,
+      "Hamburger SV": 3,
+      "1. FC Union Berlin": 4,
+      "1. FC Kaiserslautern": 2,
+      "1. FC Nürnberg": 2,
+      "SV Darmstadt 98": 1
+    },
+    "de3": {
+      "Rot-Weiss Essen": 2,
+      "SV Waldhof Mannheim": 3,
+      "Eintracht Braunschweig": 2,
+      "Hertha BSC": 1,
+      "FC Viktoria Köln": 1,
+      "MSV Duisburg": 3,
+      "Hannover 96": 1,
+      "TSV 1860 München": 2,
+      "Holstein Kiel": 1,
+      "1. FC Saarbrücken": 2,
+      "SpVgg Greuther Fürth": 1,
+      "SC Paderborn 07": 1,
+      "TSG Hoffenheim II": 1,
+      "SV Wehen Wiesbaden": 2,
+      "1. FC Magdeburg": 1,
+      "SV Meppen": 2,
+      "Dynamo Dresden": 1,
+      "SSV Jahn Regensburg": 1,
+      "FC Würzburger Kickers": 1,
+      "Fortuna Düsseldorf": 1
+    },
+    "fr1": {
+      "Paris FC": 1,
+      "OGC Nice": 1,
+      "Paris Saint-Germain": 4,
+      "AS Monaco": 1,
+      "LOSC Lille": 5,
+      "Olympique Lyonnais": 14,
+      "Olympique de Marseille": 2,
+      "Stade Rennais": 1,
+      "RC Lens": 1
+    },
+    "fr2": {
+      "AS Saint-Étienne": 2,
+      "FC Annecy": 1,
+      "ESTAC Troyes": 2,
+      "FC Nantes": 1,
+      "Angers SCO": 3,
+      "FC Sochaux-Montbéliard": 1,
+      "Stade de Reims": 1,
+      "Montpellier HSC": 2,
+      "US Boulogne": 2,
+      "Toulouse FC": 2,
+      "EA Guingamp": 2,
+      "Stade Brestois 29": 1,
+      "AJ Auxerre": 1,
+      "Le Mans FC": 1,
+      "USL Dunkerque": 1,
+      "FC Metz": 2,
+      "Le Havre AC": 1,
+      "Stade Lavallois": 1,
+      "Rodez AF": 2,
+      "Stade Rennais": 1
+    },
+    "nl1": {
+      "PSV": 13,
+      "NEC": 1,
+      "Feyenoord": 1,
+      "sc Heerenveen": 1,
+      "AFC Ajax": 7,
+      "AZ": 3,
+      "ADO Den Haag": 3,
+      "Sparta Rotterdam": 1
+    },
+    "nl2": {
+      "Heracles Almelo": 2,
+      "Willem II": 1,
+      "Go Ahead Eagles": 1,
+      "FC Twente": 2,
+      "FC Eindhoven": 1,
+      "Jong AZ": 3,
+      "VVV-Venlo": 1,
+      "Roda JC Kerkrade": 3,
+      "NAC Breda": 1,
+      "Sparta Rotterdam": 3,
+      "FC Volendam": 2,
+      "NEC": 1,
+      "Vitesse": 1,
+      "Jong PSV": 1,
+      "TOP Oss": 1,
+      "Jong Ajax": 1,
+      "SC Cambuur": 1,
+      "FC Den Bosch": 1,
+      "Almere City FC": 1,
+      "FC Utrecht": 1,
+      "FC Emmen": 1
+    }
+  },
+  "years": [
+    {
+      "year": 1,
+      "foreignTransfers": 23,
+      "transfers": 69,
+      "fees": 381650000,
+      "goals": 6071,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 29,
+        "bailouts": 0,
+        "investment": 86928623,
+        "solidarity": 0,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 212500000,
+        "total": 2206410000,
+        "inDebt": 1,
+        "atCap": 0,
+        "severeDebt": 0,
+        "minBudget": -400000,
+        "maxBudget": 236210000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 1,
+            "budget": 1655910000,
+            "min": -400000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 0,
+            "budget": 466550000,
+            "min": 150000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 0,
+            "budget": 83950000,
+            "min": 1400000
+          }
+        }
+      },
+      "foreignCoaches": 1,
+      "international": {
+        "countries": 3,
+        "histories": 3,
+        "headlines": 16
+      },
+      "world": {
+        "dismissals": 18,
+        "moves": 7,
+        "hires": 18,
+        "coaches": 142,
+        "active": 124,
+        "rufMin": 17,
+        "rufMax": 92
+      },
+      "archiveBytes": 55332,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 16,
+        "minutes": 13860,
+        "retained": 0
+      },
+      "players": 3609,
+      "avgAge": 24.679135494596842,
+      "rating": 5.843391521197013,
+      "clubRating": 5.8640178571428665,
+      "salary": 1345950000,
+      "free": 249,
+      "avgSquad": 25.846153846153847,
+      "avgTransferFee": 5531159.420289855,
+      "avgSalary": 400580.35714285716,
+      "budgetRatio": 1.1548257092012981
+    },
+    {
+      "year": 2,
+      "foreignTransfers": 29,
+      "transfers": 98,
+      "fees": 288100000,
+      "goals": 6219,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 31,
+        "bailouts": 0,
+        "investment": 135570132,
+        "solidarity": 0,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 240500000,
+        "total": 2466720000,
+        "inDebt": 1,
+        "atCap": 0,
+        "severeDebt": 0,
+        "minBudget": -2000000,
+        "maxBudget": 267670000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 1,
+            "budget": 1860470000,
+            "min": -2000000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 0,
+            "budget": 513300000,
+            "min": 50000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 0,
+            "budget": 92950000,
+            "min": 1400000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 6,
+        "headlines": 29
+      },
+      "world": {
+        "dismissals": 18,
+        "moves": 11,
+        "hires": 18,
+        "coaches": 143,
+        "active": 124,
+        "rufMin": 16,
+        "rufMax": 95
+      },
+      "archiveBytes": 78694,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 18,
+        "minutes": 13860,
+        "retained": 12
+      },
+      "players": 3717,
+      "avgAge": 25.09281678773204,
+      "rating": 5.835324186171637,
+      "clubRating": 5.871592317224291,
+      "salary": 1290970000,
+      "free": 489,
+      "avgSquad": 24.83076923076923,
+      "avgTransferFee": 2939795.9183673467,
+      "avgSalary": 399928.7484510533,
+      "budgetRatio": 1.291070867790223
+    },
+    {
+      "year": 3,
+      "foreignTransfers": 27,
+      "transfers": 102,
+      "fees": 327050000,
+      "goals": 6094,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 40,
+        "bailouts": 0,
+        "investment": 229788363,
+        "solidarity": 1578765,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 206800000,
+        "total": 2692330000,
+        "inDebt": 1,
+        "atCap": 0,
+        "severeDebt": 0,
+        "minBudget": -50000,
+        "maxBudget": 270680000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2007080000,
+            "min": 2050000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 1,
+            "budget": 571550000,
+            "min": -50000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 0,
+            "budget": 113700000,
+            "min": 900000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 9,
+        "headlines": 46
+      },
+      "world": {
+        "dismissals": 25,
+        "moves": 17,
+        "hires": 25,
+        "coaches": 149,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 101594,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 18,
+        "minutes": 13860,
+        "retained": 12
+      },
+      "players": 3713,
+      "avgAge": 25.37651494748182,
+      "rating": 5.844519256665775,
+      "clubRating": 5.905424604455945,
+      "salary": 1338145000,
+      "free": 616,
+      "avgSquad": 23.823076923076922,
+      "avgTransferFee": 3206372.5490196077,
+      "avgSalary": 432077.81724249275,
+      "budgetRatio": 1.409154192400293
+    },
+    {
+      "year": 4,
+      "foreignTransfers": 30,
+      "transfers": 110,
+      "fees": 371150000,
+      "goals": 6065,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 50,
+        "bailouts": 0,
+        "investment": 232054613,
+        "solidarity": 7010219,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 119700000,
+        "total": 2830840000,
+        "inDebt": 1,
+        "atCap": 0,
+        "severeDebt": 0,
+        "minBudget": -50000,
+        "maxBudget": 280290000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2205040000,
+            "min": 3200000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 1,
+            "budget": 533850000,
+            "min": -50000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 0,
+            "budget": 91950000,
+            "min": 700000
+          }
+        }
+      },
+      "foreignCoaches": 3,
+      "international": {
+        "countries": 3,
+        "histories": 12,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 18,
+        "moves": 12,
+        "hires": 18,
+        "coaches": 149,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 122482,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 17
+      },
+      "players": 3698,
+      "avgAge": 25.5743645213629,
+      "rating": 5.843591130340709,
+      "clubRating": 5.923041923951892,
+      "salary": 1334220000,
+      "free": 621,
+      "avgSquad": 23.66923076923077,
+      "avgTransferFee": 3374090.909090909,
+      "avgSalary": 433610.6597335067,
+      "budgetRatio": 1.481649743536062
+    },
+    {
+      "year": 5,
+      "foreignTransfers": 27,
+      "transfers": 104,
+      "fees": 365250000,
+      "goals": 5956,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 52,
+        "bailouts": 0,
+        "investment": 310666629,
+        "solidarity": 9755446,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 94800000,
+        "total": 2944450000,
+        "inDebt": 0,
+        "atCap": 0,
+        "severeDebt": 0,
+        "minBudget": 50000,
+        "maxBudget": 312400000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2341450000,
+            "min": 500000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 0,
+            "budget": 526050000,
+            "min": 200000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 0,
+            "budget": 76950000,
+            "min": 50000
+          }
+        }
+      },
+      "foreignCoaches": 0,
+      "international": {
+        "countries": 3,
+        "histories": 15,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 14,
+        "moves": 7,
+        "hires": 14,
+        "coaches": 149,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 143425,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 15
+      },
+      "players": 3558,
+      "avgAge": 25.66441821247892,
+      "rating": 5.8654019111860585,
+      "clubRating": 5.945707732634343,
+      "salary": 1340320000,
+      "free": 506,
+      "avgSquad": 23.476923076923075,
+      "avgTransferFee": 3512019.230769231,
+      "avgSalary": 439161.20576671034,
+      "budgetRatio": 1.5411127394535749
+    },
+    {
+      "year": 6,
+      "foreignTransfers": 22,
+      "transfers": 100,
+      "fees": 394850000,
+      "goals": 5956,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 60,
+        "bailouts": 0,
+        "investment": 294349258,
+        "solidarity": 9253318,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 47000000,
+        "total": 2994830000,
+        "inDebt": 6,
+        "atCap": 0,
+        "severeDebt": 2,
+        "minBudget": -8900000,
+        "maxBudget": 308480000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2452880000,
+            "min": 3450000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 2,
+            "budget": 472550000,
+            "min": -8900000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 4,
+            "budget": 69400000,
+            "min": -1650000
+          }
+        }
+      },
+      "foreignCoaches": 1,
+      "international": {
+        "countries": 3,
+        "histories": 18,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 21,
+        "moves": 18,
+        "hires": 21,
+        "coaches": 149,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 163229,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3533,
+      "avgAge": 25.69148032833286,
+      "rating": 5.869883951316165,
+      "clubRating": 5.962211221122121,
+      "salary": 1382960000,
+      "free": 503,
+      "avgSquad": 23.307692307692307,
+      "avgTransferFee": 3948500,
+      "avgSalary": 456422.4422442244,
+      "budgetRatio": 1.5674814194493876
+    },
+    {
+      "year": 7,
+      "foreignTransfers": 30,
+      "transfers": 113,
+      "fees": 517050000,
+      "goals": 6033,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 61,
+        "bailouts": 0,
+        "investment": 303696598,
+        "solidarity": 13732533,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 28500000,
+        "total": 3023540000,
+        "inDebt": 6,
+        "atCap": 0,
+        "severeDebt": 3,
+        "minBudget": -6350000,
+        "maxBudget": 304690000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2503390000,
+            "min": 1750000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 2,
+            "budget": 462800000,
+            "min": -6350000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 4,
+            "budget": 57350000,
+            "min": -2300000
+          }
+        }
+      },
+      "foreignCoaches": 6,
+      "international": {
+        "countries": 3,
+        "histories": 21,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 21,
+        "moves": 16,
+        "hires": 21,
+        "coaches": 150,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 183179,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3521,
+      "avgAge": 25.66344788412383,
+      "rating": 5.8885259869355435,
+      "clubRating": 5.974116870254219,
+      "salary": 1409200000,
+      "free": 492,
+      "avgSquad": 23.3,
+      "avgTransferFee": 4575663.716814159,
+      "avgSalary": 465236.05150214594,
+      "budgetRatio": 1.5825081126347744
+    },
+    {
+      "year": 8,
+      "foreignTransfers": 49,
+      "transfers": 113,
+      "fees": 474400000,
+      "goals": 6069,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 61,
+        "bailouts": 0,
+        "investment": 323018513,
+        "solidarity": 19648619,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 32700000,
+        "total": 3056450000,
+        "inDebt": 6,
+        "atCap": 0,
+        "severeDebt": 3,
+        "minBudget": -3050000,
+        "maxBudget": 235450000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2594750000,
+            "min": 2100000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 2,
+            "budget": 413200000,
+            "min": -3050000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 4,
+            "budget": 48500000,
+            "min": -2400000
+          }
+        }
+      },
+      "foreignCoaches": 3,
+      "international": {
+        "countries": 3,
+        "histories": 24,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 19,
+        "moves": 15,
+        "hires": 19,
+        "coaches": 150,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 203269,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 17
+      },
+      "players": 3484,
+      "avgAge": 25.604190585533868,
+      "rating": 5.917996555683129,
+      "clubRating": 6.003297065611612,
+      "salary": 1446040000,
+      "free": 451,
+      "avgSquad": 23.33076923076923,
+      "avgTransferFee": 4198230.088495575,
+      "avgSalary": 476768.87570062646,
+      "budgetRatio": 1.5997330681461321
+    },
+    {
+      "year": 9,
+      "foreignTransfers": 35,
+      "transfers": 99,
+      "fees": 451300000,
+      "goals": 6028,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 64,
+        "bailouts": 0,
+        "investment": 301066251,
+        "solidarity": 25096430,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 29900000,
+        "total": 3105160000,
+        "inDebt": 10,
+        "atCap": 0,
+        "severeDebt": 4,
+        "minBudget": -1800000,
+        "maxBudget": 292750000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2660610000,
+            "min": 4250000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 4,
+            "budget": 397300000,
+            "min": -1800000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 6,
+            "budget": 47250000,
+            "min": -1300000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 27,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 20,
+        "moves": 14,
+        "hires": 20,
+        "coaches": 150,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 223296,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 15
+      },
+      "players": 3496,
+      "avgAge": 25.519450800915333,
+      "rating": 5.936727688787176,
+      "clubRating": 6.025527704485491,
+      "salary": 1483860000,
+      "free": 464,
+      "avgSquad": 23.323076923076922,
+      "avgTransferFee": 4558585.858585859,
+      "avgSalary": 489399.73614775727,
+      "budgetRatio": 1.6252276771694756
+    },
+    {
+      "year": 10,
+      "foreignTransfers": 35,
+      "transfers": 110,
+      "fees": 484250000,
+      "goals": 5935,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 63,
+        "bailouts": 0,
+        "investment": 331442988,
+        "solidarity": 21566088,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -10100000,
+        "total": 3114870000,
+        "inDebt": 8,
+        "atCap": 0,
+        "severeDebt": 3,
+        "minBudget": -4500000,
+        "maxBudget": 314500000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2720570000,
+            "min": 1450000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 3,
+            "budget": 341200000,
+            "min": -4500000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 5,
+            "budget": 53100000,
+            "min": -1750000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 30,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 21,
+        "moves": 15,
+        "hires": 21,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 243402,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3452,
+      "avgAge": 25.418018539976824,
+      "rating": 5.96787369640789,
+      "clubRating": 6.0623102310231065,
+      "salary": 1515820000,
+      "free": 422,
+      "avgSquad": 23.307692307692307,
+      "avgTransferFee": 4402272.7272727275,
+      "avgSalary": 500270.6270627063,
+      "budgetRatio": 1.6303098503088036
+    },
+    {
+      "year": 11,
+      "foreignTransfers": 35,
+      "transfers": 106,
+      "fees": 559550000,
+      "goals": 6103,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 65,
+        "bailouts": 0,
+        "investment": 307262159,
+        "solidarity": 29608556,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 1000000,
+        "total": 3120850000,
+        "inDebt": 13,
+        "atCap": 0,
+        "severeDebt": 5,
+        "minBudget": -3450000,
+        "maxBudget": 315050000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 2,
+            "budget": 2748450000,
+            "min": -1950000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 3,
+            "budget": 335600000,
+            "min": -3450000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 8,
+            "budget": 36800000,
+            "min": -2550000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 33,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 17,
+        "moves": 14,
+        "hires": 17,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 263584,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3453,
+      "avgAge": 25.313640312771504,
+      "rating": 6.015696495800766,
+      "clubRating": 6.11835924578233,
+      "salary": 1568110000,
+      "free": 430,
+      "avgSquad": 23.253846153846155,
+      "avgTransferFee": 5278773.584905661,
+      "avgSalary": 518726.43069798214,
+      "budgetRatio": 1.6334397571443526
+    },
+    {
+      "year": 12,
+      "foreignTransfers": 32,
+      "transfers": 92,
+      "fees": 365550000,
+      "goals": 5948,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 62,
+        "bailouts": 0,
+        "investment": 268454186,
+        "solidarity": 29039668,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": 29700000,
+        "total": 3169360000,
+        "inDebt": 15,
+        "atCap": 0,
+        "severeDebt": 9,
+        "minBudget": -5550000,
+        "maxBudget": 336750000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 2,
+            "budget": 2797210000,
+            "min": -850000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 4,
+            "budget": 343500000,
+            "min": -2400000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 9,
+            "budget": 28650000,
+            "min": -5550000
+          }
+        }
+      },
+      "foreignCoaches": 6,
+      "international": {
+        "countries": 3,
+        "histories": 36,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 20,
+        "moves": 18,
+        "hires": 20,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 283814,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 17
+      },
+      "players": 3454,
+      "avgAge": 25.309206716850028,
+      "rating": 6.068674001158053,
+      "clubRating": 6.156907352456299,
+      "salary": 1633160000,
+      "free": 421,
+      "avgSquad": 23.33076923076923,
+      "avgTransferFee": 3973369.565217391,
+      "avgSalary": 538463.5674249918,
+      "budgetRatio": 1.6588296870093164
+    },
+    {
+      "year": 13,
+      "foreignTransfers": 35,
+      "transfers": 98,
+      "fees": 385550000,
+      "goals": 6011,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 66,
+        "bailouts": 0,
+        "investment": 263682274,
+        "solidarity": 32724712,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -33700000,
+        "total": 3154470000,
+        "inDebt": 19,
+        "atCap": 0,
+        "severeDebt": 8,
+        "minBudget": -6750000,
+        "maxBudget": 315450000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 3,
+            "budget": 2818620000,
+            "min": -5350000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 9,
+            "budget": 302150000,
+            "min": -6750000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 7,
+            "budget": 33700000,
+            "min": -1350000
+          }
+        }
+      },
+      "foreignCoaches": 0,
+      "international": {
+        "countries": 3,
+        "histories": 39,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 17,
+        "moves": 13,
+        "hires": 17,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 303858,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 15
+      },
+      "players": 3411,
+      "avgAge": 25.216065669891528,
+      "rating": 6.11372031662267,
+      "clubRating": 6.188804491413454,
+      "salary": 1674740000,
+      "free": 383,
+      "avgSquad": 23.29230769230769,
+      "avgTransferFee": 3934183.673469388,
+      "avgSalary": 553084.5442536328,
+      "budgetRatio": 1.6510363236679577
+    },
+    {
+      "year": 14,
+      "foreignTransfers": 34,
+      "transfers": 93,
+      "fees": 397500000,
+      "goals": 6212,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 75,
+        "bailouts": 0,
+        "investment": 279999659,
+        "solidarity": 38085691,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -50600000,
+        "total": 3108380000,
+        "inDebt": 20,
+        "atCap": 0,
+        "severeDebt": 6,
+        "minBudget": -5350000,
+        "maxBudget": 359630000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 3,
+            "budget": 2766330000,
+            "min": -5350000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 6,
+            "budget": 332250000,
+            "min": -2650000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 11,
+            "budget": 9800000,
+            "min": -2100000
+          }
+        }
+      },
+      "foreignCoaches": 3,
+      "international": {
+        "countries": 3,
+        "histories": 42,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 15,
+        "moves": 12,
+        "hires": 15,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 324336,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3414,
+      "avgAge": 25.14059753954306,
+      "rating": 6.145840656121858,
+      "clubRating": 6.223066798288909,
+      "salary": 1736590000,
+      "free": 375,
+      "avgSquad": 23.376923076923077,
+      "avgTransferFee": 4274193.548387097,
+      "avgSalary": 571434.682461336,
+      "budgetRatio": 1.6269130116193866
+    },
+    {
+      "year": 15,
+      "foreignTransfers": 27,
+      "transfers": 101,
+      "fees": 478450000,
+      "goals": 5883,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 71,
+        "bailouts": 0,
+        "investment": 237897372,
+        "solidarity": 35934685,
+        "bailoutAmount": 0,
+        "capReduction": 830000,
+        "net": 1400000,
+        "total": 3127760000,
+        "inDebt": 24,
+        "atCap": 1,
+        "severeDebt": 7,
+        "minBudget": -4150000,
+        "maxBudget": 418810000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 2,
+            "budget": 2860460000,
+            "min": -3350000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 10,
+            "budget": 273200000,
+            "min": -1600000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 12,
+            "budget": -5900000,
+            "min": -4150000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 45,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 15,
+        "moves": 12,
+        "hires": 15,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 344706,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3439,
+      "avgAge": 25.152369874963654,
+      "rating": 6.184704856062829,
+      "clubRating": 6.252424942263309,
+      "salary": 1777030000,
+      "free": 408,
+      "avgSquad": 23.315384615384616,
+      "avgTransferFee": 4737128.712871287,
+      "avgSalary": 586285.0544374794,
+      "budgetRatio": 1.6370564220663666
+    },
+    {
+      "year": 16,
+      "foreignTransfers": 33,
+      "transfers": 99,
+      "fees": 386750000,
+      "goals": 5818,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 74,
+        "bailouts": 0,
+        "investment": 205379708,
+        "solidarity": 37444324,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -27500000,
+        "total": 3100470000,
+        "inDebt": 26,
+        "atCap": 0,
+        "severeDebt": 8,
+        "minBudget": -8950000,
+        "maxBudget": 398470000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 3,
+            "budget": 2858720000,
+            "min": -2450000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 11,
+            "budget": 240800000,
+            "min": -8950000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 12,
+            "budget": 950000,
+            "min": -1550000
+          }
+        }
+      },
+      "foreignCoaches": 3,
+      "international": {
+        "countries": 3,
+        "histories": 48,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 19,
+        "moves": 17,
+        "hires": 19,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 365125,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 17
+      },
+      "players": 3468,
+      "avgAge": 25.300749711649367,
+      "rating": 6.213985005767038,
+      "clubRating": 6.2771578601903615,
+      "salary": 1837760000,
+      "free": 421,
+      "avgSquad": 23.43846153846154,
+      "avgTransferFee": 3906565.6565656564,
+      "avgSalary": 603137.5123071874,
+      "budgetRatio": 1.6227729509054747
+    },
+    {
+      "year": 17,
+      "foreignTransfers": 31,
+      "transfers": 105,
+      "fees": 555850000,
+      "goals": 6068,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 82,
+        "bailouts": 0,
+        "investment": 191375485,
+        "solidarity": 46180832,
+        "bailoutAmount": 0,
+        "capReduction": 31370000,
+        "net": -92400000,
+        "total": 2995510000,
+        "inDebt": 20,
+        "atCap": 1,
+        "severeDebt": 15,
+        "minBudget": -4850000,
+        "maxBudget": 418810000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 0,
+            "budget": 2776360000,
+            "min": 750000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 9,
+            "budget": 223950000,
+            "min": -4850000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 11,
+            "budget": -4800000,
+            "min": -3550000
+          }
+        }
+      },
+      "foreignCoaches": 3,
+      "international": {
+        "countries": 3,
+        "histories": 51,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 18,
+        "moves": 15,
+        "hires": 18,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 385327,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 15
+      },
+      "players": 3498,
+      "avgAge": 25.37878787878788,
+      "rating": 6.241995425957694,
+      "clubRating": 6.316175507531098,
+      "salary": 1900620000,
+      "free": 444,
+      "avgSquad": 23.49230769230769,
+      "avgTransferFee": 5293809.523809524,
+      "avgSalary": 622337.9174852652,
+      "budgetRatio": 1.5678373285878782
+    },
+    {
+      "year": 18,
+      "foreignTransfers": 33,
+      "transfers": 105,
+      "fees": 430200000,
+      "goals": 6171,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 82,
+        "bailouts": 0,
+        "investment": 128897131,
+        "solidarity": 49871645,
+        "bailoutAmount": 0,
+        "capReduction": 70560000,
+        "net": -42700000,
+        "total": 2882460000,
+        "inDebt": 24,
+        "atCap": 2,
+        "severeDebt": 11,
+        "minBudget": -7050000,
+        "maxBudget": 400210000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 3,
+            "budget": 2671710000,
+            "min": -2800000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 12,
+            "budget": 202350000,
+            "min": -7050000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 9,
+            "budget": 8400000,
+            "min": -2300000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 54,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 15,
+        "moves": 13,
+        "hires": 15,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 405693,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3498,
+      "avgAge": 25.447112635791882,
+      "rating": 6.258862206975413,
+      "clubRating": 6.337253613666221,
+      "salary": 1921010000,
+      "free": 454,
+      "avgSquad": 23.415384615384614,
+      "avgTransferFee": 4097142.8571428573,
+      "avgSalary": 631080.814717477,
+      "budgetRatio": 1.5086674343138282
+    },
+    {
+      "year": 19,
+      "foreignTransfers": 26,
+      "transfers": 102,
+      "fees": 306100000,
+      "goals": 6028,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 80,
+        "bailouts": 0,
+        "investment": 110251009,
+        "solidarity": 51454615,
+        "bailoutAmount": 0,
+        "capReduction": 17610000,
+        "net": -28600000,
+        "total": 2836460000,
+        "inDebt": 29,
+        "atCap": 1,
+        "severeDebt": 15,
+        "minBudget": -7800000,
+        "maxBudget": 400210000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 1,
+            "budget": 2691610000,
+            "min": -1600000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 15,
+            "budget": 160600000,
+            "min": -5050000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 13,
+            "budget": -15750000,
+            "min": -7800000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 57,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 18,
+        "moves": 14,
+        "hires": 18,
+        "coaches": 155,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 425978,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3500,
+      "avgAge": 25.38342857142857,
+      "rating": 6.290314285714282,
+      "clubRating": 6.356011826544015,
+      "salary": 1923120000,
+      "free": 456,
+      "avgSquad": 23.415384615384614,
+      "avgTransferFee": 3000980.3921568627,
+      "avgSalary": 631773.9816031537,
+      "budgetRatio": 1.4845912278865279
+    },
+    {
+      "year": 20,
+      "foreignTransfers": 32,
+      "transfers": 114,
+      "fees": 399750000,
+      "goals": 6013,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 81,
+        "bailouts": 1,
+        "investment": 190279712,
+        "solidarity": 48016301,
+        "bailoutAmount": 800000,
+        "capReduction": 9910000,
+        "net": -99600000,
+        "total": 2727960000,
+        "inDebt": 33,
+        "atCap": 2,
+        "severeDebt": 18,
+        "minBudget": -13200000,
+        "maxBudget": 400210000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 1,
+            "budget": 2668110000,
+            "min": -4150000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 19,
+            "budget": 64700000,
+            "min": -13200000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 13,
+            "budget": -4850000,
+            "min": -5050000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 60,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 22,
+        "moves": 14,
+        "hires": 22,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 446136,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 17
+      },
+      "players": 3497,
+      "avgAge": 25.45724907063197,
+      "rating": 6.303631684300819,
+      "clubRating": 6.373189118321857,
+      "salary": 1965300000,
+      "free": 446,
+      "avgSquad": 23.46923076923077,
+      "avgTransferFee": 3506578.947368421,
+      "avgSalary": 644149.459193707,
+      "budgetRatio": 1.427802784465613
+    },
+    {
+      "year": 21,
+      "foreignTransfers": 34,
+      "transfers": 109,
+      "fees": 466050000,
+      "goals": 6124,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 86,
+        "bailouts": 0,
+        "investment": 161969597,
+        "solidarity": 59755984,
+        "bailoutAmount": 0,
+        "capReduction": 39210000,
+        "net": -90900000,
+        "total": 2602360000,
+        "inDebt": 35,
+        "atCap": 1,
+        "severeDebt": 17,
+        "minBudget": -9800000,
+        "maxBudget": 404510000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 5,
+            "budget": 2503060000,
+            "min": -7750000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 17,
+            "budget": 100600000,
+            "min": -9800000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 13,
+            "budget": -1300000,
+            "min": -2950000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 63,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 20,
+        "moves": 14,
+        "hires": 20,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 466481,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 15
+      },
+      "players": 3492,
+      "avgAge": 25.459621993127147,
+      "rating": 6.311311569301271,
+      "clubRating": 6.377156023699807,
+      "salary": 2001340000,
+      "free": 454,
+      "avgSquad": 23.369230769230768,
+      "avgTransferFee": 4275688.073394495,
+      "avgSalary": 658768.926925609,
+      "budgetRatio": 1.362064273003245
+    },
+    {
+      "year": 22,
+      "foreignTransfers": 38,
+      "transfers": 114,
+      "fees": 569900000,
+      "goals": 6160,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 85,
+        "bailouts": 0,
+        "investment": 135236061,
+        "solidarity": 63082854,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -108100000,
+        "total": 2494470000,
+        "inDebt": 38,
+        "atCap": 0,
+        "severeDebt": 19,
+        "minBudget": -11600000,
+        "maxBudget": 383570000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 5,
+            "budget": 2375320000,
+            "min": -11600000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 22,
+            "budget": 124250000,
+            "min": -6900000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 11,
+            "budget": -5100000,
+            "min": -3050000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 66,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 14,
+        "moves": 10,
+        "hires": 14,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 487061,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3478,
+      "avgAge": 25.49568717653824,
+      "rating": 6.32751581368602,
+      "clubRating": 6.387002303389273,
+      "salary": 2025650000,
+      "free": 439,
+      "avgSquad": 23.376923076923077,
+      "avgTransferFee": 4999122.807017544,
+      "avgSalary": 666551.4972030274,
+      "budgetRatio": 1.305595101015388
+    },
+    {
+      "year": 23,
+      "foreignTransfers": 35,
+      "transfers": 109,
+      "fees": 436100000,
+      "goals": 5987,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 88,
+        "bailouts": 0,
+        "investment": 158591259,
+        "solidarity": 63215852,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -84500000,
+        "total": 2410180000,
+        "inDebt": 45,
+        "atCap": 0,
+        "severeDebt": 22,
+        "minBudget": -7450000,
+        "maxBudget": 397830000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 4,
+            "budget": 2386680000,
+            "min": -7450000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 26,
+            "budget": 30650000,
+            "min": -7150000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 15,
+            "budget": -7150000,
+            "min": -2550000
+          }
+        }
+      },
+      "foreignCoaches": 0,
+      "international": {
+        "countries": 3,
+        "histories": 69,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 13,
+        "moves": 12,
+        "hires": 13,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 507522,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3447,
+      "avgAge": 25.46707281694227,
+      "rating": 6.334580794894113,
+      "clubRating": 6.388208168642951,
+      "salary": 2023650000,
+      "free": 411,
+      "avgSquad": 23.353846153846153,
+      "avgTransferFee": 4000917.4311926607,
+      "avgSalary": 666551.3833992095,
+      "budgetRatio": 1.2614780697163195
+    },
+    {
+      "year": 24,
+      "foreignTransfers": 43,
+      "transfers": 121,
+      "fees": 568100000,
+      "goals": 6043,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 79,
+        "bailouts": 1,
+        "investment": 165159126,
+        "solidarity": 63091229,
+        "bailoutAmount": 850000,
+        "capReduction": 0,
+        "net": -85800000,
+        "total": 2325440000,
+        "inDebt": 48,
+        "atCap": 0,
+        "severeDebt": 21,
+        "minBudget": -9000000,
+        "maxBudget": 392140000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 7,
+            "budget": 2270690000,
+            "min": -7750000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 28,
+            "budget": 58550000,
+            "min": -9000000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 13,
+            "budget": -3800000,
+            "min": -2250000
+          }
+        }
+      },
+      "foreignCoaches": 8,
+      "international": {
+        "countries": 3,
+        "histories": 72,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 21,
+        "moves": 16,
+        "hires": 21,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 527858,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 17
+      },
+      "players": 3464,
+      "avgAge": 25.36605080831409,
+      "rating": 6.346593533487297,
+      "clubRating": 6.412967251075099,
+      "salary": 2049950000,
+      "free": 441,
+      "avgSquad": 23.253846153846155,
+      "avgTransferFee": 4695041.32231405,
+      "avgSalary": 678117.763810784,
+      "budgetRatio": 1.217125510310897
+    },
+    {
+      "year": 25,
+      "foreignTransfers": 37,
+      "transfers": 107,
+      "fees": 373500000,
+      "goals": 6030,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 83,
+        "bailouts": 0,
+        "investment": 183810215,
+        "solidarity": 66933066,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -101800000,
+        "total": 2228450000,
+        "inDebt": 45,
+        "atCap": 0,
+        "severeDebt": 22,
+        "minBudget": -17550000,
+        "maxBudget": 387550000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 3,
+            "budget": 2242900000,
+            "min": -9300000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 27,
+            "budget": -650000,
+            "min": -17550000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 15,
+            "budget": -13800000,
+            "min": -7000000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 72,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 16,
+        "moves": 12,
+        "hires": 16,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 548250,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 15
+      },
+      "players": 3465,
+      "avgAge": 25.30880230880231,
+      "rating": 6.373217893217886,
+      "clubRating": 6.447212141207519,
+      "salary": 2107280000,
+      "free": 434,
+      "avgSquad": 23.315384615384616,
+      "avgTransferFee": 3490654.2056074766,
+      "avgSalary": 695242.494226328,
+      "budgetRatio": 1.1663613524547263
+    },
+    {
+      "year": 26,
+      "foreignTransfers": 31,
+      "transfers": 107,
+      "fees": 446950000,
+      "goals": 5975,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 86,
+        "bailouts": 0,
+        "investment": 163891546,
+        "solidarity": 65281579,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -95200000,
+        "total": 2152060000,
+        "inDebt": 49,
+        "atCap": 1,
+        "severeDebt": 19,
+        "minBudget": -6000000,
+        "maxBudget": 415410000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 6,
+            "budget": 2141060000,
+            "min": -6000000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 27,
+            "budget": 29500000,
+            "min": -5050000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 16,
+            "budget": -18500000,
+            "min": -5750000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 72,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 14,
+        "moves": 11,
+        "hires": 14,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 568651,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3443,
+      "avgAge": 25.25878594249201,
+      "rating": 6.4037757769387245,
+      "clubRating": 6.477642007926022,
+      "salary": 2140460000,
+      "free": 415,
+      "avgSquad": 23.29230769230769,
+      "avgTransferFee": 4177102.803738318,
+      "avgSalary": 706889.035667107,
+      "budgetRatio": 1.1263791479116507
+    },
+    {
+      "year": 27,
+      "foreignTransfers": 31,
+      "transfers": 96,
+      "fees": 496700000,
+      "goals": 6128,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 83,
+        "bailouts": 0,
+        "investment": 123208533,
+        "solidarity": 71289925,
+        "bailoutAmount": 0,
+        "capReduction": 5010000,
+        "net": -91500000,
+        "total": 2055760000,
+        "inDebt": 51,
+        "atCap": 1,
+        "severeDebt": 23,
+        "minBudget": -7750000,
+        "maxBudget": 400210000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 9,
+            "budget": 2047160000,
+            "min": -7750000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 27,
+            "budget": 32750000,
+            "min": -6200000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 15,
+            "budget": -24150000,
+            "min": -5550000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 72,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 17,
+        "moves": 14,
+        "hires": 17,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 588949,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3440,
+      "avgAge": 25.322093023255814,
+      "rating": 6.428226744186054,
+      "clubRating": 6.4987512323365255,
+      "salary": 2231990000,
+      "free": 397,
+      "avgSquad": 23.407692307692308,
+      "avgTransferFee": 5173958.333333333,
+      "avgSalary": 733483.4045349983,
+      "budgetRatio": 1.0759761331518896
+    },
+    {
+      "year": 28,
+      "foreignTransfers": 33,
+      "transfers": 107,
+      "fees": 432400000,
+      "goals": 6027,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 83,
+        "bailouts": 0,
+        "investment": 150233152,
+        "solidarity": 70035222,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -125400000,
+        "total": 1930570000,
+        "inDebt": 52,
+        "atCap": 0,
+        "severeDebt": 25,
+        "minBudget": -14000000,
+        "maxBudget": 378920000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 8,
+            "budget": 1967720000,
+            "min": -4250000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 28,
+            "budget": -19400000,
+            "min": -14000000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 16,
+            "budget": -17750000,
+            "min": -7800000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 72,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 16,
+        "moves": 10,
+        "hires": 16,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 609225,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 17
+      },
+      "players": 3477,
+      "avgAge": 25.350877192982455,
+      "rating": 6.4362093758987635,
+      "clubRating": 6.500327868852461,
+      "salary": 2244930000,
+      "free": 427,
+      "avgSquad": 23.46153846153846,
+      "avgTransferFee": 4041121.495327103,
+      "avgSalary": 736042.6229508197,
+      "budgetRatio": 1.0104522139641998
+    },
+    {
+      "year": 29,
+      "foreignTransfers": 37,
+      "transfers": 118,
+      "fees": 470500000,
+      "goals": 6101,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 91,
+        "bailouts": 0,
+        "investment": 113896352,
+        "solidarity": 75638952,
+        "bailoutAmount": 0,
+        "capReduction": 0,
+        "net": -115500000,
+        "total": 1815280000,
+        "inDebt": 47,
+        "atCap": 0,
+        "severeDebt": 22,
+        "minBudget": -15450000,
+        "maxBudget": 395030000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 6,
+            "budget": 1866280000,
+            "min": -6350000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 28,
+            "budget": -30950000,
+            "min": -15450000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 13,
+            "budget": -20050000,
+            "min": -7050000
+          }
+        }
+      },
+      "foreignCoaches": 4,
+      "international": {
+        "countries": 3,
+        "histories": 72,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 17,
+        "moves": 13,
+        "hires": 17,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 629519,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 15
+      },
+      "players": 3487,
+      "avgAge": 25.40464582735876,
+      "rating": 6.450272440493257,
+      "clubRating": 6.513718411552344,
+      "salary": 2241690000,
+      "free": 440,
+      "avgSquad": 23.43846153846154,
+      "avgTransferFee": 3987288.13559322,
+      "avgSalary": 735703.9711191335,
+      "budgetRatio": 0.9501099131162986
+    },
+    {
+      "year": 30,
+      "foreignTransfers": 32,
+      "transfers": 99,
+      "fees": 395500000,
+      "goals": 5945,
+      "matches": 2290,
+      "promoted": 8,
+      "relegated": 8,
+      "anomalies": [],
+      "finance": {
+        "clubs": 130,
+        "losses": 84,
+        "bailouts": 1,
+        "investment": 100169787,
+        "solidarity": 74170847,
+        "bailoutAmount": 5600000,
+        "capReduction": 0,
+        "net": -66500000,
+        "total": 1754590000,
+        "inDebt": 55,
+        "atCap": 0,
+        "severeDebt": 28,
+        "minBudget": -9000000,
+        "maxBudget": 362640000,
+        "byTier": {
+          "1": {
+            "clubs": 54,
+            "debt": 8,
+            "budget": 1798740000,
+            "min": -9000000
+          },
+          "2": {
+            "clubs": 56,
+            "debt": 29,
+            "budget": -19550000,
+            "min": -8000000
+          },
+          "3": {
+            "clubs": 20,
+            "debt": 18,
+            "budget": -24600000,
+            "min": -3700000
+          }
+        }
+      },
+      "foreignCoaches": 2,
+      "international": {
+        "countries": 3,
+        "histories": 72,
+        "headlines": 60
+      },
+      "world": {
+        "dismissals": 16,
+        "moves": 11,
+        "hires": 16,
+        "coaches": 158,
+        "active": 124,
+        "rufMin": 15,
+        "rufMax": 95
+      },
+      "archiveBytes": 649838,
+      "youth": {
+        "teams": 8,
+        "rounds": 14,
+        "players": 20,
+        "minutes": 13860,
+        "retained": 14
+      },
+      "players": 3478,
+      "avgAge": 25.386428982173662,
+      "rating": 6.470529039677975,
+      "clubRating": 6.536249999999995,
+      "salary": 2279920000,
+      "free": 438,
+      "avgSquad": 23.384615384615383,
+      "avgTransferFee": 3994949.494949495,
+      "avgSalary": 749973.6842105263,
+      "budgetRatio": 0.918345022506019
+    }
+  ]
+}

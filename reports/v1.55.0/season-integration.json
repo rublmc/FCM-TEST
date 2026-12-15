@@ -1,0 +1,105 @@
+{
+  "source": "bb0c5e728e2738c9ce77089184548cccbb78cc53",
+  "scope": "v1.55.0 German league accelerated real season-close integration, not full daily user play",
+  "seasons": [
+    {
+      "season": "2026/27",
+      "youthOk": true,
+      "stats": {
+        "leagues": 3,
+        "rows": 56,
+        "balanced": true,
+        "count": 1,
+        "bytes": 17826,
+        "expectedRows": 56,
+        "beforeBytes": 280819,
+        "afterBytes": 464661,
+        "elapsedMs": 2008
+      },
+      "intl": {
+        "leagueCount": 3,
+        "updated": 1,
+        "bounded": true,
+        "news": 3
+      },
+      "next": "2027/28",
+      "club": "fcb",
+      "phase": "preseason",
+      "history": 1,
+      "clubsUnchanged": true,
+      "leagueSizesUnchanged": true,
+      "uniquePlayers": true,
+      "validPlayers": true,
+      "finance": {
+        "opening": 141310000,
+        "sum": 17970000,
+        "budget": 159280000,
+        "diff": 0
+      },
+      "cupsSeason": "2027/28",
+      "aiWorldValid": true,
+      "aiCoachEvents": 21,
+      "saved": true,
+      "reloadMs": 730
+    },
+    {
+      "season": "2027/28",
+      "youthOk": true,
+      "stats": {
+        "leagues": 3,
+        "rows": 56,
+        "balanced": true,
+        "count": 2,
+        "bytes": 24918,
+        "expectedRows": 56,
+        "beforeBytes": 481228,
+        "afterBytes": 558403,
+        "elapsedMs": 4375
+      },
+      "intl": {
+        "leagueCount": 3,
+        "updated": 1,
+        "bounded": true,
+        "news": 13
+      },
+      "next": "2028/29",
+      "club": "boc",
+      "phase": "preseason",
+      "history": 1,
+      "clubsUnchanged": true,
+      "leagueSizesUnchanged": true,
+      "uniquePlayers": true,
+      "validPlayers": true,
+      "finance": {
+        "opening": 12200000,
+        "sum": -210000,
+        "budget": 11990000,
+        "diff": 0
+      },
+      "cupsSeason": "2028/29",
+      "aiWorldValid": true,
+      "aiCoachEvents": 33,
+      "saved": true,
+      "reloadMs": 1542
+    }
+  ],
+  "switch": {
+    "ok": true,
+    "clubId": "boc",
+    "target": "boc",
+    "previous": "fcb",
+    "active": "boc",
+    "cupsPreserved": true,
+    "titlesPreserved": true,
+    "stations": 2,
+    "finance": {
+      "opening": 12200000,
+      "sum": 0,
+      "budget": 12200000,
+      "diff": 0
+    },
+    "repeatBlock": "Du hast in dieser Saison bereits einen neuen Vertrag unterschrieben.",
+    "aiWorldValid": true
+  },
+  "passed": true
+}

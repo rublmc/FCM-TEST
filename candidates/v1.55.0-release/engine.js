@@ -112,13 +112,7 @@ function natSaveView() {
     return { ...GameState, activeClubId: c.realClubId, tactics: c.realTactics, natCtx: null, clubs, players: GameState.players.filter(p => !p.virtual) };
 }
 function serializeGameState() {
-    const gs = natSaveView();
-    return JSON.stringify({
-        ...gs,
-        saveFmt: 2,
-        players: gs.players.map(p => packPlayerTuple(compactPlayer(p))),
-        schedule: packSchedule(gs.schedule)
-    });
+    return encodeSaveState(natSaveView(), compactPlayer);
 }
 
 let saveWarnedFull = false;
@@ -205,16 +199,22 @@ function needsBackupReminder() {
 function exportCurrentBackup() {
     const id = getActiveSlotId();
     if (!id) return Promise.resolve(false);
-    return saveGameNow().then(saved => {
-        if (!saved) return false;
-        return exportSlotBackup(id).then(ok => {
-            if (!ok) { setStatus('ℹ️ Backup abgebrochen – es wurde keine Datei erstellt.'); return false; }
-            GameState.meta.roundsSinceBackup = 0;
-            GameState.meta.lastFileBackup = new Date().toISOString();
-            saveGame();
-            setStatus('💾 Backup-Datei erstellt – bitte in „Dateien“ / iCloud aufbewahren.');
-            return true;
-        });
+    let snapshot;
+    try {
+        snapshot = { save: serializeGameState(), meta: buildSlotMeta(natSaveView()) };
+    } catch (error) {
+        console.error('Backup konnte nicht erstellt werden:', error);
+        setStatus('⚠️ Die Backup-Datei konnte nicht erstellt werden.');
+        return Promise.resolve(false);
+    }
+    // Dateisicherung bleibt möglich, wenn der Browser keinen weiteren Speicherplatz hat.
+    return exportSlotBackup(id, snapshot).then(ok => {
+        if (!ok) { setStatus('ℹ️ Backup abgebrochen – es wurde keine Datei erstellt.'); return false; }
+        GameState.meta.roundsSinceBackup = 0;
+        GameState.meta.lastFileBackup = new Date().toISOString();
+        saveGame();
+        setStatus('💾 Backup-Datei erstellt – bitte in „Dateien“ / iCloud aufbewahren.');
+        return true;
     });
 }
 
