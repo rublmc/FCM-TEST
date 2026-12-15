@@ -1,0 +1,95 @@
+name: v1.55.0 – Stabilität und Langzeitspielbarkeit
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v1.55.0]
+    paths:
+      - '.github/workflows/release-155.yml'
+      - 'candidates/v1.55.0-release/**'
+      - 'tests/release-155-*.cjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [browser, benchmark, '146001', '146002', '146003', international]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: bb0c5e728e2738c9ce77089184548cccbb78cc53
+          persist-credentials: false
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble verified baseline and candidate
+        run: |
+          mkdir -p baseline source report reports
+          git -C live archive HEAD | tar -x -C baseline --exclude=.github --exclude=Data/Test.txt
+          grep -q 'GAME_VERSION = "1.54.0"' baseline/data.js
+          cp -a baseline/. source/
+          cp candidates/v1.55.0-release/* source/
+          grep -q 'GAME_VERSION = "1.55.0"' source/data.js
+          grep -q 'ASSET_VERSION = "58.0"' source/data.js
+          grep -q -- '-1550' source/sw.js
+          for f in source/*.js; do node --check "$f"; done
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Browser, seasons and previous regression suites
+        if: matrix.group == 'browser'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source &
+          node tests/release-155-storage.cjs
+          node tests/release-155-upgrade.cjs
+          node tests/release-155-season.cjs
+          FCM_ALL_COUNTRIES=1 node tests/release-155-season.cjs
+          node tests/release-155-interface.cjs
+          sed "s/'1.50.0'/'1.55.0'/g" tests/release-150-transfer-rivals.cjs > tests/release-155-transfer-rivals-check.cjs
+          node tests/release-155-transfer-rivals-check.cjs
+          for name in transfer-149-a transfer-149-c life-149-a life-149-b life-149-c life-149-d world-149-a world-149-b match-148-a match-148-balance match-148-atmosphere; do
+            sed -E "s/'1\.(47|48|49)\.0'/'1.55.0'/g" "tests/$name.cjs" > "tests/$name-check.cjs"
+            node "tests/$name-check.cjs"
+          done
+          node tests/release-155-phase2.cjs
+      - name: Comparative full-world browser measurements
+        if: matrix.group == 'benchmark'
+        run: |
+          python3 -m http.server 8755 --bind 127.0.0.1 &
+          node tests/release-155-benchmark.cjs http://127.0.0.1:8755/baseline http://127.0.0.1:8755/source
+      - name: Seeded 30-season baseline and candidate
+        if: startsWith(matrix.group, '14600')
+        env:
+          FCM_SEED: ${{ matrix.group }}
+        run: |
+          FCM_SOURCE=baseline FCM_SIM_OUTPUT=reports/baseline-$FCM_SEED.json node tests/release-155-long-run.cjs
+          FCM_SIM_OUTPUT=reports/candidate-$FCM_SEED.json node tests/release-155-long-run.cjs
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const seed = process.env.FCM_SEED;
+          const before = require('./reports/baseline-'+seed+'.json');
+          const after = require('./reports/candidate-'+seed+'.json');
+          assert.equal(after.years.length,30);
+          assert.deepEqual(after.all,before.all);
+          assert.deepEqual(after.years,before.years);
+          JS
+      - name: International 30 seasons with all country packs
+        if: matrix.group == 'international'
+        run: |
+          FCM_WORLD=all FCM_SEED=146004 FCM_SIM_OUTPUT=reports/international-146004.json node tests/release-155-long-run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.55.0-results-${{ matrix.group }}
+          path: |
+            report/
+            reports/*.json
