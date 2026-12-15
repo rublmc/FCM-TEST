@@ -1,0 +1,87 @@
+name: v1.54.0 – Modern Retro Dark und Navigation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/release-154.yml'
+      - 'candidates/v1.54.0-release/**'
+      - 'tests/*-154-*.cjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: 3cf249dd39fb942f847ba47d12469cebfe9becfb
+          persist-credentials: false
+          path: live
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble v1.53.0 baseline and v1.54.0 candidate
+        run: |
+          mkdir baseline source report
+          git -C live archive HEAD | tar -x -C baseline --exclude=.github --exclude=Data/Test.txt
+          grep -q 'GAME_VERSION = "1.53.0"' baseline/data.js
+          cp -a baseline/. source/
+          cp candidates/v1.54.0-release/* source/
+          grep -q 'GAME_VERSION = "1.54.0"' source/data.js
+          grep -q 'ASSET_VERSION = "57.0"' source/data.js
+          grep -q -- '-1540' source/sw.js
+          for f in source/*.js; do node --check "$f"; done
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Theme, navigation, responsive measurements and screenshots
+        run: node tests/release-154-interface.cjs
+      - name: Migration, full world and existing browser regressions
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source &
+          node tests/release-154-upgrade.cjs
+          node tests/release-154-season.cjs
+          FCM_ALL_COUNTRIES=1 node tests/release-154-season.cjs
+          sed "s/'1.50.0'/'1.54.0'/g" tests/release-150-transfer-rivals.cjs > tests/release-154-transfer-rivals-check.cjs
+          node tests/release-154-transfer-rivals-check.cjs
+          for name in transfer-149-a transfer-149-c life-149-a life-149-b life-149-c life-149-d world-149-a world-149-b match-148-a match-148-balance match-148-atmosphere; do
+            sed -E "s/'1\.(47|48|49)\.0'/'1.54.0'/g" "tests/$name.cjs" > "tests/$name-check.cjs"
+            node "tests/$name-check.cjs"
+          done
+          node tests/release-154-phase2.cjs
+      - name: Compare ten-season simulation results with the confirmed v1.53.0 reports
+        run: |
+          for seed in 146001 146002 146003; do
+            FCM_SEED="$seed" node tests/release-154-simulation.cjs
+          done
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          for (const seed of [146001,146002,146003]) {
+            const file = 'finance-'+seed+'.json';
+            const baseline = require('./reports/v1.53.0/'+file);
+            const candidate = require('./report/'+file);
+            assert.deepEqual(candidate.all,baseline.all);
+            assert.deepEqual(candidate.years,baseline.years);
+            console.log('Identical ten-season simulation:',seed);
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.54.0-test-results-and-screenshots
+          path: report/
+      - name: Create game-only ZIP
+        run: |
+          (cd source && zip -qr ../FC_Manager_27_v1.54.0.zip .)
+          unzip -tq FC_Manager_27_v1.54.0.zip
+          sha256sum FC_Manager_27_v1.54.0.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FC_Manager_27_v1.54.0
+          path: FC_Manager_27_v1.54.0.zip
