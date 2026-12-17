@@ -1,0 +1,6427 @@
+{
+  "passed": true,
+  "geometry": [
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "menu",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "office",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "tactics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "squad",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "market",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "deals",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "training",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "finance",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "stadium",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "settings",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "statistics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "youth",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "menu",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "office",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "tactics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "squad",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "market",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "deals",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "training",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "finance",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "stadium",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "settings",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "statistics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "youth",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "menu",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "office",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "tactics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "squad",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "market",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "deals",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "training",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "finance",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "stadium",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "settings",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "statistics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "youth",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "menu",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "office",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "tactics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "squad",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "market",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "deals",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "training",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "finance",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "stadium",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "settings",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "statistics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "youth",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "menu",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "office",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "tactics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "squad",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "market",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "deals",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "training",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "finance",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "stadium",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "settings",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "statistics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "youth",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "menu",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "office",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "tactics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "squad",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "market",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "deals",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "training",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "finance",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "stadium",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "settings",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "statistics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "youth",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "menu",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "1268px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "office",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "tactics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "squad",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "market",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "deals",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "training",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "finance",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "stadium",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "settings",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "statistics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "youth",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "630.406px 630.406px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "menu",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "office",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "tactics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "squad",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "market",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "deals",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "training",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "finance",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "stadium",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "settings",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "statistics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "youth",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "308px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "menu",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "office",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "tactics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "squad",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "market",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "deals",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "training",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "finance",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "stadium",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "settings",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "statistics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "youth",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "363px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "menu",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "office",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "tactics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "squad",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "market",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "deals",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "training",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "finance",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "stadium",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "settings",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "statistics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "youth",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "378px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "menu",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "office",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "tactics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "squad",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "market",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "deals",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "training",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "finance",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "stadium",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "settings",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "statistics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "youth",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "418px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "menu",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "office",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "tactics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "squad",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "market",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "deals",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "training",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "finance",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "stadium",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "settings",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "statistics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "youth",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "832px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "menu",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "office",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "tactics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "squad",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "market",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "deals",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "training",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "finance",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "stadium",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "settings",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "statistics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "youth",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "756px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "menu",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "1268px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "office",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "tactics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "squad",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "market",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "deals",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "training",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "finance",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "stadium",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "settings",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "statistics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "win31",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "youth",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "631.766px 631.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "menu",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "office",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "tactics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "squad",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "market",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "deals",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "training",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "finance",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "stadium",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "settings",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "statistics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 320,
+      "height": 720,
+      "route": "youth",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "menu",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "office",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "tactics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "squad",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "market",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "deals",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "training",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "finance",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "stadium",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "settings",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "statistics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 375,
+      "height": 812,
+      "route": "youth",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "menu",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "office",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "tactics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "squad",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "market",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "deals",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "training",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "finance",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "stadium",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "settings",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "statistics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 390,
+      "height": 844,
+      "route": "youth",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "menu",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "office",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "tactics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "squad",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "market",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "deals",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "training",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "finance",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "stadium",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "settings",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "statistics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 430,
+      "height": 932,
+      "route": "youth",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "menu",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "office",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "tactics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "squad",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "market",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "deals",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "training",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "finance",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "stadium",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "settings",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "statistics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 844,
+      "height": 390,
+      "route": "youth",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "menu",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "office",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "tactics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "squad",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "market",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "deals",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "training",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "finance",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "stadium",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "settings",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "statistics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 768,
+      "height": 1024,
+      "route": "youth",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "menu",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "1260px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "office",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "tactics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "squad",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "market",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "deals",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "training",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "finance",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "stadium",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "settings",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "statistics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "normal",
+      "width": 1440,
+      "height": 900,
+      "route": "youth",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "626.406px 626.406px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "menu",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "office",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "tactics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "squad",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "market",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "deals",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "training",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "finance",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "stadium",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "settings",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "statistics",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 320,
+      "height": 720,
+      "route": "youth",
+      "outer": 320,
+      "inner": 320,
+      "panel": 320,
+      "available": 320,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "300px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "menu",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "office",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "tactics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "squad",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "market",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "deals",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "training",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "finance",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "stadium",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "settings",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "statistics",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 375,
+      "height": 812,
+      "route": "youth",
+      "outer": 375,
+      "inner": 375,
+      "panel": 375,
+      "available": 375,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "355px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "menu",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "office",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "tactics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "squad",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "market",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "deals",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "training",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "finance",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "stadium",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "settings",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "statistics",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 390,
+      "height": 844,
+      "route": "youth",
+      "outer": 390,
+      "inner": 390,
+      "panel": 390,
+      "available": 390,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "370px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "menu",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "office",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "tactics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "squad",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "market",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "deals",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "training",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "finance",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "stadium",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "settings",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "statistics",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 430,
+      "height": 932,
+      "route": "youth",
+      "outer": 430,
+      "inner": 430,
+      "panel": 430,
+      "available": 430,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "410px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "menu",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "office",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "tactics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "squad",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "market",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "deals",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "training",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "finance",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "stadium",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "settings",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "statistics",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 844,
+      "height": 390,
+      "route": "youth",
+      "outer": 844,
+      "inner": 844,
+      "panel": 844,
+      "available": 844,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "824px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "menu",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "office",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "tactics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "squad",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "market",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "deals",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "training",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "finance",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "stadium",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "settings",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "statistics",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 768,
+      "height": 1024,
+      "route": "youth",
+      "outer": 768,
+      "inner": 768,
+      "panel": 768,
+      "available": 768,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "748px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "menu",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "team",
+        "planning",
+        "club",
+        "world",
+        "career"
+      ],
+      "columns": "1260px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "office",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "overview",
+        "tasks",
+        "form",
+        "report",
+        "dates",
+        "club"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "tactics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "formation",
+        "approach",
+        "pressing",
+        "philosophy",
+        "presets",
+        "lineup",
+        "standards",
+        "captain",
+        "chemistry"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "squad",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "sort",
+        "squad"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "market",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "search",
+        "results"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "deals",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "listed",
+        "loans",
+        "scheduled"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "training",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "mode",
+        "team",
+        "upcoming"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "finance",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "accounts",
+        "budget",
+        "ledger",
+        "forecast",
+        "academy",
+        "credit",
+        "links"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "stadium",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "stadium",
+        "tickets",
+        "construction"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "settings",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "settings",
+        "offline",
+        "backup",
+        "data"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "statistics",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "filters",
+        "results"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    },
+    {
+      "theme": "modern-dark",
+      "size": "compact",
+      "width": 1440,
+      "height": 900,
+      "route": "youth",
+      "outer": 1440,
+      "inner": 1440,
+      "panel": 1280,
+      "available": 1280,
+      "blocks": [
+        "intake",
+        "league",
+        "team"
+      ],
+      "columns": "627.766px 627.766px",
+      "clipped": []
+    }
+  ],
+  "mouse": true,
+  "touch": true,
+  "keyboard": true,
+  "edgeScroll": true,
+  "playerSwap": true,
+  "saveCancelReset": true,
+  "foldAfterReload": true,
+  "menuAcrossGroups": true,
+  "dockAfterReload": true,
+  "corruptPreferences": true
+}

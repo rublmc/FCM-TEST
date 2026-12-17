@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "file": "FC_Manager_27_v1.58.1.zip",
+  "bytes": 3668127,
+  "sha256": "56deb74c967f8ae82a8f3385f9e8d6c5fbb8796084cecd81ecd3f694effc18e3",
+  "cache": "1581-2b9b768a3a5c",
+  "runtimeFiles": 99,
+  "cacheEntries": 98,
+  "changedRuntimeFiles": [
+    "appearance.js",
+    "clean.css",
+    "club.js",
+    "data.js",
+    "index.html",
+    "layout.js",
+    "liveticker_ui.js",
+    "matchmetrics.js",
+    "matchplan.js",
+    "matchreport.css",
+    "matchreport.js",
+    "navigation.js",
+    "start.html",
+    "statistics.js",
+    "storage.js",
+    "sw.js"
+  ],
+  "identicalOtherAssets": 83,
+  "manifestIdentical": true
+}

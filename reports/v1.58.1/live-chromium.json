@@ -1,0 +1,64 @@
+{
+  "target": "1.58.1",
+  "scope": "Auswärtsspiel, KI-Wechsel, Verlängerung und Elfmeterschießen",
+  "fixtures": {
+    "aggregate": [
+      {
+        "userHome": true,
+        "aggregate": "2:0",
+        "attackingFactors": {
+          "home": 1.2075,
+          "away": 1.2508
+        },
+        "extraTimeSubs": 6,
+        "bench": 7
+      },
+      {
+        "userHome": false,
+        "aggregate": "0:2",
+        "attackingFactors": {
+          "home": 1.2508,
+          "away": 1.2075
+        },
+        "extraTimeSubs": 6,
+        "bench": 7
+      }
+    ],
+    "keeperSub": "b04_k03",
+    "logs": 7
+  },
+  "away": {
+    "minute": 90,
+    "home": 2,
+    "away": 0,
+    "subs": 5,
+    "ticker": 34,
+    "stats": {
+      "homeShots": 9,
+      "awayShots": 6,
+      "homeCorners": 3,
+      "awayCorners": 2,
+      "homePossession": 49,
+      "homeYellows": 2,
+      "awayYellows": 1,
+      "homeReds": 0,
+      "awayReds": 1,
+      "homeBallWins": 12,
+      "awayBallWins": 11
+    }
+  },
+  "cup": {
+    "minute": 120,
+    "home": 0,
+    "away": 0,
+    "pens": "3:5",
+    "winner": "b04",
+    "subs": 6,
+    "maxSubs": 6,
+    "sawET": true,
+    "sawETBreak": true,
+    "sawPens": true,
+    "ticker": 40
+  },
+  "passed": true
+}

@@ -1,0 +1,198 @@
+{
+  "passed": true,
+  "geometry": [
+    {
+      "theme": "win31",
+      "density": "normal",
+      "width": 320,
+      "viewport": 320,
+      "outer": 320,
+      "panel": 304,
+      "panelContent": 304,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "win31",
+      "density": "normal",
+      "width": 390,
+      "viewport": 390,
+      "outer": 390,
+      "panel": 374,
+      "panelContent": 374,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "win31",
+      "density": "normal",
+      "width": 768,
+      "viewport": 768,
+      "outer": 768,
+      "panel": 752,
+      "panelContent": 752,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "win31",
+      "density": "normal",
+      "width": 1440,
+      "viewport": 1440,
+      "outer": 1440,
+      "panel": 1264,
+      "panelContent": 1264,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "win31",
+      "density": "compact",
+      "width": 320,
+      "viewport": 320,
+      "outer": 320,
+      "panel": 304,
+      "panelContent": 304,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "win31",
+      "density": "compact",
+      "width": 390,
+      "viewport": 390,
+      "outer": 390,
+      "panel": 374,
+      "panelContent": 374,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "win31",
+      "density": "compact",
+      "width": 768,
+      "viewport": 768,
+      "outer": 768,
+      "panel": 752,
+      "panelContent": 752,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "win31",
+      "density": "compact",
+      "width": 1440,
+      "viewport": 1440,
+      "outer": 1440,
+      "panel": 1264,
+      "panelContent": 1264,
+      "overflows": 0,
+      "contrast": 7.829749061937963
+    },
+    {
+      "theme": "modern-dark",
+      "density": "normal",
+      "width": 320,
+      "viewport": 320,
+      "outer": 320,
+      "panel": 320,
+      "panelContent": 320,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    },
+    {
+      "theme": "modern-dark",
+      "density": "normal",
+      "width": 390,
+      "viewport": 390,
+      "outer": 390,
+      "panel": 390,
+      "panelContent": 390,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    },
+    {
+      "theme": "modern-dark",
+      "density": "normal",
+      "width": 768,
+      "viewport": 768,
+      "outer": 768,
+      "panel": 768,
+      "panelContent": 768,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    },
+    {
+      "theme": "modern-dark",
+      "density": "normal",
+      "width": 1440,
+      "viewport": 1440,
+      "outer": 1440,
+      "panel": 1280,
+      "panelContent": 1280,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    },
+    {
+      "theme": "modern-dark",
+      "density": "compact",
+      "width": 320,
+      "viewport": 320,
+      "outer": 320,
+      "panel": 320,
+      "panelContent": 320,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    },
+    {
+      "theme": "modern-dark",
+      "density": "compact",
+      "width": 390,
+      "viewport": 390,
+      "outer": 390,
+      "panel": 390,
+      "panelContent": 390,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    },
+    {
+      "theme": "modern-dark",
+      "density": "compact",
+      "width": 768,
+      "viewport": 768,
+      "outer": 768,
+      "panel": 768,
+      "panelContent": 768,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    },
+    {
+      "theme": "modern-dark",
+      "density": "compact",
+      "width": 1440,
+      "viewport": 1440,
+      "outer": 1440,
+      "panel": 1280,
+      "panelContent": 1280,
+      "overflows": 0,
+      "contrast": 8.311286143858323
+    }
+  ],
+  "goalSummary": [
+    [
+      "17′ Harry Kane",
+      "46′ Harry Kane (Elfm.)",
+      "90+4′ Michael Olise"
+    ],
+    [
+      "45+3′ Serhou Guirassy",
+      "78′ Eigentor (ET)",
+      "112′ Serhou Guirassy"
+    ]
+  ],
+  "archivedReload": true,
+  "classicRows": 9,
+  "missingLegacyData": true,
+  "seasonDataRetained": true,
+  "shootoutSeparated": true
+}
