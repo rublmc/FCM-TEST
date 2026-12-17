@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "formation": true,
+  "move": true,
+  "save": true,
+  "cancel": true,
+  "reset": true,
+  "fold": true,
+  "playerSwap": true,
+  "mouseDrag": true,
+  "touchDrag": false
+}

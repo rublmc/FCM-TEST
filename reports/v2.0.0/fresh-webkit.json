@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": 1092,
+  "subviews": 30,
+  "rosterSearch": true,
+  "playerProfile": true,
+  "trainingPlan": true,
+  "transferProfile": true,
+  "appDialog": true,
+  "overflows": [],
+  "faults": []
+}
