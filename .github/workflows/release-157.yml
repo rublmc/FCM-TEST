@@ -1,0 +1,107 @@
+name: v1.57.0 – Mobile, Offline, Update und ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/v1.57.0]
+    paths:
+      - '.github/workflows/release-157.yml'
+      - 'candidates/v1.57.0-release/**'
+      - 'tests/release-157-*.cjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [pwa, regression, long-run]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: c2a9798dd39cc84e3f3011971bfd5c86ceaf51f0
+          path: live
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble exact live baseline and mobile candidate
+        run: |
+          mkdir -p baseline source reports report
+          git -C live archive HEAD | tar -x -C baseline --exclude=.github --exclude=Data/Test.txt
+          cp -a baseline/. source/
+          cp candidates/v1.57.0-release/* source/
+          grep -q 'GAME_VERSION = "1.57.0"' source/data.js
+          grep -q 'ASSET_VERSION = "60.0"' source/data.js
+          for file in source/*.js tests/release-157-*.cjs; do node --check "$file"; done
+          diff -qr baseline/Data source/Data
+          diff -qr baseline/audio source/audio
+          node tests/release-157-static.cjs | tee reports/pwa-static.json
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Secure mobile browser, offline, save, update and migration
+        if: matrix.group == 'pwa'
+        run: |
+          mkdir -p tmp-tls
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -keyout tmp-tls/key.pem -out tmp-tls/cert.pem >/dev/null 2>&1
+          node tests/release-157-pwa.cjs
+      - name: Existing browser, tactics, backup, transitions and season integration
+        if: matrix.group == 'regression'
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source &
+          for check in browser tactics storage transitions; do node "tests/release-156-$check.cjs"; done
+          sed 's/1\.56\.0/1.57.0/g' tests/release-156-phase2.cjs > tests/release-157-phase2.cjs
+          sed 's/1\.56\.0/1.57.0/g' tests/release-156-season.cjs > tests/release-157-season.cjs
+          node tests/release-157-phase2.cjs
+          node tests/release-157-season.cjs
+          FCM_ALL_COUNTRIES=1 node tests/release-157-season.cjs
+      - name: Ten-season regression for 37 leagues
+        if: matrix.group == 'long-run'
+        env:
+          FCM_WORLD: all
+          FCM_SEASONS: 10
+          FCM_SEED: 157001
+        run: |
+          FCM_SIM_OUTPUT=reports/long-157001.json node tests/release-156-long-run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.57.0-${{ matrix.group }}
+          path: |
+            report/
+            reports/*.json
+            reports/screenshots/
+  package:
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: c2a9798dd39cc84e3f3011971bfd5c86ceaf51f0
+          path: live
+          persist-credentials: false
+      - name: Verify game-only package
+        run: |
+          mkdir source extracted
+          git -C live archive HEAD | tar -x -C source --exclude=.github --exclude=Data/Test.txt
+          cp candidates/v1.57.0-release/* source/
+          (cd source && zip -qrX ../FC_Manager_27_v1.57.0.zip .)
+          unzip -tq FC_Manager_27_v1.57.0.zip
+          unzip -q FC_Manager_27_v1.57.0.zip -d extracted
+          diff -qr source extracted
+          sha256sum FC_Manager_27_v1.57.0.zip | tee FC_Manager_27_v1.57.0.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FC_Manager_27_v1.57.0
+          path: FC_Manager_27_v1.57.0.zip*
