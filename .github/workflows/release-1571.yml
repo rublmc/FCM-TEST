@@ -1,0 +1,66 @@
+name: v1.57.1 – Chancenmodell Kontrast-Hotfix
+on:
+  push:
+    branches: [dev/v1.57.1]
+    paths:
+      - '.github/workflows/release-1571.yml'
+      - 'candidates/v1.57.1-release/**'
+      - 'tests/*1571*.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: 08cb58da3ace6e8ff348738447a491160f963caf
+          path: live
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble unchanged game baseline plus the five hotfix files
+        run: |
+          mkdir baseline source reports
+          git -C live archive HEAD | tar -x -C baseline --exclude=.github --exclude=Data/Test.txt
+          cp -a baseline/. source/
+          cp -a candidates/v1.57.1-release/. source/
+          test "$(find source -type f | wc -l)" -eq 99
+          diff -qr baseline source | tee reports/changed.txt || test "${PIPESTATUS[0]}" -eq 1
+          python3 - <<'PY'
+          from pathlib import Path
+          a,b=Path('baseline'),Path('source')
+          af={p.relative_to(a) for p in a.rglob('*') if p.is_file()}
+          bf={p.relative_to(b) for p in b.rglob('*') if p.is_file()}
+          assert af==bf
+          assert {str(p) for p in af if (a/p).read_bytes()!=(b/p).read_bytes()}=={'clean.css','data.js','index.html','start.html','sw.js'}
+          PY
+          grep -q 'GAME_VERSION = "1.57.1"' source/data.js
+          grep -q 'ASSET_VERSION = "60.1"' source/data.js
+          for file in source/*.js tests/*1571*.cjs; do node --check "$file"; done
+          node tests/release-1571-static.cjs | tee reports/pwa-static.json
+      - name: Install Chromium and WebKit
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium webkit
+      - name: Verify the exact match analysis in both themes and three screen sizes
+        run: node tests/contrast-1571.cjs | tee reports/contrast.json
+      - name: Create exact game-only backup
+        run: |
+          (cd source && zip -qrX ../FC_Manager_27_v1.57.1.zip .)
+          unzip -tq FC_Manager_27_v1.57.1.zip
+          sha256sum FC_Manager_27_v1.57.1.zip | tee reports/archive-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FCM-v1.57.1-verification
+          path: |
+            reports/
+            FC_Manager_27_v1.57.1.zip
