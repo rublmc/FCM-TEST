@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "name": "Manifest, real square icons, isolated complete pre-cache",
+      "passed": true,
+      "assets": 94
+    },
+    {
+      "name": "Installationsdialog and 320/375/390/430/768px layout",
+      "passed": true
+    },
+    {
+      "name": "Offline fresh database, all 20 packs, create and reload career",
+      "passed": true,
+      "leagues": 37
+    },
+    {
+      "name": "Offline audio file and partial-content range response",
+      "passed": true,
+      "audio": {
+        "status": 206,
+        "range": "bytes 0-127/960931",
+        "length": 128
+      },
+      "full": {
+        "status": 200,
+        "length": 960931
+      }
+    },
+    {
+      "name": "Real backup download and restore into a separate browser storage context",
+      "passed": true
+    },
+    {
+      "name": "Missing offline asset detected and repaired",
+      "passed": true
+    },
+    {
+      "name": "Corrupt update rejected; old cache and existing game preserved",
+      "passed": true
+    },
+    {
+      "name": "Update waiting, blocked multi-tab & failed save, explicit activation, save retained and scope isolation",
+      "passed": true,
+      "keys": [
+        "fcm-shell-https://127.0.0.1:8775/OTHER/-1560",
+        "fcm-shell-https://127.0.0.1:8775/FCM/-1571-4e290d779aac"
+      ]
+    },
+    {
+      "name": "Updated career reloads offline",
+      "passed": true
+    },
+    {
+      "name": "Real 1.56.0 to 1.57.0 upgrade with existing career and offline reopen",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

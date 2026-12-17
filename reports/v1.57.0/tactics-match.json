@@ -1,0 +1,303 @@
+{
+  "passed": true,
+  "saved": {
+    "line": "high",
+    "width": "wide",
+    "press": "high",
+    "role": {
+      "id": "sweeper",
+      "position": "TW",
+      "duty": "hold"
+    },
+    "slot": true,
+    "lineup": 11,
+    "freshNat": true
+  },
+  "calibration": {
+    "cases": {
+      "balanced": {
+        "goals": 5611,
+        "xg": 5658.029999997342,
+        "shots": 30114
+      },
+      "open": {
+        "goals": 13064,
+        "xg": 13222.619999985542,
+        "shots": 69063
+      },
+      "defence": {
+        "goals": 3049,
+        "xg": 3002.7000000002054,
+        "shots": 16487
+      }
+    },
+    "modifiers": [
+      {
+        "id": "balanced",
+        "home": 1.02422,
+        "away": 0.979,
+        "possession": 0
+      },
+      {
+        "id": "possession",
+        "home": 1.09278,
+        "away": 0.961,
+        "possession": 5.720000000000001
+      },
+      {
+        "id": "counter",
+        "home": 1.037655,
+        "away": 0.951,
+        "possession": -5
+      },
+      {
+        "id": "gegenpress",
+        "home": 1.16,
+        "away": 0.9445600000000001,
+        "possession": 7
+      },
+      {
+        "id": "defence",
+        "home": 0.98022,
+        "away": 0.933,
+        "possession": -2
+      },
+      {
+        "id": "wings",
+        "home": 1.11154,
+        "away": 1.005,
+        "possession": 0
+      }
+    ]
+  },
+  "match": {
+    "score": [
+      2,
+      1
+    ],
+    "shots": [
+      19,
+      5
+    ],
+    "metrics": {
+      "home": true,
+      "philosophy": "gegenpress",
+      "formation": "4-4-2",
+      "teams": [
+        {
+          "passes": 49,
+          "complete": 41,
+          "shots": 19,
+          "xg": 3.73,
+          "open": 18,
+          "big": 0,
+          "onTarget": 7,
+          "duels": 2,
+          "recoveries": 2,
+          "turnovers": 8,
+          "standard": 1
+        },
+        {
+          "passes": 22,
+          "complete": 18,
+          "turnovers": 4,
+          "shots": 5,
+          "xg": 1.04,
+          "open": 4,
+          "big": 1,
+          "onTarget": 3,
+          "counter": 1
+        }
+      ],
+      "players": [
+        {
+          "name": "Manuel Neuer",
+          "role": "Mitspielender Torwart",
+          "suitability": 80,
+          "used": 16,
+          "shots": 0,
+          "xg": 0
+        },
+        {
+          "name": "Min-jae Kim",
+          "role": "Defensiver Außenverteidiger",
+          "suitability": 89,
+          "used": 44,
+          "shots": 2,
+          "xg": 0.4
+        },
+        {
+          "name": "Dayot Upamecano",
+          "role": "Innenverteidiger",
+          "suitability": 89,
+          "used": 44,
+          "shots": 2,
+          "xg": 0.4
+        },
+        {
+          "name": "Jonathan Tah",
+          "role": "Abräumer",
+          "suitability": 91,
+          "used": 45,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Joshua Kimmich",
+          "role": "Offensiver Außenverteidiger",
+          "suitability": 88,
+          "used": 44,
+          "shots": 3,
+          "xg": 0.6
+        },
+        {
+          "name": "Alphonso Davies",
+          "role": "Flügelspieler",
+          "suitability": 86,
+          "used": 45,
+          "shots": 4,
+          "xg": 0.8
+        },
+        {
+          "name": "Jamal Musiala",
+          "role": "Spielmacher",
+          "suitability": 96,
+          "used": 45,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Aleksandar Pavlović",
+          "role": "Spielmacher",
+          "suitability": 86,
+          "used": 44,
+          "shots": 2,
+          "xg": 0.33
+        },
+        {
+          "name": "Michael Olise",
+          "role": "Inverser Flügelspieler",
+          "suitability": 94,
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Harry Kane",
+          "role": "Knipser",
+          "suitability": 95,
+          "used": 45,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Luis Díaz",
+          "role": "Pressingstürmer",
+          "suitability": 91,
+          "used": 44,
+          "shots": 2,
+          "xg": 0.4
+        }
+      ],
+      "phases": [
+        {
+          "label": "1–15",
+          "xg": [
+            0.4,
+            0
+          ],
+          "shots": [
+            2,
+            0
+          ],
+          "poss": 66,
+          "pressure": 24,
+          "fit": 96,
+          "n": 15
+        },
+        {
+          "label": "16–30",
+          "xg": [
+            0.33,
+            0.6
+          ],
+          "shots": [
+            2,
+            3
+          ],
+          "poss": 68,
+          "pressure": 32,
+          "fit": 89,
+          "n": 15
+        },
+        {
+          "label": "31–45",
+          "xg": [
+            1,
+            0.2
+          ],
+          "shots": [
+            5,
+            1
+          ],
+          "poss": 68,
+          "pressure": 39,
+          "fit": 82,
+          "n": 17
+        },
+        {
+          "label": "46–60",
+          "xg": [
+            1,
+            0.24
+          ],
+          "shots": [
+            5,
+            1
+          ],
+          "poss": 67,
+          "pressure": 44,
+          "fit": 74,
+          "n": 15
+        },
+        {
+          "label": "61–75",
+          "xg": [
+            0.2,
+            0
+          ],
+          "shots": [
+            1,
+            0
+          ],
+          "poss": 63,
+          "pressure": 36,
+          "fit": 68,
+          "n": 15
+        },
+        {
+          "label": "76–90",
+          "xg": [
+            0.8,
+            0
+          ],
+          "shots": [
+            4,
+            0
+          ],
+          "poss": 61,
+          "pressure": 21,
+          "fit": 61,
+          "n": 18
+        }
+      ]
+    }
+  },
+  "national": {
+    "substituted": true,
+    "valid": true,
+    "distinct": true,
+    "clubIntact": true,
+    "nationalPlan": "counter"
+  }
+}

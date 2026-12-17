@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "files": 94,
+  "packCount": 20,
+  "iconCount": 3,
+  "hashIntegrity": true,
+  "corruptionRejected": true,
+  "updateWaiting": true,
+  "multiTabBlocked": true,
+  "scopeIsolation": true,
+  "rangeResponses": true,
+  "repair": true
+}
