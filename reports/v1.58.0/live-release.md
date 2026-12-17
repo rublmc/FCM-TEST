@@ -1,0 +1,5 @@
+# Live-Veröffentlichung v1.58.0 – Mein Manager-Layout
+
+Am 17.12.2026 nach ausdrücklicher Nutzerfreigabe in FCM/main übernommen. Live-Commit `ebd5ae27d3230109790b95732305c527e08b4cf2`, vorher `dba0f513366d6afde36cebb582fef84bf0915df8`. Ausschließlich 18 geprüfte Overlay-Dateien aus `58f178632b8d9687497ae4712b84b04690fa10f3` (16 modifiziert, 2 hinzugefügt). Bytegleich mit dem CI-ZIP (SHA-256 `65e08ddbc4a7be3a2a0cfa5ba5f329f0e87a6a6640df13f0da55289e5b5e1e28`). Vier nicht im ZIP enthaltene Dokumentations- und Audio-Lizenzdateien aus Live wurden bewusst beibehalten; keine Testdaten oder Berichte live übernommen. 96 Offline-Ressourcen integritätsgeprüft, Daten und Audio unverändert.
+
+[Prüfworkflow](https://github.com/rublmc/FCM-TEST/actions/runs/50102854394): Chromium und WebKit erfolgreich. [Live-Pages-Workflow](https://github.com/rublmc/FCM/actions/runs/50105038547): alle drei Jobs erfolgreich. [Live-Startseite](https://rublmc.github.io/FCM/start.html) im Browser geprüft: v1.58.0, 20 Länder, 670 Vereine, Offline bereit, kein sichtbarer Testbanner. Der tatsächliche iPhone-Praxistest steht noch aus.
