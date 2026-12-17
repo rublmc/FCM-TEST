@@ -14,15 +14,23 @@ const ok=(name,detail={})=>{report.checks.push({name,passed:true,...detail});con
 const waitReady=page=>page.waitForFunction(()=>window.FCM_APP_LOADED && GameState.activeClubId && document.querySelector('#main-viewport').childElementCount,null,{timeout:120000});
 const waitPacks=page=>page.waitForFunction(()=>packSync.done&&!packSync.running,null,{timeout:120000});
 const snapshot=page=>page.evaluate(()=>({club:GameState.activeClubId,manager:GameState.meta.managerName,season:GameState.meta.season,budget:GameState.clubs[GameState.activeClubId].budget,players:GameState.players.length,slot:getActiveSlotId()}));
-const workerReady=page=>page.waitForFunction(async()=>{
+async function poll(check,timeout=120000,label='condition'){
+    const end=Date.now()+timeout;
+    while(Date.now()<end){
+        try{if(await check())return;}catch(e){if(!/Execution context was destroyed|Cannot find context|navigation/i.test(e.message))throw e;}
+        await new Promise(resolve=>setTimeout(resolve,200));
+    }
+    throw new Error('Timeout: '+label);
+}
+const workerReady=page=>poll(()=>page.evaluate(async()=>{
     const worker=navigator.serviceWorker.controller;
     if(!worker)return false;
     return new Promise(resolve=>{
-        const c=new MessageChannel(), t=setTimeout(()=>{c.port1.close();resolve(false)},500);
+        const c=new MessageChannel(), t=setTimeout(()=>{c.port1.close();resolve(false)},800);
         c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data?.complete===true)};
         worker.postMessage({type:'FCM_OFFLINE_STATUS'},[c.port2]);
     });
-},null,{timeout:120000});
+}),120000,'complete active service worker');
 const appDialog=async page=>{await page.locator('[data-fcm-mobile-open]').click();await page.locator('#fcm-app-dialog').waitFor({state:'visible'});};
 async function createCareer(page,name){
     await waitPacks(page);
@@ -134,7 +142,7 @@ async function prepareFuture(){
     await page.evaluate(()=>caches.open('fcm-shell-'+location.origin+'/OTHER/-1560'));
     root=FUTURE;badPath='data.js';
     await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration(); await r.update();});
-    await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return !r.installing&&!r.waiting});
+    await poll(()=>page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return !r.installing&&!r.waiting}),120000,'corrupt candidate rejected');
     assert.equal(await page.evaluate(()=>GAME_VERSION),'1.57.0');
     // New worker must not be activated after an incomplete/corrupt deployment.
     await page.reload();await waitReady(page); assert.equal(await page.evaluate(()=>GAME_VERSION),'1.57.0');
@@ -142,7 +150,7 @@ async function prepareFuture(){
     ok('Corrupt update rejected; old cache and existing game preserved');
     badPath='';
     await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()});
-    await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting),null,{timeout:120000});
+    await poll(()=>page.evaluate(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting)),120000,'new worker waiting');
     await page.evaluate(()=>switchToView('admin'));await appDialog(page);
     await page.locator('#fcm-app-update').waitFor();
     const other=await context.newPage(); await other.goto(baseUrl+'start.html');await waitPacks(other);
