@@ -1,0 +1,68 @@
+name: FC MANAGER 27 v2.0.0 Fresh Edition
+on:
+  push:
+    branches: [dev/v2.0.0]
+    paths:
+      - '.github/workflows/release-200.yml'
+      - 'candidates/v2.0.0-release/**'
+      - 'tests/v2.0.0/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      FCM_BROWSER: ${{ matrix.browser }}
+      FCM_URL: http://127.0.0.1:8765
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: e0a7c3eca70075fa4171c3551c7c5b741c45d72c
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble candidate
+        run: |
+          mkdir -p source reports/v2.0.0
+          git -C baseline archive HEAD | tar -x -C source
+          cp -a candidates/v2.0.0-release/. source/
+      - name: Verify the shipped archive
+        if: matrix.browser == 'chromium'
+        run: python3 tests/v2.0.0/package.py --verify-existing backups/FC_Manager_27_v2.0.0.zip
+      - name: Browser setup
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps "$FCM_BROWSER"
+      - name: Serve the assembled candidate
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source > reports/v2.0.0/local-server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS "$FCM_URL/start.html" > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Navigation, responsive layouts and personalisation
+        run: |
+          node tests/v2.0.0/fresh.cjs
+          node tests/v2.0.0/layout.cjs
+      - name: PWA upgrade, offline play and full matches
+        if: matrix.browser == 'chromium'
+        run: |
+          node tests/v2.0.0/pwa.cjs
+          node tests/v2.0.0/live.cjs
+          node tests/v2.0.0/surfaces.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-${{ matrix.browser }}
+          path: reports/v2.0.0/

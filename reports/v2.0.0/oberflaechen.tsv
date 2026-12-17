@@ -1,0 +1,57 @@
+Datei	Renderer	Deklarierte UI-Hooks	Dialoge/Bestätigungen (Aufrufe)
+academy.js	buildBoardBudgetHtml, buildCreditBoxHtml, buildLegendPathHtml, buildNlzBoxHtml, buildScoutCardBlockHtml, buildScoutingTabHtml, buildYouthDevelopmentHtml, buildYouthHistoryHtml, buildYouthLeagueHtml		18
+agenda.js	buildAgendaCalendarHtml		4
+appearance.js			0
+calendar.js	buildBreakWeeksHtml, buildSeasonCalendarHtml, renderCalendarView		11
+captain.js	buildCaptainBoxHtml		3
+chronicle.js	buildChemistryBoxHtml, renderChronicleView		0
+club.js	buildCollapsibleLastReportHtml, buildFanDetailHtml, buildFinanceDetailHtml, buildFinancePlanHtml, buildInboxActionHtml, buildInboxHtml, buildLastMatchReportHtml, buildOfficeOverviewHtml, renderFinanceView, renderOfficeView	layout-section	0
+coach.js	buildCoachNegotiationHtml, buildCoachTabHtml		2
+crowd.js			0
+cups.js	buildBracketHtml, renderCupsView		0
+data.js			1
+engine.js	buildBackupReminderHtml, renderHeader, renderView	standard-view	5
+finance.js			1
+gameflow.js	buildNextEventBannerHtml		0
+grades.js	buildGradesReportHtml, buildHalftimeGradesHtml		0
+international.js			0
+interview.js	renderInterviewView		0
+intl.js	buildIntlCalendarHtml, buildIntlGamesHtml, buildIntlInboxActionHtml, buildIntlOverviewHtml, buildIntlRankHtml, buildIntlSeasonEndHintHtml, buildIntlSquadHtml, buildIntlTourHtml, buildNationalCareerHtml, renderIntlView	itab	4
+intl_data.js			0
+layout.js			0
+league.js	buildFixturesTabHtml, buildStandingsTableHtml, buildTopScorersTabHtml, renderLeagueView		0
+life.js	buildBoardMeetingHtml, buildCareerWorldHtml, buildDressingRoomHtml, buildNewspaperHtml, buildPlayerTalkHtml, buildSeasonFanEventsHtml		1
+liveticker_engine.js			6
+liveticker_ui.js	buildConferenceHtml, buildFinishedMatchDetailHtml, buildMatchDetailHtml, renderLiveAfterTick, renderLiveTickerView	livetab	0
+loans.js	buildLoanBidHtml, buildLoanNegotiationHtml, buildLoanPlayerNegotiationHtml, buildLoanRivalsInfoHtml, buildMyLoansHtml		14
+matchmetrics.js			0
+matchplan.js	buildGoalFlashHtml, buildLivePressureHtml, buildMatchAnalysisHtml, renderMatchPrepView, renderWeekPlanView		0
+matchreport.js			0
+menu.js	buildActionBoxHtml, renderMenuView	layout-section, mview	0
+motivation.js	buildMotivationCardHtml		0
+natlive.js	buildIntlLiveTableHtml, buildNatLiveBannerHtml		1
+navigation.js	renderNavigationShortcuts	office-view, view	0
+negotiation.js	buildNegotiationPanelHtml		0
+pwa.js			2
+setpieces.js	buildExtraTimeBreakHtml, buildOppBenchHtml, buildOppPitchNodesHtml, buildOpponentPitchHtml, buildPenaltyPickHtml, buildSetPiecesHtml		0
+settings.js	buildSettingsHtml, renderAdminView	layout-section	2
+setup.js	renderSetup, renderSlotsPage, renderWorldChoice		10
+skills.js	buildPositionsHtml, buildSkillsHtml		0
+sound.js			0
+sponsors.js	renderSponsorsView		3
+squad.js	buildMarketFiltersHtml, buildMarketResultsHtml, buildMyTransferListHtml, buildPlayerCardHtml, buildRosterTabHtml, buildTransferMarketTabHtml, buildYouthCampTabHtml, buildYouthCardHtml, buildYouthNegotiationHtml, renderContractsView, renderSquadAndMarketView	ctab, layout-section, subtab	17
+stadium.js	renderStadiumView	layout-section	2
+stadium3d.js			0
+staff.js	buildStaffTabHtml		1
+standard.js	renderFunctionSearch, renderStandardSection	standard-view	0
+statistics.js	renderStatisticsView	layout-section, stat-tab, stat-view	0
+storage.js			9
+sw.js			0
+tactical.js		layout-section	1
+tactics.js	buildFormationOptionsHtml, renderTacticsView	layout-section	2
+texts.js			0
+trainer.js	buildCareerHtml, buildCareerMarketHtml, buildTitlesHtml, renderTrainerView	trtab	2
+training.js	buildTrainingPlanHtml, buildTrainingPlayersHtml, buildTrainingUnitsHtml, renderTrainingView	layout-section, ttab	0
+transfers.js	buildClubSquadHtml, buildOtherPlayerCardHtml, buildPendingTransfersHtml, buildRivalsInfoHtml, buildSaleNegotiationHtml, buildTransferBidHtml, buildTransferFeeNegotiationHtml, buildTransferNegotiationPanelHtml, buildTransferWindowBannerHtml		10
+utils.js			0
+world.js	buildAiCoachWorldHtml, buildClubReputationHtml		0
