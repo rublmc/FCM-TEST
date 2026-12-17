@@ -1,0 +1,869 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "id": "today",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "team",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "planning",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "matches",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "clubhub",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "menu",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "search",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "squad",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "market",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "scout",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "youth",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "tactics",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "training",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "contracts",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "finance",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "stadium",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "sponsors",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "staff",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "league",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "cups",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "intl",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "calendar",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "statistics",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "chronicle",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "settings",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "inbox",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "jobs",
+      "width": 320,
+      "window": 320,
+      "inner": 320,
+      "view": 320,
+      "client": 320
+    },
+    {
+      "id": "today",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "team",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "planning",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "matches",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "clubhub",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "menu",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "search",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "squad",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "market",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "scout",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "youth",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "tactics",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "training",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "contracts",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "finance",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "stadium",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "sponsors",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "staff",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "league",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "cups",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "intl",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "calendar",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "statistics",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "chronicle",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "settings",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "inbox",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "jobs",
+      "width": 390,
+      "window": 390,
+      "inner": 390,
+      "view": 390,
+      "client": 390
+    },
+    {
+      "id": "today",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "team",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "planning",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "matches",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "clubhub",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "menu",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "search",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "squad",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "market",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "scout",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "youth",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "tactics",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "training",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "contracts",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "finance",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "stadium",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "sponsors",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "staff",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "league",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "cups",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "intl",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "calendar",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "statistics",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "chronicle",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "settings",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "inbox",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "jobs",
+      "width": 768,
+      "window": 768,
+      "inner": 768,
+      "view": 768,
+      "client": 768
+    },
+    {
+      "id": "today",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "team",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "planning",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "matches",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "clubhub",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "menu",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "search",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "squad",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "market",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "scout",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "youth",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "tactics",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "training",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "contracts",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "finance",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "stadium",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "sponsors",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "staff",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "league",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "cups",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "intl",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "calendar",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "statistics",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "chronicle",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "settings",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "inbox",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    },
+    {
+      "id": "jobs",
+      "width": 1440,
+      "window": 1440,
+      "inner": 1440,
+      "view": 1226,
+      "client": 1226
+    }
+  ]
+}
