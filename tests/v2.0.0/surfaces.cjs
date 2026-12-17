@@ -24,7 +24,11 @@ const base=process.env.FCM_URL || 'http://127.0.0.1:3000/test-v2000';
    results[mode]=await page.evaluate(mode=>{
     setFreshMode(mode);
     const root=getComputedStyle(document.documentElement);
-    const hex=key=>root.getPropertyValue(key).trim().slice(1).match(/../g).map(value=>parseInt(value,16));
+    const hex=key=>{
+        const raw=root.getPropertyValue(key).trim().slice(1);
+        const full=raw.length===3?[...raw].map(char=>char+char).join(''):raw;
+        return full.match(/../g).map(value=>parseInt(value,16));
+    };
     const rgb=value=>value.match(/[\d.]+/g).slice(0,3).map(Number);
     const luminance=channels=>channels.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
      .reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
@@ -34,7 +38,7 @@ const base=process.env.FCM_URL || 'http://127.0.0.1:3000/test-v2000';
     return {text:ratio(hex('--fresh-ink'),hex('--fresh-surface')),muted:ratio(hex('--fresh-muted'),hex('--fresh-surface')),
      activeNav:ratio(rgb(nav.color),rgb(nav.backgroundColor)),searchTarget:[control.width,control.height]};
    },mode);
-   assert.ok(results[mode].text>=4.5 && results[mode].muted>=4.5 && results[mode].activeNav>=4.5);
+   assert.ok(results[mode].text>=4.5 && results[mode].muted>=4.5 && results[mode].activeNav>=4.5,JSON.stringify(results));
    assert.ok(results[mode].searchTarget.every(v=>v>=44));
   }
   fs.writeFileSync('reports/v2.0.0/oberflaechen-chromium.json',JSON.stringify({passed:true,results},null,2));
