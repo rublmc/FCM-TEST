@@ -14,6 +14,8 @@ Die sichtbaren xG-Daten, die Chancenmodell-Tabelle, Phasenauswertung und Rollens
 | PWA, Offline und Datensicherheit | Chromium aktualisierte mit vorhandenem Spielstand von 1.58.0 auf 1.58.1. Aktiver Spielstand, ältere Berichtsdaten, Modellwerte und Layout-Vorgaben wurden übernommen. Ein weiterer Spielstand blieb bytegleich. Offline-Start, Fortschritt, erneutes Laden und getrennte Testdatenbank bestätigt. [PWA](pwa-chromium.json) |
 | Spiel-ZIP | JavaScript-Syntax, 98 Cache-Prüfsummen, 99 ZIP-Einträge und deren Dateiinhalte geprüft. Produktionsmanifest und Installationsidentität sind bytegleich. [Prüfsummen](package.json) |
 
+Beide Jobs des [GitHub-Actions-Laufs](https://github.com/rublmc/FCM-TEST/actions/runs/50131491199) für Kandidat `584b72a` waren erfolgreich.
+
 Die Tests liefen in Browsern. Eine physische iPhone-Installation wurde für diese Version nicht geprüft. Die vier [Screenshots](screenshots/) zeigen den Browser mit einem gezielt angelegten Testbericht.
 
 [FC_Manager_27_v1.58.1.zip](../../backups/FC_Manager_27_v1.58.1.zip) enthält ausschließlich Spieldateien. SHA-256 `56deb74c967f8ae82a8f3385f9e8d6c5fbb8796084cecd81ecd3f694effc18e3`.
