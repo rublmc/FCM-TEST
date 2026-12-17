@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "file": "FC_Manager_27_v1.58.0.zip",
+  "bytes": 3667248,
+  "sha256": "65e08ddbc4a7be3a2a0cfa5ba5f329f0e87a6a6640df13f0da55289e5b5e1e28",
+  "runtimeFiles": 97,
+  "cacheEntries": 96,
+  "changedRuntimeFiles": [
+    "appearance.js",
+    "club.js",
+    "data.js",
+    "index.html",
+    "layout.css",
+    "layout.js",
+    "menu.js",
+    "navigation.js",
+    "settings.js",
+    "squad.js",
+    "stadium.js",
+    "start.html",
+    "statistics.js",
+    "storage.js",
+    "sw.js",
+    "tactical.js",
+    "tactics.js",
+    "training.js"
+  ],
+  "baselineUnchangedRuntimeFiles": 79,
+  "countryPackages": 20,
+  "audioFiles": 9,
+  "manifestIdentityByteIdentical": true
+}

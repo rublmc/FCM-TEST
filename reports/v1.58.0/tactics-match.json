@@ -1,0 +1,357 @@
+{
+  "passed": true,
+  "saved": {
+    "line": "high",
+    "width": "wide",
+    "press": "high",
+    "role": {
+      "id": "sweeper",
+      "position": "TW",
+      "duty": "hold"
+    },
+    "slot": true,
+    "lineup": 11,
+    "freshNat": true
+  },
+  "calibration": {
+    "cases": {
+      "balanced": {
+        "goals": 5611,
+        "xg": 5658.029999997342,
+        "shots": 30114
+      },
+      "open": {
+        "goals": 13064,
+        "xg": 13222.619999985542,
+        "shots": 69063
+      },
+      "defence": {
+        "goals": 3049,
+        "xg": 3002.7000000002054,
+        "shots": 16487
+      }
+    },
+    "modifiers": [
+      {
+        "id": "balanced",
+        "home": 0.979,
+        "away": 1.02422,
+        "possession": 0
+      },
+      {
+        "id": "possession",
+        "home": 0.961,
+        "away": 1.09278,
+        "possession": -5.720000000000001
+      },
+      {
+        "id": "counter",
+        "home": 0.951,
+        "away": 1.037655,
+        "possession": 5
+      },
+      {
+        "id": "gegenpress",
+        "home": 0.98656,
+        "away": 1.16,
+        "possession": -7
+      },
+      {
+        "id": "defence",
+        "home": 0.933,
+        "away": 0.98022,
+        "possession": 2
+      },
+      {
+        "id": "wings",
+        "home": 1.005,
+        "away": 1.11154,
+        "possession": 0
+      }
+    ]
+  },
+  "match": {
+    "score": [
+      2,
+      2
+    ],
+    "shots": [
+      7,
+      14
+    ],
+    "metrics": {
+      "home": false,
+      "philosophy": "gegenpress",
+      "formation": "4-4-2",
+      "teams": [
+        {
+          "passes": 26,
+          "complete": 17,
+          "turnovers": 9,
+          "shots": 7,
+          "xg": 1.68,
+          "counter": 7,
+          "big": 7,
+          "onTarget": 5
+        },
+        {
+          "shots": 14,
+          "xg": 2.8,
+          "open": 14,
+          "big": 0,
+          "onTarget": 7,
+          "passes": 47,
+          "complete": 38,
+          "turnovers": 9,
+          "duels": 5,
+          "recoveries": 5
+        }
+      ],
+      "players": [
+        {
+          "name": "Manuel Neuer",
+          "role": "Mitspielender Torwart",
+          "suitability": 80,
+          "used": 15,
+          "shots": 0,
+          "xg": 0
+        },
+        {
+          "name": "Min-jae Kim",
+          "role": "Defensiver Außenverteidiger",
+          "suitability": 89,
+          "used": 45,
+          "shots": 2,
+          "xg": 0.4
+        },
+        {
+          "name": "Dayot Upamecano",
+          "role": "Innenverteidiger",
+          "suitability": 89,
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Jonathan Tah",
+          "role": "Abräumer",
+          "suitability": 91,
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Joshua Kimmich",
+          "role": "Offensiver Außenverteidiger",
+          "suitability": 88,
+          "used": 44,
+          "shots": 0,
+          "xg": 0
+        },
+        {
+          "name": "Alphonso Davies",
+          "role": "Flügelspieler",
+          "suitability": 86,
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Jamal Musiala",
+          "role": "Spielmacher",
+          "suitability": 96,
+          "used": 44,
+          "shots": 1,
+          "xg": 0.2
+        },
+        {
+          "name": "Aleksandar Pavlović",
+          "role": "Spielmacher",
+          "suitability": 86,
+          "used": 44,
+          "shots": 3,
+          "xg": 0.6
+        },
+        {
+          "name": "Michael Olise",
+          "role": "Inverser Flügelspieler",
+          "suitability": 94,
+          "used": 44,
+          "shots": 2,
+          "xg": 0.4
+        },
+        {
+          "name": "Harry Kane",
+          "role": "Knipser",
+          "suitability": 95,
+          "used": 43,
+          "shots": 3,
+          "xg": 0.6
+        },
+        {
+          "name": "Luis Díaz",
+          "role": "Pressingstürmer",
+          "suitability": 91,
+          "used": 44,
+          "shots": 0,
+          "xg": 0
+        }
+      ],
+      "phases": [
+        {
+          "label": "1–15",
+          "xg": [
+            0,
+            1
+          ],
+          "shots": [
+            0,
+            5
+          ],
+          "poss": 30,
+          "pressure": 44,
+          "fit": 96,
+          "n": 15
+        },
+        {
+          "label": "16–30",
+          "xg": [
+            0.48,
+            0.6
+          ],
+          "shots": [
+            2,
+            3
+          ],
+          "poss": 28,
+          "pressure": 47,
+          "fit": 89,
+          "n": 15
+        },
+        {
+          "label": "31–45",
+          "xg": [
+            0,
+            0.6
+          ],
+          "shots": [
+            0,
+            3
+          ],
+          "poss": 28,
+          "pressure": 34,
+          "fit": 82,
+          "n": 16
+        },
+        {
+          "label": "46–60",
+          "xg": [
+            0,
+            0.4
+          ],
+          "shots": [
+            0,
+            2
+          ],
+          "poss": 28,
+          "pressure": 38,
+          "fit": 75,
+          "n": 15
+        },
+        {
+          "label": "61–75",
+          "xg": [
+            0.48,
+            0.2
+          ],
+          "shots": [
+            2,
+            1
+          ],
+          "poss": 29,
+          "pressure": 22,
+          "fit": 69,
+          "n": 15
+        },
+        {
+          "label": "76–90",
+          "xg": [
+            0.72,
+            0
+          ],
+          "shots": [
+            3,
+            0
+          ],
+          "poss": 29,
+          "pressure": 34,
+          "fit": 62,
+          "n": 18
+        }
+      ]
+    }
+  },
+  "national": {
+    "substituted": true,
+    "valid": true,
+    "distinct": true,
+    "clubIntact": true,
+    "nationalPlan": "counter"
+  },
+  "matchContrast": {
+    "modern-dark": [
+      15.631611037444465,
+      14.238184852550479,
+      14.238184852550479,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465,
+      15.631611037444465
+    ],
+    "win31": [
+      11.542302514116262,
+      14.148329422039101,
+      14.148329422039101,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21,
+      21
+    ]
+  }
+}

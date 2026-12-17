@@ -1,0 +1,383 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "view": "menu",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "office",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "squad",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "tactics",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "market",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "inbox",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "finance",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "admin",
+      "width": 320,
+      "document": 320,
+      "panel": 320,
+      "available": 320
+    },
+    {
+      "view": "menu",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "office",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "squad",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "tactics",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "market",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "inbox",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "finance",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "admin",
+      "width": 375,
+      "document": 375,
+      "panel": 375,
+      "available": 375
+    },
+    {
+      "view": "menu",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "office",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "squad",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "tactics",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "market",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "inbox",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "finance",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "admin",
+      "width": 390,
+      "document": 390,
+      "panel": 390,
+      "available": 390
+    },
+    {
+      "view": "menu",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "office",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "squad",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "tactics",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "market",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "inbox",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "finance",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "admin",
+      "width": 430,
+      "document": 430,
+      "panel": 430,
+      "available": 430
+    },
+    {
+      "view": "menu",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "office",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "squad",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "tactics",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "market",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "inbox",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "finance",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "admin",
+      "width": 768,
+      "document": 768,
+      "panel": 768,
+      "available": 768
+    },
+    {
+      "view": "menu",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    },
+    {
+      "view": "office",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    },
+    {
+      "view": "squad",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    },
+    {
+      "view": "tactics",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    },
+    {
+      "view": "market",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    },
+    {
+      "view": "inbox",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    },
+    {
+      "view": "finance",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    },
+    {
+      "view": "admin",
+      "width": 1440,
+      "document": 1440,
+      "panel": 1280,
+      "available": 1280
+    }
+  ],
+  "contrast": [
+    [
+      "--ui-ink",
+      15.631611037444465
+    ],
+    [
+      "--ui-muted",
+      8.311286143858323
+    ],
+    [
+      "--accent-red",
+      6.160945356127954
+    ],
+    [
+      "--accent-gold",
+      10.208718697674852
+    ],
+    [
+      "--ic-green2",
+      9.780021918887467
+    ]
+  ],
+  "routes": [
+    "training",
+    "deals",
+    "youth",
+    "scout",
+    "contracts",
+    "sponsors",
+    "stadium",
+    "staff",
+    "profile",
+    "jobs",
+    "titles",
+    "league",
+    "cups",
+    "intl",
+    "statistics",
+    "chronicle",
+    "calendar",
+    "life"
+  ]
+}

@@ -1,0 +1,75 @@
+name: FC MANAGER 27 v1.58.0
+
+on:
+  push:
+    branches: [dev/v1.58.0]
+    paths:
+      - '.github/workflows/release-158.yml'
+      - 'candidates/v1.58.0-release/**'
+      - 'tests/release-158-*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      FCM_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM
+          ref: dba0f513366d6afde36cebb582fef84bf0915df8
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble candidate
+        run: |
+          mkdir -p source reports/v1.58.0 report
+          git -C baseline archive HEAD | tar -x -C source
+          cp -a candidates/v1.58.0-release/. source/
+      - name: Verify the shipped archive
+        if: matrix.browser == 'chromium'
+        run: |
+          python3 tests/release-158-package.py --verify-existing backups/FC_Manager_27_v1.58.0.zip
+          mkdir -p dist
+          cp backups/FC_Manager_27_v1.58.0.zip dist/
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps "$FCM_BROWSER"
+      - name: Start local candidate
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory source > report/local-server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS http://127.0.0.1:8765/start.html > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Personal layouts, navigation and responsive geometry
+        run: node tests/release-158-layout.cjs
+      - name: PWA update, offline play, storage, tactics and match regression
+        if: matrix.browser == 'chromium'
+        run: |
+          node tests/release-158-pwa.cjs
+          node tests/release-158-browser.cjs
+          node tests/release-158-storage.cjs
+          node tests/release-158-tactics.cjs
+          node tests/release-158-phase2.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fcm-v1.58.0-${{ matrix.browser }}
+          path: |
+            reports/v1.58.0/
+            report/
+            dist/
