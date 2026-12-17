@@ -526,6 +526,39 @@ jobs:
           name: FC_Manager_27_versioned_backups
           path: backups/*.zip
           retention-days: 90
+      - name: Checkout mobile preview deployment scripts
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: test-config
+          sparse-checkout: deploy
+      - name: Checkout verified v1.57.0 backup
+        uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM-TEST
+          ref: f353f11d7942c73cc8fec7e5535a43b721450546
+          persist-credentials: false
+          path: mobile-candidate
+          sparse-checkout: backups/FC_Manager_27_v1.57.0.zip
+          sparse-checkout-cone-mode: false
+      - name: Prepare isolated v1.57.0 mobile preview beside existing test site
+        shell: bash
+        run: |
+          python3 test-config/deploy/prepare-mobile-157.py mobile-candidate/backups/FC_Manager_27_v1.57.0.zip site/v1.57.0 | tee mobile-157-build.json
+          for file in site/v1.57.0/*.js; do node --check "$file"; done
+      - name: Verify mobile preview isolation, offline and test reset
+        shell: bash
+        run: |
+          mkdir -p tmp-preview-tls
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' -keyout tmp-preview-tls/key.pem -out tmp-preview-tls/cert.pem >/dev/null 2>&1
+          node test-config/deploy/test-mobile-157.cjs | tee mobile-157-isolation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-157-preview-verification
+          path: |
+            mobile-157-build.json
+            mobile-157-isolation.json
+            mobile-157-test.png
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -540,3 +573,13 @@ jobs:
       - name: Deploy test only
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Checkout public preview verifier
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: test-config
+          sparse-checkout: deploy
+      - name: Verify all 94 deployed preview assets over HTTPS
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 test-config/deploy/verify-mobile-157.py "$PAGE_URL"
