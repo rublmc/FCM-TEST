@@ -8,6 +8,7 @@ on:
     - cron: '17 */6 * * *'
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -559,6 +560,28 @@ jobs:
             mobile-157-build.json
             mobile-157-isolation.json
             mobile-157-test.png
+      - name: Download exact verified v1.57.1 hotfix ZIP
+        uses: actions/download-artifact@v4
+        with:
+          name: FCM-v1.57.1-verification
+          run-id: 50026758877
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: hotfix-candidate
+      - name: Prepare isolated v1.57.1 preview without altering existing versions
+        shell: bash
+        run: |
+          python3 test-config/deploy/prepare-mobile-1571.py hotfix-candidate/FC_Manager_27_v1.57.1.zip site/v1.57.1 61c580c1b3bd789292b128b4c67b809ee29c6654958d53159f9b0b474a4014a4 | tee mobile-1571-build.json
+          for file in site/v1.57.1/*.js; do node --check "$file"; done
+      - name: Verify mobile hotfix preview isolation and offline career
+        shell: bash
+        run: node test-config/deploy/test-mobile-1571.cjs | tee mobile-1571-isolation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-1571-preview-verification
+          path: |
+            mobile-1571-build.json
+            mobile-1571-isolation.json
+            mobile-1571-test.png
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -582,4 +605,6 @@ jobs:
       - name: Verify all 94 deployed preview assets over HTTPS
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
-        run: python3 test-config/deploy/verify-mobile-157.py "$PAGE_URL"
+        run: |
+          python3 test-config/deploy/verify-mobile-157.py "$PAGE_URL"
+          python3 test-config/deploy/verify-mobile-1571.py "$PAGE_URL"
