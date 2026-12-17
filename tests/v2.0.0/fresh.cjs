@@ -78,12 +78,16 @@ const path='reports/v2.0.0';
   await firstUnit.selectOption(newUnit);
   assert.equal(await firstUnit.inputValue(),newUnit);
   await page.evaluate(()=>openNavigationItem('market'));
-  await page.locator('.mkt-row').first().click();
+  const freeAgent=await page.evaluate(()=>{
+   const player=GameState.players.find(p=>p.clubId==='free' && !p.pendingMove && !isTransferBlocked(p.id));
+   return player && {id:player.id,name:player.name};
+  });
+  assert.ok(freeAgent);
+  await page.locator('#market-name-search').fill(freeAgent.name);
+  await page.locator(`.mkt-row[data-pid="${freeAgent.id}"]`).click();
   assert.ok(await page.locator('.player-card').isVisible());
-  if(await page.locator('#btn-oc-bid:not(:disabled)').count()){
-   await page.locator('#btn-oc-bid').click();
-   await page.locator('.negotiation-box').first().waitFor();
-  }
+  await page.locator('#btn-oc-bid:not(:disabled)').click();
+  await page.locator('.negotiation-box').first().waitFor();
   await page.evaluate(()=>openNavigationItem('settings'));
   await page.locator('[data-fcm-mobile-open]').click();
   assert.ok(await page.locator('#fcm-app-dialog').isVisible());
