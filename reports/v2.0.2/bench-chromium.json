@@ -1,0 +1,63 @@
+{
+  "browser": "chromium",
+  "surfaces": [
+    {
+      "width": 320,
+      "mode": "dark",
+      "density": "compact",
+      "rows": 4,
+      "columns": 3,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "density": "normal",
+      "rows": 4,
+      "columns": 3,
+      "overflow": false
+    },
+    {
+      "width": 560,
+      "mode": "light",
+      "density": "normal",
+      "rows": 2,
+      "columns": 5,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "mode": "dark",
+      "density": "normal",
+      "rows": 2,
+      "columns": 5,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "mode": "light",
+      "density": "compact",
+      "rows": 2,
+      "columns": 5,
+      "overflow": false
+    }
+  ],
+  "selection": {
+    "starters": 11,
+    "reserves": 10,
+    "unique": 21,
+    "aiLeague": 10,
+    "youth": 10,
+    "conference": 10
+  },
+  "touchSwap": true,
+  "mouseDrag": true,
+  "live": {
+    "nominated": 10,
+    "maxSubs": 5,
+    "manualTenth": true,
+    "aiTenth": true,
+    "injuryTenth": true
+  },
+  "passed": true
+}

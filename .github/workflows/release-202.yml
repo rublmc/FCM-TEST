@@ -1,0 +1,64 @@
+name: FC MANAGER 27 v2.0.2 Einheitliche Ersatzbank
+on:
+  push:
+    branches: [dev/v2.0.2]
+    paths:
+      - '.github/workflows/release-202.yml'
+      - 'candidates/v2.0.2-release/**'
+      - 'tests/v2.0.2/**'
+      - 'backups/FC_Manager_27_v2.0.2.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      FCM_BROWSER: ${{ matrix.browser }}
+      FCM_URL: http://127.0.0.1:8765/test-v2020
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble candidate
+        run: |
+          mkdir -p baseline baseline200 source preview reports/v2.0.2
+          unzip -q backups/FC_Manager_27_v2.0.1.zip -d baseline
+          unzip -q backups/FC_Manager_27_v2.0.0.zip -d baseline200
+          cp -a baseline/. source/
+          cp -a candidates/v2.0.2-release/. source/
+          ln -s ../source preview/test-v2020
+      - name: Verify the shipped archive
+        if: matrix.browser == 'chromium'
+        run: python3 tests/v2.0.2/package.py --verify-existing backups/FC_Manager_27_v2.0.2.zip
+      - name: Browser setup
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps "$FCM_BROWSER"
+      - name: Serve the assembled candidate
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory preview > reports/v2.0.2/local-server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS "$FCM_URL/start.html" > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Line-up, bench and responsive layouts
+        run: node tests/v2.0.2/bench.cjs
+      - name: Live matches, PWA upgrades and offline play
+        if: matrix.browser == 'chromium'
+        run: |
+          node tests/v2.0.2/live.cjs
+          FCM_OLD_VERSION=2.0.0 node tests/v2.0.2/pwa.cjs
+          FCM_OLD_VERSION=2.0.1 node tests/v2.0.2/pwa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2.0.2-${{ matrix.browser }}
+          path: reports/v2.0.2/

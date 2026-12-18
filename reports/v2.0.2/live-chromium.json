@@ -1,0 +1,117 @@
+{
+  "target": "2.0.2",
+  "scope": "Auswärtsspiel, KI-Wechsel, Verlängerung und Elfmeterschießen",
+  "fixtures": {
+    "aggregate": [
+      {
+        "userHome": true,
+        "aggregate": "2:0",
+        "attackingFactors": {
+          "home": 1.2075,
+          "away": 1.2508
+        },
+        "extraTimeSubs": 6,
+        "bench": 10
+      },
+      {
+        "userHome": false,
+        "aggregate": "0:2",
+        "attackingFactors": {
+          "home": 1.2508,
+          "away": 1.2075
+        },
+        "extraTimeSubs": 6,
+        "bench": 10
+      }
+    ],
+    "keeperSub": "b04_k03",
+    "logs": 7
+  },
+  "away": {
+    "minute": 90,
+    "home": 1,
+    "away": 0,
+    "subs": 5,
+    "ticker": 37,
+    "stats": {
+      "homeShots": 9,
+      "awayShots": 5,
+      "homeCorners": 0,
+      "awayCorners": 3,
+      "homePossession": 57,
+      "homeYellows": 2,
+      "awayYellows": 0,
+      "homeReds": 0,
+      "awayReds": 0,
+      "homeBallWins": 11,
+      "awayBallWins": 6
+    }
+  },
+  "cup": {
+    "minute": 120,
+    "home": 0,
+    "away": 0,
+    "pens": "3:5",
+    "winner": "b04",
+    "subs": 6,
+    "maxSubs": 6,
+    "benchSize": 10,
+    "sawET": true,
+    "sawETBreak": true,
+    "sawPens": true,
+    "ticker": 40
+  },
+  "modes": [
+    {
+      "label": "Nachholspiel",
+      "bench": 10,
+      "aiBench": 10,
+      "userMax": 5,
+      "aiMax": 5
+    },
+    {
+      "label": "national",
+      "bench": 10,
+      "aiBench": 10,
+      "userMax": 5,
+      "aiMax": 5
+    },
+    {
+      "label": "cl",
+      "bench": 10,
+      "aiBench": 10,
+      "userMax": 5,
+      "aiMax": 5
+    },
+    {
+      "label": "el",
+      "bench": 10,
+      "aiBench": 10,
+      "userMax": 5,
+      "aiMax": 5
+    },
+    {
+      "label": "ecl",
+      "bench": 10,
+      "aiBench": 10,
+      "userMax": 5,
+      "aiMax": 5
+    },
+    {
+      "label": "Nationalteam",
+      "bench": 10,
+      "aiBench": 10,
+      "userMax": 5,
+      "aiMax": 5
+    },
+    {
+      "label": "Freundschaftsspiel",
+      "bench": 10,
+      "aiBench": 10,
+      "userMax": 11,
+      "aiMax": 7
+    }
+  ],
+  "liveGridAndTenthClick": true,
+  "passed": true
+}
