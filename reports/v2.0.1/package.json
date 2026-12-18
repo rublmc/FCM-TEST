@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "file": "FC_Manager_27_v2.0.1.zip",
+  "bytes": 3676967,
+  "sha256": "4f405111304a791177a8da88150b056468f6e434632a397577359b95c8389808",
+  "cacheFiles": 100,
+  "archiveFiles": 101,
+  "protectedFiles": 41,
+  "changedRuntimeFiles": [
+    "appearance.js",
+    "calendar.js",
+    "data.js",
+    "fresh.css",
+    "index.html",
+    "league.js",
+    "liveticker_engine.js",
+    "liveticker_ui.js",
+    "matchplan.js",
+    "motivation.js",
+    "natlive.js",
+    "setpieces.js",
+    "squad.js",
+    "start.html",
+    "sw.js",
+    "tactics.js"
+  ]
+}

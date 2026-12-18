@@ -120,7 +120,9 @@ async function main() {
             const t=ensureLiveAiTac();
             st.oppBench[opp] = [noms[8]];
             st.minute=70;
-            check(liveAiSubstitute(t,GameState.clubs[opp].name,"70'",'fresh',null), 'KI muss letzten Bankplatz nutzen können');
+            const ninth = getClubPlayers(opp).find(p=>p.id===noms[8]);
+            const outgoing = st.xiCache[opp].find(p=>(p.pos==='TW')===(ninth.pos==='TW'));
+            check(liveAiSubstitute(t,GameState.clubs[opp].name,"70'",'injury',outgoing.name), 'KI muss letzten Bankplatz nutzen können');
             check(st.xiCache[opp].some(p=>p.id===noms[8] && p.subIn), 'KI hat neunten Bankspieler eingewechselt');
             GameState.tactics.bench = oldBench.map((id,i)=>i===8 ? id : null);
             GameState.tactics.lineup = [...st.initialLineup];

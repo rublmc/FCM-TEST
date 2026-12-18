@@ -1,0 +1,108 @@
+{
+  "browser": "chromium",
+  "surfaces": [
+    {
+      "width": 320,
+      "mode": "dark",
+      "density": "compact",
+      "rows": 3,
+      "columns": 3,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "density": "normal",
+      "rows": 3,
+      "columns": 3,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "mode": "dark",
+      "density": "normal",
+      "rows": 3,
+      "columns": 3,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "mode": "light",
+      "density": "compact",
+      "rows": 3,
+      "columns": 3,
+      "overflow": false
+    }
+  ],
+  "selection": {
+    "starters": 11,
+    "reserves": 9,
+    "unique": 20,
+    "aiLeague": 9,
+    "aiFriendly": 7,
+    "rules": [
+      [
+        "league",
+        "bl1",
+        null,
+        9
+      ],
+      [
+        "league",
+        "bl2",
+        null,
+        9
+      ],
+      [
+        "league",
+        "de3",
+        null,
+        9
+      ],
+      [
+        "catchup",
+        "bl1",
+        null,
+        9
+      ],
+      [
+        "cup",
+        "bl1",
+        "national",
+        9
+      ],
+      [
+        "cup",
+        "bl1",
+        "cl",
+        7
+      ],
+      [
+        "league",
+        "en1",
+        null,
+        7
+      ],
+      [
+        "friendly",
+        "bl1",
+        null,
+        7
+      ],
+      [
+        "intl",
+        "bl1",
+        null,
+        7
+      ]
+    ]
+  },
+  "live": {
+    "nominated": 9,
+    "maxSubs": 5,
+    "manualNinth": true,
+    "aiNinth": true,
+    "injuryNinth": true
+  },
+  "passed": true
+}
