@@ -1,5 +1,7 @@
 # Testbericht – FC MANAGER 27 2.0.2
 
+Der Kandidat [da9f395](https://github.com/rublmc/FCM-TEST/commit/da9f3956b1632e7fa64ec047f50e4f206d32e1d5) hat den [GitHub-Testlauf 50264964405](https://github.com/rublmc/FCM-TEST/actions/runs/50264964405) in Chromium und WebKit bestanden. Das ZIP wurde zusätzlich über seinen direkten GitHub-Link geladen und bytegenau mit dem geprüften Archiv verglichen.
+
 | Prüfung | Ergebnis |
 | --- | --- |
 | JavaScript-Syntax, Service-Worker-Manifest und Asset-Versionen | Bestanden |
