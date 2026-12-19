@@ -18,14 +18,14 @@ manifest=json.loads(m[1])
 files=sorted([*manifest,'sw.js'])
 assert all(not f.startswith(('Data/','audio/')) for f in files)
 assert not any(f.lower().endswith(('.mp3','.wav','.zip')) for f in files)
-assert 'VERSION = \'2.3.0\'' in worker and "ASSET_VERSION = '66.1'" in worker
+assert 'VERSION = \'2.3.0\'' in worker and "ASSET_VERSION = '66.2'" in worker
 assert '2300-'+hashlib.sha256(m[1].encode()).hexdigest()[:12] in worker
 assert files==sorted(p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file())
 for name,digest in manifest.items():
     assert hashlib.sha256((source/name).read_bytes()).hexdigest()==digest,name
 for page in ('start.html','index.html'):
     urls=re.findall(r'(?:src|href)="([^"?#]+\.(?:js|css))\?v=([^"#]+)"',(source/page).read_text())
-    assert urls and all(path in manifest and version=='66.1' for path,version in urls)
+    assert urls and all(path in manifest and version=='66.2' for path,version in urls)
 for file in source.glob('*.js'):
     subprocess.run(['node','--check',str(file)],check=True)
 # Root of archive is the installable game. Only whitelisted neutral QA material follows.

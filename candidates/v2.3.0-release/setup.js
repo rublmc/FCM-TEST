@@ -350,6 +350,12 @@ function renderSetup() {
     }
 }
 
+function describeSlotProgress(s) {
+    if (!s) return '';
+    const ph = s.phase === 'preseason' ? `Vorbereitung W${s.preseasonWeek ?? "–"}` : (s.phase === 'winter' ? 'Winterpause' : `Spieltag ${s.matchday ?? "–"}`);
+    return `Saison ${s.season || "–"} • ${ph}`;
+}
+
 function renderSlotsPage(viewport) {
     const slots = [...getSlotIndex()].sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
     const activeId = getActiveSlotId();
@@ -368,7 +374,7 @@ function renderSlotsPage(viewport) {
                 </div>
                 <div class="slot-info">
                     👤 ${escHtml(s.manager)} • ${escHtml(s.league || '')}<br>
-                    📅 ${describeSlotProgress(s)}${s.budget ? ` • 💶 ${formatMoneyShort(s.budget)}` : ''}<br>
+                    📅 ${escHtml(describeSlotProgress(s))}${s.budget ? ` • 💶 ${formatMoneyShort(s.budget)}` : ''}<br>
                     💾 Gespeichert: ${s.savedAt ? new Date(s.savedAt).toLocaleString('de-DE') : '–'} • ${sizeKB(s.id)} KB
                 </div>
                 <div class="slot-actions">

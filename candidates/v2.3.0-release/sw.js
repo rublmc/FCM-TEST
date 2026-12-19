@@ -2,10 +2,10 @@
  * Eine neue Version wird vollständig vorbereitet, bevor sie aktiv werden kann.
  * Keine Spielstände im Cache: IndexedDB bleibt unverändert. */
 const VERSION = '2.3.0';
-const ASSET_VERSION = '66.1';
+const ASSET_VERSION = '66.2';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'fcm-shell-' + SCOPE + '-';
-const CACHE = CACHE_PREFIX + '2300-a75afcf17459';
+const CACHE = CACHE_PREFIX + '2300-b23bb06f4e7a';
 const FILES = {
   "academy.js": "7b24e5ad5d2fd18fe658094b24d76d155bd3ff3e0ba80920eb0984dae77b6cf0",
   "agenda.js": "c0dff7d6ffe8a8597de360460475a9c0f8825ef18e36a816afc7102fe67a14dd",
@@ -23,7 +23,7 @@ const FILES = {
   "components.css": "1a7ef1675b72026b73fbeaefc5cd016828c85cab411d0be4fe66759183d9e8cf",
   "crowd.js": "1e824c3c114c3e92a69d25b93a2ff43f33ad9fc2950dfa8a750444d0e4f94063",
   "cups.js": "e14d2bcfd6da1691a467f441929ff3f0cf595dd5cd83d419a990cfdfd0b3c434",
-  "data.js": "f5a76552ccc6f728d11df388967eb089f15ef524f7ec159709d49d69a8b94648",
+  "data.js": "da7297d0649c3675f6b4b7668c3e87de7342965f18e445912269635505877be7",
   "engine.js": "2e780cf4be2ddc0169175eb520d1707e1cedfd9d156363e1ecf60e97d99ae54c",
   "fictional.js": "d01c549f50e5dafa4f91ca2b3f8e08b8cd3f81de560b9325dfa884395a7d4bda",
   "finance.js": "3ef91a1432975494135a519dfa2243f07e8434c5546f81fd49ca7a984b20be00",
@@ -33,7 +33,7 @@ const FILES = {
   "gameflow.js": "a40c70b58ce5e1cdd3b0c6be080250811750f478db6a3554bd39e26c9024f34f",
   "geometry.css": "38b92c73c78c1d674c8aba8c918d0e6d510d7ac780ba98dc5f5782d49fbc7464",
   "grades.js": "ce3197ef802dfeda4281bf42b71cdb27134cc116a0d6c3b9839c0cef24e50c6f",
-  "index.html": "f1121d3c56a93253e531105a40b058376a5ab33fe5e9d0aff02dc067b09f025a",
+  "index.html": "df17578bbde6d3f504d37e164b213d95f73f8f53e98192ed9c06c552ae441664",
   "international.js": "c0f9951d2c2a19c339a138587a18e149a3e8de83f69472fb42647fdc8a4df42f",
   "interview.js": "c855358bffe64f790f99d8532576344f0dbeb588297f8d45a7b03d97f686abb2",
   "intl.js": "ad9e0374c89bf4b583034ad71eb7eeb84ed69aa51753edeed746905e4186def9",
@@ -60,7 +60,7 @@ const FILES = {
   "pwa.js": "6daa501d68cefac8771e92e044630830729b88413c6052be476d96b0420acfa7",
   "setpieces.js": "549d54a62dc65aac8d899bfab5ac6b49b014aee3ca57d0336ba5d2e3757c1ee5",
   "settings.js": "d9cf12a0b6cbaea38ae980df288ebf2a9562ca5e67b1d372e3eedafc702295df",
-  "setup.js": "be92a24feae60432e8efb4d4dbc5074556de29815d96c9a9e915cff2788321ab",
+  "setup.js": "9b3ad0c4b72c391779f874dd2dd16f930058467c983e8004fd1703ae819c1032",
   "skills.js": "1dc77e40501e3bc5f141cb788aff3266748e4984e7d97bd6e7679a56b8b648f5",
   "sound.js": "d48afe595fe299ed03e67ec80168b041f357b047cb2b90c472e0c7920294a362",
   "sponsors.js": "473f5aea69736548af63c6687e2a204ab76807648f779ac56b2396df05e28b2f",
@@ -70,7 +70,7 @@ const FILES = {
   "stadium3d.js": "069e232fa1c3c6e69342d3e990ef54e4d13cbd3033ce331b6d233b9abf64bb59",
   "staff.js": "79afa7ab8edb9ddccc623aeaa49157d0ff51d45f1c3cceb767dbbaf8830a0a88",
   "standard.js": "4b9bd787b845d6c0386a061dd7d6a68736b4cbbfc5939fc4fff0f41b7b5b3dd4",
-  "start.html": "073c5dfa20a43f30e9a7cf00bd673aabff1e963f3f155fd8b47ce7777db224a7",
+  "start.html": "e24f51d339c4417b3561ee761483533d0f322a05a0facad5a61d2eaab40af32b",
   "statistics.js": "5df72f109f999be0c41a59c0c1b477ecb4c3bac9ceac4944ba3a50e01233da0a",
   "storage.js": "a75d7b399e3b8c80f9cccaa9336cccb949c38ee0d3f0c19ac7223f98669827da",
   "tactical.js": "bf63313b49854f70e10f5aecec59dc348312c21547a6aed0f37f252d98e473d8",

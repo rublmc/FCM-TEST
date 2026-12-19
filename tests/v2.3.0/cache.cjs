@@ -25,7 +25,7 @@ const server=http.createServer(async(req,res)=>{
   const old=await p.evaluate(async()=>{
     const [key]=await caches.keys();
     const cache=await caches.open(key);
-    await cache.put('./setup.js?v=66.1',new Response('throw Error("wrong shell")'));
+    await cache.put('./setup.js?v=66.2',new Response('throw Error("wrong shell")'));
     await caches.open('fcm-shell-'+location.href.replace('start.html','')+'-personal');
     localStorage.setItem('testCheck','untouched');
     return key;

@@ -3,7 +3,7 @@
 // ==========================================
 window.FCM_APP_STARTED = true;
 const GAME_VERSION = "2.3.0";
-const ASSET_VERSION = "66.1";   // muss zum ?v= in index.html/start.html passen (Cache-Busting)
+const ASSET_VERSION = "66.2";   // muss zum ?v= in index.html/start.html passen (Cache-Busting)
 const GAME_BUILD_DATE = "19.12.2026";
 
 const FORMATIONS = {
