@@ -1,10 +1,12 @@
 # Testbericht – Sound & Data Edition 2.1.0
 
+Geprüfter Spielstand der Entwicklung ist Commit [5066a03](https://github.com/rublmc/FCM-TEST/commit/5066a03069b08981e30d60d759a7e32a09deb6fb). Das öffentliche ZIP wurde über seinen [direkten Downloadlink](https://raw.githubusercontent.com/rublmc/FCM-TEST/5066a03069b08981e30d60d759a7e32a09deb6fb/backups/FC_Manager_27_v2.1.0.zip) erneut geladen und bytegenau bestätigt.
+
 | Prüfung | Ergebnis |
 | --- | --- |
 | Erststart und fiktive Karriere | Chromium startet ohne Anforderung realer Daten oder Audiodateien. 37 Ligen geladen und ein vollständiger Ligaspieltag mit zehn Bankplätzen abgeschlossen |
-| Drei ZIP-Pakettypen | Chromium und WebKit mit emuliertem iPhone-Viewport. Neue Karriere aus importierter Datenbank, lokale Grafik-IDs sowie unabhängige Installation von Grafik und Sound bestätigt |
-| Ungültige Pakete | Beschädigtes ZIP, ungültiges JSON, fehlende Referenz, doppelte Sound-ID und JSON-Schlüssel, inkompatible Version, unzulässiger Dateityp und fehlerhafter Pfad abgewiesen. Voriges Soundpaket erhalten |
+| Drei ZIP-Pakettypen | Chromium und WebKit mit emuliertem iPhone-Viewport. Neue Karriere aus importierter Datenbank, lokale Grafik-IDs sowie unabhängige Installation, bytegleicher Paketexport und anschließender Wiederimport aller drei Typen bestätigt |
+| Ungültige Pakete | Beschädigtes ZIP, ungültiges JSON, fehlende Referenz, doppelte Sound-ID und JSON-Schlüssel, inkompatible Version, unzulässiger Dateityp und fehlerhafter Pfad abgewiesen. Voriges Soundpaket erhalten. Auch beim erzwungenen Quota-Fehler blieb es installiert |
 | Export | Ein manueller Download mit der bisherigen JSON-Dateinamenskonvention in Chromium und WebKit. Der Wiedereinspieltest vergleicht den vollständigen Spielstand bytegenau |
 | Halbzeit | Tatsächliches Ende des neutralen WAV-Signals, Überspringen, ausgeschalteter Sound, Abbruch beim Ausschalten und Rückfall bei blockiertem Audio geprüft |
 | Soundrouting | Heim- und Auswärtsfilter, Vereins-ID, Reaktion auf ein zu niedriges Angebot und Torereignis ohne Spielpause geprüft |

@@ -11,6 +11,7 @@
     "type",
     "path"
   ],
+  "quotaFailurePreserved": true,
   "isolatedDatabase": true,
   "localDatabase": true,
   "mediaRoundTrip": true,

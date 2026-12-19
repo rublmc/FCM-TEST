@@ -10,6 +10,7 @@
     "type",
     "path"
   ],
+  "quotaFailurePreserved": true,
   "offlineEmulationError": "page.goto: WebKit encountered an internal error",
   "isolatedDatabase": true,
   "localDatabase": true,
