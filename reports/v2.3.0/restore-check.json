@@ -1,0 +1,39 @@
+{
+  "download": "https://raw.githubusercontent.com/rublmc/FCM-TEST/bf35a39c58093e56bf618ed8324ffcf44e8f7218/backups/FC_Manager_27_v2.3.0.zip",
+  "downloadByteIdentical": true,
+  "sha256": "70e0e133216d33993a3d99fa61490a56df410e06e4cf3c3ae641bec89ff0e125",
+  "restoredBrowserChecks": {
+    "chromium": {
+      "which": "chromium",
+      "passed": true,
+      "simulatedStandalone": true,
+      "serverClosed": true,
+      "offlineTabLaunches": 2,
+      "storedAndReloaded": true,
+      "packageIds": [
+        "neutral-database",
+        "neutral-graphics",
+        "neutral-sound"
+      ],
+      "version": "2.3.0",
+      "db": "fcm27-test-2300",
+      "errors": []
+    },
+    "webkit": {
+      "which": "webkit",
+      "passed": true,
+      "simulatedStandalone": true,
+      "serverClosed": true,
+      "offlineTabLaunches": 2,
+      "storedAndReloaded": true,
+      "packageIds": [
+        "neutral-database",
+        "neutral-graphics",
+        "neutral-sound"
+      ],
+      "version": "2.3.0",
+      "db": "fcm27-test-2300",
+      "errors": []
+    }
+  }
+}
