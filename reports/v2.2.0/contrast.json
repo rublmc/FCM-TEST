@@ -1,0 +1,14 @@
+{
+  "Hell": {
+    "Standardtext": 16.41,
+    "Sekundärtext": 6.32,
+    "Aktion": 8.73,
+    "Deaktiviert": 5.47
+  },
+  "Dunkel": {
+    "Standardtext": 15.38,
+    "Sekundärtext": 7.28,
+    "Aktion": 14.36,
+    "Deaktiviert": 6.3
+  }
+}

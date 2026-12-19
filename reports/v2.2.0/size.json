@@ -1,0 +1,12 @@
+{
+  "before": {
+    "files": 77,
+    "bytes": 3085750,
+    "stylesheets": 7
+  },
+  "after": {
+    "files": 73,
+    "bytes": 3034934,
+    "stylesheets": 3
+  }
+}

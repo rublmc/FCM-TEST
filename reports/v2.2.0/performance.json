@@ -1,0 +1,39 @@
+{
+  "environment": "same Chromium host, iPhone viewport; one cold start per build, synchronous route calculation and DOM setup only; no paint benchmark",
+  "measurements": [
+    {
+      "startMs": 331,
+      "careerMs": 1141,
+      "version": "2.1.0",
+      "players": 15410,
+      "times": {
+        "office": 5.2,
+        "tactics": 17.7,
+        "squad": 21.6,
+        "market": 37.9,
+        "stadium": 4.4,
+        "finance": 9.3,
+        "statistics": 4.7,
+        "settings": 9.3
+      },
+      "normalizedSearchMs": 16
+    },
+    {
+      "startMs": 246,
+      "careerMs": 952,
+      "version": "2.2.0",
+      "players": 15410,
+      "times": {
+        "office": 3.6,
+        "tactics": 11.3,
+        "squad": 12.2,
+        "market": 32.7,
+        "stadium": 2.8,
+        "finance": 6.2,
+        "statistics": 2.7,
+        "settings": 5.4
+      },
+      "normalizedSearchMs": 4.1
+    }
+  ]
+}
