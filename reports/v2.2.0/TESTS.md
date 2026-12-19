@@ -18,4 +18,6 @@
 - [Paketprüfung Chromium](packages-chromium.json) und [WebKit](packages-webkit.json)
 - [Kontrastwerte](contrast.json), [PWA-Migration](migration.json) und [fiktiver Spieltag](fictional-match.json)
 
-Die physische iPhone-Prüfung, Wiedergabe privater Originalaufnahmen und der WebKit-Offline-Neustart bleiben offen. Die UI-Läufe prüfen Hauptziele und ausgewählte Aktionen. Seltene Kombinationen und Einzelereignisse wurden nicht pauschal als geprüft gewertet.
+Der zusätzliche Test mit abgeschaltetem HTTP-Server bestätigte in Chromium und WebKit den Offline-Neustart mit drei Paketen sowie WAV- und MP3-Wiedergabe aus IndexedDB. Die Playwright-Umschaltung selbst bleibt in Linux-WebKit unbeständig. Physische iPhone-Prüfung und Wiedergabe privater Originalaufnahmen bleiben offen. Die UI-Läufe prüfen Hauptziele und ausgewählte Aktionen. Seltene Kombinationen und Einzelereignisse wurden nicht pauschal als geprüft gewertet.
+
+[Offline-Audio in Chromium](offline-chromium.json) · [Offline-Audio in WebKit](offline-webkit.json) · [Reproduktion](repro/) · [GitHub-CI](https://github.com/rublmc/FCM-TEST/actions/runs/50461246661)

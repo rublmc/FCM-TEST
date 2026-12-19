@@ -6,6 +6,8 @@ Next Generation führt ein gemeinsames helles und dunkles Design, einen neu aufg
 
 Der Laufzeitbaum umfasst 73 statt 77 Dateien und 3.034.934 statt 3.085.750 Byte. Drei Stylesheets ersetzen die bisherigen sieben. Der Median der wiederholten Namenssuche fiel in der lokalen Messung von 16,0 auf 4,1 ms. Die Messung erfasst die Filter-/Sortierberechnung, ohne Browser-Paint-Zeit.
 
+Der GitHub-Workflow war in Chromium und WebKit erfolgreich. Der zusätzliche Offline-Test mit abgeschaltetem Server bestätigte in beiden Browsern auch den Neustart der Karriere, lokale Pakete und die Wiedergabe neutraler WAV- und MP3-Dateien.
+
 Fünf Karrieren mit je zehn Spielzeiten wurden auf einer Welt mit 37 Ligen und 670 Vereinen im Zeitraffer ausgeführt. Spielstände, lokale Pakete, persönliche Layouts sowie zehn Ersatzspieler bleiben erhalten.
 
 - [Bestandsaufnahme](AUDIT.md) · [Fehlerkorrekturen](BUGFIXES.md) · [Bereinigung](CLEANUP.md)
