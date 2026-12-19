@@ -582,6 +582,22 @@ jobs:
             mobile-1571-build.json
             mobile-1571-isolation.json
             mobile-1571-test.png
+      - name: Checkout exact v2.3.2 candidate (test repository only)
+        uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM-TEST
+          ref: 4eb8b12569b3f4e4b57743b19d70a7185bf2a510
+          persist-credentials: false
+          path: candidate-2302
+          sparse-checkout: candidates/v2.3.2-release
+      - name: Prepare and verify isolated v2.3.2 PWA
+        shell: bash
+        run: |
+          python3 test-config/deploy/prepare-2302.py candidate-2302/candidates/v2.3.2-release site/test-v2302
+          for file in site/test-v2302/*.js; do node --check "$file"; done
+          python3 -m http.server 8766 --directory site > /tmp/fcm-2302-http.log 2>&1 &
+          sleep 1
+          NODE_PATH="$PWD/node_modules" node test-config/deploy/test-2302.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -608,3 +624,4 @@ jobs:
         run: |
           python3 test-config/deploy/verify-mobile-157.py "$PAGE_URL"
           python3 test-config/deploy/verify-mobile-1571.py "$PAGE_URL"
+          python3 test-config/deploy/verify-2302.py "$PAGE_URL"
