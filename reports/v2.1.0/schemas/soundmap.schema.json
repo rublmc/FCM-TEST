@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "soundmap",
+  "anyOf": [
+    {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "file",
+          "name",
+          "category",
+          "event",
+          "enabled",
+          "pauseTicker"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^audio/.+\\.(mp3|wav)$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "pauseTicker": {
+            "type": "boolean"
+          },
+          "clubId": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "clubName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clubAliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "opponentClubId": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "stadiumSize": {
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "side": {
+            "enum": [
+              "home",
+              "away"
+            ]
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "priority": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "cooldownMs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600000
+          },
+          "reviewed": {
+            "type": "boolean"
+          },
+          "conditions": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "minMinute": {
+                "type": "number"
+              },
+              "maxMinute": {
+                "type": "number"
+              },
+              "minGoalDifference": {
+                "type": "number"
+              },
+              "maxGoalDifference": {
+                "type": "number"
+              },
+              "minOwnShots": {
+                "type": "number"
+              },
+              "maxOwnShots": {
+                "type": "number"
+              },
+              "score": {
+                "enum": [
+                  "leading",
+                  "trailing",
+                  "level"
+                ]
+              },
+              "side": {
+                "enum": [
+                  "home",
+                  "away"
+                ]
+              },
+              "phase": {
+                "type": "string",
+                "minLength": 1
+              },
+              "opponentClubId": {
+                "type": "string",
+                "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+              },
+              "playerId": {
+                "type": "string",
+                "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "maxItems": 2000
+    },
+    {
+      "type": "object",
+      "required": [
+        "sounds"
+      ],
+      "properties": {
+        "sounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "file",
+              "name",
+              "category",
+              "event",
+              "enabled",
+              "pauseTicker"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+              },
+              "file": {
+                "type": "string",
+                "pattern": "^audio/.+\\.(mp3|wav)$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "enabled": {
+                "type": "boolean"
+              },
+              "pauseTicker": {
+                "type": "boolean"
+              },
+              "clubId": {
+                "type": "string",
+                "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+              },
+              "clubName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clubAliases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "opponentClubId": {
+                "type": "string",
+                "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+              },
+              "stadiumSize": {
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ]
+              },
+              "side": {
+                "enum": [
+                  "home",
+                  "away"
+                ]
+              },
+              "volume": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "priority": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "cooldownMs": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 600000
+              },
+              "reviewed": {
+                "type": "boolean"
+              },
+              "conditions": {
+                "type": "object",
+                "required": [],
+                "properties": {
+                  "minMinute": {
+                    "type": "number"
+                  },
+                  "maxMinute": {
+                    "type": "number"
+                  },
+                  "minGoalDifference": {
+                    "type": "number"
+                  },
+                  "maxGoalDifference": {
+                    "type": "number"
+                  },
+                  "minOwnShots": {
+                    "type": "number"
+                  },
+                  "maxOwnShots": {
+                    "type": "number"
+                  },
+                  "score": {
+                    "enum": [
+                      "leading",
+                      "trailing",
+                      "level"
+                    ]
+                  },
+                  "side": {
+                    "enum": [
+                      "home",
+                      "away"
+                    ]
+                  },
+                  "phase": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "opponentClubId": {
+                    "type": "string",
+                    "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+                  },
+                  "playerId": {
+                    "type": "string",
+                    "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "maxItems": 2000
+        }
+      }
+    }
+  ]
+}

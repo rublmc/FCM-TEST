@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "packageType",
+    "packageId",
+    "name",
+    "version",
+    "compatibleGameVersions",
+    "entryPoint"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "packageType": {
+      "enum": [
+        "database",
+        "sound",
+        "graphics"
+      ]
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+(?:\\.\\d+){0,2}(?:[-+][\\w.-]+)?$"
+    },
+    "compatibleGameVersions": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "entryPoint": {
+      "enum": [
+        "database.json",
+        "soundmap.json",
+        "graphicsmap.json"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "packageType": {
+            "const": "database"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entryPoint": {
+            "const": "database.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "packageType": {
+            "const": "sound"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entryPoint": {
+            "const": "soundmap.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "packageType": {
+            "const": "graphics"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entryPoint": {
+            "const": "graphicsmap.json"
+          }
+        }
+      }
+    }
+  ]
+}

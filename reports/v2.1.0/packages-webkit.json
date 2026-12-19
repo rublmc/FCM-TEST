@@ -1,0 +1,23 @@
+{
+  "browser": "webkit",
+  "passed": true,
+  "rejectedAndPreviousPreserved": [
+    "json",
+    "missing",
+    "ids",
+    "version",
+    "keys",
+    "type",
+    "path"
+  ],
+  "offlineEmulationError": "page.goto: WebKit encountered an internal error",
+  "isolatedDatabase": true,
+  "localDatabase": true,
+  "mediaRoundTrip": true,
+  "offlineRestart": false,
+  "backupFiles": [
+    "FCM27_Backup_Neutralstadt_1.json"
+  ],
+  "backupRestoredByteIdentical": true,
+  "mobile": true
+}

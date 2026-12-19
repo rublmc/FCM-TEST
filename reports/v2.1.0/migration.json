@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "from": "2.0.2",
+  "to": "2.1.0",
+  "dormantSaveByteIdentical": true,
+  "activeCareerEquivalent": true,
+  "pwaCacheRefreshWithThreePackages": true,
+  "offlineAfterUpdate": true,
+  "packages": 3,
+  "club": "fcb",
+  "bench": 10,
+  "layout": "{\"density\":\"compact\",\"views\":{},\"tiles\":{}}"
+}

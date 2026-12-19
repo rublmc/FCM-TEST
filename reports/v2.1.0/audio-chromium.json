@@ -1,0 +1,15 @@
+{
+  "browser": "chromium",
+  "passed": true,
+  "routing": {
+    "homeOnly": true,
+    "clubOnly": true,
+    "lowOnly": true
+  },
+  "realEnded": true,
+  "skip": true,
+  "soundOff": true,
+  "blockedFallback": true,
+  "offWhilePlaying": true,
+  "nonBlocking": true
+}

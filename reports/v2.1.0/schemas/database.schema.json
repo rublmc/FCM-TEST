@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "database",
+  "type": "object",
+  "required": [
+    "leagues",
+    "clubs",
+    "players"
+  ],
+  "properties": {
+    "leagues": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 250,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "country",
+          "tier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "clubs": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 5000,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "leagueId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "leagueId": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "budget": {
+            "type": "number"
+          },
+          "stadium": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "clubId",
+          "pos",
+          "rating"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clubId": {
+            "type": "string",
+            "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+          },
+          "pos": {
+            "enum": [
+              "TW",
+              "IV",
+              "LV",
+              "RV",
+              "DM",
+              "ZM",
+              "OM",
+              "LM",
+              "RM",
+              "LA",
+              "RA",
+              "ST"
+            ]
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "age": {
+            "type": "number",
+            "minimum": 14,
+            "maximum": 50
+          },
+          "salary": {
+            "type": "number",
+            "minimum": 0
+          },
+          "contractUntil": {
+            "type": "number"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 90000
+    },
+    "referenceData": {
+      "type": "object"
+    },
+    "updates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "description": "IDs müssen innerhalb ihrer Sammlung eindeutig sein. Jede Liga- und Vereinsreferenz muss existieren. Gegenüber dem Original werden zusätzliche Stammdatenfelder beibehalten."
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "graphicsmap",
+  "type": "object",
+  "anyOf": [
+    {
+      "required": [
+        "clubs"
+      ]
+    },
+    {
+      "required": [
+        "players"
+      ]
+    }
+  ],
+  "properties": {
+    "clubs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^graphics/clubs/.+\\.(png|jpe?g|webp)$"
+      }
+    },
+    "players": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_.:-]{1,120}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^graphics/players/.+\\.(png|jpe?g|webp)$"
+      }
+    }
+  }
+}
