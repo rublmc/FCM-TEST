@@ -100,10 +100,10 @@ function renderSetup() {
         viewport.innerHTML = `
             <div class="ng-career-home">
                 <section class="ng-career-hero">
-                    <img width="960" height="540" src="stadium-neutral.svg" alt="">
+                    <img width="960" height="540" src="arena.webp" alt="">
                     <div class="ng-career-info">
-                    <p class="fresh-eyebrow">Next Generation</p><h2>FC MANAGER 27</h2>
-                    <p>${hasSavegame ? escHtml(activeMeta.manager+' · '+activeMeta.club) : 'Übernimm einen Verein und plane deine erste Saison.'}</p>
+                    <h2><span class="ng-wordmark">FC MANAGER <em>27</em></span></h2>
+                    <p>${hasSavegame ? escHtml(activeMeta.manager+' · '+activeMeta.club) : 'Übernimm einen Verein und plane deine Saison.'}</p>
                     ${hasSavegame ? `<button id="btn-continue-game" class="bmh-btn primary">Spielstand fortsetzen</button>` :
                         `<button id="btn-new-game" class="bmh-btn primary" >Neues Spiel</button>`}
                     ${hasSavegame ? `<p>${escHtml(describeSlotProgress(activeMeta))}</p>` : ''}

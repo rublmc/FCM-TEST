@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="fresh">
+<html lang="de" data-theme="classic">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -13,11 +13,11 @@
     <meta name="referrer" content="no-referrer">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>FC Manager - Start</title>
+    <title>FC MANAGER 27 · Classic</title>
     <link rel="icon" type="image/png" href="app-icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#f4f6f8">
+    <meta name="theme-color" content="#090b0f">
     <script>
     // Must run before external resources, including the first stylesheet.
     window.FCMStart = (() => {
@@ -51,7 +51,7 @@
                 render();
                 state = 'ready';
                 clearTimeout(deadline);
-                window.FCM_APP_LOADED = true;
+                window.FCM_START_READY = true;
                 window.dispatchEvent(new Event('fcm-ready'));
             } catch (error) {
                 fail(error?.name === 'StorageBusy' ? error.message : 'Fehler beim Öffnen. Bitte schließe weitere Spielfenster und versuche es erneut.');
@@ -60,7 +60,7 @@
         };
     })();
     </script>
-    <script defer src="appearance.js?v=66.0"></script>
+    <script defer src="appearance.js?v=66.1"></script>
 
 
 
@@ -69,24 +69,17 @@
 
 
 
-    <link rel="stylesheet" href="geometry.css?v=66.0">
-    <link rel="stylesheet" href="components.css?v=66.0">
-    <link rel="stylesheet" href="next.css?v=66.0">
+    <link rel="stylesheet" href="geometry.css?v=66.1">
+    <link rel="stylesheet" href="components.css?v=66.1">
+    <link rel="stylesheet" href="next.css?v=66.1">
 </head>
 <body class="setup-page">
     <div id="app-container">
-        <p class="fcm-test-banner" role="note">TESTVERSION 2.3.0 · Eigener Spielstandspeicher</p>
+
         <!-- Kopfzeile mit Safe-Area für iPhone Dynamic Island -->
         <header class="bmh-header">
             <div class="header-top-row">
-                <div class="header-left">
-                    <img src="logo.png?v=66.0" alt="FC MANAGER 27" class="header-logo">
-                    <div class="club-title-wrap">
-                        <h1>FC MANAGER</h1>
-                        <span class="sub-info">Next Generation</span>
-                    </div>
-                </div>
-                <div class="header-right">
+                <div class="header-left"><span class="fcm-test-banner" role="note">TEST</span><span class="ng-wordmark">FC MANAGER <em>27</em></span></div><div class="header-right">
                     <button id="fresh-setup-mode" type="button" class="bmh-btn" aria-pressed="false">Dunkel</button>
                     <div class="stat-box">
                         <span class="label">VERSION</span>
@@ -110,15 +103,15 @@
         </div>
     </div>
 
-    <script defer src="utils.js?v=66.0"></script>
-    <script defer src="storage.js?v=66.0"></script>
-    <script defer src="data.js?v=66.0"></script>
-    <script defer src="vendor/pako-inflate.js?v=66.0"></script>
-    <script defer src="zipdata.js?v=66.0"></script>
-    <script defer src="package_audio.js?v=66.0"></script>
-    <script defer src="packages.js?v=66.0"></script>
-    <script defer src="fictional.js?v=66.0"></script>
-    <script defer src="setup.js?v=66.0"></script>
-<script defer src="pwa.js?v=66.0"></script>
+    <script defer src="utils.js?v=66.1"></script>
+    <script defer src="storage.js?v=66.1"></script>
+    <script defer src="data.js?v=66.1"></script>
+    <script defer src="vendor/pako-inflate.js?v=66.1"></script>
+    <script defer src="zipdata.js?v=66.1"></script>
+    <script defer src="package_audio.js?v=66.1"></script>
+    <script defer src="packages.js?v=66.1"></script>
+    <script defer src="fictional.js?v=66.1"></script>
+    <script defer src="setup.js?v=66.1"></script>
+<script defer src="pwa.js?v=66.1"></script>
 </body>
 </html>

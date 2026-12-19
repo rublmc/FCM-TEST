@@ -5,12 +5,12 @@ if (FCM_TEST_MODE) document.documentElement.dataset.fcmTest = 'true';
 
 const FRESH_MODE_KEY = FCM_TEST_MODE ? `fcm-fresh-mode-${FCM_TEST_BUILD}` : 'fcm-fresh-mode';
 function applyTheme() {
-    let mode='light';
-    try { if (localStorage.getItem(FRESH_MODE_KEY)==='dark') mode='dark'; } catch (_) {}
-    document.documentElement.dataset.theme = 'next';
+    let mode='dark';
+    try { if (localStorage.getItem(FRESH_MODE_KEY)==='light') mode='light'; } catch (_) {}
+    document.documentElement.dataset.theme = 'classic';
     document.documentElement.dataset.colorMode = mode;
     const meta=document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content=mode==='dark'?'#101319':'#f4f6f8';
+    if (meta) meta.content='#090b0f';
 }
 function setFreshMode(mode) {
     if (!['light','dark'].includes(mode)) return;

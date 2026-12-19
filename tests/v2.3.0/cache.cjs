@@ -21,11 +21,11 @@ const server=http.createServer(async(req,res)=>{
   const c=await b.newContext({...devices['iPhone 13']});
   let p=await c.newPage();
   await p.goto(origin+'start.html');
-  await p.waitForFunction(()=>window.FCM_APP_LOADED&&navigator.serviceWorker.controller);
+  await p.waitForFunction(()=>window.FCM_START_READY&&navigator.serviceWorker.controller);
   const old=await p.evaluate(async()=>{
     const [key]=await caches.keys();
     const cache=await caches.open(key);
-    await cache.put('./setup.js?v=66.0',new Response('throw Error("wrong shell")'));
+    await cache.put('./setup.js?v=66.1',new Response('throw Error("wrong shell")'));
     await caches.open('fcm-shell-'+location.href.replace('start.html','')+'-personal');
     localStorage.setItem('testCheck','untouched');
     return key;
@@ -35,7 +35,7 @@ const server=http.createServer(async(req,res)=>{
   assert.equal(await p.evaluate(()=>FCM_IDB_NAME),'fcm27-test-2300');
   update=true;
   await p.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
-  await p.waitForFunction(async key=>window.FCM_APP_LOADED&&!(await caches.keys()).includes(key),old);
+  await p.waitForFunction(async key=>window.FCM_START_READY&&!(await caches.keys()).includes(key),old);
   await p.waitForLoadState('load');
   await p.close();
   await c.setOffline(true);

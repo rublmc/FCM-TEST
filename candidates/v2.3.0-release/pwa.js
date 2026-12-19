@@ -92,7 +92,7 @@
     }
     // Automatic activation only on the idle start screen, never during a career.
     function idleStart() {
-        return window.FCM_APP_LOADED && typeof setupStep !== 'undefined' && setupStep === 0 && !setupNewGame &&
+        return window.FCM_START_READY && typeof setupStep !== 'undefined' && setupStep === 0 && !setupNewGame &&
             document.visibilityState === 'visible' && !document.querySelector('dialog[open],[aria-busy="true"]') &&
             !FCMStore.pending.size && !backupExportPending;
     }
