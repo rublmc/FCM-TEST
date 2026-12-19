@@ -1,0 +1,70 @@
+name: FC MANAGER 27 v2.2.1
+on:
+  push:
+    branches: [dev/v2.2.1]
+    paths:
+      - '.github/workflows/release-221.yml'
+      - 'candidates/v2.2.1-release/**'
+      - 'tests/v2.2.1/**'
+      - 'backups/FC_Manager_27_v2.2.1.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      FCM_BROWSER: ${{ matrix.browser }}
+      FCM_FIXTURES: fixtures-neutral
+      FCM_URL: http://127.0.0.1:8765/test-v2210
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare candidate and regression fixtures
+        run: |
+          mkdir -p source baseline preview fixtures-neutral reports/v2.2.1
+          cp -a candidates/v2.2.1-release/. source/
+          cp -a candidates/v2.2.0-release/. baseline/
+          cp -a fixtures/v2.2.0/. fixtures-neutral/
+          ln -s ../source preview/test-v2210
+          ln -s ../baseline preview/test-v2200
+          python3 tests/v2.2.1/make-invalid.py
+      - name: Check archive and cache integrity
+        if: matrix.browser == 'chromium'
+        run: python3 tests/v2.2.1/package.py --verify-existing backups/FC_Manager_27_v2.2.1.zip
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps "$FCM_BROWSER"
+      - name: Serve the isolated test app
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory preview > /tmp/fcm-221-server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS "$FCM_URL/start.html" > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Run browser regression suites
+        run: |
+          for test in surfaces redesign audio packages offline; do
+            node "tests/v2.2.1/$test.cjs"
+          done
+      - name: Play a full match and test the version update
+        if: matrix.browser == 'chromium'
+        run: |
+          FCM_URL="$FCM_URL/start.html" node tests/v2.2.1/smoke.cjs
+          node tests/v2.2.1/migration.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2.2.1-${{ matrix.browser }}
+          path: |
+            reports/v2.2.1/*.json
+            reports/v2.2.1/screenshots/
