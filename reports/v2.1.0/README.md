@@ -1,6 +1,6 @@
 # Testbericht – Sound & Data Edition 2.1.0
 
-Geprüfter Spielstand der Entwicklung ist Commit [5066a03](https://github.com/rublmc/FCM-TEST/commit/5066a03069b08981e30d60d759a7e32a09deb6fb). Das öffentliche ZIP wurde über seinen [direkten Downloadlink](https://raw.githubusercontent.com/rublmc/FCM-TEST/5066a03069b08981e30d60d759a7e32a09deb6fb/backups/FC_Manager_27_v2.1.0.zip) erneut geladen und bytegenau bestätigt.
+Geprüfter Spielstand der Entwicklung ist Commit [5066a03](https://github.com/rublmc/FCM-TEST/commit/5066a03069b08981e30d60d759a7e32a09deb6fb). Das öffentliche ZIP wurde über seinen [direkten Downloadlink](https://raw.githubusercontent.com/rublmc/FCM-TEST/5066a03069b08981e30d60d759a7e32a09deb6fb/backups/FC_Manager_27_v2.1.0.zip) erneut geladen und bytegenau bestätigt. Der [GitHub-Testlauf 50416873372](https://github.com/rublmc/FCM-TEST/actions/runs/50416873372) war in beiden Browserjobs erfolgreich. Die Einschränkung zur WebKit-Offlineemulation gilt weiterhin.
 
 | Prüfung | Ergebnis |
 | --- | --- |
