@@ -1,0 +1,12 @@
+[
+  {
+    "type": "blocked",
+    "standalone": true,
+    "observed": "empty-no-recovery"
+  },
+  {
+    "type": "missing",
+    "standalone": true,
+    "observed": "empty-no-recovery"
+  }
+]
