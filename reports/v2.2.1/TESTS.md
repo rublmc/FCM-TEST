@@ -20,6 +20,8 @@ Die Referenz zeigt eine Fotovorlage, Porträts und Beispielwerte. Die Testversio
 
 ## Einzelergebnisse
 
+GitHub Actions hat den Kandidaten in Chromium und WebKit erfolgreich geprüft. [CI-Lauf 50472712888](https://github.com/rublmc/FCM-TEST/actions/runs/50472712888)
+
 - [Chromium-Oberflächen](surfaces-chromium.json), [WebKit-Oberflächen](surfaces-webkit.json)
 - [Redesign-Funktionen Chromium](redesign-chromium.json), [Redesign-Funktionen WebKit](redesign-webkit.json)
 - [Grafik- und Paketimport Chromium](packages-chromium.json), [Grafik- und Paketimport WebKit](packages-webkit.json)
