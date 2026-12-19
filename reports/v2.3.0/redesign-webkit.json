@@ -1,0 +1,10 @@
+{
+  "browser": "webkit",
+  "checks": [
+    "Touch- und Mauswechsel, 10 Bankplätze, Aufstellungsblock, Trikotnummern und Torwartfarbe",
+    "Positions- und Namensfilter, Spielerprofil",
+    "Altpaket, gemeinsames Stadionbild, Offline-fähige lokale Ressource, Export, Wappenerhalt, defekte Bilder und Farben",
+    "Kompakt und Dunkel, genau ein JSON-Download, Wiederherstellung in separaten Spielstand",
+    "Tatsächliche Halbzeit, Auswahl ohne Sound, genau ein Anpfiff, Aufstellungen und klassische Statistik"
+  ]
+}

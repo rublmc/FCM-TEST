@@ -1,0 +1,46 @@
+{
+  "baselineError": "describeSlotProgress is not defined",
+  "from": "2.2.1",
+  "to": "2.3.0",
+  "passed": true,
+  "versionCheckRequested": true,
+  "oldTabClosed": true,
+  "activationMs": 1025,
+  "events": [
+    [
+      "1",
+      "installed"
+    ],
+    [
+      "0",
+      "activated"
+    ],
+    [
+      "0",
+      "activated"
+    ],
+    [
+      "0",
+      "activated"
+    ],
+    [
+      "0",
+      "activated"
+    ],
+    [
+      "0",
+      "redundant"
+    ],
+    [
+      "1",
+      "activating"
+    ],
+    [
+      "1",
+      "activated"
+    ]
+  ],
+  "slotsBeforeContinueByteIdentical": 2,
+  "continuedAndSaved": true,
+  "newErrors": []
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "version": "2.2.1",
+    "label": "zentrale",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "kader",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "taktik",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "transfers",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "einstellungen",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "zentrale",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "kader",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "taktik",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "transfers",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "einstellungen",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "zentrale",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "kader",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "taktik",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "transfers",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "einstellungen",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "zentrale",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "kader",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "taktik",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "transfers",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "einstellungen",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "live",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "halbzeit",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "live",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "halbzeit",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "live",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "halbzeit",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "live",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.2.1",
+    "label": "halbzeit",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "zentrale",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "kader",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "taktik",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "transfers",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "einstellungen",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "zentrale",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "kader",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "taktik",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "transfers",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "einstellungen",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "zentrale",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "kader",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "taktik",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "transfers",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "einstellungen",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "zentrale",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "kader",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "taktik",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "transfers",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "einstellungen",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "live",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "halbzeit",
+    "mode": "light",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "live",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "halbzeit",
+    "mode": "dark",
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "live",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "halbzeit",
+    "mode": "light",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "live",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  },
+  {
+    "version": "2.3.0",
+    "label": "halbzeit",
+    "mode": "dark",
+    "width": 402,
+    "overflow": 0
+  }
+]

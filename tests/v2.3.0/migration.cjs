@@ -53,6 +53,61 @@ async function main(){
    if(!await saveSlotAtomic(id,saved,GameState))throw Error('Inaktiver Slot');
    return {id,saved};
   });
+  if(process.env.FCM_COLD){
+    // Exercise the previously broken startup with a saved slot, using an isolated origin.
+    const fault=page.waitForEvent('pageerror',{predicate:err=>err.message.includes('describeSlotProgress')});
+    await page.goto(origin+'/start.html');
+    const baselineError=(await fault).message;
+    assert.equal(await page.locator('#btn-continue-game').count(),0);
+    assert.deepEqual(errors,[baselineError]);
+    deployment='source';
+    await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
+    await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{timeout:90000});
+    const next=await context.newPage();
+    const client=await context.newCDPSession(next);
+    // No original window may remain open while the old worker is in control.
+    // Wait for the browser to actually activate the downloaded revision.
+    const events=[];
+    const activation=new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(Error('Worker did not activate: '+JSON.stringify(events))),30000);
+      let waiting;
+      client.on('ServiceWorker.workerVersionUpdated',({versions})=>{
+        for(const v of versions){
+          if(v.scriptURL!==origin+'/sw.js')continue;
+          events.push([v.versionId,v.status]);
+          if(v.status==='installed')waiting=v.versionId;
+          if(v.versionId===waiting && v.status==='activated'){clearTimeout(timer);resolve();}
+        }
+      });
+    });
+    await client.send('ServiceWorker.enable');
+    const start=Date.now();
+    await page.close();
+    await activation;
+    const activationMs=Date.now()-start;
+    await client.detach();
+    const newErrors=[];
+    next.on('pageerror',err=>newErrors.push(err.message));
+    await next.goto(origin+'/start.html');
+    if (process.env.DEBUG_MIGRATION) {
+      console.log(events,newErrors,await next.evaluate(async()=>[typeof GAME_VERSION==='undefined'?'?':GAME_VERSION,await caches.keys(),(await navigator.serviceWorker.getRegistration())?.waiting?.state,document.body.innerText.slice(0,200)]));
+    }
+    await next.waitForFunction(()=>window.FCM_START_READY);
+    const status=await next.evaluate(({id,other})=>({version:GAME_VERSION,active:storeGet(slotKey(id)),
+      dormant:storeGet(slotKey(other)),slots:getSlotIndex().length}),{id:before.id,other:dormant.id});
+    assert.equal(status.version,'2.3.0');
+    assert.equal(status.slots,2);
+    assert.equal(status.active,before.save);
+    assert.equal(status.dormant,dormant.saved);
+    await next.locator('#btn-continue-game').tap();
+    await next.waitForFunction(()=>window.FCM_APP_LOADED&&GameState.activeClubId==='fiction-bl1-1');
+    assert.equal(await next.evaluate(()=>saveGameNow()),true);
+    assert.deepEqual(newErrors,[]);
+    await fs.writeFile('reports/v2.3.0/cold-update.json',JSON.stringify({baselineError,from:'2.2.1',to:'2.3.0',
+      passed:true,versionCheckRequested:true,oldTabClosed:true,activationMs,events,slotsBeforeContinueByteIdentical:status.slots,
+      continuedAndSaved:true,newErrors},null,2));
+    return;
+  }
   await page.evaluate(()=>openNavigationItem('settings'));
   await page.locator('#fcm-layout-density').selectOption('compact');
   const layout=await page.evaluate(()=>localStorage.getItem('fcm-manager-layout-v1'));
