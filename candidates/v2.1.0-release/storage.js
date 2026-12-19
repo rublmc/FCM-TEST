@@ -355,7 +355,12 @@ function exportSlotBackup(id, snapshot) {
     a.download = name;
     document.body.appendChild(a);
     backupExportPending = true;
-    try { a.click(); } finally { a.remove(); }
+    try { a.click(); }
+    catch (_) {
+        URL.revokeObjectURL(url);
+        backupExportPending = false;
+        return Promise.resolve(false);
+    } finally { a.remove(); }
     setTimeout(() => { URL.revokeObjectURL(url); backupExportPending = false; }, 1200);
     return Promise.resolve(true);
 }

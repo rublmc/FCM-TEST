@@ -29,7 +29,7 @@ async function main(){
   page.on('pageerror',e=>errors.push(e.message));
   page.on('dialog',d=>d.accept());
   await page.goto(origin+'/start.html');
-  await page.waitForFunction(()=>packSync.done&&!packSync.running,null,{timeout:90000});
+  await page.waitForFunction(()=>packSync.done&&!packSync.running&&navigator.serviceWorker.controller,null,{timeout:90000});
   await page.locator('#btn-new-game').click();
   await page.locator('#input-manager-name').fill('PWA Migration');
   await page.locator('#btn-step1-next').click();
@@ -38,7 +38,7 @@ async function main(){
   await page.locator('.club-pick-btn[data-club="fcb"]').click();
   const ready=()=>page.waitForFunction(()=>window.FCM_APP_LOADED&&GameState.activeClubId==='fcb'&&document.querySelector('#main-viewport').childElementCount);
   await ready();
-  await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  await page.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:90000});
   await page.evaluate(()=>{autoPickBestLineup(false);return saveGameNow();});
   const before=await page.evaluate(()=>({id:getActiveSlotId(),save:storeGet(slotKey(getActiveSlotId())),lineup:GameState.tactics.lineup,bench:GameState.tactics.bench}));
   const dormant=await page.evaluate(async()=>{

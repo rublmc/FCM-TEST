@@ -5,7 +5,7 @@ const VERSION = '2.1.0';
 const ASSET_VERSION = '64.0';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'fcm-shell-' + SCOPE + '-';
-const CACHE = CACHE_PREFIX + '2100-8f7a1fc7f4ed';
+const CACHE = CACHE_PREFIX + '2100-c022a0eae4c4';
 const FILES = {
   "academy.js": "fde0d520dd21dc915b0c940cfe322b1aa77b6aeec4815267351223a9fdad851d",
   "agenda.js": "092389a2b7cc511fd03e174a60c439df9cca61766c435609dad93389d6057051",
@@ -53,7 +53,7 @@ const FILES = {
   "natlive.js": "4c45349ac0c82cd24abfb3f8fae384c823f2cb4104bfad49a800d16b4bba12c0",
   "navigation.js": "8bf0bf71b67a51537330dce6516d78df3792ecee2ad583021704554649294d01",
   "negotiation.js": "25e9f12dff29d46509e8f5ade7eebd336f6336c43df8105335086c40a1a48be8",
-  "package_audio.js": "656f21c21d9564078c0255cf1ddb9b0836561db0eaf91a68c4e767d9f59bc5c9",
+  "package_audio.js": "5f841f154d9c9833797f4f3e03d28823157980555155af63f9c76129d6b0706d",
   "packages.js": "0b67957576acd392ec39546605d954bec4788339629c1a7e3298f8b4ba71ae49",
   "pwa.css": "9387b5df4d4ff562532aa1180fc1cbfcc4c98edfeaf0b0b3bcabbe643a8aa550",
   "pwa.js": "cf9d811b8a8be2cf838439864ffa2b6e0410ba131bc42785eafe64c7c79b9e82",
@@ -70,7 +70,7 @@ const FILES = {
   "standard.js": "ec1f3172c1fd7e6220b9ce6d9f119772eef3ebec8787159344f6e8e2e043c0e8",
   "start.html": "408c35972e6c51eaf9279365a9ba6f37ec63defff99b120efd8944e8db8b6803",
   "statistics.js": "cd8973a679648d99efa27dec54cbb4be5eda6a0276d96c94f7cb6915bf31a695",
-  "storage.js": "2be7a6ac8cff20e217b0c02118266a7361fa322866cd1a9d1d522204bdf2b77b",
+  "storage.js": "3b13e6cbc455c48141658f95345cfc295b62060dad8d50c88604082153b57719",
   "style.css": "c8de7e39d226063c78b5d618f21ad71d5b1484dd4b3399a48055418be7af4eb3",
   "tactical.js": "bf63313b49854f70e10f5aecec59dc348312c21547a6aed0f37f252d98e473d8",
   "tactics.js": "3741a34b2d656f36b016f15f85ec05c2314c93f1d8c45f1c73172ee78f964cfc",

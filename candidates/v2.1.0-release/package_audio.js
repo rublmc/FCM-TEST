@@ -151,7 +151,8 @@ const PackageAudio = (() => {
         if (current) current.finish('cancel');
         const source=PackageStore.url('sound',choice.sound.file);
         if (!source) return false;
-        const audio=new Audio(source);
+        let audio;
+        try { audio=new Audio(source); } catch (_) { return false; }
         const volume=Math.min(1,settings(category).volume*(choice.sound.volume??1));
         audio.volume=volume;
         audio.loop=Boolean(options.loop);
