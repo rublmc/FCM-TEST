@@ -1,0 +1,70 @@
+name: FC MANAGER 27 v2.2.0 Next Generation
+on:
+  push:
+    branches: [dev/v2.2.0]
+    paths:
+      - '.github/workflows/release-220.yml'
+      - 'candidates/v2.2.0-release/**'
+      - 'tests/v2.2.0/**'
+      - 'fixtures/v2.2.0/**'
+      - 'backups/FC_Manager_27_v2.2.0.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      FCM_BROWSER: ${{ matrix.browser }}
+      FCM_FIXTURES: fixtures-neutral
+      FCM_URL: http://127.0.0.1:8765/test-v2200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Assemble public candidate and neutral fixtures
+        run: |
+          mkdir -p source baseline preview fixtures-neutral reports/v2.2.0
+          cp -a candidates/v2.2.0-release/. source/
+          cp -a fixtures/v2.2.0/. fixtures-neutral/
+          ln -s ../source preview/test-v2200
+          python3 tests/v2.2.0/make-invalid.py
+      - name: Verify the public archive
+        if: matrix.browser == 'chromium'
+        run: python3 tests/v2.2.0/package.py --verify-existing backups/FC_Manager_27_v2.2.0.zip
+      - name: Browser setup
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps "$FCM_BROWSER"
+      - name: Serve the candidate
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory preview > reports/v2.2.0/local-server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS "$FCM_URL/start.html" > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Navigation, responsive surfaces, and sound
+        run: |
+          node tests/v2.2.0/surfaces.cjs
+          node tests/v2.2.0/audio.cjs
+          node tests/v2.2.0/packages.cjs
+      - name: Fictional career and update migration
+        if: matrix.browser == 'chromium'
+        run: |
+          node tests/v2.2.0/smoke.cjs
+          unzip -q backups/FC_Manager_27_v2.1.0.zip -d baseline
+          node tests/v2.2.0/migration.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2.2.0-${{ matrix.browser }}
+          path: |
+            reports/v2.2.0/*.json
+            reports/v2.2.0/screenshots/
