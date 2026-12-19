@@ -1,0 +1,84 @@
+name: FC MANAGER 27 v2.3.0
+on:
+  push:
+    branches: [dev/v2.3.0]
+    paths:
+      - '.github/workflows/release-230.yml'
+      - 'candidates/v2.3.0-release/**'
+      - 'tests/v2.3.0/**'
+      - 'backups/FC_Manager_27_v2.3.0.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      FCM_BROWSER: ${{ matrix.browser }}
+      FCM_FIXTURES: fixtures-neutral
+      FCM_BEFORE: http://127.0.0.1:8765/test-v2210
+      FCM_URL: http://127.0.0.1:8765/test-v2300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare candidate and regression fixtures
+        run: |
+          mkdir -p source baseline preview fixtures-neutral reports/v2.3.0
+          cp -a candidates/v2.3.0-release/. source/
+          cp -a candidates/v2.2.1-release/. baseline/
+          cp -a fixtures/v2.3.0/. fixtures-neutral/
+          ln -s ../source preview/test-v2300
+          ln -s ../baseline preview/test-v2210
+          python3 tests/v2.3.0/make-invalid.py
+      - name: Check archive and cache integrity
+        if: matrix.browser == 'chromium'
+        run: python3 tests/v2.3.0/package.py --verify-existing backups/FC_Manager_27_v2.3.0.zip
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps "$FCM_BROWSER"
+      - name: Serve the isolated test app
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory preview > /tmp/fcm-230-server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS "$FCM_URL/start.html" > /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Run browser regression suites
+        run: |
+          suites="startup restart"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            suites="$suites surfaces redesign classic audio packages offline"
+          fi
+          for test in $suites; do
+            node "tests/v2.3.0/$test.cjs"
+          done
+      - name: Check the version update and recovery
+        if: matrix.browser == 'chromium'
+        run: |
+          node tests/v2.3.0/cache.cjs
+          node tests/v2.3.0/migration.cjs
+          FCM_COLD=1 node tests/v2.3.0/migration.cjs
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            FCM_URL="$FCM_URL/start.html" node tests/v2.3.0/smoke.cjs
+            node tests/v2.3.0/simulation.cjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2.3.0-${{ matrix.browser }}
+          path: |
+            reports/v2.3.0/startup-${{ matrix.browser }}.json
+            reports/v2.3.0/restart-${{ matrix.browser }}.json
+            reports/v2.3.0/cache.json
+            reports/v2.3.0/migration.json
+            reports/v2.3.0/cold-update.json
+            reports/v2.3.0/package.json
