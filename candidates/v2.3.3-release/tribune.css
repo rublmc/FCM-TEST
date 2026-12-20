@@ -352,6 +352,16 @@ button:is(.active,.primary,[aria-pressed=true],.gold-btn) :is(small,[data-ui~="f
  .bmh-panel>.fcm-layout-grid[data-layout-region=training]{align-items:start}
 }
 /* Dates, feedback and calls to action */
+.ng-calendar-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+@media(min-width:1050px){
+ .ng-calendar-columns{grid-template-columns:minmax(0,1.3fr) minmax(355px,1fr)}
+}
+/* Seven touch targets fit on a 320px canvas without shrinking the type. */
+@media(max-width:365px){
+ [data-view=calendar] #main-viewport{padding-inline:1px}
+ .ng-calendar-columns aside>.bmh-box:first-child{padding-inline:1px}
+ .ng-calendar-columns .agenda-grid{gap:1px}
+}
 .agenda-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
 .agenda-cell{min-width:0;padding:4px 1px;display:grid;place-items:center;gap:2px}
 .ag-dow,.ag-ic,.agenda-legend,.agenda-quick{font:13px League}
