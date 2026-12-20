@@ -12,7 +12,7 @@ function buildLastMatchReportHtml(rep = GameState.lastMatchReport, closeBtnId = 
         <div data-ui="show-flex justify-space-between items-center mb-4 gap-6">
             <strong data-ui="text-caption fg-warn"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> ${title}${rep.date ? ' • ' + formatGameDate(rep.date) : ''}</strong>
             <span data-ui="show-flex items-center gap-6">
-                ${typeof rep.netBalance === 'number' ? `<span style="font-size:var(--caption); font-weight:bold; color:${rep.netBalance >= 0 ? 'var(--good)' : '#ff8787'};">${sign}${formatMoneyShort(rep.netBalance)}</span>` : ''}
+                ${typeof rep.netBalance === 'number' ? `<span style="font-size:var(--caption); font-weight:bold; color:${rep.netBalance >= 0 ? 'var(--good)' : 'var(--bad)'};">${sign}${formatMoneyShort(rep.netBalance)}</span>` : ''}
                 ${closeBtnId ? `<button id="${closeBtnId}" type="button" class="bmh-btn danger small-btn" data-ui="p-1-6">✕</button>` : ''}
             </span>
         </div>
@@ -152,13 +152,13 @@ function buildFinanceDetailHtml() {
     const prev = f.lastSeason;
     return `
         <div class="bmh-box" data-ui="p-8">
-            <h3 data-ui="text-table-text fg-ink mb-6"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#finance"/></svg> KONTOSTAND & FINANZEN SAISON ${f.season}</h3>
+            <h3 data-ui="text-table-text mb-6"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#finance"/></svg> KONTOSTAND & FINANZEN SAISON ${f.season}</h3>
             <div class="sheet-scroll"><table class="bmh-table finance-table">
                 <tbody>
                     <tr><td><strong><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#finance"/></svg> Kontostand zu Saisonbeginn</strong></td><td data-ui="align-right"><strong>${formatMoneyShort(opening)}</strong></td></tr>
                     <tr class="fin-head"><td colspan="2">EINNAHMEN</td></tr>
                     ${income.map(row).join('') || '<tr><td colspan="2">Noch keine Einnahmen.</td></tr>'}
-                    <tr class="fin-sum"><td>Summe Einnahmen</td><td data-ui="align-right fg-ink">+${formatMoneyShort(sumIn)}</td></tr>
+                    <tr class="fin-sum"><td>Summe Einnahmen</td><td data-ui="align-right">+${formatMoneyShort(sumIn)}</td></tr>
                     <tr class="fin-head"><td colspan="2">AUSGABEN</td></tr>
                     ${expense.map(row).join('') || '<tr><td colspan="2">Noch keine Ausgaben.</td></tr>'}
                     <tr class="fin-sum"><td>Summe Ausgaben</td><td data-ui="align-right fg-bad">${formatMoneyShort(sumOut)}</td></tr>
@@ -207,21 +207,21 @@ function buildFanDetailHtml() {
     if (!GameState.staff.fanrep) tips.push('📣 Ein Fan-Beauftragter (✍️ VERTRÄGE → STAB) verbessert die Stimmung jede Woche.');
     ensureBoardPress();
     const bm = GameState.board, pm = GameState.press;
-    const bar = (v) => `<div class="progress-bar-wrap" data-ui="margin-2-0-4-0"><div class="progress-bar-fill" style="width:${Math.round(v)}%; background:${v >= 60 ? '#246b35' : (v >= 40 ? 'var(--warn)' : '#a82424')};"></div></div>`;
+    const bar = (v) => `<div class="progress-bar-wrap" data-ui="margin-2-0-4-0"><div class="progress-bar-fill" style="width:${Math.round(v)}%; background:${v >= 60 ? 'var(--good)' : (v >= 40 ? 'var(--warn)' : 'var(--bad)')};"></div></div>`;
     const logRows = (arr) => arr.length ? arr.slice(0, 5).map(l => `<tr><td>${l.reason}</td><td style="text-align:right; font-weight:bold; color:${l.d >= 0 ? 'var(--ink)' : 'var(--bad)'};">${l.d >= 0 ? '+' : ''}${l.d}</td></tr>`).join('') : '<tr><td>Noch keine Veränderungen.</td></tr>';
     return `
         <div class="bmh-box" data-ui="p-8">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink mb-4">🏛️ PRÄSIDIUM: ${Math.round(bm.mood)}% (${getBoardMoodInfo().label})</h3></header>
+            <header class="panel-heading"><h3 data-ui="text-table-text mb-4">🏛️ PRÄSIDIUM: ${Math.round(bm.mood)}% (${getBoardMoodInfo().label})</h3></header>
             ${bar(bm.mood)}
             <div class="sheet-scroll"><table class="bmh-table finance-table"><tbody>${logRows(bm.log)}</tbody></table></div>
-            <h3 data-ui="text-table-text fg-ink margin-8-0-4-0">${getPressMoodInfo().icon} ÖFFENTLICHKEIT: ${Math.round(pm.mood)}% (${getPressMoodInfo().label})</h3>
+            <h3 data-ui="text-table-text margin-8-0-4-0">${getPressMoodInfo().icon} ÖFFENTLICHKEIT: ${Math.round(pm.mood)}% (${getPressMoodInfo().label})</h3>
             ${bar(pm.mood)}
             <p data-ui="text-caption fg-muted mb-2">Wirkung: Fanartikel ×${getPressMerchMult().toFixed(2)}, Verhandlungsklima. Beeinflusst durch Interviews, Siege und Auftritte.</p>
             <div class="sheet-scroll"><table class="bmh-table finance-table"><tbody>${logRows(pm.log)}</tbody></table></div>
         </div>
         <div class="bmh-box" data-ui="p-8">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink mb-4">${getFanMoodInfo().icon} FAN-STIMMUNG: ${Math.round(f.mood)}% (${getFanMoodInfo().label})</h3></header>
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${Math.round(f.mood)}%; background:${f.mood >= 68 ? '#246b35' : (f.mood >= 50 ? 'var(--warn)' : '#a82424')};"></div></div>
+            <header class="panel-heading"><h3 data-ui="text-table-text mb-4">${getFanMoodInfo().icon} FAN-STIMMUNG: ${Math.round(f.mood)}% (${getFanMoodInfo().label})</h3></header>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${Math.round(f.mood)}%; background:${f.mood >= 68 ? 'var(--good)' : (f.mood >= 50 ? 'var(--warn)' : 'var(--bad)')};"></div></div>
             <p data-ui="text-caption fg-muted margin-4-0">Wirkung: Zuschauer ${getFanOccupancyBonus() >= 0 ? '+' : ''}${Math.round(getFanOccupancyBonus() * 100)}% • Fanartikel ×${getFanMerchMult().toFixed(2)} • Heimstärke ${getFanHomeBonus() >= 0 ? '+' : ''}${getFanHomeBonus().toFixed(2)}</p>
             ${tips.length ? `<p data-ui="text-caption fg-bad mb-4">${tips.join('<br>')}</p>` : ''}
             <div class="sheet-scroll"><table class="bmh-table finance-table"><tbody>
@@ -438,7 +438,7 @@ function buildFinancePlanHtml() {
     const [base, cautious] = buildClubFinancePlan();
     return `
         <div class="bmh-box" data-ui="p-8">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink">Finanzplanung über drei Spielzeiten</h3></header>
+            <header class="panel-heading"><h3 data-ui="text-table-text">Finanzplanung über drei Spielzeiten</h3></header>
             <p data-ui="text-caption">Prognose ab heute bei gleicher Liga und heutigen Kader- und Stabskosten.
                 Pokalspiele, Transfers, Ausbau und unbestätigte Sponsorverträge sind nicht eingerechnet.
                 Das vorsichtige Szenario kalkuliert mit 10 % weniger Stadionnachfrage, drei Plätzen weniger beim TV-Geld und 30 % Siegen statt 40 %.</p>

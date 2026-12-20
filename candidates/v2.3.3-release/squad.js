@@ -302,7 +302,7 @@ function renderContractsView(viewport) {
 
         bodyHtml = `
             ${expiringPlayers.length > 0 ? `
-                <div class="bmh-box" data-ui="bg-bad-bg border-color-a82424 p-7-8 text-caption">
+                <div class="bmh-box" data-ui="bg-bad-bg p-7-8 text-caption">
                     <strong><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#warn"/></svg> Achtung:</strong> ${expiringPlayers.length} Spieler-Verträge laufen am Saisonende (${seasonEnd}) aus und können ablösefrei wechseln!
                 </div>
             ` : ''}
@@ -331,7 +331,7 @@ function renderContractsView(viewport) {
                                 <td><strong>${p.rating.toFixed(1)}</strong></td>
                                 <td>${formatMoneyShort(p.salary)}</td>
                                 <td><span class="contract-pill ${pillClass}">'${String(p.contractUntil).slice(-2)}</span></td>
-                                <td>${noExt ? `<span data-ui="text-caption" title="${escAttr(contractExtensionBlockReason(p))}">${p.loanFrom ? '🔁 LEIHE' : '–'}</span>` : `<button type="button" class="mini-action-btn btn-open-contract" data-pid="${p.id}" ${blocked ? 'disabled data-ui="opacity-0-5" title="Gesprächssperre"' : ''}>${blocked ? '🔒' : 'VERL.'}</button>`}</td>
+                                <td>${noExt ? `<span data-ui="text-caption" title="${escAttr(contractExtensionBlockReason(p))}">${p.loanFrom ? '🔁 LEIHE' : '–'}</span>` : `<button type="button" class="mini-action-btn btn-open-contract" data-pid="${p.id}" ${blocked ? 'disabled title="Gesprächssperre"' : ''}>${blocked ? '🔒' : 'VERL.'}</button>`}</td>
                             </tr>`;
                         }).join('')}
                     </tbody>
@@ -778,7 +778,7 @@ function buildTransferMarketTabHtml() {
     const news = (GameState.transferNews || []).slice(0, 15);
     const newsHtml = `
         <details class="bmh-box transfer-news" data-ui="p-6">
-            <summary data-ui="text-caption weight-bold fg-ink cursor-pointer">📰 LETZTE TRANSFERS (${(GameState.transferNews || []).length}) ${isTransferWindowOpen() ? '• 🟢 Transferfenster offen' : ''}</summary>
+            <summary data-ui="text-caption weight-bold cursor-pointer">📰 LETZTE TRANSFERS (${(GameState.transferNews || []).length}) ${isTransferWindowOpen() ? '• 🟢 Transferfenster offen' : ''}</summary>
             ${news.length === 0 ? '<p class="empty-note" data-ui="text-caption mt-4">Noch keine Wechsel. KI-Vereine kaufen in der Vorbereitung und in der Winterpause ein.</p>' : news.map(t => `
                 <div class="fixture-row" data-ui="flow-wrap text-caption">
                     <span data-ui="flex-1 min-width-0"><strong>${t.pos}</strong> ${t.name} (${Number(t.rating).toFixed(1)})<br><span data-ui="fg-muted">${t.from} → <strong>${t.to}</strong></span></span>
@@ -952,7 +952,7 @@ function buildYouthCampTabHtml() {
 <div class="fcm-layout-grid" data-layout-region="youth"><section class="fcm-layout-section" data-layout-section="intake" data-layout-label="Akademie und Talentsichtung" data-layout-half>        <div class="bmh-box" data-ui="p-8">
             <div data-ui="show-flex justify-space-between items-center gap-6 mb-8">
                 <div>
-                    <h3 data-ui="text-table-text fg-ink"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#youth"/></svg> NACHWUCHSAKADEMIE</h3>
+                    <h3 data-ui="text-table-text"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#youth"/></svg> NACHWUCHSAKADEMIE</h3>
                     <span data-ui="text-caption fg-muted">${escHtml(getNlzInfo().label)} (Stufe ${getNlzLevel()}) • Ausbau unter 💶 FINANZEN</span>
                 </div>
                 <button id="btn-scout-youth" class="bmh-btn small-btn" data-ui="bg-warn" ${youths.length >= YOUTH_TEAM_MAX ? "disabled" : ""}>
@@ -1243,7 +1243,7 @@ function buildPlayerCardHtml(p) {
             ${buildSkillsHtml(p, true)}
             ${buildMotivationCardHtml(p)}
             ${buildPlayerTalkHtml(p)}
-            ${p.lifeEvent ? `<div class="pc-trait" style="background:${p.lifeEvent.mot >= 0 ? 'var(--good-bg)' : '#ffe3e3'};"><strong>${p.lifeEvent.icon} Privat:</strong> ${p.name} ${p.lifeEvent.title}${p.lifeEvent.date ? ` (${formatGameDate(p.lifeEvent.date)})` : ''} • Motivation ${p.lifeEvent.mot > 0 ? '+' : ''}${p.lifeEvent.mot}%</div>` : ''}
+            ${p.lifeEvent ? `<div class="pc-trait" style="background:${p.lifeEvent.mot >= 0 ? 'var(--good-bg)' : 'var(--bad-bg)'};"><strong>${p.lifeEvent.icon} Privat:</strong> ${p.name} ${p.lifeEvent.title}${p.lifeEvent.date ? ` (${formatGameDate(p.lifeEvent.date)})` : ''} • Motivation ${p.lifeEvent.mot > 0 ? '+' : ''}${p.lifeEvent.mot}%</div>` : ''}
             <div class="pc-grid">
                 <div class="pc-cell"><span>LÄNDERSPIELE</span><strong>${natFlagHtml(p, 10)} ${p.caps || 0}</strong><em>${p.intlGoals || 0} Tore${isPlayerCalledUp(p) ? ' • 🌍 nominiert' : ''}</em></div>
                 <div class="pc-cell"><span>SPIELE SAISON</span><strong>${p.seasonApps || 0}</strong><em>${p.seasonMinutes || 0} Min.</em></div>
@@ -1371,7 +1371,7 @@ function buildMyTransferListHtml() {
     return `
         ${negoHtml}
         <div class="bmh-box" data-ui="p-6">
-            <h3 data-ui="text-table-text fg-ink mb-4"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> MEINE TRANSFERLISTE (${listed.length})</h3>
+            <h3 data-ui="text-table-text mb-4"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> MEINE TRANSFERLISTE (${listed.length})</h3>
             ${listed.length === 0 ? '<p data-ui="text-caption fg-muted">Keine Spieler gelistet. Tippe im Kader auf einen Spieler → Spielerkarte → „Auf Transferliste“.</p>' : listed.map(p => {
                 const offers = getOpenOffersForPlayer(p.id);
                 return `

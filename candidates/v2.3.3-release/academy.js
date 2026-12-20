@@ -277,7 +277,7 @@ function buildScoutingTabHtml() {
     return `
         <div class="bmh-box" data-ui="p-8">
             <div data-ui="show-flex justify-space-between items-center gap-6">
-                <h3 data-ui="text-table-text fg-ink">🔭 SCOUTING</h3>
+                <h3 data-ui="text-table-text">🔭 SCOUTING</h3>
                 <span data-ui="text-caption">Chefscout: ${q ? '★'.repeat(q) : '<span data-ui="fg-bad">keiner</span>'} • Aufträge ${s.jobs.length}/${scoutMaxJobs()}</span>
             </div>
             <p data-ui="text-caption fg-muted margin-3-0-6-0">Fremde Spieler kennst du nicht genau: Potenzial, Talent und Charakter werden erst durch Beobachtung sicher. Spieler deiner Liga sind „beobachtet“, ein Scout-Bericht macht sie „gescoutet“. ${q ? '' : 'Ohne Chefscout dauert alles länger und die Suche trifft öfter daneben (✍️ VERTRÄGE → STAB).'}</p>
@@ -333,7 +333,7 @@ function buildScoutCardBlockHtml(p) {
     return `<div class="pc-trait scout-block">
         <strong>🔭 Wissensstand: ${SCOUT_LEVEL_LABEL[lvl]}</strong>${traitLine}
         <button type="button" class="bmh-btn small-btn btn-scout-shortlist" data-pid="${escAttr(p.id)}" data-ui="width-100pct mt-4">${getScoutShortlist().includes(p.id)?'★ VON MERKLISTE ENTFERNEN':'☆ AUF MERKLISTE'}</button>
-        ${rep ? `<div data-ui="text-caption mt-3 line-height-1-4">${rep.lines.map(l => escHtml(l)).join('<br>')}<br><strong>➡️ ${escHtml(rep.rec)}</strong> <span data-ui="fg-muted">(${rep.date ? formatGameDate(rep.date) : ''})</span></div>` : ''}
+        ${rep ? `<div data-ui="text-caption mt-3">${rep.lines.map(l => escHtml(l)).join('<br>')}<br><strong>➡️ ${escHtml(rep.rec)}</strong> <span data-ui="fg-muted">(${rep.date ? formatGameDate(rep.date) : ''})</span></div>` : ''}
         ${lvl < 2 ? (running ? `<p data-ui="text-caption mt-3">⏳ Scout ist unterwegs – Bericht am ${formatGameDate(running.doneISO)}.</p>` : `<button type="button" class="bmh-btn small-btn btn-scout-player" data-pid="${p.id}" data-ui="width-100pct mt-4">🔭 BEOBACHTEN LASSEN (${formatMoneyShort(scoutPlayerCost(p))}, ca. ${scoutPlayerDays(p)} Tage)</button>`) : ''}
     </div>`;
 }
@@ -432,7 +432,7 @@ function buildNlzBoxHtml() {
                 <span class="nlz-stars">${'■'.repeat(n.level)}${'□'.repeat(5 - n.level)}</span>
             </div>
             <p data-ui="text-caption margin-3-0">Jahrgang: <strong>${info.intake} Talente</strong> je Saison • Qualität +${info.quality.toFixed(2)} • Entwicklung der Eigengewächse bis 21 J. +${info.dev.toFixed(2)}/Saison • Kosten ${formatMoneyShort(info.monthly)}/Monat</p>
-            ${n.build ? `<p data-ui="text-caption fg-ink">🏗️ Ausbau auf Stufe ${n.build.to} läuft – fertig am ${formatGameDate(n.build.doneISO)}.</p>`
+            ${n.build ? `<p data-ui="text-caption">🏗️ Ausbau auf Stufe ${n.build.to} läuft – fertig am ${formatGameDate(n.build.doneISO)}.</p>`
                 : (next ? `<button type="button" id="btn-nlz-up" class="bmh-btn small-btn" data-ui="width-100pct">🏗️ AUSBAUEN AUF STUFE ${n.level + 1} „${escHtml(next.label)}“ (${formatMoneyShort(next.cost)}, ${next.days} Tage)</button>` : '<p data-ui="text-caption">🏆 Höchste Ausbaustufe erreicht.</p>')}
         </div>`;
 }
@@ -613,8 +613,8 @@ function buildCreditBoxHtml() {
     if (!amounts.includes(ui.amount)) ui.amount = amounts[Math.min(2, amounts.length - 1)];
     return `
         <div class="bmh-box" data-ui="p-8">
-            <h3 data-ui="text-table-text fg-ink mb-4"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#finance"/></svg> BANKKREDIT</h3>
-            ${a ? `<p data-ui="text-caption line-height-1-45">Laufender Kredit: <strong>${formatMoneyShort(a.amount)}</strong> zu ${(a.rate * 100).toFixed(1)} %<br>
+            <h3 data-ui="text-table-text mb-4"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#finance"/></svg> BANKKREDIT</h3>
+            ${a ? `<p data-ui="text-caption">Laufender Kredit: <strong>${formatMoneyShort(a.amount)}</strong> zu ${(a.rate * 100).toFixed(1)} %<br>
                 Restschuld <strong>${formatMoneyShort(a.remaining)}</strong> • Rate ${formatMoneyShort(a.inst)}/Monat • ${a.months - a.paidMonths} Raten offen • bisher ${formatMoneyShort(a.interestPaid)} Zinsen</p>
                 <span class="lg-bar" data-ui="width-100pct"><i style="width:${Math.round((1 - a.remaining / a.amount) * 100)}%;"></i></span>
                 <button type="button" id="btn-credit-repay" class="bmh-btn small-btn" data-ui="width-100pct mt-5"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#finance"/></svg> VORZEITIG TILGEN (${formatMoneyShort(a.remaining + Math.round(a.remaining * 0.01))})</button>`
@@ -703,7 +703,7 @@ function buildBoardBudgetHtml() {
     const pctP = s.payrollCap > 0 ? Math.round(s.payroll / s.payrollCap * 100) : 0;
     return `
         <div class="bmh-box" data-ui="p-8">
-            <h3 data-ui="text-table-text fg-ink mb-4"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> BUDGETVORGABE DES PRÄSIDIUMS ${s.season}</h3>
+            <h3 data-ui="text-table-text mb-4"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> BUDGETVORGABE DES PRÄSIDIUMS ${s.season}</h3>
             <div class="lg-row"><span>Transfers netto</span><span class="lg-bar ${s.overT ? 'over' : ''}"><i style="width:${Math.min(100, pctT)}%;"></i></span><b>${formatMoneyShort(s.spent)} / ${formatMoneyShort(s.transfer)}</b></div>
             <div class="lg-row"><span>Gehälter</span><span class="lg-bar ${s.overP ? 'over' : ''}"><i style="width:${Math.min(100, pctP)}%;"></i></span><b>${formatMoneyShort(s.payroll)} / ${formatMoneyShort(s.payrollCap)}</b></div>
             <p data-ui="text-caption fg-muted mt-3">${s.overT || s.overP ? '⚠️ Vorgabe überschritten – das kostet Rückhalt im Präsidium.' : `Noch ${formatMoneyShort(Math.max(0, s.left))} Transferspielraum. Verkäufe erhöhen ihn.`}</p>

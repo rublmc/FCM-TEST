@@ -188,8 +188,8 @@ function renderStadiumView(viewport) {
     if (proj) {
         const info = getStadiumProjectInfo(proj);
         projectHtml = `
-            <div class="bmh-box" data-ui="bg-subtle border-color-line">
-                <header class="panel-heading"><h3 data-ui="text-table-text fg-ink">🏗️ AKTIVES BAUPROJEKT</h3></header>
+            <div class="bmh-box" data-ui="bg-subtle">
+                <header class="panel-heading"><h3 data-ui="text-table-text">🏗️ AKTIVES BAUPROJEKT</h3></header>
                 <p data-ui="text-caption mt-4"><strong>${proj.title}</strong></p>
                 <div class="progress-bar-wrap">
                     <div class="progress-bar-fill" style="width:${info.pct}%;"></div>
@@ -236,7 +236,7 @@ function renderStadiumView(viewport) {
                 <button id="btn-price-down" class="bmh-btn small-btn">- 2 €</button>
                 <div data-ui="align-center">
                     <span data-ui="text-caption fg-muted show-block">BASIS-TICKETPREIS</span>
-                    <strong data-ui="text-1-05rem fg-ink">${st.ticketPrice} €</strong>
+                    <strong>${st.ticketPrice} €</strong>
                 </div>
                 <button id="btn-price-up" class="bmh-btn small-btn">+ 2 €</button>
             </div>
@@ -246,10 +246,10 @@ function renderStadiumView(viewport) {
                 <button class="sort-btn btn-quick-price" data-price="32">32 €</button>
                 <button class="sort-btn btn-quick-price" data-price="40">40 €</button>
             </div>
-            <div data-ui="bg-subtle border-1-solid-767a77 p-6-8 text-caption">
+            <div data-ui="bg-subtle p-6-8 text-caption">
                 <p>Erwartete Auslastung: <strong>${forecast.occupancyPct}%</strong> (${forecast.totalVisitors.toLocaleString('de-DE')} Zuschauer)</p>
-                <p data-ui="mt-2">Geschätzte Einnahme / Heimspiel: <strong data-ui="fg-ink">+${formatMoneyShort(forecast.totalMatchRevenue)}</strong></p>
-                <p data-ui="mt-2">Fan-Stimmung: <strong>${getFanMoodInfo().icon} ${Math.round(getFanMood())}%</strong> • Fairer Preis ca. ${getIdealTicketPrice(club)} € ${st.ticketPrice > getIdealTicketPrice(club) + 1 ? '<span data-ui="fg-bad">(zu teuer – Fans werden nach jedem Heimspiel unzufriedener)</span>' : (st.ticketPrice < getIdealTicketPrice(club) - 1 ? '<span data-ui="fg-ink">(günstig – Fans freuen sich)</span>' : '')}</p>
+                <p data-ui="mt-2">Geschätzte Einnahme / Heimspiel: <strong>+${formatMoneyShort(forecast.totalMatchRevenue)}</strong></p>
+                <p data-ui="mt-2">Fan-Stimmung: <strong>${getFanMoodInfo().icon} ${Math.round(getFanMood())}%</strong> • Fairer Preis ca. ${getIdealTicketPrice(club)} € ${st.ticketPrice > getIdealTicketPrice(club) + 1 ? '<span data-ui="fg-bad">(zu teuer – Fans werden nach jedem Heimspiel unzufriedener)</span>' : (st.ticketPrice < getIdealTicketPrice(club) - 1 ? '<span>(günstig – Fans freuen sich)</span>' : '')}</p>
             </div>
         </div>
 </section><section class="fcm-layout-section" data-layout-section="construction" data-layout-label="Bauprojekt und Ausbau" data-layout-half>        ${projectHtml}
@@ -267,7 +267,7 @@ function renderStadiumView(viewport) {
                         <span class="sponsor-tag">${offer.blocked ? '—' : offer.days + ' TAGE'}</span>
                     </div>
                     <p data-ui="text-caption fg-muted">${up.desc}</p>
-                    ${offer.blocked ? '' : `<p data-ui="text-caption fg-ink mt-2">Fertigstellung bei Baustart heute: ca. ${formatGameDate(eta, true)}</p>`}
+                    ${offer.blocked ? '' : `<p data-ui="text-caption mt-2">Fertigstellung bei Baustart heute: ca. ${formatGameDate(eta, true)}</p>`}
                     <button class="bmh-btn primary small-btn btn-build-stadium" data-id="${up.id}" data-ui="width-100pct mt-6" ${disabled ? 'disabled' : ''}>
                         ${offer.blocked ? `🚫 ${offer.blocked}` : (proj ? '⏳ BAUSTELLE LÄUFT' : (canAfford ? `🔨 BAUEN (${formatMoneyShort(offer.cost)})` : `❌ ZU TEUER (${formatMoneyShort(offer.cost)})`))}
                     </button>

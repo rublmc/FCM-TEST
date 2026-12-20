@@ -367,7 +367,7 @@ function buildChemistryBoxHtml() {
     const avg = getXIChemAvg();
     const bonus = getChemistryBonus();
     const newbies = squad.filter(p => getPlayerChem(p) < 70).sort((a, b) => getPlayerChem(a) - getPlayerChem(b));
-    const bar = (v) => `<div class="progress-bar-wrap" data-ui="margin-2-0"><div class="progress-bar-fill" style="width:${Math.round(v)}%; background:${v >= 75 ? '#246b35' : (v >= 50 ? 'var(--warn)' : '#a82424')};"></div></div>`;
+    const bar = (v) => `<div class="progress-bar-wrap" data-ui="margin-2-0"><div class="progress-bar-fill" style="width:${Math.round(v)}%; background:${v >= 75 ? 'var(--good)' : (v >= 50 ? 'var(--warn)' : 'var(--bad)')};"></div></div>`;
     return `
         <div class="bmh-box" data-ui="p-8">
             <div data-ui="show-flex justify-space-between items-center"><strong data-ui="text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#deals"/></svg> EINGESPIELTHEIT</strong><span style="font-size:var(--caption); font-weight:bold; color:${bonus >= 0 ? 'var(--ink)' : 'var(--bad)'};">${bonus >= 0 ? '+' : ''}${bonus.toFixed(2)} Stärke</span></div>

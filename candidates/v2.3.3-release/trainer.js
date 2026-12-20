@@ -315,7 +315,7 @@ function buildCareerHtml() {
     }).join('');
     return `
         <div class="bmh-box" data-ui="p-8">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink mb-6">🎓 ${GameState.meta.managerName || 'Trainer'}</h3></header>
+            <header class="panel-heading"><h3 data-ui="text-table-text mb-6">🎓 ${GameState.meta.managerName || 'Trainer'}</h3></header>
             <div class="kpi-grid">
                 <div class="kpi-card"><span class="kpi-label">TRAINERRUF</span><span class="kpi-value">${profile.rep}/100</span><small>${profile.label}</small></div>
                 <div class="kpi-card"><span class="kpi-label">BESTE SAISONPLATZIERUNG</span><span class="kpi-value">${profile.bestRank === null ? "–" : profile.bestRank + ". Platz"}</span></div>
@@ -327,7 +327,7 @@ function buildCareerHtml() {
             <p data-ui="text-caption fg-muted">${expectation ? `Vorstandsziel: <strong>Platz ${expectation.rank} oder besser</strong> • ` : ""}Vertrag bis <strong>${coach.untilYear}</strong> • ${formatMoneyShort(coach.salary)}/J. • Präsidium ${getBoardMoodInfo().icon} ${Math.round(GameState.board.mood)}%</p>
         </div>
         <div class="bmh-box" data-ui="p-8">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink mb-6">🧭 STATIONEN</h3></header>
+            <header class="panel-heading"><h3 data-ui="text-table-text mb-6">🧭 STATIONEN</h3></header>
             ${stationHtml}
         </div>
         ${buildNationalCareerHtml()}`;
@@ -339,7 +339,7 @@ function buildTitlesHtml() {
     const promos = c.titles.filter(t => t.type === 'promo');
     return `
         <div class="bmh-box" data-ui="p-8">
-            <h3 data-ui="text-table-text fg-ink mb-6"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#cups"/></svg> TROPHÄENSCHRANK (${titles.length})</h3>
+            <h3 data-ui="text-table-text mb-6"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#cups"/></svg> TROPHÄENSCHRANK (${titles.length})</h3>
             ${titles.length === 0 ? '<p data-ui="text-caption">Noch kein Titel – Meisterschaft, Pokal und Europapokal warten! Bei jedem Titel gibt es eine Feier mit Pokalbild.</p>' : `
             <div class="trophy-grid">
                 ${[...titles].reverse().map((t, i) => `
@@ -352,8 +352,8 @@ function buildTitlesHtml() {
         </div>
         ${promos.length ? `
         <div class="bmh-box" data-ui="p-8">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink mb-4">⬆️ AUFSTIEGE (${promos.length})</h3></header>
-            <p data-ui="text-caption line-height-1-5">${promos.map(t => `⬆️ ${t.club}: ${t.name} (${t.season})`).join('<br>')}</p>
+            <header class="panel-heading"><h3 data-ui="text-table-text mb-4">⬆️ AUFSTIEGE (${promos.length})</h3></header>
+            <p data-ui="text-caption">${promos.map(t => `⬆️ ${t.club}: ${t.name} (${t.season})`).join('<br>')}</p>
         </div>` : ''}`;
 }
 

@@ -248,7 +248,7 @@ function buildSettingsHtml() {
         <p data-ui="text-caption fg-muted">Das Training plant der Co-Trainer unter 🏋️ TRAINING („Co-Trainer“).</p>`;
     return `
         <div class="bmh-box settings-box">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink mb-4">Spiel und Ton</h3></header>
+            <header class="panel-heading"><h3 data-ui="text-table-text mb-4">Spiel und Ton</h3></header>
             ${section('sound', '<svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#volume"/></svg>', 'Sound', s.sound ? 'an' : 'aus', soundBody)}
             ${section('screen', '<svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#screen"/></svg>', 'Bildschirm', s.wakeLock ? 'bleibt an' : 'normal', screenBody)}
             ${section('difficulty', '<svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#adjust"/></svg>', 'Schwierigkeit', getDifficulty().label, diffBody)}

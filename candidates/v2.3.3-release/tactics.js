@@ -557,7 +557,7 @@ function renderTacticsView(viewport) {
                          data-index=""
                          data-playerid="${player.id}"
                          title="${escAttr(unavailable ? `${player.name}: ${getUnavailableLabel(player)}` : player.name)}">
-                        <span class="chip-pos ${unavailable ? '' : 'chip-pos-multi'}" style="${unavailable ? 'background:#a82424; color:var(--ink); width:auto; padding:0 2px;' : ''}">${badgeTxt}</span>
+                        <span class="chip-pos ${unavailable ? '' : 'chip-pos-multi'}" style="${unavailable ? 'background:var(--bad-bg); color:var(--bad); width:auto; padding:0 2px;' : ''}">${badgeTxt}</span>
                           <span class="chip-name" title="${escAttr(player.name)}">${escHtml(getShortName(player.name))}</span>
                           <span class="chip-form">${getFormArrow(player)}</span>
                           <span class="chip-rating">${unavailable ? player.rating.toFixed(1) : chipRating(player)}</span>
@@ -575,7 +575,7 @@ function renderTacticsView(viewport) {
         </div>
     ` : '';
     const unavailableHtml = unavailableList.length > 0 ? `
-        <div class="bmh-box" data-ui="p-6-8 text-caption bg-subtle border-color-b58900">
+        <div class="bmh-box" data-ui="p-6-8 text-caption bg-subtle">
             <strong>🏥 NICHT EINSATZFÄHIG:</strong><br>
             ${unavailableList.map(p => `• ${p.name} (${p.pos}): ${getUnavailableLabel(p)}`).join('<br>')}
         </div>

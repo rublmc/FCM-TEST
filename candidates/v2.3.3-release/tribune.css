@@ -104,7 +104,19 @@ dialog,.trophy-overlay{color:var(--ink);background:var(--surface);border:1px sol
 dialog::backdrop{background:#010309cc}
 #classic-drawer header,.fcm-app-head{position:sticky;top:-14px;background:var(--surface);z-index:1;padding-block:6px}
 #classic-drawer h3{padding-block:10px}
-.trophy-overlay{position:fixed;inset:0;z-index:100;margin:auto}
+.trophy-overlay{position:fixed;inset:0;z-index:100;margin:0;width:100%;height:100%;max-height:none;display:flex;padding:max(12px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom));background:#050608db;border:0}
+.trophy-card{width:min(100%,660px);padding:12px;background:var(--surface);margin:auto;border-radius:6px;border:1px solid var(--line-strong);text-align:center}
+.trophy-kicker,.trophy-title{padding:7px;font:1.15rem League}
+.trophy-sub,#stadium-overlay p{font-size:var(--caption);color:var(--muted)}
+#stadium3d-canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.stadium-controls,.trophy-grid,.dayrun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:5px;margin:6px 0}
+#stadium-overlay .trophy-card>button{width:100%;margin-top:7px}
+.dayrun-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.dayrun-day{padding:6px;text-align:left;background:var(--subtle);font-size:var(--caption)}
+.dayrun-day:not(.shown) .dayrun-items{visibility:hidden}
+.dayrun-day.current{box-shadow:inset 3px 0 var(--accent)}
+.dayrun-head,.dr-strong,.dr-match{font:16px League}
+.dr-match{color:var(--good)}
 .trophy-overlay svg{width:100px;height:100px}
 .set-head{gap:10px}
 .preference-label{flex:1}
@@ -339,3 +351,34 @@ button:is(.active,.primary,[aria-pressed=true],.gold-btn) :is(small,[data-ui~="f
  .fresh-destination-grid,.drawer-group{grid-template-columns:repeat(3,1fr)}
  .bmh-panel>.fcm-layout-grid[data-layout-region=training]{align-items:start}
 }
+/* Dates, feedback and calls to action */
+.agenda-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.agenda-cell{min-width:0;padding:4px 1px;display:grid;place-items:center;gap:2px}
+.ag-dow,.ag-ic,.agenda-legend,.agenda-quick{font:13px League}
+.agenda-legend,.agenda-month-nav,.agenda-quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;margin-block:6px;align-items:center}
+.agenda-legend i{display:inline-block;width:10px;height:10px;margin-right:4px}
+.agenda-cell.matchday,.agenda-legend span:nth-child(1) i{border:2px solid var(--info)}
+.agenda-cell.cup,.agenda-legend span:nth-child(2) i{border:2px solid var(--warn)}
+.agenda-cell.friendly,.agenda-legend span:nth-child(3) i{border:2px solid var(--good)}
+.agenda-cell.camp,.agenda-legend span:nth-child(4) i{border:2px solid var(--bad)}
+.agenda-cell.past{color:var(--muted)}
+.agenda-cell.today{box-shadow:inset 0 -4px var(--accent)}
+.agenda-cell.sel{background:var(--red);color:white}
+.agenda-detail,.live-inapp-toast{padding:9px;border-left:3px solid var(--accent);background:var(--subtle)}
+.live-inapp-toast.injury{background:var(--warn-bg);border-color:var(--warn)}
+.live-inapp-toast.dismissal{background:var(--bad-bg)}
+.incident-label{font:16px League}
+.nego-mood{border-bottom:3px solid;display:inline-block;padding:4px}
+.nego-log-entry{border-inline-start:3px solid var(--line)}
+[data-ui~="text-table-text"]{font-size:var(--table-text)}
+[data-ui~="weight-bold"]{font-weight:bold}
+[data-ui~="fg-bad"]{color:var(--bad)}
+[data-ui~="fg-warn"]{color:var(--warn)}
+[data-ui~="fg-good"]{color:var(--good)}
+[data-ui~="fg-info"]{color:var(--info)}
+[data-ui~="bg-good-bg"]{background:var(--good-bg)}
+[data-ui~="bg-bad-bg"]{background:var(--bad-bg)}
+[data-ui~="bg-warn"]{background:var(--warn-bg)}
+[data-ui~="bg-surface"]{background:var(--surface)}
+[data-ui~="bg-subtle"]{background:var(--subtle)}
+

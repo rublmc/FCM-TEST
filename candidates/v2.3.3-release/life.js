@@ -359,7 +359,7 @@ function buildSeasonFanEventsHtml() {
     }).join('');
     return `
         <div class="bmh-box" data-ui="p-8">
-            <header class="panel-heading"><h3 data-ui="text-table-text fg-ink mb-4">🎉 FAN-TERMINE WÄHREND DER SAISON</h3></header>
+            <header class="panel-heading"><h3 data-ui="text-table-text mb-4">🎉 FAN-TERMINE WÄHREND DER SAISON</h3></header>
             <p data-ui="text-caption fg-muted mb-6">Fan-Stimmung: <strong>${getFanMoodInfo().icon} ${Math.round(getFanMood())}% (${getFanMoodInfo().label})</strong>. Regelmäßige Aktionen halten die Fans bei Laune.</p>
             ${rows}
         </div>`;

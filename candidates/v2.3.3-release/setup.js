@@ -234,7 +234,7 @@ function renderSetup() {
                     }).length;
                     return `
                         <button class="bmh-btn country-select-btn" data-country="${code}" data-ui="width-100pct align-left mb-8 p-12 show-flex justify-space-between items-center">
-                            <span data-ui="text-0-9rem">${COUNTRY_NAMES[code] || code}</span>
+                            <span>${COUNTRY_NAMES[code] || code}</span>
                             <span data-ui="text-caption fg-good">${leagueCount} Ligen • ${clubCount} Vereine ›</span>
                         </button>
                     `;
@@ -278,14 +278,14 @@ function renderSetup() {
             const clubsInLeague = Object.values(GameState.clubs).filter(c => c.leagueId === league.id);
             return `
                 <div class="bmh-box">
-                    <h3 data-ui="mb-8 fg-ink"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#cups"/></svg> ${league.name}</h3>
+                    <h3 data-ui="mb-8"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#cups"/></svg> ${league.name}</h3>
                     ${clubsInLeague.map(c => {
                         const ratings = squadRatings.get(c.id);
                         const avgRating = ratings ? (ratings.sum / ratings.count).toFixed(1) : '-';
                         return `
                             <button class="bmh-btn club-pick-btn" data-club="${c.id}" data-ui="width-100pct align-left mb-6 p-9 show-flex justify-space-between items-center">
-                                <span data-ui="overflow-hidden text-overflow-ellipsis ws-nowrap max-width-62pct">${c.name}</span>
-                                <span data-ui="text-caption fg-ink">Ø ${avgRating} | ${formatMoneyShort(c.budget)} ›</span>
+                                <span data-ui="ws-normal max-width-62pct">${c.name}</span>
+                                <span data-ui="text-caption">Ø ${avgRating} | ${formatMoneyShort(c.budget)} ›</span>
                             </button>
                         `;
                     }).join('')}
@@ -467,7 +467,7 @@ function renderWorldChoice(viewport) {
     const opt = (mode, title, desc) => `
         <button type="button" class="bmh-btn world-opt ${worldChoice.mode === mode ? 'primary' : ''}" data-mode="${mode}" data-ui="width-100pct align-left mb-6 p-10">
             <strong>${worldChoice.mode === mode ? '◉' : '○'} ${title}</strong><br>
-            <span data-ui="text-caption weight-normal">${desc}</span>
+            <span data-ui="text-caption">${desc}</span>
         </button>`;
     viewport.innerHTML = `
         <h2 class="section-title">SCHRITT 2 / 4: SPIELWELT</h2>
