@@ -255,3 +255,12 @@ dialog>header,.layout-line{display:flex;align-items:center;justify-content:space
 dialog>header form{flex:none}
 .standings-club{display:flex;align-items:center;gap:3px;overflow-wrap:anywhere}
 .standings-club .crest,.club-choice .crest{width:24px;height:27px}
+.profile-club,.club-choice{display:flex;align-items:center;gap:6px;overflow-wrap:anywhere}
+.team-pitch .shirt-player b{background:linear-gradient(135deg,var(--trim),var(--kit) 42%);color:var(--number)}
+.team-pitch .shirt-player{width:21%;min-height:44px}
+.team-pitch .shirt-player small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-pitch.editing .shirt-player{touch-action:none}
+.training-day{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-block:4px}
+.training-day>b{grid-column:1/-1}
+[data-route=tactics] #content>.panel,#dialog-body>.panel{min-width:0}
+[data-roster-name][hidden]{display:none}

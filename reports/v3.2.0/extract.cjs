@@ -11,13 +11,14 @@ for(const f of files){
   if(!['VariableDeclaration','FunctionDeclaration'].includes(node.type))continue;
   const text=src.slice(node.start,node.end);
   const names=node.id?[node.id.name]:node.declarations.map(d=>d.id.name);
-  const deps=scope.analyze({...program,body:[node]},{ecmaVersion:2024}).globalScope.through.map(x=>x.identifier.name);
+  const deps=scope.analyze({...program,body:[node]},{ecmaVersion:2024}).globalScope.through.map(x=>x.identifier.name)
+    .filter(name => !(names.includes('performPlayerSwap') && name==='performManualLiveSub'));
   const decl={f,names,text,deps};
   decls.push(decl);
   for(const name of names) if(!byName.has(name))byName.set(name,decl);
  }
 }
-const roots=`COUNTRY_LABELS getUserCupCalendarEntries serializeGameState SoundFX GameState getSettings SETTINGS_KEY PACKAGE_AUDIO_CATEGORIES PackageAudio PackageStore storeInit storeFlush storeSet storeGet saveGame saveGameNow hasPendingSave saveInFlight flushPendingSaveOnHide getActiveSlotId setActiveSlotId getSlotIndex deleteSlot createSlotId importSlotBackup exportSlotBackup saveSlotAtomic loadGame initGameWorld buildFictionalDatabase FICTIONAL_DB_ID useCareerDatabase loadDatabaseSnapshot TOP_COUNTRIES COUNTRY_NAMES resetCareerFields deepCopy encodeSaveState getClubPlayers getLeagueTotalMatchdays computeLeagueStandings getUnreadInboxCount getStadiumDisplayName clubCrestSource getUpcomingUserFixtures getUpcomingOverview buildActionItems formatMoneyShort formatGameDate kitPalette getPendingEvents describeUserEvent getActiveBreak getBreakFriendlyDateISO`.split(' ');
+const roots=`squadShirtNumbers matchesPosGroup getArmbandId getShortName getPlayerPositions getPotential getBaseRating gradeAvgLabel getPlayerSkills PLAYER_SKILLS positionLearnTarget getPlayerTrait PLAYER_TRAITS playerTalkStatus getPlayerTalkChoices resolvePlayerTalk getXIChemAvg ensureChemistry calculateTeamStrength FORMATIONS hasCustomFormation getFormationCoords isValidFormation beginCustomFormation resetToStandardFormation performPlayerSwap setTacticalField applyTacticalPhilosophy tacticalAdvice tacticalLineup TACTICAL_FIELDS TACTICAL_ROLE_POSITIONS TACTICAL_ROLES TACTICAL_DUTIES TACTIC_PRESET_NAMES assignTacticalRoles saveTacticPreset loadTacticPreset roleSuitability SET_PIECE_KINDS ensureSetPieces getSetPieceTaker setCaptain runCaptainVote getUpcomingTrainingDays TRAINING_UNITS TRAINING_UNIT_ORDER TRAIN_ATTRS TRAIN_ATTR_KEYS getTrainingAttrBonus getTrainingEfficiency getTeamFreshness WEEKDAY_LONG COUNTRY_LABELS getUserCupCalendarEntries serializeGameState SoundFX GameState getSettings SETTINGS_KEY PACKAGE_AUDIO_CATEGORIES PackageAudio PackageStore storeInit storeFlush storeSet storeGet saveGame saveGameNow hasPendingSave saveInFlight flushPendingSaveOnHide getActiveSlotId setActiveSlotId getSlotIndex deleteSlot createSlotId importSlotBackup exportSlotBackup saveSlotAtomic loadGame initGameWorld buildFictionalDatabase FICTIONAL_DB_ID useCareerDatabase loadDatabaseSnapshot TOP_COUNTRIES COUNTRY_NAMES resetCareerFields deepCopy encodeSaveState getClubPlayers getLeagueTotalMatchdays computeLeagueStandings getUnreadInboxCount getStadiumDisplayName clubCrestSource getUpcomingUserFixtures getUpcomingOverview buildActionItems formatMoneyShort formatGameDate kitPalette getPendingEvents describeUserEvent getActiveBreak getBreakFriendlyDateISO`.split(' ');
 const used=new Set(), external=new Set();
 function visit(name){
  const d=byName.get(name);
@@ -32,12 +33,16 @@ let last='';
 for(const d of decls.filter(d=>used.has(d))){
  // The old timestamp + Math.random ID can repeat in seeded tests and concurrent sessions.
  if(d.names.includes('createSlotId'))d.text=d.text.replace('return ', 'const base = ').replace('; }', '; let id=base; while(storeGet(slotKey(id))!=null || getSlotIndex().some(s=>s.id===id)) id=base+crypto.getRandomValues(new Uint32Array(2)).join(""); return id; }');
+ // Actual in-match substitutions are outside this phase. Keep the pre-match swap verbatim.
+ if(d.names.includes('performPlayerSwap')) d.text=d.text.replace(/    \/\/ Während eines laufenden Spiels[\s\S]*?(?=    const lineup)/,'');
  if(d.names.includes('setStatus'))continue;
+ if(d.names.includes('addInbox'))d.text=d.text.replace('function addInbox(', 'function appendInbox(')
+   +'\nfunction addInbox(...args){const result=appendInbox(...args); if(!activating)queueMicrotask(()=>window.dispatchEvent(new Event(\"fcm-inbox\"))); return result;}';
  if(d.names.includes('loadGame'))d.text=d.text.replace('loadGame()', 'loadGame(saved)').replace(/    const id = getActiveSlotId.*\n    const saved = .*\n/,'');
  if(d.names.includes('saveGameNow'))d.text=d.text.replace('getActiveSlotId()', 'sessionSlot');
  if(d.names.includes('saveGame'))d.text=d.text.replace('saveDirty = true;', 'if (activating) return;\n    saveDirty = true;');
  if(last!==d.f)out+='\n// '+(last=d.f)+'\n';
- out+=d.text.replace('const GAME_VERSION = "2.3.3"','const GAME_VERSION = "3.2.0"').replace("|| compatible(manifest.compatibleGameVersions,'2.3.2')","|| compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2')")+'\n';
+ out+=d.text.replace('const GAME_VERSION = "2.3.3"','const GAME_VERSION = "3.2.0"').replace("|| compatible(manifest.compatibleGameVersions,'2.3.2')","|| compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2')")+'\n';
 }
 console.log(used.size,out.length,[...external].filter(x=>!(x in globalThis)).join(' '));
-fs.writeFileSync(target+'kernel.js',out+'\n'+fs.readFileSync('reports/v3.2.0/bridge.js','utf8'));
+fs.writeFileSync(target+'kernel.js',out+'\n'+fs.readFileSync('reports/v3.2.0/bridge.js','utf8')+'\n'+fs.readFileSync('reports/v3.2.0/team-bridge.js','utf8'));

@@ -2202,6 +2202,91 @@ const FORMATIONS = {
     "5-4-1":   ["TW", "LV", "IV", "IV", "IV", "RV", "LM", "ZM", "ZM", "RM", "ST"],
     "4-5-1":   ["TW", "LV", "IV", "IV", "RV", "LM", "DM", "OM", "DM", "RM", "ST"]
 };
+const FORMATION_COORDS = {
+    "4-4-2": [
+        { x: 50, y: 88 },
+        { x: 15, y: 69 }, { x: 38, y: 72 }, { x: 62, y: 72 }, { x: 85, y: 69 },
+        { x: 15, y: 44 }, { x: 38, y: 48 }, { x: 62, y: 48 }, { x: 85, y: 44 },
+        { x: 35, y: 18 }, { x: 65, y: 18 }
+    ],
+    "4-3-3": [
+        { x: 50, y: 88 },
+        { x: 15, y: 69 }, { x: 38, y: 72 }, { x: 62, y: 72 }, { x: 85, y: 69 },
+        { x: 26, y: 49 }, { x: 74, y: 49 }, { x: 50, y: 39 },
+        { x: 18, y: 20 }, { x: 50, y: 15 }, { x: 82, y: 20 }
+    ],
+    "4-2-3-1": [
+        { x: 50, y: 88 },
+        { x: 15, y: 70 }, { x: 38, y: 73 }, { x: 62, y: 73 }, { x: 85, y: 70 },
+        { x: 35, y: 54 }, { x: 65, y: 54 },
+        { x: 18, y: 35 }, { x: 50, y: 34 }, { x: 82, y: 35 },
+        { x: 50, y: 15 }
+    ],
+    "3-5-2": [
+        { x: 50, y: 88 },
+        { x: 24, y: 72 }, { x: 50, y: 74 }, { x: 76, y: 72 },
+        { x: 13, y: 45 }, { x: 36, y: 53 }, { x: 64, y: 53 }, { x: 50, y: 36 }, { x: 87, y: 45 },
+        { x: 35, y: 17 }, { x: 65, y: 17 }
+    ],
+    "5-3-2": [
+        { x: 50, y: 88 },
+        { x: 13, y: 66 }, { x: 31, y: 73 }, { x: 50, y: 75 }, { x: 69, y: 73 }, { x: 87, y: 66 },
+        { x: 28, y: 47 }, { x: 72, y: 47 }, { x: 50, y: 38 },
+        { x: 35, y: 17 }, { x: 65, y: 17 }
+    ],
+    "4-1-4-1": [
+        { x: 50, y: 88 },
+        { x: 15, y: 70 }, { x: 38, y: 73 }, { x: 62, y: 73 }, { x: 85, y: 70 },
+        { x: 50, y: 57 },
+        { x: 14, y: 40 }, { x: 37, y: 43 }, { x: 63, y: 43 }, { x: 86, y: 40 },
+        { x: 50, y: 15 }
+    ],
+    "4-3-2-1": [
+        { x: 50, y: 88 },
+        { x: 15, y: 70 }, { x: 38, y: 73 }, { x: 62, y: 73 }, { x: 85, y: 70 },
+        { x: 24, y: 51 }, { x: 50, y: 56 }, { x: 76, y: 51 },
+        { x: 34, y: 32 }, { x: 66, y: 32 },
+        { x: 50, y: 15 }
+    ],
+    "4-4-2 Raute": [
+        { x: 50, y: 88 },
+        { x: 15, y: 70 }, { x: 38, y: 73 }, { x: 62, y: 73 }, { x: 85, y: 70 },
+        { x: 50, y: 58 }, { x: 24, y: 46 }, { x: 76, y: 46 }, { x: 50, y: 35 },
+        { x: 36, y: 17 }, { x: 64, y: 17 }
+    ],
+    "4-2-2-2": [
+        { x: 50, y: 88 },
+        { x: 15, y: 70 }, { x: 38, y: 73 }, { x: 62, y: 73 }, { x: 85, y: 70 },
+        { x: 36, y: 55 }, { x: 64, y: 55 },
+        { x: 20, y: 36 }, { x: 80, y: 36 },
+        { x: 37, y: 17 }, { x: 63, y: 17 }
+    ],
+    "3-4-3": [
+        { x: 50, y: 88 },
+        { x: 24, y: 72 }, { x: 50, y: 74 }, { x: 76, y: 72 },
+        { x: 13, y: 47 }, { x: 37, y: 51 }, { x: 63, y: 51 }, { x: 87, y: 47 },
+        { x: 18, y: 21 }, { x: 50, y: 15 }, { x: 82, y: 21 }
+    ],
+    "3-4-2-1": [
+        { x: 50, y: 88 },
+        { x: 24, y: 72 }, { x: 50, y: 74 }, { x: 76, y: 72 },
+        { x: 13, y: 48 }, { x: 37, y: 54 }, { x: 63, y: 54 }, { x: 87, y: 48 },
+        { x: 34, y: 32 }, { x: 66, y: 32 },
+        { x: 50, y: 15 }
+    ],
+    "5-4-1": [
+        { x: 50, y: 88 },
+        { x: 13, y: 66 }, { x: 31, y: 73 }, { x: 50, y: 75 }, { x: 69, y: 73 }, { x: 87, y: 66 },
+        { x: 15, y: 43 }, { x: 38, y: 47 }, { x: 62, y: 47 }, { x: 85, y: 43 },
+        { x: 50, y: 17 }
+    ],
+    "4-5-1": [
+        { x: 50, y: 88 },
+        { x: 15, y: 70 }, { x: 38, y: 73 }, { x: 62, y: 73 }, { x: 85, y: 70 },
+        { x: 13, y: 44 }, { x: 33, y: 52 }, { x: 50, y: 38 }, { x: 67, y: 52 }, { x: 87, y: 44 },
+        { x: 50, y: 15 }
+    ]
+};
 const POS_GROUPS = {
     "TW": ["TW"],
     "LV": ["LV", "RV", "IV"],
@@ -3401,7 +3486,7 @@ const PackageStore = (() => {
             'Manifest fehlt oder ist ungültig.');
         const type = manifest.packageType;
         requireValue(!expected || expected === type, 'Dieser Pakettyp passt hier nicht.');
-        requireValue(compatible(manifest.compatibleGameVersions) || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2') || compatible(manifest.compatibleGameVersions,'2.3.1') || compatible(manifest.compatibleGameVersions,'2.3.0') || compatible(manifest.compatibleGameVersions,'2.2.1') || compatible(manifest.compatibleGameVersions,'2.2.0') || compatible(manifest.compatibleGameVersions,'2.1.0'), 'Paket ist mit dieser Spielversion nicht kompatibel.');
+        requireValue(compatible(manifest.compatibleGameVersions) || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2') || compatible(manifest.compatibleGameVersions,'2.3.1') || compatible(manifest.compatibleGameVersions,'2.3.0') || compatible(manifest.compatibleGameVersions,'2.2.1') || compatible(manifest.compatibleGameVersions,'2.2.0') || compatible(manifest.compatibleGameVersions,'2.1.0'), 'Paket ist mit dieser Spielversion nicht kompatibel.');
         requireValue(manifest.entryPoint === entries[type], 'Unbekannter Einstiegspunkt für dieses Paket.');
         const data = readJson(manifest.entryPoint, type === 'database' ? 40*1024*1024 : 4*1024*1024);
         const files = Object.create(null), warnings = [];
@@ -3629,6 +3714,23 @@ function buildFictionalDatabase() {
 }
 
 // visual.js
+function squadShirtNumbers(players) {
+    const numbers = new Map(), used = new Set();
+    for (const player of players) {
+        const number = Number(player.shirtNumber ?? player.jerseyNumber ?? player.squadNumber);
+        if (!Number.isInteger(number) || number < 1 || number > 99 || used.has(number)) continue;
+        numbers.set(player.id, number);
+        used.add(number);
+    }
+    let next = 1;
+    for (const player of players) {
+        if (numbers.has(player.id)) continue;
+        while (used.has(next)) next++;
+        if (next > 99) break;
+        numbers.set(player.id, next++);
+    }
+    return numbers;
+}
 function kitPalette(club, { goalkeeper = false, away = false, rival = null } = {}) {
     const color = (value, fallback) => typeof value === 'string' && /^#[\da-f]{6}$/i.test(value) ? value : fallback;
     const values = team => PackageStore.clubColors(team?.id) || team?.colors || {};
@@ -4041,7 +4143,7 @@ const INBOX_DIGESTS = [
     { key: 'wd', icon: '⌛', cat: 'transfer', title: 'Zurückgezogene Angebote', test: (icon, title, cat) => cat === 'transfer' && /^Angebot zurückgezogen/.test(title || '') },
     { key: 'bd', icon: '🎂', cat: 'birthday', title: 'Geburtstage der Woche', test: (icon, title, cat) => cat === 'birthday' }
 ];
-function addInbox(icon, title, text, cat = 'info', dateISO = null, action = null) {
+function appendInbox(icon, title, text, cat = 'info', dateISO = null, action = null) {
     if (!Array.isArray(GameState.inbox)) GameState.inbox = [];
     const date = dateISO || GameState.meta.currentDate || getCurrentGameDate();
     const dg = !action && INBOX_DIGESTS.find(d => d.test(icon, title, cat));
@@ -4070,6 +4172,7 @@ function addInbox(icon, title, text, cat = 'info', dateISO = null, action = null
     });
     pruneInbox();
 }
+function addInbox(...args){const result=appendInbox(...args); if(!activating)queueMicrotask(()=>window.dispatchEvent(new Event("fcm-inbox"))); return result;}
 function pruneInbox() {
     const inbox = GameState.inbox;
     if (inbox.length <= INBOX_LIMIT) return;
@@ -5269,6 +5372,66 @@ function checkNewspaperTransfer(entry) {
         price: '1,50 €'
     });
 }
+const PLAYER_TALK_COOLDOWN=4;
+const PLAYER_TALK_WINDOW=4;
+const PLAYER_TALK_LIMIT=3;
+function getPlayerTalkHistory(){
+    const c=ensureChronicle();
+    if(!Array.isArray(c.playerTalks))c.playerTalks=[];
+    return c.playerTalks;
+}
+function playerTalkStatus(p){
+    if(!p||p.clubId!==GameState.activeClubId||p.pendingMove)return {ok:false,reason:'Spieler nicht verfügbar.'};
+    if(typeof liveMatchState!=='undefined'&&liveMatchState||GameState.natCtx)return {ok:false,reason:'Während eines Spiels nicht möglich.'};
+    const tick=Number(GameState.meta.tick)||0;
+    const history=getPlayerTalkHistory(),recent=history.filter(e=>e.tick>tick-PLAYER_TALK_WINDOW&&e.tick<=tick);
+    const last=history.find(e=>e.pid===p.id&&e.tick<=tick);
+    if(last&&tick-last.tick<PLAYER_TALK_COOLDOWN)return {ok:false,reason:'Nächstes Gespräch in '+(PLAYER_TALK_COOLDOWN-(tick-last.tick))+' Runden.',last};
+    if(recent.length>=PLAYER_TALK_LIMIT)return {ok:false,reason:'Gesprächsbudget ausgeschöpft (3 in 4 Runden).',last};
+    return {ok:true,left:PLAYER_TALK_LIMIT-recent.length,last};
+}
+function getPlayerTalkChoices(p){
+    const t=getMotivationTarget(p),trait=getPlayerTrait(p),unhappy=t.gap < -0.12&&!isPlayerUnavailable(p);
+    const current=currentMotivationFloat(p);
+    return [
+        {key:'listen',label:'Zuhören & unterstützen',delta:current<65?3:1,text:current<65?'Danke, dass du meine Situation ernst nimmst.':'Gut, dass wir im Austausch bleiben.'},
+        {key:'praise',label:'Leistung anerkennen',delta:(t.ema>=t.expected-0.1&&current>=60)?3:-1,text:(t.ema>=t.expected-0.1&&current>=60)?'Das Lob motiviert mich.':'Ich brauche eher eine ehrliche Perspektive als Lob.'},
+        {key:'role',label:'Rolle ehrlich besprechen',delta:unhappy?(trait==='pro'||trait==='loyal'?1:-2):2,text:unhappy?'Ich verstehe deine Sicht, will aber mehr spielen.':'Ich weiß, woran ich bin. Das hilft mir.'}
+    ];
+}
+function resolvePlayerTalk(pid,key){
+    const p=getClubPlayers().find(x=>x.id===pid);
+    const status=playerTalkStatus(p);
+    if(!status.ok)return {ok:false,reason:status.reason};
+    const choice=getPlayerTalkChoices(p).find(x=>x.key===key);
+    if(!choice)return {ok:false,reason:'Ungültiges Gespräch.'};
+    const before=currentMotivationFloat(p);
+    adjustPlayerMotivation(p,choice.delta);
+    const result={pid,key,tick:Number(GameState.meta.tick)||0,date:GameState.meta.currentDate||null,
+        delta:Math.round((currentMotivationFloat(p)-before)*100)/100,text:choice.text};
+    const history=getPlayerTalkHistory();history.unshift(result);if(history.length>80)history.length=80;
+    // Keine erfundenen Einsatzversprechen und kein sofortiges Löschen von Wechselwünschen.
+    return {ok:true,...result};
+}
+function getDressingRoomHierarchy(squad=getClubPlayers()) {
+    const cap=GameState.captain?.captainId,vice=GameState.captain?.viceId;
+    const eligible=squad.filter(p=>!p.pendingMove);
+    const ranked=eligible.slice().sort((a,b)=>captainCandidateScore(b)-captainCandidateScore(a)||String(a.id).localeCompare(String(b.id)));
+    const lead=ranked.filter(p=>!p.loanFrom);
+    const leaders=[...new Set([cap,vice,...lead.map(p=>p.id)])].filter(id=>eligible.some(p=>p.id===id)).slice(0,Math.min(3,eligible.length));
+    return eligible.map(p=>({p,role:p.id===cap?'captain':p.id===vice?'vice':leaders.includes(p.id)?'leader':(p.age||25)<=21?'talent':(p.age||25)>=29?'veteran':'member',influence:leaders.includes(p.id)?3:1}));
+}
+function getDressingRoomClimate(squad=getClubPlayers()){
+    const hierarchy=getDressingRoomHierarchy(squad);
+    const total=hierarchy.reduce((s,x)=>s+x.influence,0);
+    const mood=total?hierarchy.reduce((s,x)=>s+currentMotivationFloat(x.p)*x.influence,0)/total:78;
+    const unrest=hierarchy.filter(x=>x.p.wantsOut||(x.p.unhappyWeeks||0)>=3&&currentMotivationFloat(x.p)<55);
+    const score=Math.round(Math.max(0,Math.min(100,mood-Math.min(12,unrest.reduce((s,x)=>s+x.influence*2,0)))));
+    return {score,hierarchy,unrest,leaders:hierarchy.filter(x=>x.influence===3)};
+}
+function getDressingRoomTargetFactor(climate){
+    return Math.max(-3,Math.min(2,Math.round((climate.score-70)/12)));
+}
 function ensureLifeInitialized() {
     ensureFans();
     ensureSeasonEvents();
@@ -6244,6 +6407,10 @@ function getSponsorDealForSeason(slot, seasonEnd = null) {
 }
 
 // grades.js
+function gradeAvgLabel(g) {
+    if (typeof g !== 'number') return '–';
+    return g.toFixed(1).replace('.', ',');
+}
 function getPotential(p) {
     if (!p) return 6;
     if (typeof p.pot === 'number') return p.pot;
@@ -6318,6 +6485,22 @@ function getPressMerchMult() {
     ensureBoardPress();
     return 0.96 + GameState.press.mood * 0.0008;
 }
+function getEventOpponentId(ev) {
+    const uid = GameState.activeClubId;
+    try {
+        if (ev.type === 'league') {
+            const md = GameState.schedule[getUserLeagueId()]?.matchdays.find(x => x.matchday === ev.slot);
+            const m = md?.matches.find(x => x.homeId === uid || x.awayId === uid);
+            return m ? (m.homeId === uid ? m.awayId : m.homeId) : null;
+        }
+        if (ev.type === 'cup') {
+            const comp = GameState.cups.comps[ev.compId];
+            const m = comp.rounds[ev.roundIdx].matches.find(x => x.homeId === uid || x.awayId === uid);
+            return m ? (m.homeId === uid ? m.awayId : m.homeId) : null;
+        }
+    } catch (e) { /* ignorieren */ }
+    return null;
+}
 
 // coach.js
 function getCoachMarketSalary() {
@@ -6342,6 +6525,120 @@ function ensureCoachInitialized() {
         reminded: false
     };
     return GameState.coach;
+}
+
+// motivation.js
+const MOT_BASE = 75;
+function motClamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+}
+function computeIdealXI(squad) {
+    const sorted = [...squad].sort((a, b) => (getBaseRating(b) - getBaseRating(a)) || (a.id < b.id ? -1 : 1));
+    const pool = squad.filter(p => !isPlayerInjured(p) || (p.injuredMatches || 0) <= 2);
+    const prep = prepLineupSquad(pool, p => getBaseRating(p) + getTrainingAttrBonus(p));
+    const used = new Set();
+    assignFormationXI(prep, getFormationSlots()).forEach(x => { if (x.p) used.add(x.p.id); });
+    return { sorted, xiSet: used };
+}
+function getSquadRoleInfo(squad = getClubPlayers()) {
+    const { sorted, xiSet } = computeIdealXI(squad);
+    const info = new Map();
+    const medianRating = sorted.length ? getBaseRating(sorted[Math.floor(sorted.length / 2)]) : 6.5;
+    let rotationLeft = 3;
+    let keeperSeen = false;
+    sorted.forEach(p => {
+        let role, expected;
+        if (xiSet.has(p.id)) {
+            role = 'starter';
+            expected = 0.80;
+            if (p.pos === 'TW') keeperSeen = true;
+        } else if (p.pos === 'TW') {
+            role = keeperSeen ? 'gk2' : 'starter';        // zweiter Torwart: Ersatzrolle ist normal
+            expected = keeperSeen ? 0.0 : 0.80;
+            keeperSeen = true;
+        } else if (rotationLeft > 0) {
+            rotationLeft--;
+            role = 'rotation';
+            expected = 0.20;        // Bankspieler wechselst du selbst ein – die Erwartung bleibt deshalb niedrig
+        } else {
+            role = 'backup';
+            expected = 0.05;
+        }
+        // Junge Talente unterhalb des Kaderschnitts erwarten (noch) keine Stammrolle
+        if ((p.age || 25) <= 20 && getBaseRating(p) < medianRating && role !== 'starter') {
+            role = 'talent';
+            expected = Math.min(expected, 0.05);
+        }
+        info.set(p.id, { role, expected });
+    });
+    return info;
+}
+function playtimeSensitivity(p, role) {
+    let s = 1;
+    if (hasTrait(p, 'diva')) s *= 1.5;
+    if (hasTrait(p, 'hothead')) s *= 1.2;
+    if (hasTrait(p, 'pro')) s *= 0.6;
+    if (hasTrait(p, 'loyal')) s *= 0.8;
+    if (role === 'talent') s *= 0.4;
+    if (role === 'backup') s *= 0.5;
+    if (role === 'rotation') s *= 0.6;
+    return s;
+}
+const ROLE_LABELS = { starter: 'Stammspieler', rotation: 'Rotationsspieler', backup: 'Ergänzungsspieler', gk2: 'Ersatztorwart', talent: 'Talent' };
+function currentMotivationFloat(p) {
+    if (typeof p.motF === 'number' && Math.round(p.motF) === p.motivation) return p.motF;
+    return typeof p.motivation === 'number' ? p.motivation : 78;
+}
+function getMotivationTarget(p, roles = null, climate = null) {
+    const rinfo = roles || getSquadRoleInfo();
+    const r = rinfo.get(p.id) || { role: 'backup', expected: 0.05 };
+    const tick = GameState.meta.tick || 0;
+    const factors = [];
+    // 1) Einsatzzeit
+    const ema = typeof p.playEma === 'number' ? p.playEma : r.expected;
+    const gap = ema - r.expected;
+    const grace = typeof p.joinedTick === 'number' && tick - p.joinedTick < 4;
+    let pt = 0;
+    if (!isPlayerUnavailable(p) && !grace && r.expected > 0) {
+        pt = gap < 0 ? gap * 40 : gap * 10;
+        pt = motClamp(motClamp(pt, -35, 6) * playtimeSensitivity(p, r.role), -40, 6);
+    }
+    pt = Math.round(pt);
+    let ptLabel;
+    if (r.expected <= 0) ptLabel = 'Ersatztorwart – keine Erwartung an Einsatzzeit';
+    else if (grace) ptLabel = 'Neu im Verein – Eingewöhnung';
+    else if (isPlayerUnavailable(p)) ptLabel = 'Aktuell nicht einsatzfähig';
+    else if (gap < -0.35) ptLabel = `Kaum Einsatzzeit für einen ${ROLE_LABELS[r.role]}`;
+    else if (gap < -0.12) ptLabel = `Weniger Einsatzzeit als erwartet (${ROLE_LABELS[r.role]})`;
+    else if (gap > 0.12) ptLabel = 'Mehr Einsatzzeit als erwartet';
+    else ptLabel = `Einsatzzeit passt zur Rolle (${ROLE_LABELS[r.role]})`;
+    factors.push({ k: 'playtime', label: ptLabel, d: pt, share: ema, expected: r.expected });
+    // 2) Mannschaftserfolg
+    const rp = (GameState.meta.recentPts || []);
+    let tf = 0;
+    if (rp.length >= 3) {
+        const avg = rp.reduce((s, v) => s + v, 0) / (rp.length * 3);
+        tf = Math.round(motClamp((avg - 0.5) * 14, -7, 7));
+    }
+    factors.push({ k: 'team', label: rp.length >= 3 ? (tf >= 2 ? 'Mannschaft ist erfolgreich' : (tf <= -2 ? 'Mannschaft steckt in der Krise' : 'Ergebnisse durchwachsen')) : 'Noch zu wenige Spiele', d: tf });
+    // 3) Gehalt
+    let sal = 0;
+    const exp = calculateExpectedSalary(p);
+    if (exp > 0 && p.salary > 0) {
+        const ratio = p.salary / exp;
+        if (ratio < 0.85) sal = -Math.round(motClamp((0.85 - ratio) * 30, 0, 9));
+        else if (ratio > 1.2) sal = 2;
+    }
+    factors.push({ k: 'salary', label: sal < 0 ? 'Fühlt sich unterbezahlt' : (sal > 0 ? 'Zufrieden mit dem Gehalt' : 'Gehalt in Ordnung'), d: sal });
+    // 4) Vertrag
+    const seasonEnd = getCurrentSeasonEndYear();
+    const ct = (p.contractUntil || seasonEnd + 1) <= seasonEnd ? -3 : 0;
+    factors.push({ k: 'contract', label: ct ? 'Vertrag läuft aus – Zukunft ungewiss' : 'Vertrag gesichert', d: ct });
+    // Klima beeinflusst den Zielwert moderat, nicht die Spielstärke direkt.
+    const cf=getDressingRoomTargetFactor(climate||getDressingRoomClimate());
+    factors.push({k:'climate',label:cf<0?'Angespannte Kabine':cf>0?'Gutes Kabinenklima':'Neutrales Kabinenklima',d:cf});
+    const sum = factors.reduce((s, f) => s + f.d, 0);
+    return { target: motClamp(MOT_BASE + sum, 30, 95), factors, role: r.role, expected: r.expected, ema, gap, ptFactor: pt };
 }
 
 // skills.js
@@ -6384,8 +6681,21 @@ function getPlayerPositions(p) {
     const list = [p.pos, ...getNaturalSecondPositions(p), ...(Array.isArray(p.posL) ? p.posL : [])];
     return [...new Set(list.filter(Boolean))].slice(0, MAX_PLAYER_POSITIONS);
 }
+function getSecondPositions(p) {
+    return getPlayerPositions(p).slice(1);
+}
 function playsPosition(p, pos) {
     return Boolean(p) && getPlayerPositions(p).includes(pos);
+}
+function positionLearnTarget(p, pos) {
+    const related = (POS_GROUPS[pos] || []).includes(p.pos) || getSecondPositions(p).some(sp => (POS_GROUPS[pos] || []).includes(sp));
+    let t = related ? 8 : 14;
+    const age = p.age || 25;
+    if (age <= 23) t *= 0.8;
+    else if (age >= 31) t *= 1.25;
+    if (hasTrait(p, 'pro')) t *= 0.85;
+    else if (hasTrait(p, 'lazy')) t *= 1.2;
+    return Math.round(t);
 }
 const PLAYER_SKILLS = {
     freistoss:     { icon: '🎯', label: 'Freistoßprofi',      units: ['standards'],              attr: 'shoot', desc: 'Gefährlich bei Freistößen: +2 % Torgefahr für dein Team, solange er spielt.' },
@@ -6589,6 +6899,57 @@ function formationMatchup(slotsA, slotsB) {
     return clampNum(v, -0.08, 0.08);
 }
 
+// setpieces.js
+const SET_PIECE_KINDS = {
+    fk:  { icon: '🎯', label: 'Freistöße',     short: 'FREISTOSS' },
+    pen: { icon: '🥅', label: 'Elfmeter',      short: 'ELFMETER' },
+    cl:  { icon: '⛳', label: 'Ecken links',   short: 'ECKE LINKS' },
+    cr:  { icon: '⛳', label: 'Ecken rechts',  short: 'ECKE RECHTS' }
+};
+function ensureSetPieces() {
+    if (!GameState.tactics.setPieces || typeof GameState.tactics.setPieces !== 'object') {
+        GameState.tactics.setPieces = { fk: null, pen: null, cl: null, cr: null };
+    }
+    return GameState.tactics.setPieces;
+}
+function getOnPitchPlayers() {
+    const sq = getClubPlayers();
+    const st = liveMatchState;
+    return (GameState.tactics.lineup || []).map(id => sq.find(p => p.id === id)).filter(p => {
+        if (!p) return false;
+        if (st && st.userMatch) {
+            if ((st.sentOffIds || []).includes(p.id) || (st.injuredIds || []).includes(p.id) || (st.subbedOutIds || []).includes(p.id)) return false;
+        }
+        return true;
+    });
+}
+function setPieceScore(p, kind) {
+    if (!p) return -99;
+    if (p.pos === 'TW') return -50;
+    const attr = (k) => (getPlayerAttr(p, k) || p.rating);
+    let s;
+    if (kind === 'pen') s = attr('shoot') * 0.7 + attr('iq') * 0.3 + (hasSkill(p, 'elfmeter') ? 2.5 : 0) + (hasSkill(p, 'freistoss') ? 0.4 : 0);
+    else if (kind === 'fk') s = attr('shoot') * 0.5 + attr('tech') * 0.5 + (hasSkill(p, 'freistoss') ? 2.5 : 0);
+    else {
+        s = attr('tech') * 0.8 + attr('iq') * 0.2 + (hasSkill(p, 'freistoss') ? 1.2 : 0) + (hasSkill(p, 'zauber') ? 0.5 : 0);
+        const side = kind === 'cl' ? ['LM', 'LA', 'LV'] : ['RM', 'RA', 'RV'];
+        if (side.includes(p.pos)) s += 0.4;
+        if (['IV', 'ST'].includes(p.pos)) s -= 0.6;          // Kopfballspieler sollen in den Strafraum
+    }
+    return s;
+}
+function getAutoSetPieceTaker(kind, pool = null) {
+    const list = (pool || getOnPitchPlayers()).filter(p => p.pos !== 'TW');
+    if (!list.length) return null;
+    return [...list].sort((a, b) => setPieceScore(b, kind) - setPieceScore(a, kind))[0];
+}
+function getSetPieceTaker(kind) {
+    const sp = ensureSetPieces();
+    const on = getOnPitchPlayers();
+    const chosen = sp[kind] ? on.find(p => p.id === sp[kind]) : null;
+    return chosen || getAutoSetPieceTaker(kind, on);
+}
+
 // training.js
 const TRAINING_UNITS = {
     technik:   { icon: '⚽', label: 'Technik',            short: 'TECH', attr: { tech: 1 },                      drain: 1.0, inj: 0.2, desc: 'Ballkontrolle, Passspiel, Dribbling' },
@@ -6605,6 +6966,16 @@ const TRAINING_UNITS = {
     spielform: { icon: '🏟️', label: 'Trainingsspiel',     short: 'SPIEL', attr: { tech: 0.3, iq: 0.3, duel: 0.2, speed: 0.2 }, team: { tactics: 1 }, drain: 2.0, inj: 0.6, mot: 0.6, desc: 'Abschlussspiel – von allem etwas, macht Spaß' },
     frei:      { icon: '🛋️', label: 'Frei',               short: 'FREI', attr: {},                               drain: -2.5, inj: 0, mot: 0.5, desc: 'Trainingsfrei – Erholung und gute Laune' }
 };
+const TRAINING_UNIT_ORDER = ['technik', 'kondition', 'spritzig', 'zweikampf', 'spielverh', 'torschuss', 'torwart', 'taktik', 'pressing', 'standards', 'spielform', 'frische', 'frei'];
+const TRAIN_ATTRS = {
+    tech:  { label: 'Technik', short: 'TEC' },
+    cond:  { label: 'Kondition', short: 'KON' },
+    speed: { label: 'Spritzigkeit', short: 'SPR' },
+    duel:  { label: 'Zweikampf', short: 'ZWK' },
+    iq:    { label: 'Spielverhalten', short: 'SPV' },
+    shoot: { label: 'Torschuss', short: 'SCH' },
+    gk:    { label: 'Torwartspiel', short: 'TW' }
+};
 const TRAIN_ATTR_KEYS = ['tech', 'cond', 'speed', 'duel', 'iq', 'shoot', 'gk'];
 const TRAIN_PROFILES = {
     TW:  { prof: { tech: -0.8, cond: -0.3, speed: -0.4, duel: -0.5, iq: 0.2, shoot: -1.6, gk: 0.5 }, w: { gk: 0.6, iq: 0.2, tech: 0.1, speed: 0.1 } },
@@ -6618,6 +6989,7 @@ const TRAIN_TEAM_FLOOR = 40;
 const TRAIN_AI_TEAM = { tactics: 70, pressing: 60, standards: 60 };
 const TRAIN_AI_STATE = 0.25;
 const TRAIN_VACATION_DAYS = 28;
+const WEEKDAY_LONG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 function trainGroupOf(p) {
     if (!p) return 'MID';
     if (p.pos === 'TW') return 'TW';
@@ -6744,6 +7116,13 @@ function manualPlanFor(dateISO) {
     const t = ensureTrainingInitialized();
     const wd = fromISODate(dateISO).getDay();
     return t.plan[wd] || { am: 'frei', pm: 'frei' };
+}
+function getUpcomingTrainingDays(maxDays = 7) {
+    const fromISO = GameState.meta.currentDate || getCurrentGameDate();
+    const ev = GameState.meta.phase === 'season' ? getNextUserEvent() : null;
+    let toISO = ev ? ev.date : toISODate(addDaysDate(fromISODate(fromISO), 7));
+    if (toISO <= fromISO) toISO = toISODate(addDaysDate(fromISODate(fromISO), 7));
+    return buildTrainingSchedule(fromISO, toISO, true).slice(0, maxDays);
 }
 function buildTrainingSchedule(fromISO, toISO, preview = false) {
     const t = ensureTrainingInitialized();
@@ -8329,7 +8708,24 @@ function getBreakFriendlyDateISO(brk, week, b) {
 }
 
 // tactical.js
+const TACTICAL_FIELDS = {
+    passing: ['Passspiel', {short:'Kurz',mixed:'Gemischt',long:'Lang'}, 'Kurzpassspiel bindet den Gegner und braucht Technik. Lange Pässe überspielen Druck, sind aber schwieriger zu sichern.'],
+    tempo: ['Spieltempo', {slow:'Langsam',normal:'Normal',fast:'Schnell'}, 'Hohes Tempo eröffnet Räume, erhöht aber Ballverluste und Ermüdung. Ruhiger Aufbau erleichtert sichere Pässe.'],
+    width: ['Angriffsbreite', {narrow:'Eng',normal:'Normal',wide:'Breit'}, 'Breite Angriffe strecken die Abwehr, brauchen geeignete Außenspieler und öffnen Räume beim Ballverlust.'],
+    direction: ['Angriffsrichtung', {left:'Links',middle:'Zentrum',right:'Rechts',balanced:'Ausgewogen'}, 'Konzentrierte Angriffe eignen sich für eine gut besetzte Seite. Der Gegner kann einseitige Angriffe leichter verteidigen.'],
+    line: ['Defensivlinie', {deep:'Tief',normal:'Normal',high:'Hoch'}, 'Eine tiefe Linie schützt den Strafraum. Eine hohe Linie verkürzt die Wege zum Ball und braucht schnelle Verteidiger.'],
+    transition: ['Umschaltspiel', {controlled:'Kontrolliert',fast:'Schnell'}, 'Schnelle Gegenangriffe nutzen offene Räume. Kontrolliertes Umschalten hält die Mannschaft kompakter.'],
+    offside: ['Abseitsfalle', {off:'Aus',on:'Ein'}, 'Eine eingespielte hohe Abwehr kann Angriffe abfangen. Fehlende Abstimmung öffnet gefährliche Räume.']
+};
 const TACTICAL_DEFAULT = {passing:'mixed',tempo:'normal',width:'normal',direction:'balanced',line:'normal',transition:'controlled',offside:'off'};
+const TACTICAL_PHILOSOPHIES = {
+    balanced: ['Ausgewogen',{},'normal','mid'],
+    possession: ['Ballbesitzfußball',{passing:'short',tempo:'slow',width:'narrow'},'normal','mid'],
+    counter: ['Konterfußball',{passing:'long',transition:'fast',line:'deep'},'defensive','low'],
+    gegenpress: ['Gegenpressing',{passing:'short',tempo:'fast',line:'high',transition:'fast'},'offensive','high'],
+    defence: ['Defensivfußball',{tempo:'slow',width:'narrow',line:'deep'},'defensive','low'],
+    wings: ['Flügelspiel',{width:'wide',tempo:'fast'},'normal','mid']
+};
 const TACTICAL_ROLES = {
     keeper:['Klassischer Torwart','gk'], sweeper:['Mitspielender Torwart','iq','tech'],
     centreback:['Innenverteidiger','duel','iq'], builder:['Spielaufbau','tech','iq'], stopper:['Abräumer','duel'],
@@ -8348,8 +8744,23 @@ const TACTICAL_ROLE_POSITIONS = {
     LM:['winger','inverted'], RM:['winger','inverted'], LA:['winger','inverted'], RA:['winger','inverted'],
     ST:['finisher','target','false9','hunter']
 };
+const TACTICAL_DUTIES = {balanced:'Ausgewogen',attack:'Häufiger angreifen',hold:'Defensiver bleiben',press:'Mehr pressen'};
+const TACTIC_PRESET_NAMES = ['Standardtaktik','Gegen stärkere Gegner','Gegen schwächere Gegner','Führung verteidigen','Rückstand aufholen'];
 function tacticalPlan(tactic = GameState.tactics) {
     return tactic.instructions || TACTICAL_DEFAULT;
+}
+function setTacticalField(field, value) {
+    if (!Object.hasOwn(TACTICAL_FIELDS[field]?.[1] || {},value)) return;
+    GameState.tactics.instructions = {...tacticalPlan(), [field]:value};
+    saveGame();
+}
+function applyTacticalPhilosophy(id) {
+    const philosophy = TACTICAL_PHILOSOPHIES[id];
+    if (!philosophy) return false;
+    const [,instructions,mentality,pressing] = philosophy;
+    Object.assign(GameState.tactics,{philosophy:id,instructions:{...TACTICAL_DEFAULT,...instructions},mentality,pressing});
+    saveGame();
+    return true;
 }
 function tacticalRole(tactic,slot,position) {
     const role = tactic.roles?.[slot];
@@ -8361,6 +8772,17 @@ function roleSuitability(player,position,id) {
     const [, ...attributes] = TACTICAL_ROLES[id];
     const strength = attributes.reduce((sum,key) => sum + (getPlayerAttr(player,key) ?? 1),0) / attributes.length;
     return Math.max(10, Math.min(100, Math.round(strength*10 - (playsPosition(player,position) ? 0 : 17))));
+}
+function assignTacticalRoles() {
+    const squad = new Map(getClubPlayers().map(player => [player.id,player]));
+    GameState.tactics.roles = Object.fromEntries(getFormationSlots().flatMap((position,slot) => {
+        const player = squad.get(GameState.tactics.lineup[slot]);
+        const choices = TACTICAL_ROLE_POSITIONS[position];
+        if (!player || !choices) return [];
+        const id = choices.reduce((best,value) => roleSuitability(player,position,value) > roleSuitability(player,position,best) ? value : best);
+        return [[slot,{id,position,duty:'balanced'}]];
+    }));
+    saveGame();
 }
 function tacticalLineup(tactic = GameState.tactics) {
     const squad = new Map(getClubPlayers().map(player => [player.id,player]));
@@ -8377,6 +8799,45 @@ function tacticalAttributes(xi) {
     const flank = marker => wide.filter(x => x.position.includes(marker)).length;
     return {tech:avg(xi,'tech'),backSpeed:avg(backs,'speed'),iq:avg(backs,'iq'),frontSpeed:avg(front,'speed'),
         width:wide.length,left:flank('L'),right:flank('R'),holding:xi.some(x=>x.position==='DM'||x.role?.duty==='hold')};
+}
+function tacticalAdvice(xi) {
+    const plan = tacticalPlan(), attrs = tacticalAttributes(xi), notes = [];
+    if (plan.line==='high' && attrs.backSpeed<6) notes.push(`Tempo der Abwehr Ø ${attrs.backSpeed.toFixed(1)}/10. Eine tiefere Linie lässt weniger Raum für Pässe in den Rücken.`);
+    if (getPressing()==='high' && getTeamFreshness()<77) notes.push('Mit niedriger Fitness verliert hohes Pressing im Spiel an Wirkung. Mittleres Pressing oder frische Spieler einplanen.');
+    if (plan.width==='wide' && attrs.width<3) notes.push('Nur wenige Außenspieler stehen auf vertrauten Positionen. Die Angriffsbreite reduzieren oder die Außen besetzen.');
+    if (plan.passing==='short' && attrs.tech<6) notes.push(`Technik der Startelf Ø ${attrs.tech.toFixed(1)}/10. Gemischte Pässe bieten einen Ausweg unter Druck.`);
+    if (plan.offside==='on' && (plan.line!=='high' || attrs.iq<6 || getChemistryBonus()<0)) notes.push('Die Abseitsfalle braucht eine abgestimmte hohe Abwehr. Linie und Abstimmung prüfen.');
+    if (!attrs.holding && xi.some(x=>x.role?.id==='overlap')) notes.push('Offensive Außenverteidiger rücken auf. Ein defensiver Mittelfeldspieler kann den Rückraum sichern.');
+    const event = !GameState.natCtx && getNextUserEvent();
+    const opponent = event && getEventOpponent(event);
+    const style = opponent && getAiCoachStyleInfo(opponent);
+    if (style?.key==='konter' && plan.line==='high') notes.push('Der nächste Gegner bevorzugt Konter. Eine hohe Abwehrlinie lässt ihm Raum für Tiefenpässe.');
+    if (style?.key==='ballbesitz' && getPressing()==='low') notes.push('Der nächste Gegner bevorzugt Ballbesitz. Bei tiefem Pressing längere gegnerische Ballbesitzphasen einplanen.');
+    return notes;
+}
+function saveTacticPreset(slot) {
+    const tactic = GameState.tactics;
+    tactic.presets ||= {};
+    tactic.presets[slot] = {
+        instructions:{...tacticalPlan()}, philosophy:tactic.philosophy || 'balanced',
+        mentality:tactic.mentality, pressing:getPressing(), aggression:tactic.aggression,
+        formation:tactic.formation, coords:tactic.customCoords ? structuredClone(tactic.customCoords) : null,
+        roles:structuredClone(tactic.roles || {})
+    };
+    saveGame();
+}
+function loadTacticPreset(slot,live = false) {
+    const tactic = GameState.tactics;
+    const copy = tactic.presets?.[slot];
+    if (!copy) return false;
+    const {instructions,philosophy,mentality,pressing,aggression,formation,coords,roles} = structuredClone(copy);
+    Object.assign(tactic,{instructions,philosophy,mentality,pressing,aggression,roles});
+    if (!live && (FORMATIONS[formation] || (formation==='custom' && Array.isArray(coords)))) {
+        tactic.formation = formation;
+        if (formation==='custom') tactic.customCoords = coords;
+    }
+    saveGame();
+    return true;
 }
 const AI_TACTICAL_PLANS = {
     ballbesitz: {...TACTICAL_DEFAULT,passing:'short',tempo:'slow'},
@@ -9169,6 +9630,14 @@ function addYouthTalentsToAcademy(count) {
     ensureYouthPool();
     return populateYouthRoster(count);
 }
+function matchesPosGroup(pos, filter) {
+    if (filter === 'ALL') return true;
+    if (filter === 'TW') return pos === 'TW';
+    if (filter === 'DEF') return ['LV', 'IV', 'RV'].includes(pos);
+    if (filter === 'MID') return ['DM', 'ZM', 'LM', 'RM', 'OM'].includes(pos);
+    if (filter === 'FWD') return ['LA', 'RA', 'ST'].includes(pos);
+    return pos === filter;
+}
 
 // international.js
 function ensureInternationalWorld() {
@@ -9784,6 +10253,9 @@ function getUserRelStamina() {
     if (!ids.length) return 100;
     return ids.reduce((s, id) => s + (100 - Math.max(0, (mp.start[id] ?? 100) - (mp.fit[id] ?? 100))), 0) / ids.length;
 }
+function getEventOpponent(ev) {
+    try { return getEventOpponentId(ev); } catch (e) { return null; }
+}
 
 // captain.js
 const CAPTAIN_TRAIT_SCORE = { leader: 3.0, pro: 1.4, loyal: 1.1, clutch: 0.4, normal: 0, fragile: -0.2, lazy: -1.6, hothead: -1.4, diva: -1.2 };
@@ -9806,6 +10278,10 @@ function ensureCaptain() {
         c.since = GameState.meta.season;
     }
     return c;
+}
+function getCaptain() {
+    const c = ensureCaptain();
+    return c.captainId ? GameState.players.find(p => p.id === c.captainId) || null : null;
 }
 function getArmbandId(lineup = GameState.tactics.lineup) {
     if (GameState.natCtx) return null;
@@ -9851,6 +10327,53 @@ function runCaptainVote(silent = false) {
     const ranking = Object.keys(votes).map(id => ({ id, votes: votes[id], name: (squad.find(p => p.id === id) || {}).name || '?' }))
         .sort((a, b) => b.votes - a.votes || base.get(b.id) - base.get(a.id));
     return { season: GameState.meta.season, date: GameState.meta.currentDate || null, total: squad.length, ranking };
+}
+function setCaptain(pid, role = 'captain', opts = {}) {
+    const c = ensureCaptain();
+    const squad = getClubPlayers();
+    const p = squad.find(x => x.id === pid);
+    if (!p) return false;
+    const voteWinner = c.vote && c.vote.ranking && c.vote.ranking[0] ? c.vote.ranking[0].id : null;
+    const lines = [];
+    if (role === 'vice') {
+        if (pid === c.captainId) return false;
+        c.viceId = pid;
+        adjustPlayerMotivation(p, 3);
+        addInbox('🎗️', `Neuer Vize-Kapitän: ${p.name}`, `${p.name} ist ab sofort Stellvertreter von ${(getCaptain() || {}).name || 'unserem Kapitän'}. (+3 % Motivation)`, 'squad');
+        saveGame();
+        return true;
+    }
+    const old = getCaptain();
+    if (old && old.id === pid) return false;
+    if (old) {
+        // Absetzen eines Kapitäns: Enttäuschung, Diven und Führungsspieler trifft es besonders
+        const hit = opts.fromVote ? -3 : (hasTrait(old, 'diva') ? -12 : (hasTrait(old, 'leader') ? -9 : -7));
+        adjustPlayerMotivation(old, hit);
+        lines.push(`${old.name} gibt die Binde ab (${hit} % Motivation).`);
+        if (!opts.fromVote && hasTrait(old, 'leader')) getClubPlayers().forEach(x => { if (x.id !== old.id) adjustPlayerMotivation(x, -1); });
+        c.history.unshift({ id: old.id, name: old.name, until: GameState.meta.season });
+        if (c.history.length > 10) c.history.length = 10;
+    }
+    if (c.viceId === pid) c.viceId = old ? old.id : null;
+    c.captainId = pid;
+    c.since = GameState.meta.season;
+    adjustPlayerMotivation(p, 6);
+    lines.push(`${p.name} ist neuer Kapitän (+6 % Motivation).`);
+    // Eigene Wahl gegen das Votum der Mannschaft
+    if (!opts.fromVote && voteWinner && voteWinner !== pid && c.vote && c.vote.season === GameState.meta.season) {
+        const w = squad.find(x => x.id === voteWinner);
+        squad.forEach(x => adjustPlayerMotivation(x, -2));
+        if (w) adjustPlayerMotivation(w, -5);
+        c.overrode = { capName: p.name, winnerName: w ? w.name : 'einen anderen Spieler', tick: GameState.meta.tick || 0, asked: false };
+        lines.push(`Die Mannschaft hatte ${w ? w.name : 'einen anderen Spieler'} gewählt – dein Alleingang kostet Stimmung (−2 % für alle${w ? `, ${w.name} −5 %` : ''}).`);
+    } else if (opts.fromVote) {
+        squad.forEach(x => adjustPlayerMotivation(x, 1));
+        lines.push('Die Mannschaft freut sich, dass ihr Votum zählt (+1 % für alle).');
+    }
+    c.mode = opts.fromVote ? 'team' : 'own';
+    addInbox('©️', `Neuer Kapitän: ${p.name}`, lines.join('\n'), 'squad');
+    saveGame();
+    return true;
 }
 function captainLeft() {
     const c = GameState.captain;
@@ -9934,6 +10457,16 @@ function withClubIndex(fn) {
         CLUB_PLAYER_INDEX = null;
     }
 }
+const NAME_PARTICLES = ['de', 'der', 'den', 'van', 'von', 'ter', 'ten', 'da', 'das', 'do', 'dos', 'di', 'del', 'della', 'le', 'la', 'du', 'mac', 'el', 'al', 'ben', 'bin', 'st.', 'dal', 'van der', 'van de'];
+function getShortName(fullName) {
+    if (!fullName) return "-";
+    const parts = String(fullName).trim().split(/\s+/);
+    if (parts.length === 1) return parts[0];
+    if (parts.length === 2 && parts[1].includes('-') && parts[0].length <= 4) return parts[0];   // Son Heung-min
+    let i = parts.length - 1;
+    while (i > 1 && NAME_PARTICLES.includes(parts[i - 1].toLowerCase())) i--;
+    return parts.slice(i).join(' ');
+}
 function roleFromCoord(c, idx) {
     if (idx === 0) return 'TW';
     const x = c.x, y = c.y;
@@ -9946,9 +10479,26 @@ function roleFromCoord(c, idx) {
 function hasCustomFormation() {
     return Array.isArray(GameState.tactics.customCoords) && GameState.tactics.customCoords.length === 11;
 }
+function isValidFormation(f) {
+    return f === 'custom' ? hasCustomFormation() : Boolean(FORMATIONS[f]);
+}
+function getFormationCoords(f = GameState.tactics.formation) {
+    if (f === 'custom' && hasCustomFormation()) return GameState.tactics.customCoords;
+    return FORMATION_COORDS[f] || FORMATION_COORDS["4-4-2"];
+}
 function getFormationSlots(f = GameState.tactics.formation) {
     if (f === 'custom' && hasCustomFormation()) return GameState.tactics.customCoords.map((c, i) => roleFromCoord(c, i));
     return FORMATIONS[f] || FORMATIONS["4-4-2"];
+}
+function beginCustomFormation() {
+    if (GameState.tactics.formation !== 'custom') {
+        GameState.tactics.lastStandardFormation = GameState.tactics.formation;
+        GameState.tactics.customCoords = getFormationCoords(GameState.tactics.formation).map(c => ({ x: c.x, y: c.y }));
+        GameState.tactics.formation = 'custom';
+    }
+}
+function resetToStandardFormation() {
+    GameState.tactics.formation = GameState.tactics.lastStandardFormation || '4-4-2';
 }
 function isPlayerSuspended(player) {
     return Boolean(player && (player.suspendedMatches || 0) > 0);
@@ -9958,6 +10508,17 @@ function isPlayerInjured(player) {
 }
 function isPlayerUnavailable(player) {
     return isPlayerSuspended(player) || isPlayerInjured(player);
+}
+function getUnavailableLabel(player) {
+    if (isPlayerSuspended(player)) {
+        const n = player.suspendedMatches;
+        return `🟥 gesperrt (${n} ${n === 1 ? 'Spiel' : 'Spiele'}, ${player.suspensionReason || 'Rote Karte'})`;
+    }
+    if (isPlayerInjured(player)) {
+        const n = player.injuredMatches;
+        return `🚑 verletzt (${player.injuryReason || 'Verletzung'}, ca. ${n} ${n === 1 ? 'Spiel' : 'Spiele'})`;
+    }
+    return "";
 }
 const MIN_PLAYERS_ON_PITCH = 7;
 function getLineupStatus() {
@@ -10041,6 +10602,75 @@ function autoPickBestLineup(notify = true) {
     UI.selectedSwapSource = null;
     saveGame();
     if (notify) setStatus(`Beste Elf und Ersatzbank (${MAX_BENCH_SIZE} Plätze) aufgestellt!`);
+}
+function performPlayerSwap(src, tgt) {
+    if (!src || !tgt) return;
+    if ([src, tgt].some(slot => slot.zone === 'bench' &&
+        (!Number.isInteger(slot.index) || slot.index < 0 || slot.index >= MAX_BENCH_SIZE))) return;
+
+    if (src.zone === tgt.zone && src.index === tgt.index && src.playerId === tgt.playerId) {
+        UI.selectedSwapSource = null;
+        return;
+    }
+
+    if (src.zone === 'stands' && tgt.zone === 'stands') {
+        UI.selectedSwapSource = tgt;
+        return;
+    }
+
+    const squadAll = getClubPlayers();
+    const srcPlayerObj = src.playerId ? squadAll.find(p => p.id === src.playerId) : null;
+    const tgtPlayerObj = tgt.playerId ? squadAll.find(p => p.id === tgt.playerId) : null;
+    if ((srcPlayerObj && isPlayerUnavailable(srcPlayerObj) && tgt.zone !== 'stands') ||
+        (tgtPlayerObj && isPlayerUnavailable(tgtPlayerObj) && src.zone !== 'stands')) {
+        const banP = isPlayerUnavailable(srcPlayerObj) ? srcPlayerObj : tgtPlayerObj;
+        UI.selectedSwapSource = null;
+        alert(`${banP.name} ist ${getUnavailableLabel(banP)} und darf nicht in den Spieltagskader!`);
+        return;
+    }
+
+    const lineup = GameState.tactics.lineup;
+    const bench = GameState.tactics.bench;
+
+    if (src.zone === 'pitch' && tgt.zone === 'pitch') {
+        const tmp = lineup[src.index];
+        lineup[src.index] = lineup[tgt.index];
+        lineup[tgt.index] = tmp;
+
+        if (liveMatchState && Array.isArray(liveMatchState.lockedRedSlots)) {
+            const srcWasRed = liveMatchState.lockedRedSlots.includes(src.index);
+            const tgtWasRed = liveMatchState.lockedRedSlots.includes(tgt.index);
+            if (srcWasRed !== tgtWasRed) {
+                liveMatchState.lockedRedSlots = liveMatchState.lockedRedSlots.filter(i => i !== src.index && i !== tgt.index);
+                liveMatchState.lockedRedSlots.push(srcWasRed ? tgt.index : src.index);
+            }
+        }
+    } else if (src.zone === 'pitch' && tgt.zone === 'bench') {
+        const tmp = lineup[src.index];
+        lineup[src.index] = bench[tgt.index];
+        bench[tgt.index] = tmp;
+    } else if (src.zone === 'bench' && tgt.zone === 'pitch') {
+        const tmp = bench[src.index];
+        bench[src.index] = lineup[tgt.index];
+        lineup[tgt.index] = tmp;
+    } else if (src.zone === 'bench' && tgt.zone === 'bench') {
+        const tmp = bench[src.index];
+        bench[src.index] = bench[tgt.index];
+        bench[tgt.index] = tmp;
+    } else if (src.zone === 'stands' && tgt.zone === 'pitch') {
+        lineup[tgt.index] = src.playerId;
+    } else if (src.zone === 'pitch' && tgt.zone === 'stands') {
+        lineup[src.index] = tgt.playerId;
+    } else if (src.zone === 'stands' && tgt.zone === 'bench') {
+        bench[tgt.index] = src.playerId;
+    } else if (src.zone === 'bench' && tgt.zone === 'stands') {
+        bench[src.index] = tgt.playerId;
+    }
+
+    ensureValidSquadAssignment();
+    UI.selectedSwapSource = null;
+    saveGame();
+    setStatus("Spielerwechsel durchgeführt!");
 }
 function calculateSlotEffectiveRating(player, slotPos) {
     if (!player) return 0;
@@ -10280,4 +10910,216 @@ export const core={
     },
     snapshot:()=>sessionSlot?dashboard():null,
     read(index){if(!sessionSlot)return;GameState.inbox.forEach((m,i)=>{if(index===i||index===-1)m.read=true});saveGame()}
+};
+
+// Projections expose values, never mutable career objects.
+function teamPlayer(p, numbers) {
+    const t = GameState.tactics;
+    const unavailable = isPlayerUnavailable(p);
+    return {
+        id: String(p.id), number: numbers.get(p.id), name: p.name, short: getShortName(p.name),
+        pos: p.pos, positions: getPlayerPositions(p), age: p.age, nation: natName(getPlayerNat(p)),
+        rating: p.rating, base: getBaseRating(p), potential: getPotential(p), talent:p.talent,
+        value: calculateMarketValue(p), contract: p.contractUntil, salary: p.salary,
+        fitness: getFitness(p), form: p.form || 0, morale: p.motivation ?? 78,
+        status: unavailable ? getUnavailableLabel(p) : 'Einsatzbereit',
+        unavailable, injury: p.injuredMatches, suspension: p.suspendedMatches,
+        selection: t.lineup.includes(p.id) ? 'Startelf' : t.bench.includes(p.id) ? 'Ersatzbank' : 'Tribüne',
+        captain: getArmbandId() === p.id, vice: GameState.captain?.viceId === p.id
+    };
+}
+function ownPlayer(id) {
+    const player = getClubPlayers().find(p => String(p.id) === id);
+    if (!player) throw Error('Spieler gehört nicht zum aktuellen Kader.');
+    return player;
+}
+function requireCareer() {
+    if (!sessionSlot || activating) throw Error('Bitte zuerst eine Karriere öffnen.');
+}
+function roster() {
+    requireCareer();
+    const team = getClubPlayers();
+    const numbers = squadShirtNumbers(team);
+    return team.map(p => teamPlayer(p, numbers));
+}
+function playerProfile(id) {
+    requireCareer();
+    const p = ownPlayer(id);
+    const trait = PLAYER_TRAITS[getPlayerTrait(p)];
+    return {
+        ...teamPlayer(p, squadShirtNumbers(getClubPlayers())),
+        crest: clubCrestSource(GameState.clubs[p.clubId]),
+        club: GameState.clubs[p.clubId].name, trait: [trait.label, trait.desc],
+        attributes: Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[TRAIN_ATTRS[k].label,getPlayerAttr(p,k)])),
+        skills: getPlayerSkills(p).map(k=>[PLAYER_SKILLS[k].label,PLAYER_SKILLS[k].desc]),
+        progress: Object.entries(p.posProg || {}).map(([pos,value])=>[pos,value,positionLearnTarget(p,pos)]),
+        apps:p.seasonApps||0, minutes:p.seasonMinutes||0, goals:p.seasonGoals||0, cupGoals:p.cupGoals||0,
+        caps:p.caps||0, intlGoals:p.intlGoals||0, clubApps:p.clubApps||0, clubGoals:p.clubGoals||0,
+        yellows:p.seasonYellows||0, cleanSheets:p.seasonCleanSheets||0,
+        grade:p.gradeCount ? gradeAvgLabel(p.gradeSum/p.gradeCount) : '–',
+        chemistry:getPlayerChem(p), statusTalk:structuredClone(playerTalkStatus(p)),
+        choices:getPlayerTalkChoices(p).map(({key,label})=>[key,label])
+    };
+}
+const mentalities = {ultra_def:'Abwehrriegel',defensive:'Defensiv',normal:'Normal',offensive:'Offensiv',all_out:'Brechstange'};
+const aggressionLevels = {soft:'Schonen',normal:'Normal',hard:'Hart'};
+function tacticView() {
+    requireCareer();
+    const t = GameState.tactics;
+    const squad = roster();
+    const ids = list => list.map(id => id == null ? null : String(id));
+    const lineup = ids(t.lineup), bench = ids(t.bench);
+    const c = GameState.clubs[GameState.activeClubId];
+    return {
+        squad, lineup, bench, stands: squad.filter(p=>p.selection==='Tribüne'),
+        coords:structuredClone(getFormationCoords()), positions:getFormationSlots().slice(),
+        kits:[kitPalette(c),kitPalette(c,{goalkeeper:true})], status:getLineupStatus(),
+        formation:t.formation, formations:[...Object.keys(FORMATIONS), ...(hasCustomFormation()?['custom']:[])],
+        mentality:t.mentality, mentalities, aggression:t.aggression, aggressionLevels,
+        pressing:getPressing(), pressingLevels:Object.fromEntries(Object.entries(PRESSING_LEVELS).map(([k,v])=>[k,v.label])),
+        plan:{...TACTICAL_DEFAULT,...tacticalPlan()}, fields:structuredClone(TACTICAL_FIELDS), philosophy:t.philosophy||'balanced',
+        philosophies:Object.fromEntries(Object.entries(TACTICAL_PHILOSOPHIES).map(([k,v])=>[k,v[0]])),
+        advice:tacticalAdvice(tacticalLineup()), presets:TACTIC_PRESET_NAMES.slice(), storedPresets:Object.keys(t.presets||{}),
+        delegateRoles:getSetting('coRoles')||false, delegateLineup:getSetting('coLineup')||false,
+        roles:tacticalLineup().map(({player,slot,position,role})=>({
+            slot, position, name:player.name, role:role?.id||'', duty:role?.duty||'balanced',
+            options:Object.fromEntries((TACTICAL_ROLE_POSITIONS[position]||[]).map(id=>[id,TACTICAL_ROLES[id][0]+' ('+roleSuitability(player,position,id)+' %)']))
+        })),
+        duties:{...TACTICAL_DUTIES},
+        standards:Object.entries(SET_PIECE_KINDS).map(([key,v])=>[key,v.label,t.setPieces?.[key],getSetPieceTaker(key)?.name]),
+        captain: structuredClone(ensureCaptain()), chemistry:Math.round(getXIChemAvg()), cohesion:Math.round(ensureChemistry().cohesion),
+        strength:calculateTeamStrength()
+    };
+}
+function selection(zone, slot) {
+    const bounds = {pitch:11,bench:MAX_BENCH_SIZE};
+    if (zone === 'stands') {
+        if (slot === '') return {zone,index:-1,playerId:null};
+        const p = ownPlayer(slot);
+        if (GameState.tactics.lineup.includes(p.id) || GameState.tactics.bench.includes(p.id)) throw Error('Spieler ist bereits nominiert.');
+        return {zone,index:-1,playerId:p.id};
+    }
+    const index = Number(slot);
+    if (!slot || !Number.isInteger(index) || index<0 || index>=bounds[zone] || !Object.hasOwn(bounds,zone)) throw Error('Ungültiger Platz.');
+    return {zone,index,playerId:GameState.tactics[zone==='pitch'?'lineup':'bench'][index]};
+}
+function voteForCaptain() {
+    const captain = ensureCaptain();
+    const half = GameState.meta.phase==='preseason' || GameState.meta.matchday<=getFirstHalfLastMatchday(getUserLeagueId()) ? 'A':'B';
+    const key = GameState.meta.season+':'+half;
+    if (captain.lastVoteKey===key && captain.vote?.date) throw Error('Die Mannschaft hat in dieser Saisonhälfte bereits gewählt.');
+    const result = runCaptainVote(false);
+    result.date = GameState.meta.currentDate || null;
+    captain.vote = result;
+    captain.lastVoteKey = key;
+    const [winner,vice] = result.ranking;
+    if (winner) setCaptain(winner.id,'captain',{fromVote:true});
+    if (vice && vice.id!==captain.captainId) captain.viceId = vice.id;
+    captain.mode = 'team';
+    const lines = result.ranking.slice(0,5).map((p,i)=>`${i+1}. ${p.name} – ${p.votes} ${p.votes===1?'Stimme':'Stimmen'}`);
+    addInbox('🗳️',`Kapitänswahl: ${winner?.name||'–'}`,`Ergebnis der Abstimmung (${result.total} Spieler):\n${lines.join('\n')}\n\nKapitän: ${winner?.name||'–'} • Vize: ${vice?.name||'–'}`,'squad');
+}
+function tacticCommand(command, key, value) {
+    requireCareer();
+    const t = GameState.tactics;
+    switch (command) {
+        case 'auto': autoPickBestLineup(false); break;
+        case 'formation':
+            if (!isValidFormation(key)) return;
+            t.formation = key;
+            if (key !== 'custom') t.lastStandardFormation = key;
+            break;
+        case 'custom': beginCustomFormation(); break;
+        case 'reset': resetToStandardFormation(); break;
+        case 'coordinate': {
+            if (t.formation!=='custom' || !Number.isInteger(key) || key<1 || key>10 || ![value.x,value.y].every(Number.isFinite)) return;
+            t.customCoords[key]={x:Math.round(Math.max(6,Math.min(94,value.x))), y:Math.round(Math.max(10,Math.min(80,value.y)))};
+            break;
+        }
+        case 'mentality': if (Object.hasOwn(mentalities,key)) t.mentality=key; break;
+        case 'aggression': if (Object.hasOwn(aggressionLevels,key)) t.aggression=key; break;
+        case 'pressing': if (Object.hasOwn(PRESSING_LEVELS,key)) t.pressing=key; break;
+        case 'field': setTacticalField(key,value); break;
+        case 'philosophy': if (Object.hasOwn(TACTICAL_PHILOSOPHIES,key)) applyTacticalPhilosophy(key); break;
+        case 'autoRoles': assignTacticalRoles(); break;
+        case 'role': {
+            const position = getFormationSlots()[key];
+            if (!position || !t.lineup[key]) return;
+            t.roles = {...t.roles};
+            if (TACTICAL_ROLE_POSITIONS[position]?.includes(value)) t.roles[key]={id:value,position,duty:'balanced'};
+            else if (!value) delete t.roles[key];
+            break;
+        }
+        case 'duty':
+            if (t.roles?.[key] && Object.hasOwn(TACTICAL_DUTIES,value)) t.roles[key]={...t.roles[key],duty:value};
+            break;
+        case 'presetSave': if (Object.hasOwn(TACTIC_PRESET_NAMES,key)) saveTacticPreset(Number(key)); break;
+        case 'presetLoad': if (Object.hasOwn(TACTIC_PRESET_NAMES,key)) loadTacticPreset(Number(key)); break;
+        case 'standard':
+            if (Object.hasOwn(SET_PIECE_KINDS,key)) ensureSetPieces()[key]=value?ownPlayer(value).id:null;
+            break;
+        case 'captain': case 'vice':
+            if (!setCaptain(ownPlayer(key).id,command)) throw Error('Diese Mannschaftsrolle ist bereits vergeben.');
+            break;
+        case 'vote': voteForCaptain(); break;
+        default: throw Error('Unbekannte Taktikaktion.');
+    }
+    saveGame();
+}
+function trainingView() {
+    requireCareer();
+    const t = ensureTrainingInitialized();
+    return {
+        mode:t.mode, plan:structuredClone(t.plan), team:{...t.team}, report:structuredClone(t.lastReport),
+        upcoming:getUpcomingTrainingDays(10).map(d=>({...d,date:formatGameDate(d.iso)})),
+        units:TRAINING_UNIT_ORDER.map(k=>[k,TRAINING_UNITS[k].label,TRAINING_UNITS[k].desc,TRAINING_UNITS[k].drain]),
+        weekdays:WEEKDAY_LONG.slice(), efficiency:getTrainingEfficiency(), fitness:getTeamFreshness(),
+        attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label]),
+        players:getClubPlayers().map(p=>({
+            id:String(p.id), name:p.name, pos:p.pos, fitness:getFitness(p),
+            bonus:getTrainingAttrBonus(p), values:Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[k,getPlayerAttr(p,k)]))
+        }))
+    };
+}
+function trainingCommand(command,key,value) {
+    requireCareer();
+    const t = ensureTrainingInitialized();
+    switch (command) {
+        case 'mode': if (['co','manual'].includes(key)) t.mode=key; break;
+        case 'unit': {
+            const [day,half] = key.split('-');
+            if (!/^[0-6]$/.test(day) || !['am','pm'].includes(half) || !Object.hasOwn(TRAINING_UNITS,value)) return;
+            t.plan[day] ||= {am:'frei',pm:'frei'};
+            t.plan[day][half]=value;
+            break;
+        }
+        case 'default': t.plan=defaultTrainingPlan(); break;
+        case 'copy': {
+            const prior = t.mode;
+            const from = GameState.meta.currentDate || getCurrentGameDate();
+            try {
+                t.mode='co';
+                const days=buildTrainingSchedule(from,toISODate(addDaysDate(fromISODate(from),8)),true);
+                days.forEach(d=>{t.plan[fromISODate(d.iso).getDay()]={am:d.am,pm:d.pm}});
+            } finally {t.mode=prior}
+            break;
+        }
+        default: throw Error('Unbekannte Trainingsaktion.');
+    }
+    saveGame();
+}
+export const team = {
+    roster, profile:playerProfile, tactics:tacticView, training:trainingView, positionMatches:matchesPosGroup,
+    tactic:tacticCommand, train:trainingCommand,
+    swap(from,to) {
+        requireCareer();
+        performPlayerSwap(selection(...from),selection(...to));
+    },
+    talk(id,key) {
+        requireCareer();
+        const result = resolvePlayerTalk(ownPlayer(id).id,key);
+        if (!result.ok) throw Error(result.reason);
+        saveGame();
+        return result;
+    }
 };

@@ -1,3 +1,5 @@
+import {teamPage, teamRoutes, filterRoster, view as teamView} from './team.js';
+import {connectTeam} from './team-actions.js';
 import {core} from './kernel.js';
 import {careerPage,notification,clubbar} from './career.js';
 import {connect} from './actions.js';
@@ -23,7 +25,9 @@ function renderContent(snapshot) {
   const filter={...currentFilter(),watch:currentTab()==='Beobachtung'};
   document.querySelector('#content').innerHTML=integrated.includes(route)
     ?careerPage(route,currentTab(),snapshot??core.snapshot(),state)
+    :teamRoutes.includes(route)?teamPage(route,currentTab())
     :'<p class="preview-note">Designvorschau · Beispieldaten · nicht integriert</p>'+renderPage(route,currentTab(),model,filter);
+  if(route==='squad')filterRoster();
 }
 function render(scroll=false) {
   const snapshot=core.snapshot();
@@ -38,7 +42,7 @@ function render(scroll=false) {
     <div class="frame"><div class="chrome"><header class="topbar">
       ${btn(icon('menu'),'menu',{className:'icon-button',attrs:'aria-label="Menü öffnen"'})}${brand}${notification(snapshot?.unread||0)}</header>
       ${route==='start'?'':clubbar(snapshot)}</div>
-      <main id="main">${route==='start'?'':`<header class="page-title">${icon(symbol(route))}<h1>${name(route)}</h1>${route==='home'?btn(icon('gear'),'layout',{className:'icon-button',attrs:'aria-label="Bereiche anordnen"'}):''}</header>`}
+      <main id="main">${route==='start'?'':`<header class="page-title">${icon(symbol(route))}<h1>${name(route)}</h1>${(route==='home'||(snapshot&&teamRoutes.includes(route)))?btn(icon('gear'),route==='home'?'layout':'team-layout',{className:'icon-button',attrs:'aria-label="Bereiche anordnen"'}):''}</header>`}
        ${tabs[route]?`<nav class="tabs" aria-label="Unteransichten">${tabs[route].map((t,i)=>btn(t,'tab:'+i,{attrs:`aria-pressed="${t===currentTab()}"`})).join('')}</nav>`:''}
        <div id="content"></div></main>
        <nav class="dock" aria-label="Hauptnavigation">${direct.map(item=>navItem(item,item[0]===active)).join('')}</nav>
@@ -57,6 +61,7 @@ dialog.addEventListener('close',()=>{if(modalTrigger?.isConnected)modalTrigger.f
 function go(id){if(dialog.open)dialog.close(); if(route===id){render(true);return;}location.hash=id;}
 function routeFromHash() {
   const id=location.hash.substring(1);
+  teamView.selected=null;teamView.editing=false;teamView.philosophy=null;
   route=Object.hasOwn(routes,id)||id==='club'?id:'start';
   if(route!=='live')state.playing=false;
   if(dialog.open)dialog.close();
@@ -78,10 +83,10 @@ function layout(){
 function act(action) {
   const split=action.indexOf(':');
   const key=split<0?action:action.slice(0,split), value=split<0?'':action.slice(split+1);
-  if(command(key,value))return;
+  if(teamCommand(action)||command(key,value))return;
   if(key==='menu'){show('Menü',menu());return;}
   if(key==='go'){go(value);return;}
-  if(key==='tab'){activeTabs[route]=Number(value);render();return;}
+  if(key==='tab'){teamView.selected=null;teamView.editing=false;activeTabs[route]=Number(value);render();return;}
   if(key==='watch'){
     const id=Number(value);
     state.watch=state.watch.includes(id)?state.watch.filter(x=>x!==id):[...state.watch,id];
@@ -144,7 +149,15 @@ document.addEventListener('input',event=>{
   const next=app.querySelector('[data-filter="query"]');
   next.focus({preventScroll:true});next.setSelectionRange(position,position);
 });
+const teamCommand=connectTeam({show,refresh:render,currentRoute:()=>route});
 const command=connect({show,go,render});
+window.addEventListener('fcm-inbox',()=>{
+  const snapshot=core.snapshot();
+  if(!snapshot)return;
+  document.querySelector('.notification')?.replaceWith(
+    document.createRange().createContextualFragment(notification(snapshot.unread)));
+  if(['home','office'].includes(route))renderContent(snapshot);
+});
 try{
   await core.initialize();
   const saved=core.profile().dashboard;
