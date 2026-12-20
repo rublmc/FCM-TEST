@@ -4,10 +4,9 @@ import {btn, escape as e} from './ui.js';
 
 export function connectTeam({show,refresh,currentRoute}) {
   const update=()=>{
-    const open=[...document.querySelectorAll('#content details[open]')].map(node=>Array.from(node.parentElement.children).indexOf(node));
     const details=[...document.querySelectorAll('#content details')].map(node=>node.open);
     refresh();
-    if(open.length) document.querySelectorAll('#content details').forEach((node,i)=>{node.open=!!details[i]});
+    document.querySelectorAll('#content details').forEach((node,i)=>{node.open=!!details[i]});
   };
   function profile(id,message) {show(...playerDialog(id,message));}
   function error(err) {show('Aktion nicht ausgeführt','<p>'+e(err.message)+'</p>');}
@@ -26,7 +25,7 @@ export function connectTeam({show,refresh,currentRoute}) {
     'cancel-pick':()=>{view.selected=null;update()},
     'pick-slot':(zone,key)=>{
       if(view.editing)return;
-      if(!view.selected) view.selected=[zone,key];
+      if(!view.selected||(view.selected[0]==='stands'&&zone==='stands')) view.selected=[zone,key];
       else {
         const first=view.selected.map(decodeURIComponent);
         view.selected=null;
@@ -89,19 +88,41 @@ export function connectTeam({show,refresh,currentRoute}) {
       filterRoster();
     }
   });
+  let dragged=null;
+  const slotFor=event=>event.target.closest('[data-action^="pick-slot:"]');
+  document.addEventListener('dragstart',event=>{
+    const slot=slotFor(event);
+    if(!slot || view.editing) return;
+    dragged=slot.dataset.action.split(':').slice(1).map(decodeURIComponent);
+    event.dataTransfer.setData('text/plain',slot.getAttribute('aria-label')||'Spieler');
+    event.dataTransfer.effectAllowed='move';
+  });
+  document.addEventListener('dragend',()=>{dragged=null});
+  document.addEventListener('dragover',event=>{if(dragged&&slotFor(event))event.preventDefault()});
+  document.addEventListener('drop',event=>{
+    const slot=slotFor(event);
+    if(!dragged||!slot)return;
+    event.preventDefault();
+    const from=dragged, to=slot.dataset.action.split(':').slice(1).map(decodeURIComponent);
+    dragged=null;
+    run(()=>{team.swap(from,to);view.selected=null;update()});
+  });
   document.addEventListener('pointerdown',event=>{
     const node=event.target.closest('.editing [data-pitch-slot]');
     if(!event.isPrimary||!node||node.dataset.pitchSlot==='0')return;
     const board=node.closest('.pitch');
     const start={x:event.clientX,y:event.clientY};
     const slot=Number(node.dataset.pitchSlot);
-    node.setPointerCapture(event.pointerId);
+    try {node.setPointerCapture(event.pointerId)} catch {return}
+    const lifetime=new AbortController();
+    node.addEventListener('pointercancel',()=>lifetime.abort(),{once:true,signal:lifetime.signal});
     node.addEventListener('pointerup',function finish(end){
+      lifetime.abort();
       if(!node.isConnected||Math.hypot(end.clientX-start.x,end.clientY-start.y)<5)return;
       const r=board.getBoundingClientRect();
       team.tactic('coordinate',slot,{x:(end.clientX-r.left)*100/r.width,y:(end.clientY-r.top)*100/r.height});
       update();
-    },{once:true});
+    },{once:true,signal:lifetime.signal});
   });
   return action=>{
     const [key,...args]=action.split(':');

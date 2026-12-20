@@ -264,3 +264,13 @@ dialog>header form{flex:none}
 .training-day>b{grid-column:1/-1}
 [data-route=tactics] #content>.panel,#dialog-body>.panel{min-width:0}
 [data-roster-name][hidden]{display:none}
+.team-workspace>.panel{min-width:0}
+@media(min-width:1000px){
+  .team-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team-workspace .team-pitch{height:clamp(340px,38vw,540px)}
+}
+dialog>header{align-items:flex-start}
+#dialog-title{max-block-size:25dvh;overflow:auto;scrollbar-width:thin}
+[data-route=squad] .panel .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+[data-route=squad] .panel .toolbar .search{grid-column:1/-1}
+.club-choice .crest{margin-inline-end:4px}

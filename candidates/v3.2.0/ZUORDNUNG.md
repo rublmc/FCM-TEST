@@ -1,15 +1,13 @@
-# Integration 3.1.0
+# Integration 3.2.0
 
-Aktiv sind Start, Karriere, Paketverwaltung, Spielstände, Zentrale B, Stadionanzeige, Nachrichten, Aufgaben- und Terminübersicht sowie ein Teil der Einstellungen. Alle anderen Seiten sind ausschließlich Vorschau. Die folgende Zuordnung beschreibt die Referenz, keine Vollintegration.
-
-# Phase 1 · Ansichten aus 2.3.3 und Designvorlagen
+Aktiv sind die aus 3.1.0 übernommenen Bereiche sowie Kader, Spielerprofile, Mannschaftsgespräche, Aufstellung, Taktik und Trainingsplanung. Die nachstehende Liste führt den Stand der visuellen Vorlage mit den Kernbezügen zusammen.
 
 | Nr. | Entwurf | Zuordnung in 2.3.3 |
 |---|---|---|
 | 01b | Managerzentrale B | today, central, Übersicht, Aufgaben, Schnellzugriffe und Layout |
-| 02 | Kader | squad, team, Profile, Personalgespräch und Führung |
-| 03 | Taktik | tactics, Formation, Standards, Bank, Tribüne |
-| 04 | Training | training, Wochenplan, Entwicklung |
+| 02 | Kader | Aktiv · Kader, Profile und persönliche Gespräche. Transferaktionen und Vertragsverhandlungen später. |
+| 03 | Taktik | Aktiv · Formation, Standards, Kapitän, Bank, Tribüne, Rollen und Vorlagen. Live-Varianten später. |
+| 04 | Training | Aktiv · Wochenplan, Einheiten, Werte, gespeicherter Bericht. Ausführung im regulären Spielablauf später. |
 | 05 | Transfermarkt | market, contracts, loans, deals, planning |
 | 06 | Spielvorbereitung | matchprep, Gegner, Aufstellung, Interview und Ansprache |
 | 07 | Live-Spiel | liveticker, Steuerung, Konferenz, Taktik und Halbzeit |

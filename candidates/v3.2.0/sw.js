@@ -11,14 +11,14 @@ const files={
   "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
   "career.js": "2aa4565802c66947d4ea17787111450ed37802e5647dad5f9abf917fcf8eff22",
   "data.js": "3c4120b3fcd899a9208dd548ff0af8c2fa71bedd155bc33798e5c578b5481d7c",
-  "design.css": "56d06797981654a0b98a86dc2496c6595479ba38ae1c0271d26546caf3e83bca",
+  "design.css": "2bf455b19bf289c2782c7352ae04768469a6803e0d21d7420ef74f797a5b084a",
   "index.html": "50baee0983f029297bad4d1905f7114c5eb661c8689ce382206f7777f02e4779",
-  "kernel.js": "c752efc5987a778f4736e2346728bd31c88645181e54ccaece85f8595b349838",
+  "kernel.js": "d949792638889eb59c4f339f337eb9d1d9f89faef0ec0db08e4f61bd4a1392b0",
   "manifest.webmanifest": "543455252ddc84babe45955409af35c267e7d123b46abb83bd6eefb81adc5fb4",
   "model.js": "ba1f49061d2e6c5ac7f4f06c552c3c3ddca35a01ce0dc16fd4a5dfd18f33c77e",
   "routes.js": "ada5c0a24ebfae648248f285fe165527de7a7a4a1f30e0263100c529f694f369",
-  "team-actions.js": "981facb04a8bb35f41787178969ce12ad474834579ab1270e7619e3d09a8dd5a",
-  "team.js": "74108c1020a1139b07062a7acd9db3707b808ff45526da1458e358ce4327a459",
+  "team-actions.js": "3450dd78e1abe49a68b685616708a81e0ed162a2971160b150e36f4375f07b4f",
+  "team.js": "85e3098b982efbca9593809a2ec3e9e6cfe7301a2248a479c1095f921e805425",
   "ui.js": "b9614b4a6fe71f8a74263c70548b98afccbb3f718e70664f08062abeeb51add3",
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
@@ -26,7 +26,7 @@ const files={
 };
 
 const prefix='fcm-test-3200:'+self.registration.scope+':';
-const version=prefix+'f7d211c307fc2660';
+const version=prefix+'ad331477d614ab79';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

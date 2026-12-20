@@ -4,14 +4,14 @@ function teamPlayer(p, numbers) {
     const unavailable = isPlayerUnavailable(p);
     return {
         id: String(p.id), number: numbers.get(p.id), name: p.name, short: getShortName(p.name),
-        pos: p.pos, positions: getPlayerPositions(p), age: p.age, nation: natName(getPlayerNat(p)),
-        rating: p.rating, base: getBaseRating(p), potential: getPotential(p), talent:p.talent,
+        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.age, nation: natName(getPlayerNat({...p})),
+        rating: p.rating, base: getBaseRating(p), potential: getPotential({...p}), talent:p.talent,
         value: calculateMarketValue(p), contract: p.contractUntil, salary: p.salary,
         fitness: getFitness(p), form: p.form || 0, morale: p.motivation ?? 78,
         status: unavailable ? getUnavailableLabel(p) : 'Einsatzbereit',
         unavailable, injury: p.injuredMatches, suspension: p.suspendedMatches,
         selection: t.lineup.includes(p.id) ? 'Startelf' : t.bench.includes(p.id) ? 'Ersatzbank' : 'Tribüne',
-        captain: getArmbandId() === p.id, vice: GameState.captain?.viceId === p.id
+        captain: GameState.captain?.captainId === p.id, armband:getArmbandId() === p.id, vice: GameState.captain?.viceId === p.id
     };
 }
 function ownPlayer(id) {
@@ -37,12 +37,15 @@ function playerProfile(id) {
         crest: clubCrestSource(GameState.clubs[p.clubId]),
         club: GameState.clubs[p.clubId].name, trait: [trait.label, trait.desc],
         attributes: Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[TRAIN_ATTRS[k].label,getPlayerAttr(p,k)])),
-        skills: getPlayerSkills(p).map(k=>[PLAYER_SKILLS[k].label,PLAYER_SKILLS[k].desc]),
+        skills: getPlayerSkills(p).filter(k=>Object.hasOwn(PLAYER_SKILLS,k)).map(k=>[PLAYER_SKILLS[k].label,PLAYER_SKILLS[k].desc]),
         progress: Object.entries(p.posProg || {}).map(([pos,value])=>[pos,value,positionLearnTarget(p,pos)]),
         apps:p.seasonApps||0, minutes:p.seasonMinutes||0, goals:p.seasonGoals||0, cupGoals:p.cupGoals||0,
         caps:p.caps||0, intlGoals:p.intlGoals||0, clubApps:p.clubApps||0, clubGoals:p.clubGoals||0,
         yellows:p.seasonYellows||0, cleanSheets:p.seasonCleanSheets||0,
         grade:p.gradeCount ? gradeAvgLabel(p.gradeSum/p.gradeCount) : '–',
+        development:getAgePhaseLabel(p),
+        expectedSalary:calculateExpectedSalary(p), birthday:p.birthday, clubSince:p.clubSince,
+        injuryReason:p.injuryReason, suspensionReason:p.suspensionReason,
         chemistry:getPlayerChem(p), statusTalk:structuredClone(playerTalkStatus(p)),
         choices:getPlayerTalkChoices(p).map(({key,label})=>[key,label])
     };
@@ -72,7 +75,7 @@ function tacticView() {
             options:Object.fromEntries((TACTICAL_ROLE_POSITIONS[position]||[]).map(id=>[id,TACTICAL_ROLES[id][0]+' ('+roleSuitability(player,position,id)+' %)']))
         })),
         duties:{...TACTICAL_DUTIES},
-        standards:Object.entries(SET_PIECE_KINDS).map(([key,v])=>[key,v.label,t.setPieces?.[key],getSetPieceTaker(key)?.name]),
+        standards:Object.entries(SET_PIECE_KINDS).map(([key,v])=>[key,v.label,t.setPieces?.[key],(t.setPieces?getSetPieceTaker(key):getAutoSetPieceTaker(key))?.name]),
         captain: structuredClone(ensureCaptain()), chemistry:Math.round(getXIChemAvg()), cohesion:Math.round(ensureChemistry().cohesion),
         strength:calculateTeamStrength()
     };
@@ -162,7 +165,7 @@ function trainingView() {
         weekdays:WEEKDAY_LONG.slice(), efficiency:getTrainingEfficiency(), fitness:getTeamFreshness(),
         attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label]),
         players:getClubPlayers().map(p=>({
-            id:String(p.id), name:p.name, pos:p.pos, fitness:getFitness(p),
+            id:String(p.id), name:p.name, pos:p.pos, posOrder:POS_ORDER[p.pos] || 99, fitness:getFitness(p),
             bonus:getTrainingAttrBonus(p), values:Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[k,getPlayerAttr(p,k)]))
         }))
     };
