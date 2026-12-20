@@ -223,3 +223,6 @@ dialog>header,.layout-line{display:flex;align-items:center;justify-content:space
   [data-route=start] .frame{padding-bottom:max(6px,env(safe-area-inset-bottom))}
   [data-route=start] .start-hero{min-height:calc(100dvh - 75px);padding-bottom:22px}
 }
+@media(max-width:480px){
+  .scoreboard .toolbar>*{flex:1 1 43%;white-space:normal;overflow-wrap:normal}
+}
