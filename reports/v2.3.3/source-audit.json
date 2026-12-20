@@ -1,0 +1,1857 @@
+{
+ "files": {
+  "academy.js": {
+   "bytes": 60155,
+   "handlers": 9,
+   "timers": 0,
+   "storage": 5,
+   "templates": 0,
+   "console": 0,
+   "styles": 4,
+   "events": 0
+  },
+  "agenda.js": {
+   "bytes": 38773,
+   "handlers": 13,
+   "timers": 1,
+   "storage": 4,
+   "templates": 1,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "app-icon-180.png": {
+   "bytes": 60153
+  },
+  "app-icon-192.png": {
+   "bytes": 67927
+  },
+  "app-icon-512.png": {
+   "bytes": 364435
+  },
+  "app-icon-maskable-512.png": {
+   "bytes": 218866
+  },
+  "appearance.js": {
+   "bytes": 1103,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 2,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "arena.webp": {
+   "bytes": 111294
+  },
+  "bindings.css": {
+   "bytes": 10833,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "calendar.js": {
+   "bytes": 83009,
+   "handlers": 18,
+   "timers": 0,
+   "storage": 6,
+   "templates": 1,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "captain.js": {
+   "bytes": 17363,
+   "handlers": 4,
+   "timers": 0,
+   "storage": 3,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "chronicle.js": {
+   "bytes": 28284,
+   "handlers": 2,
+   "timers": 0,
+   "storage": 0,
+   "templates": 1,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "club.js": {
+   "bytes": 36832,
+   "handlers": 10,
+   "timers": 0,
+   "storage": 3,
+   "templates": 2,
+   "console": 0,
+   "styles": 8,
+   "events": 0
+  },
+  "coach.js": {
+   "bytes": 16853,
+   "handlers": 1,
+   "timers": 0,
+   "storage": 1,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "cups.js": {
+   "bytes": 66654,
+   "handlers": 6,
+   "timers": 0,
+   "storage": 0,
+   "templates": 2,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "data.js": {
+   "bytes": 50320,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 1,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "engine.js": {
+   "bytes": 26983,
+   "handlers": 10,
+   "timers": 1,
+   "storage": 3,
+   "templates": 4,
+   "console": 2,
+   "styles": 0,
+   "events": 0
+  },
+  "fictional.js": {
+   "bytes": 2695,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "finance.js": {
+   "bytes": 29496,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "gameflow.js": {
+   "bytes": 14704,
+   "handlers": 4,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "grades.js": {
+   "bytes": 15776,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "index.html": {
+   "bytes": 10511,
+   "handlers": 1,
+   "timers": 1,
+   "storage": 0,
+   "templates": 1,
+   "console": 1,
+   "styles": 1,
+   "events": 0
+  },
+  "international.js": {
+   "bytes": 12275,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "interview.js": {
+   "bytes": 60971,
+   "handlers": 3,
+   "timers": 0,
+   "storage": 1,
+   "templates": 2,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "intl.js": {
+   "bytes": 99886,
+   "handlers": 14,
+   "timers": 0,
+   "storage": 12,
+   "templates": 1,
+   "console": 0,
+   "styles": 6,
+   "events": 0
+  },
+  "intl_data.js": {
+   "bytes": 24586,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "layout.js": {
+   "bytes": 22651,
+   "handlers": 19,
+   "timers": 2,
+   "storage": 2,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "league.js": {
+   "bytes": 73644,
+   "handlers": 7,
+   "timers": 0,
+   "storage": 0,
+   "templates": 1,
+   "console": 1,
+   "styles": 1,
+   "events": 0
+  },
+  "life.js": {
+   "bytes": 50338,
+   "handlers": 3,
+   "timers": 0,
+   "storage": 5,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "liveticker_engine.js": {
+   "bytes": 133605,
+   "handlers": 0,
+   "timers": 1,
+   "storage": 2,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "liveticker_ui.js": {
+   "bytes": 61971,
+   "handlers": 31,
+   "timers": 0,
+   "storage": 0,
+   "templates": 2,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "loans.js": {
+   "bytes": 47745,
+   "handlers": 6,
+   "timers": 0,
+   "storage": 4,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "logo.png": {
+   "bytes": 54922
+  },
+  "manifest.webmanifest": {
+   "bytes": 710,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "matchmetrics.js": {
+   "bytes": 7605,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "matchplan.js": {
+   "bytes": 61481,
+   "handlers": 11,
+   "timers": 0,
+   "storage": 4,
+   "templates": 2,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "matchreport.js": {
+   "bytes": 6711,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "menu.js": {
+   "bytes": 9100,
+   "handlers": 3,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "motivation.js": {
+   "bytes": 11649,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "natlive.js": {
+   "bytes": 21656,
+   "handlers": 2,
+   "timers": 0,
+   "storage": 1,
+   "templates": 1,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "navigation.js": {
+   "bytes": 16384,
+   "handlers": 3,
+   "timers": 0,
+   "storage": 0,
+   "templates": 4,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "negotiation.js": {
+   "bytes": 25017,
+   "handlers": 3,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "package_audio.js": {
+   "bytes": 20214,
+   "handlers": 5,
+   "timers": 5,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "packages.js": {
+   "bytes": 28789,
+   "handlers": 0,
+   "timers": 1,
+   "storage": 1,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "pwa.js": {
+   "bytes": 17269,
+   "handlers": 20,
+   "timers": 3,
+   "storage": 0,
+   "templates": 1,
+   "console": 1,
+   "styles": 0,
+   "events": 0
+  },
+  "setpieces.js": {
+   "bytes": 20395,
+   "handlers": 6,
+   "timers": 0,
+   "storage": 1,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "settings.js": {
+   "bytes": 23074,
+   "handlers": 19,
+   "timers": 0,
+   "storage": 1,
+   "templates": 1,
+   "console": 1,
+   "styles": 0,
+   "events": 0
+  },
+  "setup.js": {
+   "bytes": 27557,
+   "handlers": 23,
+   "timers": 0,
+   "storage": 0,
+   "templates": 8,
+   "console": 1,
+   "styles": 0,
+   "events": 0
+  },
+  "skills.js": {
+   "bytes": 24633,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "sound.js": {
+   "bytes": 76683,
+   "handlers": 4,
+   "timers": 14,
+   "storage": 0,
+   "templates": 0,
+   "console": 1,
+   "styles": 0,
+   "events": 0
+  },
+  "sponsors.js": {
+   "bytes": 42010,
+   "handlers": 5,
+   "timers": 0,
+   "storage": 3,
+   "templates": 1,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "squad.js": {
+   "bytes": 90478,
+   "handlers": 31,
+   "timers": 1,
+   "storage": 9,
+   "templates": 3,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "stadium-neutral.svg": {
+   "bytes": 1803
+  },
+  "stadium.js": {
+   "bytes": 21168,
+   "handlers": 5,
+   "timers": 0,
+   "storage": 2,
+   "templates": 1,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "stadium3d.js": {
+   "bytes": 29714,
+   "handlers": 11,
+   "timers": 2,
+   "storage": 0,
+   "templates": 1,
+   "console": 1,
+   "styles": 0,
+   "events": 0
+  },
+  "staff.js": {
+   "bytes": 15784,
+   "handlers": 2,
+   "timers": 0,
+   "storage": 2,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "standard.js": {
+   "bytes": 8661,
+   "handlers": 2,
+   "timers": 1,
+   "storage": 0,
+   "templates": 5,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "start.html": {
+   "bytes": 5701,
+   "handlers": 1,
+   "timers": 1,
+   "storage": 0,
+   "templates": 1,
+   "console": 1,
+   "styles": 1,
+   "events": 0
+  },
+  "statistics.js": {
+   "bytes": 22905,
+   "handlers": 4,
+   "timers": 0,
+   "storage": 0,
+   "templates": 1,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "storage.js": {
+   "bytes": 21778,
+   "handlers": 0,
+   "timers": 1,
+   "storage": 22,
+   "templates": 0,
+   "console": 4,
+   "styles": 0,
+   "events": 0
+  },
+  "sw.js": {
+   "bytes": 13697,
+   "handlers": 4,
+   "timers": 1,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 1
+  },
+  "symbols.svg": {
+   "bytes": 5434
+  },
+  "tactical.js": {
+   "bytes": 21583,
+   "handlers": 4,
+   "timers": 0,
+   "storage": 6,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "tactics.js": {
+   "bytes": 43310,
+   "handlers": 23,
+   "timers": 0,
+   "storage": 9,
+   "templates": 1,
+   "console": 0,
+   "styles": 4,
+   "events": 0
+  },
+  "texts.js": {
+   "bytes": 47287,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "trainer.js": {
+   "bytes": 47611,
+   "handlers": 6,
+   "timers": 2,
+   "storage": 1,
+   "templates": 2,
+   "console": 1,
+   "styles": 1,
+   "events": 0
+  },
+  "training.js": {
+   "bytes": 41848,
+   "handlers": 6,
+   "timers": 0,
+   "storage": 4,
+   "templates": 1,
+   "console": 0,
+   "styles": 2,
+   "events": 0
+  },
+  "transfers.js": {
+   "bytes": 99361,
+   "handlers": 14,
+   "timers": 0,
+   "storage": 6,
+   "templates": 0,
+   "console": 0,
+   "styles": 1,
+   "events": 0
+  },
+  "tribune.css": {
+   "bytes": 30027,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "utils.js": {
+   "bytes": 3020,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "visual.js": {
+   "bytes": 3879,
+   "handlers": 1,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "world.js": {
+   "bytes": 46716,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "zipdata.js": {
+   "bytes": 7004,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  },
+  "fonts/CondBold.woff": {
+   "bytes": 31224
+  },
+  "fonts/ExtraBoldItalic.woff": {
+   "bytes": 24260
+  },
+  "fonts/LICENSE.txt": {
+   "bytes": 11484
+  },
+  "vendor/pako-LICENSE.txt": {
+   "bytes": 1104
+  },
+  "vendor/pako-inflate.js": {
+   "bytes": 22682,
+   "handlers": 0,
+   "timers": 0,
+   "storage": 0,
+   "templates": 0,
+   "console": 0,
+   "styles": 0,
+   "events": 0
+  }
+ },
+ "screening": {
+  "academy.js": [
+   [
+    506,
+    "no-unused-vars",
+    "'aiHoardingReport' is defined but never used."
+   ],
+   [
+    740,
+    "no-unused-vars",
+    "'YOUTH_TEAM_MAX' is assigned a value but never used."
+   ]
+  ],
+  "agenda.js": [],
+  "appearance.js": [],
+  "calendar.js": [],
+  "captain.js": [],
+  "chronicle.js": [],
+  "club.js": [],
+  "coach.js": [],
+  "cups.js": [],
+  "data.js": [
+   [
+    5,
+    "no-unused-vars",
+    "'GAME_VERSION' is assigned a value but never used."
+   ],
+   [
+    6,
+    "no-unused-vars",
+    "'ASSET_VERSION' is assigned a value but never used."
+   ],
+   [
+    7,
+    "no-unused-vars",
+    "'GAME_BUILD_DATE' is assigned a value but never used."
+   ],
+   [
+    9,
+    "no-unused-vars",
+    "'FORMATIONS' is assigned a value but never used."
+   ],
+   [
+    26,
+    "no-unused-vars",
+    "'FORMATION_COORDS' is assigned a value but never used."
+   ],
+   [
+    112,
+    "no-unused-vars",
+    "'POS_GROUPS' is assigned a value but never used."
+   ],
+   [
+    127,
+    "no-unused-vars",
+    "'POS_ORDER' is assigned a value but never used."
+   ],
+   [
+    133,
+    "no-unused-vars",
+    "'MAX_BENCH_SIZE' is assigned a value but never used."
+   ],
+   [
+    138,
+    "no-unused-vars",
+    "'SPONSOR_BRANDS_MAIN' is assigned a value but never used."
+   ],
+   [
+    147,
+    "no-unused-vars",
+    "'SPONSOR_BRANDS_KIT' is assigned a value but never used."
+   ],
+   [
+    157,
+    "no-unused-vars",
+    "'SPONSOR_BRANDS_NAMING' is assigned a value but never used."
+   ],
+   [
+    168,
+    "no-unused-vars",
+    "'SPONSOR_BRANDS_BOARDS' is assigned a value but never used."
+   ],
+   [
+    177,
+    "no-unused-vars",
+    "'REGIONAL_FRIENDLY_CLUBS' is assigned a value but never used."
+   ],
+   [
+    183,
+    "no-unused-vars",
+    "'INTERNATIONAL_TOP_CLUBS' is assigned a value but never used."
+   ],
+   [
+    189,
+    "no-unused-vars",
+    "'TRAINING_CAMPS' is assigned a value but never used."
+   ],
+   [
+    229,
+    "no-unused-vars",
+    "'CLUB_EVENTS' is assigned a value but never used."
+   ],
+   [
+    312,
+    "no-unused-vars",
+    "'WINTER_EVENTS' is assigned a value but never used."
+   ],
+   [
+    477,
+    "no-unused-vars",
+    "'UI' is assigned a value but never used."
+   ],
+   [
+    532,
+    "no-unused-vars",
+    "'liveMatchState' is assigned a value but never used."
+   ],
+   [
+    533,
+    "no-unused-vars",
+    "'liveTickerTimer' is assigned a value but never used."
+   ],
+   [
+    536,
+    "no-unused-vars",
+    "'activeNegotiation' is assigned a value but never used."
+   ],
+   [
+    537,
+    "no-unused-vars",
+    "'interviewState' is assigned a value but never used."
+   ],
+   [
+    540,
+    "no-unused-vars",
+    "'MAX_SQUAD_SIZE' is assigned a value but never used."
+   ],
+   [
+    541,
+    "no-unused-vars",
+    "'MAX_SQUAD_USER' is assigned a value but never used."
+   ],
+   [
+    542,
+    "no-unused-vars",
+    "'MIN_SQUAD_SIZE' is assigned a value but never used."
+   ],
+   [
+    644,
+    "no-unused-vars",
+    "'applyPackageToDatabaseSnapshot' is defined but never used."
+   ],
+   [
+    654,
+    "no-unused-vars",
+    "'TOP_COUNTRIES' is assigned a value but never used."
+   ],
+   [
+    677,
+    "no-unused-vars",
+    "'WINTER_BREAK_WEEKS' is assigned a value but never used."
+   ],
+   [
+    683,
+    "no-unused-vars",
+    "'COUNTRY_LABELS' is assigned a value but never used."
+   ],
+   [
+    684,
+    "no-unused-vars",
+    "'COUNTRY_FLAGS' is assigned a value but never used."
+   ],
+   [
+    686,
+    "no-unused-vars",
+    "'UEFA_EXCLUDED' is assigned a value but never used."
+   ],
+   [
+    691,
+    "no-unused-vars",
+    "'FRIENDLY_LIVE_KEY' is assigned a value but never used."
+   ],
+   [
+    692,
+    "no-unused-vars",
+    "'FRIENDLY_MAX_SUBS' is assigned a value but never used."
+   ],
+   [
+    693,
+    "no-unused-vars",
+    "'CAMP_DURATIONS' is assigned a value but never used."
+   ],
+   [
+    696,
+    "no-unused-vars",
+    "'AI_COACH_STYLES' is assigned a value but never used."
+   ],
+   [
+    703,
+    "no-unused-vars",
+    "'CAMP_FOCUS' is assigned a value but never used."
+   ],
+   [
+    715,
+    "no-unused-vars",
+    "'CAMP_INTENSITY' is assigned a value but never used."
+   ],
+   [
+    721,
+    "no-unused-vars",
+    "'WINTER_CAMPS' is assigned a value but never used."
+   ],
+   [
+    745,
+    "no-unused-vars",
+    "'STAFF_ROLES' is assigned a value but never used."
+   ],
+   [
+    757,
+    "no-unused-vars",
+    "'STAFF_FIRST_NAMES' is assigned a value but never used."
+   ],
+   [
+    758,
+    "no-unused-vars",
+    "'STAFF_LAST_NAMES' is assigned a value but never used."
+   ],
+   [
+    763,
+    "no-unused-vars",
+    "'WEATHER_TYPES' is assigned a value but never used."
+   ],
+   [
+    778,
+    "no-unused-vars",
+    "'WEATHER_COMMENTS' is assigned a value but never used."
+   ],
+   [
+    795,
+    "no-unused-vars",
+    "'FINANCE_CATEGORIES' is assigned a value but never used."
+   ]
+  ],
+  "engine.js": [],
+  "fictional.js": [
+   [
+    2,
+    "no-unused-vars",
+    "'FICTIONAL_DB_ID' is assigned a value but never used."
+   ]
+  ],
+  "finance.js": [
+   [
+    520,
+    "no-unused-vars",
+    "'auditFinanceLedger' is defined but never used."
+   ]
+  ],
+  "gameflow.js": [],
+  "grades.js": [],
+  "international.js": [],
+  "interview.js": [],
+  "intl.js": [
+   [
+    1247,
+    "no-unused-vars",
+    "'st' is assigned a value but never used."
+   ]
+  ],
+  "intl_data.js": [
+   [
+    11,
+    "no-unused-vars",
+    "'NATIONS' is assigned a value but never used."
+   ],
+   [
+    65,
+    "no-unused-vars",
+    "'NAT_BANNED' is assigned a value but never used."
+   ],
+   [
+    68,
+    "no-unused-vars",
+    "'NAT_TOURNAMENT_HOSTS' is assigned a value but never used."
+   ],
+   [
+    76,
+    "no-unused-vars",
+    "'WM_QUOTAS' is assigned a value but never used."
+   ],
+   [
+    82,
+    "no-unused-vars",
+    "'NAT_FLAGS' is assigned a value but never used."
+   ],
+   [
+    161,
+    "no-unused-vars",
+    "'NAT_NAME_POOLS' is assigned a value but never used."
+   ],
+   [
+    187,
+    "no-unused-vars",
+    "'NAT_NAME_POOL_OF' is assigned a value but never used."
+   ]
+  ],
+  "layout.js": [],
+  "league.js": [
+   [
+    145,
+    "no-unused-vars",
+    "'getMentalityGoalMult' is defined but never used."
+   ],
+   [
+    728,
+    "no-unused-vars",
+    "'loansBack' is assigned a value but never used."
+   ],
+   [
+    1126,
+    "no-unused-vars",
+    "'applyPromotionRelegation' is defined but never used."
+   ],
+   [
+    1210,
+    "no-unused-vars",
+    "'isPreseason' is assigned a value but never used."
+   ],
+   [
+    1211,
+    "no-unused-vars",
+    "'userMaxMd' is assigned a value but never used."
+   ],
+   [
+    1309,
+    "no-unused-vars",
+    "'isTopTier' is assigned a value but never used."
+   ]
+  ],
+  "life.js": [
+   [
+    143,
+    "no-unused-vars",
+    "'won' is assigned a value but never used."
+   ],
+   [
+    144,
+    "no-unused-vars",
+    "'lost' is assigned a value but never used."
+   ],
+   [
+    340,
+    "no-unused-vars",
+    "'buildSeasonFanEventsHtml' is defined but never used."
+   ],
+   [
+    368,
+    "no-unused-vars",
+    "'bindSeasonFanEvents' is defined but never used."
+   ]
+  ],
+  "liveticker_engine.js": [
+   [
+    2100,
+    "no-unused-vars",
+    "'benchAllSet' is assigned a value but never used."
+   ]
+  ],
+  "liveticker_ui.js": [],
+  "loans.js": [],
+  "matchmetrics.js": [
+   [
+    23,
+    "no-unused-vars",
+    "'MATCH_CHANCE_LABEL' is assigned a value but never used."
+   ]
+  ],
+  "matchplan.js": [],
+  "matchreport.js": [],
+  "menu.js": [],
+  "motivation.js": [],
+  "natlive.js": [],
+  "navigation.js": [],
+  "negotiation.js": [
+   [
+    387,
+    "no-unused-vars",
+    "'SALARY_STEPS' is assigned a value but never used."
+   ]
+  ],
+  "package_audio.js": [
+   [
+    52,
+    "no-unused-vars",
+    "'PackageAudio' is assigned a value but never used."
+   ]
+  ],
+  "packages.js": [],
+  "pwa.js": [],
+  "setpieces.js": [],
+  "settings.js": [],
+  "setup.js": [],
+  "skills.js": [
+   [
+    295,
+    "no-unused-vars",
+    "'POSITION_FIT_LABEL' is assigned a value but never used."
+   ]
+  ],
+  "sound.js": [],
+  "sponsors.js": [],
+  "squad.js": [],
+  "stadium.js": [],
+  "stadium3d.js": [
+   [
+    420,
+    "no-unused-vars",
+    "'closeStadiumPreview' is assigned a value but never used."
+   ]
+  ],
+  "staff.js": [],
+  "standard.js": [
+   [
+    24,
+    "no-unused-vars",
+    "'STANDARD_SEARCH_ICON' is assigned a value but never used."
+   ],
+   [
+    25,
+    "no-unused-vars",
+    "'FRESH_JUMPS' is assigned a value but never used."
+   ]
+  ],
+  "statistics.js": [],
+  "storage.js": [
+   [
+    231,
+    "no-unused-vars",
+    "'setSlotIndex' is defined but never used."
+   ]
+  ],
+  "sw.js": [],
+  "tactical.js": [],
+  "tactics.js": [],
+  "texts.js": [
+   [
+    214,
+    "no-unused-vars",
+    "'TICKER_QUIPS' is assigned a value but never used."
+   ],
+   [
+    239,
+    "no-unused-vars",
+    "'isOwnSide' is defined but never used."
+   ],
+   [
+    300,
+    "no-unused-vars",
+    "'INJURY_TICKER_TEXTS' is assigned a value but never used."
+   ]
+  ],
+  "trainer.js": [],
+  "training.js": [],
+  "transfers.js": [],
+  "utils.js": [],
+  "visual.js": [],
+  "world.js": [
+   [
+    202,
+    "no-unused-vars",
+    "'INBOX_GROUPS' is assigned a value but never used."
+   ]
+  ],
+  "zipdata.js": [
+   [
+    2,
+    "no-unused-vars",
+    "'PackageZip' is assigned a value but never used."
+   ]
+  ],
+  "vendor/pako-inflate.js": []
+ },
+ "css": {
+  "bindings.css": {
+   "rules": 199,
+   "repeat": [],
+   "missing": [],
+   "important": [],
+   "selectors": [
+    ".pitch-halfline",
+    ".pitch-circle",
+    ".pitch-box-top",
+    ".pitch-box-bottom",
+    ".progress-bar-wrap",
+    ".progress-bar-fill",
+    ".calendar-week-card",
+    ".cal-badge",
+    ".cal-clickable",
+    ".cal-report",
+    ".toggle-switch",
+    ".toggle-knob",
+    ".toggle-switch.on .toggle-knob",
+    ".iv-meters",
+    ".iv-meter",
+    ".trophy-grid",
+    ".trophy-grid",
+    ".trophy-tile",
+    ".trophy-tile .trophy-svg",
+    ".trophy-overlay",
+    ".trophy-card",
+    ".trophy-card .trophy-svg",
+    ".trophy-kicker",
+    ".trophy-title",
+    ".trophy-sub",
+    ".trophy-card.stadium-card",
+    ".stadium-svg",
+    ".cal-fold",
+    ".wp-h",
+    ".wp-days",
+    ".wp-day",
+    ".wp-dl",
+    ".wp-load",
+    ".wp-pl",
+    ".wp-warn",
+    ".wp-warn li",
+    ".wp-rot",
+    ".tactical-pitch-layer",
+    ".tactical-pitch-layer i",
+    ".tactical-pitch-layer.line-high i",
+    ".tactical-pitch-layer.line-deep i",
+    ".tactical-pitch-layer b",
+    ".tactical-pitch-layer.press-high b",
+    ".tactical-pitch-layer.press-low b",
+    ".tactical-pitch-layer span",
+    ".fcm-layout-grid",
+    ".fcm-layout-section, .fcm-layout-content, .fcm-menu-tile",
+    ".fcm-layout-section[data-layout-empty]",
+    ".fcm-layout-section > .fcm-layout-content > :last-child",
+    ".fcm-layout-toolbar",
+    ".fcm-layout-toolbar > .fcm-layout-control:first-child",
+    ".fcm-layout-control",
+    ".fcm-layout-fold",
+    ".fcm-layout-editing-toolbar",
+    ".fcm-layout-announcement",
+    ".fcm-layout-handlebar",
+    ".fcm-layout-handlebar [data-layout-command=\"drag\"]",
+    ".fcm-layout-handlebar [data-layout-command=\"drag\"]:active",
+    ".fcm-layout-editing > .fcm-layout-section[data-layout-empty]",
+    ".fcm-layout-editing .menu-grid",
+    ".fcm-layout-editing .fcm-menu-tile",
+    ".fcm-layout-settings",
+    ".fcm-layout-settings label",
+    ".fcm-layout-settings-actions, .fcm-shortcut-order",
+    ".fcm-layout-settings :is(select,button), .fcm-shortcut-order button",
+    ".fcm-layout-grid:not(.fcm-layout-editing):not([data-layout-region=\"menu\"])",
+    ".fcm-layout-section:not([data-layout-half])",
+    "[data-ui~=\"show-flex\"]",
+    "[data-ui~=\"justify-space-between\"]",
+    "[data-ui~=\"items-center\"]",
+    "[data-ui~=\"gap-6\"]",
+    "[data-ui~=\"mb-8\"]",
+    "[data-ui~=\"mt-4\"]",
+    "[data-ui~=\"width-100pct\"]",
+    "[data-ui~=\"p-9\"]",
+    "[data-ui~=\"flow-wrap\"]",
+    "[data-ui~=\"align-center\"]",
+    "[data-ui~=\"mb-6\"]",
+    "[data-ui~=\"margin-2-0-4-0\"]",
+    "[data-ui~=\"p-6\"]",
+    "[data-ui~=\"items-flex-start\"]",
+    "[data-ui~=\"show-block\"]",
+    "[data-ui~=\"show-grid\"]",
+    "[data-ui~=\"cols-repeat-2-1fr\"]",
+    "[data-ui~=\"gap-4\"]",
+    "[data-ui~=\"mb-4\"]",
+    "[data-ui~=\"margin-2-0\"]",
+    "[data-ui~=\"width-15pct\"]",
+    "[data-ui~=\"margin-8-0\"]",
+    "[data-ui~=\"width-30pct\"]",
+    "[data-ui~=\"mb-3\"]",
+    "[data-ui~=\"gap-8\"]",
+    "[data-ui~=\"mt-8\"]",
+    "[data-ui~=\"width-52pct\"]",
+    "[data-ui~=\"width-35pct\"]",
+    "[data-ui~=\"p-8\"]",
+    "[data-ui~=\"gap-3\"]",
+    "[data-ui~=\"mb-3-alt\"]",
+    "[data-ui~=\"overflow-hidden\"]",
+    "[data-ui~=\"ws-nowrap\"]",
+    "[data-ui~=\"p-2-6\"]",
+    "[data-ui~=\"margin-0\"]",
+    "[data-ui~=\"cols-1fr-auto\"]",
+    "[data-ui~=\"p-5-7\"]",
+    "[data-ui~=\"mb-2\"]",
+    "[data-ui~=\"margin-4-0\"]",
+    "[data-ui~=\"width-auto\"]",
+    "[data-ui~=\"p-1-6\"]",
+    "[data-ui~=\"width-14pct\"]",
+    "[data-ui~=\"margin-3-0-4-0\"]",
+    "[data-ui~=\"cols-1fr-1fr\"]",
+    "[data-ui~=\"mb-0\"]",
+    "[data-ui~=\"flex-1\"]",
+    "[data-ui~=\"p-3\"]",
+    "[data-ui~=\"width-34pct\"]",
+    "[data-ui~=\"p-7\"]",
+    "[data-ui~=\"width-18pct\"]",
+    "[data-ui~=\"mt-6\"]",
+    "[data-ui~=\"padding-top-4\"]",
+    "[data-ui~=\"mb-10\"]",
+    "[data-ui~=\"width-24pct\"]",
+    "[data-ui~=\"ws-normal\"]",
+    "[data-ui~=\"width-39pct\"]",
+    "[data-ui~=\"p-4-6\"]",
+    "[data-ui~=\"p-4\"]",
+    "[data-ui~=\"flex-2\"]",
+    "[data-ui~=\"mt-3\"]",
+    "[data-ui~=\"cols-repeat-3-1fr\"]",
+    "[data-ui~=\"min-width-0\"]",
+    "[data-ui~=\"width-13pct\"]",
+    "[data-ui~=\"width-8pct\"]",
+    "[data-ui~=\"width-10pct\"]",
+    "[data-ui~=\"p-2-7\"]",
+    "[data-ui~=\"align-self-flex-start\"]",
+    "[data-ui~=\"width-11pct\"]",
+    "[data-ui~=\"margin-0-0-8-0\"]",
+    "[data-ui~=\"p-3-8\"]",
+    "[data-ui~=\"p-10\"]",
+    "[data-ui~=\"mb-12\"]",
+    "[data-ui~=\"p-3-6\"]",
+    "[data-ui~=\"width-38pct\"]",
+    "[data-ui~=\"cursor-pointer\"]",
+    "[data-ui~=\"cols-1fr\"]",
+    "[data-ui~=\"gap-2\"]",
+    "[data-ui~=\"mt-5\"]",
+    "[data-ui~=\"max-height-210\"]",
+    "[data-ui~=\"overflow-y-auto\"]",
+    "[data-ui~=\"align-right\"]",
+    "[data-ui~=\"width-17pct\"]",
+    "[data-ui~=\"align-left\"]",
+    "[data-ui~=\"margin-3-0\"]",
+    "[data-ui~=\"cols-repeat-4-1fr\"]",
+    "[data-ui~=\"width-48pct\"]",
+    "[data-ui~=\"width-33pct\"]",
+    "[data-ui~=\"p-5-8\"]",
+    "[data-ui~=\"cols-minmax-0-1fr-minmax-0-1fr\"]",
+    "[data-ui~=\"margin-5-0-3-0\"]",
+    "[data-ui~=\"margin-2-0-0-0\"]",
+    "[data-ui~=\"p-6-8\"]",
+    "[data-ui~=\"width-19pct\"]",
+    "[data-ui~=\"margin-4-0-8-0\"]",
+    "[data-ui~=\"max-width-62pct\"]",
+    "[data-ui~=\"flex-direction-column\"]",
+    "[data-ui~=\"items-stretch\"]",
+    "[data-ui~=\"margin-6-0\"]",
+    "[data-ui~=\"margin-4-0-6-0\"]",
+    "[data-ui~=\"p-3-7\"]",
+    "[data-ui~=\"margin-0-0-6-0\"]",
+    "[data-ui~=\"width-56pct\"]",
+    "[data-ui~=\"margin-8-0-4-0\"]",
+    "[data-ui~=\"mt-2\"]",
+    "[data-ui~=\"width-20pct\"]",
+    "[data-ui~=\"p-12\"]",
+    "[data-ui~=\"margin-6-0-2-0\"]",
+    "[data-ui~=\"margin-3-0-6-0\"]",
+    "[data-ui~=\"margin-4-0-4-0\"]",
+    "[data-ui~=\"gap-5\"]",
+    "[data-ui~=\"p-2-8\"]",
+    "[data-ui~=\"width-21pct\"]",
+    "[data-ui~=\"width-9pct\"]",
+    "[data-ui~=\"width-16\"]",
+    "[data-ui~=\"mt-7\"]",
+    "[data-ui~=\"margin-4-0-6-0-alt\"]",
+    "[data-ui~=\"width-12pct\"]",
+    "[data-ui~=\"margin-2-0-6-0\"]",
+    "[data-ui~=\"p-2\"]",
+    "[data-ui~=\"p-7-8\"]",
+    "[data-ui~=\"show-none\"]",
+    "[data-ui~=\"min-width-44\"]",
+    "[data-ui~=\"margin-2-0-6-0-alt\"]",
+    "[data-ui~=\"width-41pct\"]",
+    "[data-ui~=\"ml-4\"]",
+    "[data-ui~=\"margin-4-0-8-0-alt\"]",
+    "[data-ui~=\"min-width-58\"]",
+    "[data-ui~=\"margin-3-0-7-0\"]",
+    "[data-ui~=\"p-8-0\"]",
+    "[data-ui~=\"min-width-120\"]",
+    "[data-ui~=\"margin-3-0-0-0\"]",
+    "[data-ui~=\"margin-10-0-6-0\"]"
+   ]
+  },
+  "tribune.css": {
+   "rules": 359,
+   "repeat": [],
+   "missing": [],
+   "important": [
+    [
+     "[hidden]",
+     "display"
+    ]
+   ],
+   "selectors": [
+    ":root",
+    "html[data-color-mode=light]",
+    "html[data-layout-density=compact]",
+    "*",
+    "[hidden]",
+    "body,h1,h2,h3,h4,p,dl,dd,figure",
+    "body",
+    "h1,.kickoff-title,.live-score-digits,.ng-wordmark",
+    "h2,h3,h4,caption,.section-title,.set-title",
+    "h2",
+    "h2,h3,h4,p,caption",
+    "small,.small,.muted,.empty-note,.sub-info,.set-sum,.hint,.classic-context,figcaption,.chron-sub,.iv-sub,[data-ui~=\"text-muted\"]",
+    ".empty-note,.fcm-app-notice,.next-alert,.ng-pause-note,.open-window-banner",
+    ".good,.positive,.success,.money,.up,.pos-value",
+    ".bad,.negative,.error,.down,.danger,.neg-value",
+    ".warn,.warning,.next-alert",
+    "a,.info",
+    "img,svg,canvas,video",
+    "svg:not([width]),.ui-symbol,.nav-icon svg,.header-gear svg",
+    ".club-crest-inline",
+    "button,input,textarea,select,summary,[role=button]",
+    "button,select,input:not([type=checkbox],[type=radio]),textarea,summary,[role=button]",
+    "button,select,input,textarea,summary",
+    "button,select,input:not([type=checkbox],[type=radio],[type=range]),textarea",
+    "input:not([type=checkbox],[type=radio]),textarea,select",
+    "option",
+    "input[type=checkbox],input[type=radio]",
+    "button,summary,[role=button],[data-goto],tr[data-id]",
+    "summary",
+    "button:active:not(:disabled),button:is(.active,.primary,[aria-current=page],[aria-pressed=true]),.gold-btn,.selected-swap,.iv-answer.selected",
+    "button:disabled,select:disabled",
+    ":focus-visible",
+    "progress,.progress-bar-wrap,.comparison-bar",
+    "progress::-webkit-progress-bar",
+    "progress::-webkit-progress-value,.progress-bar-fill",
+    ".comparison-bar i",
+    "#app-container",
+    ".bmh-header,.bmh-bottom-dock,.standard-sidebar,#classic-mast",
+    ".header-top-row,.header-left,.header-right,.standard-tools,.bmh-footer,.ng-club-identity,.office-badge,.match-date,.fcm-app-head,.classic-panel h3 button,.set-head,.player-query,.ng-roster-tools,.ng-roster-zones,.fcm-app-entry,.setting-row,#classic-drawer header",
+    ".header-top-row",
+    ".header-left",
+    ".ng-wordmark",
+    ".ng-wordmark b",
+    ".ng-wordmark em",
+    ".fcm-test-banner,.header-logo,.club-title-wrap,.standard-sidebar,#btn-header-settings,#header-date-box,#header-budget-box",
+    "[data-fcm-test] .fcm-test-banner",
+    ".header-gear,.stat-box,#fresh-setup-mode,.nav-btn",
+    ".header-gear",
+    ".header-gear:disabled",
+    ".stat-box span",
+    ".stat-box .label",
+    "#classic-mast",
+    "#classic-club img",
+    "#division-label",
+    ".bmh-panel",
+    ".bmh-panel>*+*,.fcm-layout-content>*+*,.ng-live>*+*,.match-stream>*+*,.set-body>*+*",
+    ".fcm-app-entry button",
+    "#app-container:has(.ng-advance:not([hidden])) #btn-next-day",
+    ".bmh-footer",
+    ".bmh-footer button",
+    ".bmh-nav",
+    ".nav-btn",
+    ".nav-icon svg",
+    ".nav-btn[aria-current=page]",
+    ".nav-badge",
+    "[data-view=liveticker] :is(#classic-mast,.bmh-bottom-dock,.standard-tools,.header-right,.standard-sidebar)",
+    "[data-view=liveticker] .header-top-row",
+    ".header-left,.header-right,.header-top-row,.standard-tools",
+    ".header-top-row",
+    ".ng-wordmark",
+    "#classic-mast",
+    ".bmh-footer",
+    ".nav-btn",
+    ".bmh-box,.ng-fixture,.classic-panel,.ng-match-panel,.kpi-card,.set-section,.negotiation-box,.match-report-card,.fcm-app-section,.fcm-layout-settings,.next-match,.ng-roster-summary,.ticker-feed-box,.ng-live-more,.next-scorers,.office-events,.squad-console,.iv-answer,.fcm-layout-section>details",
+    ".panel-heading,.classic-panel h3,.section-title,.ng-fixture h2,.classic-match-stats caption,.ng-locker-header",
+    ".panel-heading :is(h2,h3),.classic-panel h3",
+    ".classic-panel h3 button",
+    ".fcm-layout-grid,.ng-dashboard,.classic-pair,.ng-career-home,.ng-live-lineups,.drawer-group,.fresh-destination-grid,.drawer-tools,.statistics-fields,.market-filter-grid,.tactical-grid,.kpi-grid,.ng-dashboard-strip,.round-desk,.ng-roster-filters,.ng-roster-summary,.fresh-start-actions,.ng-section-picker,.filter-grid,.train-grid",
+    ".fcm-layout-fold",
+    ".fcm-layout-editing-toolbar,.fcm-layout-handlebar",
+    ".fcm-layout-handlebar button",
+    ".fcm-layout-dragging",
+    ".fcm-layout-drop-before",
+    ".fcm-layout-drop-after",
+    ".fcm-layout-grid:not(.fcm-layout-editing)>.fcm-layout-section[data-layout-empty]",
+    ".drawer-group,.fresh-destination-grid,.drawer-tools,.statistics-fields,.market-filter-grid,.tactical-grid,.kpi-grid,.ng-section-picker,.filter-grid,.train-grid",
+    ".fresh-destination",
+    ".fresh-row-arrow",
+    ".ng-section-picker,.sort-bar,.filter-bar,.sub-tabs,.next-live-tabs,.next-speed,.pause-options,.next-match-controls,.button-row,.btn-row,.actions,.fcm-layout-editing-toolbar,.tactics-actions,.train-tabs,.office-actions,.tactical-tabs,.fixture-controls",
+    ":is(.ng-section-picker,.sort-bar,.filter-bar,.sub-tabs,.next-live-tabs,.next-speed,.pause-options,.next-match-controls,.button-row,.btn-row,.actions,.tactics-actions,.train-tabs,.office-actions,.tactical-tabs,.fixture-controls)>*",
+    "dialog,.trophy-overlay",
+    "dialog::backdrop",
+    "#classic-drawer header,.fcm-app-head",
+    "#classic-drawer h3",
+    ".trophy-overlay",
+    ".trophy-card",
+    ".trophy-kicker,.trophy-title",
+    ".trophy-sub,#stadium-overlay p",
+    "#stadium3d-canvas",
+    ".stadium-controls,.trophy-grid,.dayrun-grid",
+    "#stadium-overlay .trophy-card>button",
+    ".dayrun-grid",
+    ".dayrun-day",
+    ".dayrun-day:not(.shown) .dayrun-items",
+    ".dayrun-day.current",
+    ".dayrun-head,.dr-strong,.dr-match",
+    ".dr-match",
+    ".trophy-overlay svg",
+    ".set-head",
+    ".preference-label",
+    ".set-sum",
+    ".setting-row",
+    ".setting-row>div",
+    ".setting-row label",
+    ".audio-channel",
+    ".audio-channel input[type=range]",
+    ".toggle-switch",
+    ".toggle-knob",
+    ".on .toggle-knob",
+    ".toggle-switch.on",
+    ".setup-page .bmh-panel",
+    ".ng-career-home",
+    ".opening-match",
+    ".ng-career-info",
+    ".kickoff-title",
+    ".ng-career-info button,.ng-advance",
+    ".ng-stadium",
+    ".ng-stadium img",
+    ".ng-stadium figcaption",
+    ".ng-club-card",
+    ".ng-club-card img",
+    ".ng-club-identity",
+    ".ng-club-identity time",
+    ".ng-fixture-teams,.next-score",
+    ".ng-fixture-teams img,.next-team img",
+    ".match-date",
+    ".ng-dashboard-strip",
+    ".kpi-card",
+    ".kpi-label",
+    ".kpi-value",
+    ".ng-form-dots",
+    ".ng-form-dots i",
+    ".ng-form-dots .S",
+    ".ng-form-dots .N",
+    ".news>button",
+    ".sheet-scroll,.table-wrap,.table-scroll,.table-container",
+    "table",
+    "td,th",
+    "th",
+    "tbody tr:nth-child(even)",
+    "tbody tr:is(.user-row,.table-row-user,.highlight,.selected,.my-team)",
+    "tr:has([data-playerid]),tr[onclick],.ng-roster-table tbody tr,.classic-market tbody tr",
+    ".ng-roster-summary",
+    ".ng-roster-summary dt",
+    ".ng-roster-summary dd",
+    ".ng-roster-filters",
+    ".ng-roster-filters label",
+    ".ng-roster-zones,.ng-roster-tools",
+    ".ng-roster-zones",
+    ".fitness-meter,.ng-roster-table small,.reserve-info>span,.player-chip>span",
+    ".ng-rating,.pitch-node-rating,.chip-rating",
+    ".ng-unavailable,.live-bench-warn",
+    ".classic-league td:nth-child(2) span",
+    ".blitz-table :is(td,th):not(:nth-child(2)),.classic-league td:not(:nth-child(2))",
+    ".blitz-table :is(td,th)",
+    ":is(.blitz-table,.ng-roster-table,.classic-market,.classic-league) td:nth-child(2)",
+    ".ng-roster-wide",
+    ":is(.ng-roster-table,.classic-market,.classic-league) :is(td,th)",
+    ".ng-roster-table :is(th,td):not(:nth-child(2))",
+    ".classic-market button",
+    ".ng-roster-table :is(td,th):first-child",
+    "[data-shirt]::before",
+    ".ng-roster-summary",
+    ".pitch-board",
+    ".live-eleven",
+    ".pitch-halfline,.pitch-circle,.pitch-box-top,.pitch-box-bottom",
+    ".pitch-halfline",
+    ".pitch-node",
+    ".edit-node,.pitch-board.edit-mode .pitch-node",
+    ".pitch-node>*",
+    ".pitch-node.selected-swap,.player-chip.selected-swap,.pitch-node.drag-over",
+    ".pitch-node.mismatch .ng-pitch-caption",
+    ".ng-pitch-position",
+    "svg.ng-jersey",
+    ".ng-pitch-caption,.pitch-node-top",
+    ".pitch-node-name",
+    ".pitch-node-rating",
+    ".ng-pitch-open",
+    ".tactical-pitch-layer",
+    ".tactical-pitch-layer i",
+    ".tactical-pitch-layer b",
+    ".bench-grid,.stands-grid",
+    ".player-chip,.player-chip:disabled",
+    ".player-chip .ng-jersey",
+    ".player-chip.empty-bench",
+    ".player-chip .chip-name,.reserve-info b",
+    ".live-bench-slot:disabled",
+    ".btn-exec-live-sub:not(:disabled)",
+    ".reserve-call",
+    ".bench-grid,.stands-grid",
+    ".broadcast",
+    ".next-match",
+    ".ng-match-competition,.live-minute-pill,.next-match-subs",
+    ".ng-live-score",
+    ".live-score-digits",
+    ".next-match-controls",
+    ".next-match-controls :is(button,.next-speed,.pause-options)",
+    ".next-live-tabs",
+    ".next-live-tabs button",
+    ".match-scorers,.classic-feed",
+    ".match-scorer-note",
+    ".classic-feed",
+    ".ticker-feed-box",
+    ".ticker-feed-box:not(:has(.ticker-item))",
+    ".ticker-item",
+    ".ticker-min",
+    ".ticker-item.goal",
+    ".classic-match-stats :is(th,td)",
+    ".classic-match-stats tbody th",
+    ".comparison-bar",
+    ".train-week-head,.fixture-row,.nego-log-head,.pc-grid,.office-events,.train-day,.iv-answers,.train-week-row",
+    ".pc-cell,.iv-answer,.train-week-row>*",
+    ".nego-log-entry,.match-events-list,.pc-cell,.sponsor-tag",
+    ".train-sel",
+    ".ng-live-lineups,.classic-feed,.ng-career-home,.classic-pair,.fcm-layout-grid:not(.fcm-layout-editing)",
+    ".fcm-layout-section:not([data-layout-half]),.opening-match",
+    ".ng-career-home",
+    ".round-desk",
+    ".ng-dashboard-strip",
+    ".ng-club-card img",
+    ".ticker-feed-box",
+    ".match-bench-grid",
+    ".pitch-board",
+    ".pitch-node-name",
+    "#app-container:not(.setup-page *):not([data-view=liveticker])",
+    ".standard-sidebar",
+    ".standard-sidebar .ng-wordmark",
+    ".standard-sidebar-nav .nav-btn",
+    ".standard-sidebar-nav .nav-btn[aria-current=page]",
+    ".bmh-nav,body:not(.setup-page) .header-left .ng-wordmark",
+    ".club-title-wrap,#header-date-box,#header-budget-box",
+    ".club-title-wrap",
+    "#header-club-name",
+    "#classic-mast",
+    ".bmh-panel",
+    ".setup-page main>*",
+    ".ng-dashboard",
+    ".ng-dashboard>*",
+    ".ng-dashboard>.ng-club-card",
+    ".ng-dashboard>.round-desk",
+    ".ng-club-card img",
+    ".next-match-controls",
+    ".ng-live",
+    ".lineup-desk",
+    ".lineup-desk .bench-grid",
+    ".lineup-desk .player-chip",
+    ".setting-row,.set-section,.negotiation-box",
+    ".ticker-item",
+    "td,th",
+    ".player-search-nav,.sub-tab-bar,.ng-tactics-tabs,.inbox-filter,.train-mode-grid,.next-half-actions,.iv-meters,.next-half-summary,.ng-formation-control,.teamtalk-grid,.standard-shortcuts",
+    ":is(.player-search-nav,.sub-tab-bar,.ng-tactics-tabs,.inbox-filter,.standard-shortcuts) button",
+    ".ng-formation-control,.train-mode-grid,.next-half-actions",
+    ".ng-formation-control label,.squad-zone-header,.mini-pitch-wrap,.next-half-summary,.train-mode-btn span,.inbox-date,.pc-sub,[data-ui~=\"text-caption\"]",
+    ".squad-zone-header,.mini-pitch-names,.mini-pitch-info,.ng-transfer-overview,.lg-row,.pc-head,.inbox-head,.inbox-toolbar,.goal-flash,.ng-roster-tools",
+    ".squad-zone-header,.mini-pitch-wrap,.next-half-summary,.pc-head,.ng-transfer-overview,.inbox-toolbar",
+    ".selection-lists>*+*,.pc-status,.pc-trait,.inbox-filter,.fcm-app-section,.train-unit-row",
+    ".selection-lists .bmh-box",
+    ".zone-badge,.position-label,.pc-name,.available-funds,.ng-transfer-overview h3,.inbox-title",
+    ".position-label",
+    ".keeper,.contract-pill.medium",
+    ".defence",
+    ".attack,.iv-meter.neg",
+    ".middle,.iv-meter.pos,.available-funds",
+    ".contract-pill,.cal-badge,.pc-rating,.pc-pos",
+    ".pc-pos",
+    ".player-card,.next-halftime",
+    ".pc-head>div:nth-child(2)",
+    ".pc-head button,.pc-head .pc-rating,.pc-pos",
+    ".pc-rating",
+    ".pc-cell span,.pc-cell strong,.train-mode-btn span,.speech-copy small,.next-half-summary b",
+    ".pc-cell span,.pc-sub,.inbox-date,.squad-zone-header>span+span,.fixture-score.unplayed,[data-ui~=\"fg-muted\"]",
+    ".pc-trait,.train-unit-row,.inbox-item,.iv-meter",
+    ".inbox-head",
+    ".inbox-title",
+    ".inbox-item.unread",
+    ".inbox-toolbar",
+    ".inbox-text",
+    ".train-mode-btn.on,.user-match,.goal-flash",
+    ".train-week-row",
+    ".train-week-row select",
+    ".train-sort,.mrow,.cal-clickable",
+    ".train-sort.on,.goal-flash.mine",
+    ".ng-transfer-overview",
+    ".market-actions",
+    ".mini-action-btn",
+    ".fixture-row:has(.fixture-team)",
+    ".fixture-team:first-child",
+    ".fixture-score",
+    ".match-scorers ol",
+    ".match-scorers li",
+    ".match-goal-minute",
+    ".match-report-score",
+    ".teamtalk-grid",
+    ".teamtalk-btn",
+    ".btn-select-teamtalk",
+    ".teamtalk-btn i",
+    ".teamtalk-btn.selected i",
+    "button:is(.active,.primary,[aria-pressed=true],.gold-btn) :is(small,[data-ui~=\"fg-muted\"])",
+    ".next-half-summary",
+    ".mom-bar,.lg-bar",
+    ".mom-bar i,.lg-bar i",
+    ".lg-bar:not(.over) i",
+    ".goal-flash",
+    "#live-pressure-slot:empty",
+    ".classic-match-stats thead th",
+    ".fcm-app-entry button",
+    ".ng-roster-table [data-shirt] small",
+    ".tactical-pitch-layer span",
+    ".market-actions",
+    ".ng-formation-control",
+    ".train-unit-row,.inbox-item,.player-card",
+    ".ng-roster-table td",
+    ".ng-roster-filters",
+    ".fresh-destination-grid,.drawer-group",
+    ".bmh-panel>.fcm-layout-grid[data-layout-region=training]",
+    ".ng-calendar-columns",
+    ".ng-calendar-columns",
+    "[data-view=calendar] #main-viewport",
+    ".ng-calendar-columns aside>.bmh-box:first-child",
+    ".ng-calendar-columns .agenda-grid",
+    ".agenda-grid",
+    ".agenda-cell",
+    ".ag-dow,.ag-ic,.agenda-legend,.agenda-quick",
+    ".agenda-legend,.agenda-month-nav,.agenda-quick",
+    ".agenda-legend i",
+    ".agenda-cell.matchday,.agenda-legend span:nth-child(1) i",
+    ".agenda-cell.cup,.agenda-legend span:nth-child(2) i",
+    ".agenda-cell.friendly,.agenda-legend span:nth-child(3) i",
+    ".agenda-cell.camp,.agenda-legend span:nth-child(4) i",
+    ".agenda-cell.past",
+    ".agenda-cell.today",
+    ".agenda-cell.sel",
+    ".agenda-detail,.live-inapp-toast",
+    ".live-inapp-toast.injury",
+    ".live-inapp-toast.dismissal",
+    ".incident-label",
+    ".nego-mood",
+    ".nego-log-entry",
+    "[data-ui~=\"text-table-text\"]",
+    "[data-ui~=\"weight-bold\"]",
+    "[data-ui~=\"fg-bad\"]",
+    "[data-ui~=\"fg-warn\"]",
+    "[data-ui~=\"fg-good\"]",
+    "[data-ui~=\"fg-info\"]",
+    "[data-ui~=\"bg-good-bg\"]",
+    "[data-ui~=\"bg-bad-bg\"]",
+    "[data-ui~=\"bg-warn\"]",
+    "[data-ui~=\"bg-surface\"]",
+    "[data-ui~=\"bg-subtle\"]"
+   ]
+  }
+ },
+ "dependencies": {
+  "index.html": [
+   "app-icon-192.png",
+   "app-icon-180.png",
+   "appearance.js",
+   "manifest.webmanifest",
+   "bindings.css",
+   "tribune.css",
+   "logo.png",
+   "utils.js",
+   "storage.js",
+   "settings.js",
+   "sound.js",
+   "data.js",
+   "vendor/pako-inflate.js",
+   "zipdata.js",
+   "package_audio.js",
+   "packages.js",
+   "fictional.js",
+   "visual.js",
+   "standard.js",
+   "navigation.js",
+   "engine.js",
+   "world.js",
+   "negotiation.js",
+   "cups.js",
+   "gameflow.js",
+   "life.js",
+   "transfers.js",
+   "loans.js",
+   "stadium.js",
+   "stadium3d.js",
+   "finance.js",
+   "staff.js",
+   "sponsors.js",
+   "grades.js",
+   "interview.js",
+   "coach.js",
+   "motivation.js",
+   "skills.js",
+   "setpieces.js",
+   "training.js",
+   "trainer.js",
+   "intl_data.js",
+   "intl.js",
+   "natlive.js",
+   "calendar.js",
+   "matchreport.js",
+   "matchmetrics.js",
+   "tactical.js",
+   "league.js",
+   "liveticker_engine.js",
+   "liveticker_ui.js",
+   "texts.js",
+   "agenda.js",
+   "squad.js",
+   "international.js",
+   "statistics.js",
+   "chronicle.js",
+   "academy.js",
+   "matchplan.js",
+   "captain.js",
+   "tactics.js",
+   "menu.js",
+   "club.js",
+   "layout.js",
+   "pwa.js"
+  ],
+  "start.html": [
+   "app-icon-192.png",
+   "app-icon-180.png",
+   "appearance.js",
+   "manifest.webmanifest",
+   "bindings.css",
+   "tribune.css",
+   "utils.js",
+   "storage.js",
+   "data.js",
+   "vendor/pako-inflate.js",
+   "zipdata.js",
+   "package_audio.js",
+   "packages.js",
+   "fictional.js",
+   "setup.js",
+   "pwa.js"
+  ]
+ },
+ "runtimeBytes": 3136073,
+ "sharedNames": {
+  "ASSET_VERSION": [
+   "data.js",
+   "sw.js"
+  ]
+ }
+}

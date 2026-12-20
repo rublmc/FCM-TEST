@@ -1,0 +1,113 @@
+{
+  "environment": "same Chromium host, iPhone viewport; three cold starts per build, synchronous route calculation and DOM setup only; no paint benchmark",
+  "measurements": [
+    {
+      "startMs": 855,
+      "careerMs": 3829,
+      "reloadMs": 2185,
+      "version": "2.3.2",
+      "players": 15410,
+      "times": {
+        "office": 24.1,
+        "tactics": 65.7,
+        "squad": 59,
+        "market": 77.8,
+        "stadium": 3.4,
+        "finance": 10.6,
+        "statistics": 3.1,
+        "settings": 7.8
+      },
+      "normalizedSearchMs": 8.5
+    },
+    {
+      "startMs": 996,
+      "careerMs": 5025,
+      "reloadMs": 3508,
+      "version": "2.3.3",
+      "players": 15410,
+      "times": {
+        "office": 51.8,
+        "tactics": 39.3,
+        "squad": 52.5,
+        "market": 177.6,
+        "stadium": 3.9,
+        "finance": 82.4,
+        "statistics": 32.6,
+        "settings": 34.9
+      },
+      "normalizedSearchMs": 98.1
+    },
+    {
+      "startMs": 1489,
+      "careerMs": 3119,
+      "reloadMs": 3318,
+      "version": "2.3.3",
+      "players": 15410,
+      "times": {
+        "office": 24.9,
+        "tactics": 26.6,
+        "squad": 24.1,
+        "market": 75.8,
+        "stadium": 13.8,
+        "finance": 99.6,
+        "statistics": 16.6,
+        "settings": 31.3
+      },
+      "normalizedSearchMs": 42.4
+    },
+    {
+      "startMs": 614,
+      "careerMs": 9318,
+      "reloadMs": 6867,
+      "version": "2.3.2",
+      "players": 15410,
+      "times": {
+        "office": 108.8,
+        "tactics": 82.4,
+        "squad": 83.9,
+        "market": 256.3,
+        "stadium": 15.6,
+        "finance": 71.1,
+        "statistics": 17.6,
+        "settings": 105.3
+      },
+      "normalizedSearchMs": 90.5
+    },
+    {
+      "startMs": 1091,
+      "careerMs": 12629,
+      "reloadMs": 2780,
+      "version": "2.3.2",
+      "players": 15410,
+      "times": {
+        "office": 111.5,
+        "tactics": 217.7,
+        "squad": 208,
+        "market": 388.2,
+        "stadium": 19.3,
+        "finance": 30.8,
+        "statistics": 15.2,
+        "settings": 78
+      },
+      "normalizedSearchMs": 82
+    },
+    {
+      "startMs": 1511,
+      "careerMs": 7231,
+      "reloadMs": 7822,
+      "version": "2.3.3",
+      "players": 15410,
+      "times": {
+        "office": 37.3,
+        "tactics": 134.8,
+        "squad": 135.6,
+        "market": 204.3,
+        "stadium": 31.9,
+        "finance": 62,
+        "statistics": 20.6,
+        "settings": 65.8
+      },
+      "normalizedSearchMs": 25.7
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+ "checks": [
+  {
+   "width": 320,
+   "mode": "month",
+   "count": 31,
+   "min": 44,
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "mode": "14",
+   "count": 14,
+   "min": 44,
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "mode": "month",
+   "count": 31,
+   "min": 46,
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "mode": "14",
+   "count": 14,
+   "min": 46,
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "mode": "month",
+   "count": 31,
+   "min": 49,
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "mode": "14",
+   "count": 14,
+   "min": 49,
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "mode": "month",
+   "count": 31,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "mode": "14",
+   "count": 14,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 480,
+   "mode": "month",
+   "count": 31,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 480,
+   "mode": "14",
+   "count": 14,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "mode": "month",
+   "count": 31,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "mode": "14",
+   "count": 14,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 1440,
+   "mode": "month",
+   "count": 31,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 1440,
+   "mode": "14",
+   "count": 14,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "mode": "month",
+   "count": 31,
+   "min": 51,
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "mode": "14",
+   "count": 14,
+   "min": 51,
+   "overflow": 0
+  }
+ ],
+ "errors": [],
+ "dayRun": true,
+ "trophyFixture": true
+}

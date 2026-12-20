@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "method": "HTTP-Server nach vollständigem SW-Precache beendet",
+  "packages": 3,
+  "club": "fiction-bl1-1",
+  "formats": [
+    {
+      "format": "wav",
+      "outcome": "ended"
+    },
+    {
+      "format": "mp3",
+      "outcome": "ended"
+    }
+  ]
+}

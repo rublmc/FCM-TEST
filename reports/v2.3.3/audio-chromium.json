@@ -1,0 +1,27 @@
+{
+  "browser": "chromium",
+  "passed": true,
+  "stadium242": {
+    "options": 2,
+    "prioritySound": "sound-242",
+    "configuredSound": "bed-generic"
+  },
+  "weightedBag": [
+    "chance-c",
+    "chance-a",
+    "chance-b",
+    "chance-c"
+  ],
+  "crossfadeAndStop": true,
+  "routing": {
+    "homeOnly": true,
+    "clubOnly": true,
+    "lowOnly": true
+  },
+  "realEnded": true,
+  "skip": true,
+  "soundOff": true,
+  "blockedFallback": true,
+  "offWhilePlaying": true,
+  "nonBlocking": true
+}
