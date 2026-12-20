@@ -5,7 +5,7 @@ const VERSION = '2.3.2';
 const ASSET_VERSION = '66.4';
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = 'fcm-shell-' + SCOPE + '-';
-const CACHE = CACHE_PREFIX + '2302-cf4178890dbf';
+const CACHE = CACHE_PREFIX + '2302-f8f86f5f57a1';
 const FILES = {
   "academy.js": "cb80e965c39ccedcba362fa4d7dc32b171f28788e84d98dbb51dd63a3ec43ae9",
   "agenda.js": "03212027a69231bdf1f206ad1064f470cb9f22c0e4b11c03e06474829d10dc56",
@@ -18,7 +18,7 @@ const FILES = {
   "calendar.js": "40e6fe39dec38516aa939f863dbf8ca73cd3ec6c0c073a3a6752a7fcacc89305",
   "captain.js": "d13b65be12ca0215dfe7bf865cdb6551d575d1fefa4949149c8fef8200312fc1",
   "chronicle.js": "620e35c6500a9d9cc95b06ea77b4853d7764dd0838a8f854247b132e3d40e45e",
-  "classic.css": "607023ef4d4482ee59b9ba0313810105249a5952f6f507a55bae945f0d5a355b",
+  "classic.css": "c2ccd4e49726ab0e43975dd0dee5c4c5f66b12014cee6a1689d074fef2f6d74b",
   "club.js": "bd5a9249f11ad4a5e66a78234b9feac74065f569bdfcfb1c9ff27110f210de4b",
   "coach.js": "683fa85cc6626a2916aa34e94474795d7d4ca79edca25cd2a87c18d6ff555ede",
   "cups.js": "d4af633aa4e29a5c5f21f3f8e92fb9309aee90b982d246ce570046895450acb1",
@@ -64,7 +64,7 @@ const FILES = {
   "squad.js": "83d7295640d66f0b99491ec8184e944b0729b42397b6f24bdabd2714f1e11eee",
   "stadium-neutral.svg": "2a7f29778467219ad5fab62be6c5e26a77c4d1fe4248b7f06c670e5b3528d549",
   "stadium.js": "2af7f602c7eecfa5cecf0a9c835d44521b01a87306273397e4a70509997a00c9",
-  "stadium3d.js": "069e232fa1c3c6e69342d3e990ef54e4d13cbd3033ce331b6d233b9abf64bb59",
+  "stadium3d.js": "9fa963ec61f7e96d7868c19537c45d2de947dc063ec77ead7f376b4cd2899671",
   "staff.js": "1e8e7489a5953487f1fa3ae6b6792c557bf8582cbb0c2caacfd076e8e2ccfbf8",
   "standard.js": "5b79d1fe13654c515ed0baa5229dbda7fdd430348c0d6b8f41375c1a057b2f7b",
   "start.html": "5fcb10eec7cc393f3b45dfa98f8b8a9d871a39cea131104259f2b2a5602403a9",

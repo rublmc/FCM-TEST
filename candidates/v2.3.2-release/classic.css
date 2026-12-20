@@ -279,7 +279,7 @@ html, body { width: 100%; max-width: 100%; height: 100%; overflow: hidden; overs
 }
 .trophy-tile { display: flex; flex-direction: column; gap: 2px; padding: 4px; cursor: pointer; text-align: center; min-width: 0; }
 .trophy-tile .trophy-svg { width: 100%; height: auto; display: block; }
-.trophy-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: calc(env(safe-area-inset-top, 10px) + 10px) 12px calc(env(safe-area-inset-bottom, 10px) + 10px); animation: toastSlideIn 0.3s ease-out; }
+.trophy-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: calc(env(safe-area-inset-top, 10px) + 10px) 12px calc(env(safe-area-inset-bottom, 10px) + 10px);  }
 .trophy-card { width: 100%; max-width: 380px; max-height: 100%; overflow-y: auto; padding: 10px; text-align: center; }
 .trophy-card .trophy-svg { width: 100%; height: auto; display: block; border: 1px solid #0b1c10; animation: trophyLift 1.4s ease-out; }
 .trophy-kicker { letter-spacing: 1px; margin-bottom: 6px; }
