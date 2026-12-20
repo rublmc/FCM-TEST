@@ -1,0 +1,25 @@
+{
+  "before": {
+    "page": [
+      320,
+      320
+    ],
+    "clubImage": {
+      "fit": "fill",
+      "width": "35px",
+      "height": "40px"
+    }
+  },
+  "dialog": {
+    "page": [
+      320,
+      320
+    ],
+    "width": [
+      316,
+      282
+    ],
+    "closeTop": 931.203125,
+    "viewportHeight": 568
+  }
+}

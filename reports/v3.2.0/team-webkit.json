@@ -1,0 +1,15 @@
+{
+  "engine": "webkit",
+  "checks": [
+    "Roster, search, group, sort and player profile",
+    "11+10, tap swap, stands, cancellation, custom formation and automatic lineup",
+    "Injuries and suspensions, invalid nomination rejected",
+    "Tactics parameters, role, presets, captain, standard and layout",
+    "Training plan, save, reopen, identical team fields, layout persistence",
+    "One and multiple live inbox events, long text and dialog at 320px",
+    "Initial formation, automatic lineup and tactical choices match 2.3.3",
+    "Controlled six-day 2.3.3 training comparison"
+  ],
+  "errors": [],
+  "screens": []
+}
