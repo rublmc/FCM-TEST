@@ -1,0 +1,23 @@
+{
+  "browser": "chromium",
+  "passed": true,
+  "rejectedAndPreviousPreserved": [
+    "json",
+    "missing",
+    "ids",
+    "version",
+    "keys",
+    "type",
+    "path"
+  ],
+  "quotaFailurePreserved": true,
+  "isolatedDatabase": true,
+  "localDatabase": true,
+  "mediaRoundTrip": true,
+  "offlineRestart": true,
+  "backupFiles": [
+    "FCM27_Backup_Neutralstadt_1.json"
+  ],
+  "backupRestoredByteIdentical": true,
+  "mobile": true
+}

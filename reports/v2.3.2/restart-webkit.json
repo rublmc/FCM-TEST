@@ -1,0 +1,16 @@
+{
+  "which": "webkit",
+  "passed": true,
+  "simulatedStandalone": true,
+  "serverClosed": true,
+  "offlineTabLaunches": 2,
+  "storedAndReloaded": true,
+  "packageIds": [
+    "neutral-database",
+    "neutral-graphics",
+    "neutral-sound"
+  ],
+  "version": "2.3.2",
+  "db": "fcm27-test-2302",
+  "errors": []
+}

@@ -1,0 +1,7 @@
+{
+  "corruptCacheRepaired": true,
+  "automaticIdleUpdate": true,
+  "foreignCachePreserved": true,
+  "offlineRelaunch": true,
+  "isolatedTest": true
+}

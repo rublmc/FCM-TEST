@@ -1,0 +1,24 @@
+{
+  "which": "chromium",
+  "steps": [
+    "Start und Vereinswahl",
+    "Sechs Touch-Ziele, Zurück, Menü, Einstellungen, App-Dialog",
+    "Geometrie und Ausrichtung",
+    "Trainingsplanung, Spielerwerte und Einheiten",
+    "Vertragsgespräch, Transferverhandlung und Antwort",
+    "Interview mit Antworten und Abschluss",
+    "Ligaspiel, zehnter Ersatzspieler, Spieltagwechsel, Sicherung und erneutes Laden"
+  ],
+  "errors": [],
+  "start": {
+    "swap": true,
+    "used": 1,
+    "matchday": 1,
+    "phase": "FIRST_HALF",
+    "max": 5
+  },
+  "end": {
+    "matchday": 2,
+    "budget": 38369467
+  }
+}

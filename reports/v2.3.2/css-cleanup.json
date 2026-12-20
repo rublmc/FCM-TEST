@@ -1,0 +1,2063 @@
+{
+ "aliases": {
+  "--fresh-surface": "--surface",
+  "--fresh-subtle": "--subtle",
+  "--fresh-ink": "--ink",
+  "--fresh-muted": "--muted",
+  "--fresh-border": "--line",
+  "--fresh-danger": "--bad",
+  "--fresh-success": "--good",
+  "--fresh-primary": "--action",
+  "--fresh-blue": "--info",
+  "--fresh-amber": "--warn",
+  "--fresh-navy": "--surface",
+  "--fresh-mint": "--signal",
+  "--fresh-line": "--line",
+  "--panel-bg": "--canvas",
+  "--panel-light": "--surface",
+  "--panel-shadow": "--line",
+  "--bg-dark": "--canvas",
+  "--text-dark": "--ink",
+  "--text-light": "--ink",
+  "--pitch-green": "--good",
+  "--pitch-dark": "--surface",
+  "--accent-gold": "--warn",
+  "--accent-red": "--bad",
+  "--ui-surface": "--surface",
+  "--ui-raised": "--subtle",
+  "--ui-ink": "--ink",
+  "--ui-muted": "--muted",
+  "--ui-line": "--line",
+  "--ui-title": "--surface",
+  "--ui-info": "--info-bg",
+  "--ui-good": "--good-bg",
+  "--ui-warn": "--warn-bg",
+  "--ui-bad": "--bad-bg",
+  "--ui-icon": "--action",
+  "--ui-focus": "--info",
+  "--ib-pale": "--subtle",
+  "--ib-light": "--subtle",
+  "--ib-mint": "--good-bg",
+  "--ib-green": "--surface",
+  "--ib-dark1": "--surface",
+  "--ib-dark2": "--surface",
+  "--ib-dark3": "--canvas",
+  "--ib-gray": "--subtle",
+  "--ibd-green2": "--line",
+  "--ibd-gold": "--line-strong",
+  "--ib-gold": "--warn",
+  "--ic-green": "--ink",
+  "--ic-green2": "--good",
+  "--ic-lime": "--good",
+  "--ic-mint": "--muted",
+  "--ic-sage": "--muted",
+  "--ic-sage2": "--muted",
+  "--ic-gold": "--warn",
+  "--ic-yellow": "--warn",
+  "--rm-neutral": "--surface",
+  "--rm-ink": "--ink"
+ },
+ "obsolete": [
+  [
+   "ng-07268c2979",
+   " font-weight:bold; font-size:var(--caption); margin-bottom:4px; "
+  ],
+  [
+   "ng-1eb6d8ac1c",
+   " border-color:#a82424; background:var(--bad-bg); color:var(--ink); "
+  ],
+  [
+   "ng-2e76f3e6d1",
+   " padding:7px 9px; margin-bottom:6px; "
+  ],
+  [
+   "ng-64a30a59ef",
+   " padding: 6px; "
+  ],
+  [
+   "ng-6978e5e0ca",
+   " display:flex; gap:6px; margin-bottom:6px; font-size:var(--caption); flex-wrap:wrap; "
+  ],
+  [
+   "ng-832c93ace7",
+   " font-size:var(--caption); font-weight:bold; margin-bottom:4px; color:var(--muted); "
+  ],
+  [
+   "ng-9a4010d5a1",
+   " width:100%; margin-top:10px; "
+  ],
+  [
+   "ng-9f0cf3317e",
+   " font-size:var(--caption); margin-top:6px; "
+  ],
+  [
+   "ng-a3e18b717a",
+   " font-size:var(--caption); margin-top:8px; "
+  ],
+  [
+   "ng-b059368c21",
+   " margin-bottom:0; flex:1; "
+  ],
+  [
+   "ng-e91408609a",
+   " width:29%; "
+  ]
+ ],
+ "retained": {
+  "ng-00275bbfcf": "show-flex justify-space-between items-center gap-6 mb-8",
+  "ng-01da5032e1": "text-caption fg-ink mt-4",
+  "ng-0352e8d282": "bg-surface fg-ink border-color-line-strong",
+  "ng-045fdafefe": "text-caption font-style-italic",
+  "ng-0702f82fec": "width-100pct p-9 text-table-text",
+  "ng-07a3932d5e": "flow-wrap text-caption",
+  "ng-07eb57450d": "width-100pct bg-warn",
+  "ng-084a571917": "bg-surface fg-ink border-color-line-strong align-center p-9 mb-6",
+  "ng-08925df33b": "text-caption margin-2-0-4-0",
+  "ng-08ae09882d": "text-caption align-center",
+  "ng-092a105f20": "p-6 text-caption",
+  "ng-0b092a1f2a": "show-flex justify-space-between items-flex-start gap-6",
+  "ng-0bf878462a": "show-block text-caption mt-4",
+  "ng-0c183a953a": "show-grid cols-repeat-2-1fr gap-4",
+  "ng-0cada3c48e": "text-caption fg-info mb-4",
+  "ng-0d83fa7ce0": "text-caption fg-muted margin-2-0",
+  "ng-0d8e8d76b7": "width-15pct",
+  "ng-0f231ccf98": "fg-good",
+  "ng-0f90fe851e": "text-caption margin-8-0",
+  "ng-0f9da4218e": "bg-subtle",
+  "ng-101dd69564": "width-30pct",
+  "ng-12e1c604e5": "text-caption",
+  "ng-130cfba246": "mb-3",
+  "ng-134ec08bf5": "show-flex justify-space-between items-center mb-6 gap-4",
+  "ng-13d723edda": "text-caption line-height-1-35",
+  "ng-13f134191f": "show-flex gap-8 mt-8",
+  "ng-13f1e535d3": "width-52pct",
+  "ng-13fa92efa3": "width-35pct",
+  "ng-1404f66d2b": "p-8 bg-surface fg-ink border-color-line-strong",
+  "ng-15b7c79e67": "show-flex gap-3",
+  "ng-16083b6eae": "text-caption weight-bold mb-3-alt",
+  "ng-18219d2220": "width-100pct text-caption weight-normal",
+  "ng-19d810267c": "text-caption mb-4",
+  "ng-19f0a72d34": "text-caption show-flex items-center gap-6",
+  "ng-1a6e9b9dc0": "text-table-text fg-ink overflow-hidden text-overflow-ellipsis ws-nowrap",
+  "ng-1c313663a5": "text-caption fg-muted margin-2-0-4-0",
+  "ng-1c3908cc39": "text-caption fg-muted",
+  "ng-1c4d84f36a": "text-caption fg-muted",
+  "ng-1cda620a33": "p-2-6",
+  "ng-1d8ede155f": "text-caption weight-normal",
+  "ng-1da9facb4d": "margin-0",
+  "ng-1e83cacfc0": "width-100pct text-caption fg-muted align-center",
+  "ng-1efa65b79d": "show-grid cols-1fr-auto gap-4 items-center",
+  "ng-1f71ec4de0": "p-5-7",
+  "ng-1ff06d06d2": "text-caption fg-muted mb-2",
+  "ng-2094e02ecb": "width-100pct p-9",
+  "ng-20acc54642": "text-caption mb-6",
+  "ng-20d0237ffe": "show-flex gap-4 margin-4-0",
+  "ng-210df6238d": "show-flex justify-space-between items-center mb-4",
+  "ng-224b120730": "width-auto p-1-6",
+  "ng-226a9d6195": "width-14pct",
+  "ng-241a3fd838": "text-caption fg-muted margin-3-0-4-0",
+  "ng-2430c7f848": "show-grid gap-4",
+  "ng-24a041117d": "show-grid cols-1fr-1fr gap-6 mt-4",
+  "ng-24d9ad54f6": "bg-subtle weight-bold flow-wrap",
+  "ng-24fbae5249": "show-flex gap-4",
+  "ng-2521f90863": "mb-0 flex-1 text-caption p-3",
+  "ng-25e0563943": "width-34pct",
+  "ng-2650a4fcc0": "show-flex justify-space-between items-center mb-6",
+  "ng-26e7ddfc79": "show-grid cols-1fr-1fr gap-6 mt-4",
+  "ng-275ed6086d": "show-grid cols-1fr-1fr gap-6 mb-6",
+  "ng-28437af05e": "bg-surface border-1-solid-line p-7 mb-6",
+  "ng-29d36385cf": "width-18pct",
+  "ng-2bb97d0f63": "show-flex gap-8 mt-6 border-top-1-dashed-b5bab7 padding-top-4",
+  "ng-2c5ec51209": "fg-muted",
+  "ng-2d98adf5c6": "mb-10",
+  "ng-2e0a1f3ff3": "width-24pct",
+  "ng-2e34953e3b": "ws-normal",
+  "ng-2e78786cbe": "text-table-text mb-6",
+  "ng-2eef859e27": "width-39pct",
+  "ng-2f8e8ab1f2": "width-auto",
+  "ng-2fd7789b39": "mt-6",
+  "ng-3032db11f5": "show-flex justify-space-between items-center gap-6 mt-4 text-caption bg-surface border-1-solid-b5bab7 p-4-6",
+  "ng-30ab6b4784": "flow-wrap bg-surface",
+  "ng-30e987331a": "mb-0 text-caption p-4",
+  "ng-319d8f5107": "text-caption fg-good",
+  "ng-32b1c07725": "flex-1 fg-muted",
+  "ng-331e925370": "flex-2",
+  "ng-347fa89922": "weight-normal text-caption",
+  "ng-34a81cf392": "text-caption fg-ink mt-3",
+  "ng-34a8688049": "show-grid cols-repeat-3-1fr gap-4 mb-6",
+  "ng-3501e13a18": "fg-good weight-bold",
+  "ng-3581abf003": "fg-warn weight-bold",
+  "ng-367da999e5": "min-width-0",
+  "ng-3682990b94": "show-flex justify-space-between items-center mb-4 gap-4",
+  "ng-369c9555cf": "border-left-color-c92a2a",
+  "ng-37f83849bd": "width-13pct",
+  "ng-384dc3be24": "p-8 border-color-line-strong bg-subtle",
+  "ng-395c80f2d7": "fg-bad weight-bold",
+  "ng-3aa821b112": "text-table-text fg-info mb-4",
+  "ng-3b0b62baa8": "width-8pct",
+  "ng-3b30d0389e": "width-10pct",
+  "ng-3bc712f7e1": "text-caption fg-good",
+  "ng-3d444a0c4e": "show-flex items-center gap-6",
+  "ng-3d7e5cd98c": "p-2-7 align-self-flex-start",
+  "ng-40080dbd75": "width-11pct",
+  "ng-412e512438": "text-caption fg-muted mb-4",
+  "ng-41a1d88ce8": "text-caption margin-0-0-8-0 fg-warn",
+  "ng-41f999b3fb": "show-flex justify-space-between items-center",
+  "ng-433e8acd82": "p-3-8",
+  "ng-44284f0981": "width-100pct mb-8 p-10",
+  "ng-448491d087": "width-100pct mb-12",
+  "ng-44cd1236df": "p-8",
+  "ng-45e7b992a0": "width-auto p-3-6",
+  "ng-461c03cfa7": "width-38pct",
+  "ng-4723d77fad": "text-caption weight-bold fg-ink cursor-pointer",
+  "ng-47fb094e8d": "text-table-text",
+  "ng-491677c255": "fg-warn weight-bold text-caption",
+  "ng-49c3f3a861": "show-grid cols-1fr gap-2",
+  "ng-49ee9dfa4f": "show-grid cols-repeat-3-1fr gap-4 mt-5",
+  "ng-4c09cc9182": "mt-6 fg-warn weight-bold",
+  "ng-4c3d3d20f3": "max-height-210 overflow-y-auto bg-subtle fg-ink p-4 border-1-solid-line",
+  "ng-4c62e1c5c3": "text-caption mt-4",
+  "ng-4cee4e4922": "show-grid cols-1fr-1fr gap-6",
+  "ng-4d2dc3acde": "show-flex gap-4 mb-6 flow-wrap",
+  "ng-4ecd1e9e68": "text-caption fg-ink margin-2-0",
+  "ng-4efc3c2fd0": "fg-warn",
+  "ng-4f0d649bae": "align-right ws-nowrap text-caption",
+  "ng-4f8b51ed8f": "p-8 mb-6",
+  "ng-52268f23fa": "bg-warn",
+  "ng-524718b0f7": "text-table-text weight-bold fg-warn",
+  "ng-5302482035": "text-caption cursor-pointer",
+  "ng-543bb0ca95": "width-17pct",
+  "ng-54e04bd4a3": "flex-1 align-left",
+  "ng-554e67e9a0": "p-8 bg-subtle border-color-line",
+  "ng-574cb70fac": "width-auto p-3-8 mt-3",
+  "ng-585933f067": "p-2-7",
+  "ng-58fe9f25bb": "text-caption margin-3-0",
+  "ng-596bc8a4cf": "show-grid cols-repeat-4-1fr gap-4 mb-8",
+  "ng-59b81d354f": "width-48pct",
+  "ng-5a623256c1": "text-caption mb-8",
+  "ng-5bf6b7c51e": "text-caption fg-muted mb-6",
+  "ng-5d0ee155b6": "width-100pct margin-2-0",
+  "ng-5d12249439": "show-block text-caption mt-5 fg-ink",
+  "ng-5f0433c16b": "text-caption fg-ink mb-4",
+  "ng-5fcc5996cb": "text-caption",
+  "ng-60946a2f75": "margin-4-0",
+  "ng-614330209a": "text-caption fg-ink line-height-1-25 mb-6",
+  "ng-6155d6657c": "text-caption fg-muted mt-4",
+  "ng-61b6606020": "width-33pct",
+  "ng-61d8fe2ec5": "p-4",
+  "ng-62098d2003": "text-caption fg-muted margin-4-0",
+  "ng-62c1a7223b": "width-100pct align-left mb-6 p-10",
+  "ng-62c79fdaf9": "p-6 mb-8",
+  "ng-62e1938f88": "opacity-0-55",
+  "ng-63d058f849": "cursor-pointer",
+  "ng-65f0376430": "mb-6 p-5-8",
+  "ng-6631594d86": "show-flex justify-space-between items-center bg-subtle border-1-solid-line p-5-7 mb-6 cursor-pointer text-caption",
+  "ng-6646d47208": "text-0-9rem",
+  "ng-66593cc25e": "show-flex justify-space-between items-center gap-4",
+  "ng-6672e8d2d5": "mt-6 border-top-1-dashed-line padding-top-4 text-caption fg-ink",
+  "ng-66fda41559": "text-caption fg-muted",
+  "ng-6703ae6a88": "text-caption fg-bad mt-4",
+  "ng-67c71ce806": "text-table-text fg-ink align-center",
+  "ng-689b380a4a": "text-caption mt-3",
+  "ng-6a590a85a1": "bg-subtle text-caption",
+  "ng-6c002e2180": "mb-6",
+  "ng-6cd8392614": "text-table-text fg-ink mb-4",
+  "ng-6d6c26940a": "show-grid cols-minmax-0-1fr-minmax-0-1fr gap-6",
+  "ng-6df86c1488": "p-10 bg-surface fg-ink border-color-line-strong align-center",
+  "ng-6e573243f0": "gap-4 mb-6",
+  "ng-6f1e956921": "text-caption fg-muted mt-6",
+  "ng-700dd5f94a": "width-100pct text-caption fg-info",
+  "ng-7209cdf5cd": "align-right fg-bad",
+  "ng-725297c13d": "flex-1 min-width-0",
+  "ng-72a5a0c1d4": "text-caption fg-muted margin-5-0-3-0",
+  "ng-72d547f2b7": "width-auto p-3-8",
+  "ng-731feaea86": "text-table-text fg-ink margin-0",
+  "ng-7403818cb9": "text-caption gap-4",
+  "ng-74d9e1d999": "width-100pct bg-warn fg-ink",
+  "ng-7544c09ed4": "margin-0 text-caption p-3",
+  "ng-76084ee4e5": "mb-0",
+  "ng-7623f05545": "flex-1",
+  "ng-76b216b775": "show-flex gap-4 mt-5",
+  "ng-76d2a880f4": "margin-2-0-0-0 text-caption p-4",
+  "ng-76fdd21aaf": "width-14pct weight-bold fg-ink",
+  "ng-779c1c961d": "fg-ink weight-bold",
+  "ng-7932fc8a52": "show-block text-caption mt-6",
+  "ng-7935d6db37": "p-3-6",
+  "ng-79f70c657f": "text-caption fg-muted margin-3-0",
+  "ng-7a471da25a": "show-flex justify-space-between items-center gap-6 mt-4",
+  "ng-7be16b681b": "show-flex justify-space-between items-center mb-4 gap-6",
+  "ng-7c8c191ace": "bg-subtle border-1-solid-767a77 p-6-8 text-caption",
+  "ng-7cadcd97c5": "text-caption fg-bad",
+  "ng-7d108aeb7b": "text-caption fg-bad mb-4",
+  "ng-7f3cbaf643": "mb-8",
+  "ng-7f6c324bd3": "p-1-6 text-caption bg-rgba-255-255-255-0-18 fg-ink border-color-rgba-255-255-255-0-4",
+  "ng-8016889fb4": "width-100pct show-flex justify-space-between items-center gap-4 mt-3",
+  "ng-80c6e463ac": "p-6-8 text-caption bg-subtle border-color-b58900",
+  "ng-80d5ae78c9": "text-table-text mb-4",
+  "ng-80db33818e": "text-caption mt-3 line-height-1-4",
+  "ng-8634fceed7": "p-8 mb-8",
+  "ng-876bfbf194": "width-19pct",
+  "ng-87d0eb30cb": "text-caption margin-4-0-8-0",
+  "ng-885d720aa4": "p-6",
+  "ng-89a59037b8": "fg-good",
+  "ng-89e893274a": "overflow-hidden text-overflow-ellipsis ws-nowrap max-width-62pct",
+  "ng-8bfc7d803f": "text-caption fg-muted mt-3",
+  "ng-8bfcc9b786": "width-100pct p-10",
+  "ng-8c2171059e": "flex-direction-column items-stretch",
+  "ng-8cc0fe2a19": "margin-6-0",
+  "ng-8e2aee9a5d": "opacity-0-6",
+  "ng-8e37df2c24": "margin-2-0-4-0",
+  "ng-8eb4757385": "show-flex gap-6 mb-6",
+  "ng-8eb827c4b9": "text-caption fg-muted show-block",
+  "ng-8f40fe2d88": "width-100pct mt-4",
+  "ng-8fcf9b11f6": "text-caption fg-muted margin-4-0-6-0",
+  "ng-9260f37d47": "text-caption fg-muted mb-6",
+  "ng-9304dd9a75": "text-table-text fg-warn weight-bold",
+  "ng-9368a0aedc": "text-caption fg-info weight-bold margin-2-0",
+  "ng-95b077cea4": "text-caption fg-warn",
+  "ng-95d2b31884": "show-flex gap-6 mt-5",
+  "ng-98c466cb71": "width-auto p-3-7",
+  "ng-98e06ce3a6": "align-center ws-nowrap",
+  "ng-98f67196f0": "mb-0 text-caption p-3 flex-1",
+  "ng-9a01384148": "text-caption fg-bad weight-bold mb-4",
+  "ng-9b7a673465": "p-6 margin-0-0-6-0",
+  "ng-9c429f6952": "text-caption fg-muted mb-4",
+  "ng-9cf0062c4a": "width-56pct",
+  "ng-9d16820f46": "margin-2-0",
+  "ng-9d78dcb30b": "text-caption fg-ink margin-8-0-4-0",
+  "ng-9deb4d0bcc": "flow-wrap",
+  "ng-9fc4723d2d": "border-left-color-line-strong",
+  "ng-a01636ead5": "mt-4 fg-muted",
+  "ng-a047252ca4": "show-flex justify-space-between items-center gap-6",
+  "ng-a0e5daccba": "text-table-text fg-ink margin-8-0-4-0",
+  "ng-a11b87cfd3": "text-caption mt-2",
+  "ng-a159b3ffdc": "p-2-7 text-caption",
+  "ng-a1f6138df8": "text-caption weight-bold show-block mb-2",
+  "ng-a2b70c36b2": "text-caption align-center weight-bold",
+  "ng-a3a0419ea5": "width-20pct",
+  "ng-a3a5568692": "mt-4",
+  "ng-a42b50b074": "text-caption fg-muted mt-3",
+  "ng-a43f6c7890": "text-caption fg-bad mb-6",
+  "ng-a45d1c8e89": "show-flex gap-6 items-center mb-6",
+  "ng-a46a3f48c2": "text-caption fg-muted margin-4-0",
+  "ng-a49744f787": "width-100pct align-left mb-8 p-12 show-flex justify-space-between items-center",
+  "ng-a4f5006bd4": "text-caption fg-muted mt-3",
+  "ng-a527bac1ee": "align-right",
+  "ng-a61b43850e": "margin-6-0-2-0",
+  "ng-a6e05e4e7b": "fg-warn text-table-text",
+  "ng-a72a7d150b": "p-4-6",
+  "ng-a8afb8dea4": "text-caption weight-bold fg-ink",
+  "ng-a8fa7764b0": "align-right fg-ink",
+  "ng-a9efa5449f": "ws-nowrap",
+  "ng-aa21d86db9": "text-caption fg-muted p-4",
+  "ng-ac4cc39007": "width-auto p-2-6",
+  "ng-ac7e7e371b": "width-100pct margin-4-0",
+  "ng-accb83c461": "show-flex gap-4 mb-6",
+  "ng-ad04eac384": "text-caption fg-muted margin-3-0-6-0",
+  "ng-ad0931ba68": "text-caption line-height-1-45",
+  "ng-adc30efc6c": "text-caption fg-ink line-height-1-4 mb-2",
+  "ng-aed7262a29": "text-caption fg-muted margin-4-0-4-0",
+  "ng-afb2ae18ff": "text-caption margin-4-0",
+  "ng-afd68b10ca": "text-table-text fg-ink mb-6",
+  "ng-b0816963d9": "mt-2",
+  "ng-b1e0293b41": "text-caption mt-5",
+  "ng-b22a1acb0e": "show-flex flex-direction-column gap-5",
+  "ng-b33ca680cb": "bg-subtle flow-wrap",
+  "ng-b361b0fb7e": "p-2-8",
+  "ng-b4793a1db4": "opacity-0-7 mt-3",
+  "ng-b5833b18bf": "align-right text-caption",
+  "ng-b5e2f243b3": "align-right weight-bold ws-nowrap",
+  "ng-b61ec7b44a": "weight-bold margin-4-0 text-table-text",
+  "ng-b62cb51159": "width-21pct",
+  "ng-b630719e5d": "width-9pct",
+  "ng-b6a6bb8b26": "text-caption fg-muted mt-2",
+  "ng-b75f1ec48e": "text-caption line-height-1-5",
+  "ng-b7ecdfaf5a": "mt-3",
+  "ng-b81ec21df9": "text-caption width-16 align-center",
+  "ng-b95c4544fe": "show-flex justify-space-between items-center gap-6 mb-4",
+  "ng-b9de86e2ff": "mt-7",
+  "ng-ba6e9b766c": "text-caption fg-ink mt-2",
+  "ng-baa14c16b6": "text-caption fg-muted margin-4-0-6-0-alt",
+  "ng-bb4b89032b": "p-1-6",
+  "ng-bbc9413a42": "width-18pct weight-bold",
+  "ng-bc1989dcad": "width-12pct",
+  "ng-be74719ad4": "p-2-6 text-caption",
+  "ng-bf5de6495c": "text-table-text fg-ink",
+  "ng-c0118073b4": "bg-subtle fg-ink",
+  "ng-c0eb8cbdd5": "fg-bad",
+  "ng-c12e00704d": "mb-8 fg-ink",
+  "ng-c2080191eb": "text-caption margin-2-0-6-0",
+  "ng-c28bd948da": "align-left",
+  "ng-c33e871675": "text-1-05rem fg-ink",
+  "ng-c362129015": "flex-direction-column items-stretch gap-2 cursor-pointer",
+  "ng-c3d46bbda3": "mb-0 width-auto text-caption p-2",
+  "ng-c499059e8d": "width-100pct mt-4",
+  "ng-c4b2bc0ed3": "weight-bold",
+  "ng-c5f72a8bf3": "show-flex gap-6",
+  "ng-c6c25746f6": "text-caption fg-muted mt-4",
+  "ng-c7659cbd1e": "bg-bad-bg border-color-a82424 p-7-8 text-caption",
+  "ng-c79490b383": "show-block text-caption fg-muted",
+  "ng-c817485e1f": "show-flex gap-8 mt-3 flow-wrap",
+  "ng-c8be1ccba6": "show-none",
+  "ng-c9b64bc905": "text-caption fg-ink",
+  "ng-cad980f4b7": "width-100pct",
+  "ng-cb0524357e": "show-flex justify-space-between items-center gap-6 mb-6",
+  "ng-cb92ec43c6": "p-8",
+  "ng-cd1c5a40ec": "text-caption mb-2",
+  "ng-cde84a6c4f": "text-caption weight-bold",
+  "ng-ce05ef285b": "min-width-44",
+  "ng-d1f20ffa27": "width-100pct mb-6",
+  "ng-d271362d1e": "text-caption fg-warn",
+  "ng-d4cfd02a73": "width-100pct margin-6-0",
+  "ng-d4dbbfeeb1": "text-caption fg-muted mt-6",
+  "ng-d59be64d2f": "text-caption show-block mb-2",
+  "ng-d85e498f91": "p-6 bg-subtle border-color-1c7ed6",
+  "ng-d982937dda": "mb-4",
+  "ng-dac4fe6c9b": "align-center",
+  "ng-dafb69adda": "flex-1 overflow-hidden text-overflow-ellipsis ws-nowrap",
+  "ng-dbed8f6f2a": "weight-bold ws-nowrap",
+  "ng-dd920e644a": "width-100pct mt-8",
+  "ng-de1c6048d4": "text-caption fg-warn mt-3",
+  "ng-de5651a559": "show-grid cols-1fr-1fr gap-4 margin-2-0-6-0-alt items-center",
+  "ng-df3c5c9e84": "show-flex gap-6 mt-6",
+  "ng-e19d95e034": "border-bottom-none",
+  "ng-e2431546f9": "show-flex justify-space-between items-center gap-6 mt-4 text-caption",
+  "ng-e2ca41d07c": "text-caption fg-muted margin-3-0",
+  "ng-e3802d33ac": "width-100pct mb-8",
+  "ng-e3f916eccd": "fg-muted",
+  "ng-e4ad4a163b": "mb-8",
+  "ng-e52de6e907": "show-flex justify-space-between gap-4",
+  "ng-e5d6bae933": "show-flex justify-space-between items-center mb-8",
+  "ng-e9280053ba": "text-caption fg-bad bg-bad-bg border-1-solid-a82424 p-4-6 margin-4-0",
+  "ng-e9f7e3b07f": "weight-bold text-table-text fg-warn mb-2",
+  "ng-e9fdaa7e34": "width-100pct mt-6",
+  "ng-ea558f7c83": "width-41pct",
+  "ng-ea703858cd": "gap-4 mb-8",
+  "ng-eb036ad9ce": "text-caption weight-bold cursor-pointer",
+  "ng-ebefc03be3": "bg-subtle border-color-line",
+  "ng-ec159c9dc6": "width-24pct weight-bold",
+  "ng-ed8936660d": "p-6 bg-subtle border-color-b58900",
+  "ng-ee1da350e6": "text-caption align-center margin-2-0-4-0",
+  "ng-ee60237d44": "width-100pct p-10 mt-8",
+  "ng-ee82001542": "ml-4",
+  "ng-f0299b4ece": "mb-3-alt text-caption p-3",
+  "ng-f23d205606": "opacity-0-5",
+  "ng-f2440cb0cb": "fg-ink",
+  "ng-f24dc60a1c": "text-table-text mb-2",
+  "ng-f2f09bad41": "mt-6 text-caption",
+  "ng-f344982213": "width-100pct mt-5",
+  "ng-f3e6617389": "margin-2-0-0-0 text-caption p-3",
+  "ng-f64a4643f8": "show-block text-caption fg-ink weight-bold",
+  "ng-f6536f2def": "text-caption fg-muted margin-4-0-8-0-alt",
+  "ng-f6f4248cc9": "bg-good-bg fg-ink",
+  "ng-f75971f9f3": "min-width-58",
+  "ng-f7b3c4db11": "show-flex gap-6 mt-8",
+  "ng-f7b72c9488": "width-100pct align-left mb-6 p-9 show-flex justify-space-between items-center",
+  "ng-f93fa746ea": "text-caption margin-6-0",
+  "ng-f9e87f822c": "text-caption margin-3-0-7-0",
+  "ng-fa7e74f7f1": "cursor-pointer p-8-0 weight-bold",
+  "ng-fac4c8fa89": "flex-1 min-width-120",
+  "ng-fbafd2da3a": "width-100pct p-10 mt-6",
+  "ng-fbdde5c335": "text-caption fg-muted margin-3-0-0-0",
+  "ng-fe6978ed14": "text-table-text fg-ink margin-10-0-6-0"
+ },
+ "removedSelectors": [
+  [
+   "live-scoreboard-card",
+   ".live-scoreboard-card",
+   "padding: 8px 10px;margin-bottom: 8px"
+  ],
+  [
+   "live-clock-bar",
+   ".live-clock-bar",
+   "display: flex;justify-content: space-between;align-items: center;gap: 6px;margin-bottom: 6px"
+  ],
+  [
+   "live-teams-row",
+   ".live-teams-row",
+   "display: flex;justify-content: space-between;align-items: center;padding: 8px 6px;gap: 4px"
+  ],
+  [
+   "live-controls-bar",
+   ".live-controls-bar",
+   "display: grid;grid-template-columns: 1.3fr repeat(3, 0.7fr) 1.1fr;gap: 4px;margin-top: 8px"
+  ],
+  [
+   "live-pause-banner",
+   ".live-pause-banner",
+   "padding: 8px;margin-bottom: 8px"
+  ],
+  [
+   "version-pill",
+   ".version-pill",
+   "padding: 4px 8px"
+  ],
+  [
+   "backup-banner",
+   ".backup-banner",
+   "display: flex;justify-content: space-between;align-items: center;gap: 8px;padding: 7px 9px;margin-bottom: 10px"
+  ],
+  [
+   "backup-banner",
+   ".backup-banner .bmh-btn",
+   "flex-shrink: 0"
+  ],
+  [
+   "pitch-node-grade",
+   ".pitch-node-grade",
+   "padding: 1px 2px;text-align: center"
+  ],
+  [
+   "pitch-node-form",
+   ".pitch-node-form",
+   "flex: 1;text-align: center;line-height: 1"
+  ],
+  [
+   "sound-preview",
+   ".sound-preview",
+   "padding: 6px;margin: 4px 0 6px 0"
+  ],
+  [
+   "theme-grid",
+   ".theme-grid",
+   "display: grid;grid-template-columns: repeat(2, 1fr);gap: 6px"
+  ],
+  [
+   "theme-card",
+   ".theme-card",
+   "text-align: left;padding: 7px;cursor: pointer;display: flex;flex-direction: column;gap: 4px;min-width: 0"
+  ],
+  [
+   "theme-sw",
+   ".theme-sw",
+   "display: block;height: 24px"
+  ],
+  [
+   "theme-desc",
+   ".theme-desc",
+   "line-height: 1.25"
+  ],
+  [
+   "menu-icon",
+   ".menu-icon",
+   "line-height: 1"
+  ],
+  [
+   "menu-title",
+   ".menu-title",
+   "letter-spacing: 0.4px"
+  ],
+  [
+   "menu-sub",
+   ".menu-sub",
+   "line-height: 1.2;max-width: 100%;overflow: hidden;text-overflow: ellipsis;display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical"
+  ],
+  [
+   "menu-badge",
+   ".menu-badge",
+   "position: absolute;top: 5px;right: 6px;min-width: 18px;height: 18px;padding: 0 4px;line-height: 18px"
+  ],
+  [
+   "train-bar",
+   ".train-bar",
+   "margin-bottom: 6px"
+  ],
+  [
+   "train-bar-head",
+   ".train-bar-head",
+   "display: flex;justify-content: space-between"
+  ],
+  [
+   "menu-group-label",
+   ".menu-group-label",
+   "letter-spacing: 1px;margin: 8px 0 3px 2px"
+  ],
+  [
+   "menu-sub",
+   ".menu-grid.compact .menu-sub",
+   "line-height: 1.2"
+  ],
+  [
+   "dash-grid",
+   ".dash-grid",
+   "display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));gap: 5px;margin: 6px 0"
+  ],
+  [
+   "dash-card",
+   ".dash-card",
+   "display: flex;flex-direction: column;align-items: flex-start;gap: 1px;padding: 6px 7px;text-align: left;cursor: pointer;min-width: 0"
+  ],
+  [
+   "dash-sub",
+   ".dash-sub",
+   "white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 100%"
+  ],
+  [
+   "dash-line",
+   ".dash-line",
+   "margin: 0 0 5px 0"
+  ],
+  [
+   "dash-two",
+   ".dash-two",
+   "display: grid;grid-template-columns: minmax(0, 1fr);gap: 5px;margin-bottom: 6px"
+  ],
+  [
+   "dash-box",
+   ".dash-box",
+   "min-width: 0;overflow: hidden;padding: 5px 7px;cursor: pointer"
+  ],
+  [
+   "dash-row",
+   ".dash-row",
+   "padding: 2px 0;overflow: hidden;text-overflow: ellipsis;white-space: nowrap"
+  ],
+  [
+   "dash-date",
+   ".dash-date",
+   "display: inline-block;min-width: 3.2em"
+  ],
+  [
+   "dash-grid",
+   ".dash-grid",
+   "grid-template-columns: repeat(4, minmax(0, 1fr))"
+  ],
+  [
+   "dash-two",
+   ".dash-two",
+   "grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)"
+  ],
+  [
+   "pitch-node-stam",
+   ".pitch-node-stam",
+   "position: relative;height: 9px"
+  ],
+  [
+   "pitch-node-stam",
+   ".pitch-node-stam i",
+   "position: absolute;left: 0;top: 0;bottom: 0"
+  ],
+  [
+   "pitch-node-stam",
+   ".pitch-node-stam span",
+   "position: relative;line-height: 9px;display: block;text-align: center"
+  ],
+  [
+   "ana-grid",
+   ".ana-grid",
+   "display: grid;grid-template-columns: repeat(auto-fit, minmax(38px, 1fr));gap: 3px"
+  ],
+  [
+   "ana-col",
+   ".ana-col",
+   "display: flex;flex-direction: column;align-items: center;min-width: 0"
+  ],
+  [
+   "ana-bars",
+   ".ana-bars",
+   "display: flex;align-items: flex-end;gap: 2px;height: 30px"
+  ],
+  [
+   "ana-bars",
+   ".ana-bars i",
+   "display: block;width: 7px"
+  ],
+  [
+   "ana-goals",
+   ".ana-goals",
+   "min-height: 0.7rem"
+  ],
+  [
+   "ana-legend",
+   ".ana-legend",
+   "margin: 4px 0 2px 0"
+  ],
+  [
+   "ana-legend",
+   ".ana-legend i",
+   "display: inline-block;width: 8px;height: 8px;vertical-align: middle"
+  ],
+  [
+   "retro-club-card",
+   ".retro-club-card h2",
+   "margin:4px 0 7px"
+  ],
+  [
+   "retro-club-card",
+   ".retro-club-card small",
+   "display:block"
+  ],
+  [
+   "retro-metrics",
+   ".retro-metrics",
+   "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px"
+  ],
+  [
+   "retro-metrics",
+   ".retro-metrics>div",
+   "padding:5px;min-width:0"
+  ],
+  [
+   "retro-metrics",
+   ".retro-metrics strong",
+   "display:block;overflow-wrap:anywhere"
+  ],
+  [
+   "retro-form",
+   ".retro-form",
+   "display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px"
+  ],
+  [
+   "retro-quick",
+   ".retro-quick",
+   "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 3px 8px 0"
+  ],
+  [
+   "retro-quick",
+   ".retro-quick .menu-tile",
+   "min-width:0;min-height:60px;padding:5px 3px"
+  ],
+  [
+   "menu-icon",
+   ".menu-icon svg",
+   "width:24px;height:24px"
+  ],
+  [
+   "retro-quick",
+   ".retro-quick .menu-title",
+   "overflow-wrap:anywhere"
+  ],
+  [
+   "retro-more",
+   ".retro-more summary",
+   "cursor:pointer;padding:5px;margin-bottom:6px"
+  ],
+  [
+   "retro-quick",
+   "html .retro-quick",
+   "margin-right:0"
+  ],
+  [
+   "dash-value",
+   "html .dash-value",
+   "line-height:1.2"
+  ],
+  [
+   "retro-quick",
+   "html .retro-quick",
+   "grid-template-columns:repeat(2,minmax(0,1fr))"
+  ],
+  [
+   "menu-icon",
+   ".menu-icon svg",
+   "width: 1.32rem;height: 1.32rem;display: block;flex: 0 0 auto"
+  ],
+  [
+   "manager-menu",
+   ".manager-menu",
+   "display: grid;gap: .9rem;max-width: 100%"
+  ],
+  [
+   "manager-heading",
+   ".manager-heading",
+   "padding: .78rem .9rem"
+  ],
+  [
+   "manager-heading",
+   ".manager-heading h2",
+   "line-height: 1.12;margin-top: .2rem"
+  ],
+  [
+   "manager-menu",
+   "html .manager-menu .menu-grid",
+   "display: grid;margin: 0;grid-template-columns: repeat(2,minmax(0,1fr));grid-auto-rows: 1fr;gap: .42rem"
+  ],
+  [
+   "manager-menu",
+   "html .manager-menu .menu-tile",
+   "min-height: 76px;min-width: 0;padding: .45rem .48rem;display: grid;grid-template-columns: 1.32rem minmax(0,1fr);grid-template-rows: auto auto;align-content: center;column-gap: .48rem;align-items: start;text-align: left;line-height: 1.18"
+  ],
+  [
+   "manager-menu",
+   ".manager-menu .menu-icon",
+   "grid-row: span 2;align-self: center;margin: 0"
+  ],
+  [
+   "manager-menu",
+   ".manager-menu .menu-title",
+   "line-height: 1.13;letter-spacing: 0"
+  ],
+  [
+   "manager-menu",
+   ".manager-menu .menu-sub",
+   "line-height: 1.22;margin-top: .18rem"
+  ],
+  [
+   "manager-menu",
+   ".manager-menu .menu-sub:empty",
+   "display: none"
+  ],
+  [
+   "theme-options",
+   ".theme-options",
+   "display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: .55rem;margin-bottom: .7rem"
+  ],
+  [
+   "theme-options",
+   ".theme-options .theme-card",
+   "display: grid;gap: .45rem;align-content: start;text-align: left;margin: 0;padding: .45rem"
+  ],
+  [
+   "theme-preview",
+   ".theme-preview",
+   "display: grid;grid-template-columns: repeat(2,1fr);padding: 5px;gap: 4px"
+  ],
+  [
+   "theme-preview",
+   ".theme-preview i",
+   "height: 12px"
+  ],
+  [
+   "theme-preview",
+   ".theme-preview i:first-child",
+   "grid-column: span 2;height: 9px"
+  ],
+  [
+   "manager-menu",
+   "html .manager-menu .menu-grid",
+   "grid-template-columns: repeat(3,minmax(0,1fr))"
+  ],
+  [
+   "manager-menu",
+   "html .manager-menu .menu-tile",
+   "grid-template-columns: 1.05rem minmax(0,1fr);column-gap: .35rem"
+  ],
+  [
+   "manager-menu",
+   "html .manager-menu .menu-icon svg",
+   "width: 1.05rem;height: 1.05rem"
+  ],
+  [
+   "manager-menu",
+   "html .manager-menu .menu-sub",
+   "display: block;-webkit-line-clamp: unset"
+  ],
+  [
+   "manager-menu",
+   "html .manager-menu .menu-sub:empty",
+   "display: none"
+  ],
+  [
+   "live-scoreboard-card",
+   "#app-container[data-view=\"liveticker\"] .live-scoreboard-card",
+   "padding: .38rem .48rem"
+  ],
+  [
+   "live-teams-row",
+   "#app-container[data-view=\"liveticker\"] .live-teams-row",
+   "padding-block: .3rem"
+  ],
+  [
+   "clean-menu",
+   "html .clean-menu .menu-grid",
+   "margin-top: .48rem"
+  ],
+  [
+   "clean-menu",
+   "html .clean-menu .menu-grid",
+   "grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr))"
+  ],
+  [
+   "live-stat-strip",
+   ".live-stat-strip",
+   "flex-wrap: wrap;gap: .3rem .6rem"
+  ],
+  [
+   "fresh-context-buttons",
+   ".fresh-context-buttons",
+   "display:flex;flex-wrap:wrap;gap:5px"
+  ],
+  [
+   "fresh-context-select",
+   "#app-container .fresh-context-select",
+   "display:none"
+  ],
+  [
+   "fresh-brand",
+   ".fresh-brand",
+   "display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1.12"
+  ],
+  [
+   "fresh-brand",
+   ".fresh-brand span",
+   "display:grid;place-items:center;width:39px;height:39px"
+  ],
+  [
+   "fresh-brand",
+   ".fresh-brand small",
+   "display:block;margin-top:3px"
+  ],
+  [
+   "fresh-fixture",
+   ".fresh-fixture",
+   "padding:clamp(13px,3vw,26px);display:grid;gap:5px;position:relative;overflow:hidden"
+  ],
+  [
+   "fresh-fixture",
+   ".fresh-fixture::after",
+   "content:\"\";position:absolute;inset:10% -12% 10% auto;width:38%;pointer-events:none"
+  ],
+  [
+   "fresh-fixture",
+   ".fresh-fixture .fresh-eyebrow",
+   "text-transform:uppercase;letter-spacing:.08em"
+  ],
+  [
+   "fresh-fixture",
+   "#app-container .fresh-fixture .bmh-btn",
+   "justify-self:start;margin-top:5px"
+  ],
+  [
+   "fresh-fixture-teams",
+   ".fresh-fixture-teams",
+   "display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px"
+  ],
+  [
+   "fresh-fixture-teams",
+   ".fresh-fixture-teams strong",
+   "overflow-wrap:anywhere"
+  ],
+  [
+   "fresh-fixture-teams",
+   ".fresh-fixture-teams strong:last-child",
+   "text-align:end"
+  ],
+  [
+   "fresh-roster-controls",
+   ".fresh-roster-controls",
+   "display:grid;gap:8px"
+  ],
+  [
+   "fresh-roster-controls",
+   ".fresh-roster-controls",
+   "grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))"
+  ],
+  [
+   "fresh-roster-controls",
+   ".fresh-roster-controls label",
+   "display:grid;gap:3px"
+  ],
+  [
+   "fresh-roster-controls",
+   "#app-container .fresh-roster-controls input",
+   "width:100%"
+  ],
+  [
+   "live-scoreboard-card",
+   "#app-container .live-scoreboard-card.fresh-live-sticky",
+   "position:sticky;top:0;z-index:6"
+  ],
+  [
+   "live-clock-bar",
+   "#app-container .live-clock-bar",
+   "min-height:28px"
+  ],
+  [
+   "fresh-live-info",
+   "#app-container .fresh-live-info",
+   "padding:6px 11px;margin-bottom:8px"
+  ],
+  [
+   "fresh-live-control",
+   "#app-container .fresh-live-control",
+   "margin-bottom:6px"
+  ],
+  [
+   "fresh-context-buttons",
+   "#app-container .fresh-context-buttons",
+   "display:none"
+  ],
+  [
+   "fresh-context-select",
+   "#app-container .fresh-context-select",
+   "display:block;margin:0"
+  ],
+  [
+   "fresh-welcome",
+   ".fresh-welcome",
+   "display:grid;gap:12px;max-width:1050px;margin:6vh auto 0"
+  ],
+  [
+   "fresh-start-hero",
+   ".fresh-start-hero h2",
+   "line-height:1.04;letter-spacing:-.06em"
+  ],
+  [
+   "fresh-welcome",
+   ".fresh-welcome",
+   "grid-template-columns:1.35fr 1fr"
+  ],
+  [
+   "fresh-welcome",
+   ".fresh-welcome .fcm-app-entry",
+   "grid-column:1 / -1"
+  ],
+  [
+   "package-portrait",
+   ".package-portrait",
+   "width:44px;height:44px;flex:none;object-fit:cover"
+  ],
+  [
+   "package-portrait-placeholder",
+   ".package-portrait-placeholder",
+   "display:grid;place-items:center"
+  ],
+  [
+   "manager-menu",
+   "html[data-layout-density=\"compact\"] #app-container .manager-menu .menu-tile",
+   "min-height: 60px;padding-block: .38rem"
+  ],
+  [
+   "fresh-brand",
+   ".fresh-brand",
+   "color:var(--ink);font-weight:800;gap:9px"
+  ],
+  [
+   "fresh-brand",
+   ".fresh-brand span",
+   "display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--signal);color:var(--signal-ink);font-weight:900"
+  ],
+  [
+   "fresh-brand",
+   ".fresh-brand small",
+   "font-size:var(--caption)"
+  ],
+  [
+   "fresh-fixture",
+   ".fresh-fixture",
+   "display:grid;position:relative;gap:8px;padding:clamp(13px,3vw,25px);border:1px solid var(--line);border-inline-start:5px solid var(--action);border-radius:var(--radius);color:var(--ink);background:var(--surface)"
+  ],
+  [
+   "fresh-fixture",
+   ".fresh-fixture .fresh-eyebrow",
+   "color:var(--good);font-weight:800;text-transform:uppercase;font-size:var(--caption);letter-spacing:.1em"
+  ],
+  [
+   "fresh-fixture",
+   ".fresh-fixture .bmh-btn",
+   "color:var(--action-ink);background:var(--action);border-color:var(--action)"
+  ],
+  [
+   "fresh-fixture-teams",
+   ".fresh-fixture-teams strong",
+   "font-size:clamp(.95rem,3vw,1.3rem);overflow-wrap:anywhere"
+  ],
+  [
+   "fresh-start-hero",
+   ".fresh-start-hero h2",
+   "font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:-.04em"
+  ],
+  [
+   "fresh-welcome",
+   ".fresh-welcome",
+   "margin:clamp(12px,4vh,58px) auto 0;gap:12px"
+  ],
+  [
+   "live-controls-bar",
+   ".live-controls-bar",
+   "gap:3px"
+  ],
+  [
+   "next-match-meta",
+   ".next-match-meta",
+   "display:flex;flex-wrap:wrap;gap:7px;align-items:center"
+  ],
+  [
+   "next-match-meta",
+   ".next-match-meta",
+   "justify-content:space-between;color:var(--muted);font-size:var(--caption)"
+  ],
+  [
+   "fresh-context-select",
+   "#app-container .fresh-context-select",
+   "line-height:1.2"
+  ],
+  [
+   "fresh-fixture",
+   ".office-overview .fresh-fixture",
+   "min-height:116px"
+  ],
+  [
+   "ng-live-heading",
+   ".ng-live-heading",
+   "display:flex;gap:8px;justify-content:center;align-items:center;margin:0;min-height:37px;font-size:1.05rem"
+  ],
+  [
+   "ng-live-heading",
+   ".ng-live-heading svg",
+   "width:21px;height:21px"
+  ],
+  [
+   "fresh-route",
+   ".ng-destinations .fresh-route",
+   "background:var(--surface)"
+  ],
+  [
+   "pause-options",
+   "#app-container .ng-live #btn-toggle-autopause"
+  ],
+  [
+   "pause-options",
+   "#app-container .ng-live #btn-toggle-autopause"
+  ],
+  [
+   "pause-options",
+   "#app-container .ng-live #btn-toggle-autopause"
+  ]
+ ],
+ "dropped": [
+  [
+   "cascade",
+   "#app-container .live-eleven .match-condition",
+   "line-height",
+   "1.1",
+   "1.06",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven .match-condition",
+   "gap",
+   "5px",
+   "4px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven .match-condition",
+   "display",
+   "flex",
+   "grid",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven .pitch-node .ng-pitch-position",
+   "right",
+   "auto",
+   "auto",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven .pitch-node .ng-pitch-position",
+   "left",
+   "-1px",
+   "auto",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven .pitch-node .ng-pitch-position",
+   "top",
+   "-8px",
+   "-12px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven .ng-jersey",
+   "width",
+   "36px",
+   "34px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven.ng-pitch",
+   "min-height",
+   "615px",
+   "660px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .live-eleven.ng-pitch",
+   "height",
+   "clamp(615px,155vw,715px)",
+   "clamp(660px,170vw,730px)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-match-controls",
+   "grid-template-columns",
+   "1fr auto 1.5fr 1fr auto",
+   "1fr auto 1.5fr auto",
+   [
+    "media (min-width:760px)"
+   ]
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-match-subs",
+   "justify-self",
+   "center",
+   "center",
+   [
+    "media (max-width:370px)"
+   ]
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-match-subs",
+   "grid-area",
+   "3/1/4/-1",
+   "3/1/4/-1",
+   [
+    "media (max-width:370px)"
+   ]
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-match-controls",
+   "grid-template-columns",
+   "minmax(0,1fr) auto",
+   "minmax(0,1fr) auto",
+   [
+    "media (max-width:370px)"
+   ]
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-match-subs",
+   "font-size",
+   ".8rem",
+   ".82rem",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-match-subs",
+   "text-align",
+   "right",
+   "right",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .pitch-board.ng-pitch:not(.live-pitch-board)",
+   "min-height",
+   "clamp(455px,118vw,520px)",
+   "clamp(525px,125vw,570px)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-score",
+   "padding-block",
+   "7px",
+   "3px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-speed",
+   "gap",
+   "4px",
+   "2px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live .next-match-controls",
+   "gap",
+   "5px",
+   "3px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-career-info",
+   "padding",
+   "17px",
+   "14px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-career-info",
+   "background",
+   "linear-gradient(170deg,#191d23,#06070b)",
+   "linear-gradient(110deg,#090b10,#16191e)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-live",
+   "gap",
+   "6px",
+   "5px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .train-table .unit-chip",
+   "padding",
+   "5px",
+   "4px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-pitch .pitch-node",
+   "width",
+   "19%",
+   "17.65%",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-roster-summary dd",
+   "font",
+   "700 1.14rem/1.1 Tribune,var(--font)",
+   "700 clamp(1.08rem,4.6vw,1.44rem) Tribune,var(--font)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-roster-summary dd",
+   "color",
+   "var(--good)",
+   "var(--ink)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-nav",
+   "gap",
+   "0",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-nav",
+   "grid-template-columns",
+   "1.03fr .86fr 1.19fr .99fr 1fr 1fr",
+   "minmax(0,1fr) minmax(0,.84fr) minmax(0,1.2fr) minmax(0,.99fr) minmax(0,1fr) minmax(0,1fr)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-pitch",
+   "min-height",
+   "420px",
+   "clamp(380px,100vw,526px)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-pitch .pitch-node",
+   "width",
+   "clamp(50px,18%,88px)",
+   "17.65%",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-transfer-overview p",
+   "color",
+   "var(--ink)",
+   "var(--good)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-transfer-search #market-name-search",
+   "margin-bottom",
+   "8px",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-pitch-caption .pitch-node-name",
+   "line-height",
+   "1.1",
+   "1.04",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-pitch-caption",
+   "padding",
+   "2px",
+   "2px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-pitch .pitch-node",
+   "width",
+   "clamp(47px,15%,88px)",
+   "17.65%",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-pitch",
+   "min-height",
+   "406px",
+   "clamp(380px,100vw,526px)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .ng-pitch",
+   "background",
+   "repeating-linear-gradient(0deg,#234b35 0 10%,#28583b 10% 20%)",
+   "linear-gradient(90deg,#05170399,transparent 25%,transparent 75%,#05170399),repeating-linear-gradient(0deg,#326209 0% 10%,#295606 10% 20%)",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-roster-filters",
+   "grid-template-columns",
+   "1fr 1fr",
+   "minmax(0,1fr) minmax(0,1fr)",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-fixture h2",
+   "margin",
+   "1px 2px",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-fixture",
+   "padding",
+   "8px",
+   "10px",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-fixture",
+   "gap",
+   "6px",
+   "6px",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-fixture",
+   "display",
+   "grid",
+   "grid",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-club-identity",
+   "padding",
+   "9px",
+   "7px 11px",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-club-identity",
+   "gap",
+   "8px",
+   "8px",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-club-identity",
+   "grid-template-columns",
+   "auto minmax(0,1fr) auto",
+   "minmax(0,1fr) auto",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-dashboard",
+   "gap",
+   "9px",
+   "var(--gap)",
+   []
+  ],
+  [
+   "cascade",
+   ".ng-dashboard",
+   "display",
+   "grid",
+   "grid",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container[data-view=\"liveticker\"] .bmh-bottom-dock",
+   "display",
+   "none",
+   "none",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-panel",
+   "padding",
+   "var(--pad)",
+   "var(--pad)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container",
+   "max-width",
+   "1600px",
+   "1700px",
+   []
+  ],
+  [
+   "cascade",
+   ".match-bench-grid .live-bench-slot",
+   "align-content",
+   "stretch",
+   "stretch",
+   []
+  ],
+  [
+   "cascade",
+   ".setup-page #app-container .header-right",
+   "gap",
+   "7px",
+   "7px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-start-actions",
+   "gap",
+   "7px",
+   "8px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-reports summary",
+   "min-height",
+   "44px",
+   "44px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-bottom-dock .bmh-nav",
+   "display",
+   "none",
+   "none",
+   [
+    "media (min-width:1050px)"
+   ]
+  ],
+  [
+   "cascade",
+   "#app-container .standard-sidebar .nav-btn",
+   "min-height",
+   "48px",
+   "46px",
+   [
+    "media (min-width:1050px)"
+   ]
+  ],
+  [
+   "cascade",
+   ".fresh-destination-icon",
+   "place-items",
+   "center",
+   "center",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination-icon",
+   "display",
+   "grid",
+   "grid",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination-icon",
+   "height",
+   "37px",
+   "35px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination-icon",
+   "width",
+   "37px",
+   "35px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination",
+   "padding",
+   "8px",
+   "8px 9px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination",
+   "min-height",
+   "60px",
+   "52px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination",
+   "gap",
+   "10px",
+   "9px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination",
+   "text-align",
+   "left",
+   "start",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination",
+   "align-items",
+   "center",
+   "center",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination",
+   "display",
+   "flex",
+   "flex",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination-grid",
+   "gap",
+   "9px",
+   "8px",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination-grid",
+   "grid-template-columns",
+   "repeat(auto-fit,minmax(min(100%,230px),1fr))",
+   "repeat(auto-fit,minmax(min(100%,216px),1fr))",
+   []
+  ],
+  [
+   "cascade",
+   ".fresh-destination-grid",
+   "display",
+   "grid",
+   "grid",
+   []
+  ],
+  [
+   "cascade",
+   ".standard-tools [data-unread]:not([data-unread=\"\"])::after",
+   "padding",
+   "0 4px",
+   "1px 5px",
+   []
+  ],
+  [
+   "cascade",
+   ".standard-tools [data-unread]:not([data-unread=\"\"])::after",
+   "right",
+   "2px",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   ".standard-tools [data-unread]:not([data-unread=\"\"])::after",
+   "top",
+   "1px",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   ".standard-tools [data-unread]:not([data-unread=\"\"])::after",
+   "position",
+   "absolute",
+   "absolute",
+   []
+  ],
+  [
+   "cascade",
+   ".standard-tools [data-unread]:not([data-unread=\"\"])::after",
+   "content",
+   "attr(data-unread)",
+   "attr(data-unread)",
+   []
+  ],
+  [
+   "cascade",
+   ".standard-tools",
+   "gap",
+   "5px",
+   "4px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-nav",
+   "padding",
+   "3px",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-nav",
+   "grid-template-columns",
+   "repeat(5,minmax(0,1fr))",
+   "minmax(0,1fr) minmax(0,.84fr) minmax(0,1.2fr) minmax(0,.99fr) minmax(0,1fr) minmax(0,1fr)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .section-title",
+   "overflow-wrap",
+   "anywhere",
+   "anywhere",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .section-title",
+   "letter-spacing",
+   "-.043em",
+   "-.03em",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .section-title",
+   "line-height",
+   "1.12",
+   "1.18",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .section-title",
+   "margin",
+   "0",
+   "0 0 8px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .section-title",
+   "padding",
+   "4px 0 11px",
+   "0 0 11px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-footer",
+   "min-height",
+   "46px",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-panel",
+   "padding",
+   "var(--fresh-padding)",
+   "var(--pad)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container",
+   "max-width",
+   "1512px",
+   "1700px",
+   []
+  ],
+  [
+   "retired-menu",
+   ".menu-section[open] > summary i",
+   ".menu-section[open] > summary i { transform: rotate(225deg); }"
+  ],
+  [
+   "retired-menu",
+   ".menu-section > summary i",
+   ".menu-section > summary i { width: .45rem; height: .45rem; justify-self: center; transform: rotate(45deg); }"
+  ],
+  [
+   "retired-menu",
+   ".menu-section > summary svg",
+   ".menu-section > summary svg { width: 1.25rem; height: 1.25rem; }"
+  ],
+  [
+   "retired-menu",
+   ".menu-section > summary::-webkit-details-marker",
+   ".menu-section > summary::-webkit-details-marker { display: none; }"
+  ],
+  [
+   "retired-menu",
+   ".menu-section > summary",
+   ".menu-section > summary { display: grid; grid-template-columns: 1.25rem minmax(0,1fr) auto .9rem; align-items: center; gap: .55rem; min-height: 44px; padding: .5rem .65rem; cursor: pointer; list-style: none; }"
+  ],
+  [
+   "cascade",
+   ".shortcut-settings",
+   "grid-template-columns",
+   "repeat(2,minmax(0,1fr))",
+   "repeat(auto-fit,minmax(min(9rem,100%),1fr))",
+   []
+  ],
+  [
+   "retired-menu",
+   ".menu-section h3",
+   ".menu-section h3 { margin-bottom: .35rem; }"
+  ],
+  [
+   "retired-menu",
+   ".menu-section",
+   ".menu-section { min-width: 0; }"
+  ],
+  [
+   "cascade",
+   "#app-container #btn-next-day",
+   "max-width",
+   "63%",
+   "54%",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container #status-message",
+   "overflow-wrap",
+   "anywhere",
+   "anywhere",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container #status-message",
+   "white-space",
+   "normal",
+   "normal",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-bottom-dock",
+   "padding-inline",
+   "env(safe-area-inset-left) env(safe-area-inset-right)",
+   "env(safe-area-inset-left) env(safe-area-inset-right)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .bmh-nav",
+   "grid-template-columns",
+   "repeat(5,minmax(0,1fr))",
+   "minmax(0,1fr) minmax(0,.84fr) minmax(0,1.2fr) minmax(0,.99fr) minmax(0,1fr) minmax(0,1fr)",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .nav-btn",
+   "letter-spacing",
+   "0",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .nav-btn",
+   "padding",
+   "4px 2px",
+   "7px 1px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .header-gear",
+   "padding",
+   "0",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .header-gear",
+   "place-items",
+   "center",
+   "center",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .header-gear",
+   "display",
+   "grid",
+   "grid",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container .header-right",
+   "gap",
+   ".3rem",
+   "4px",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container",
+   "max-width",
+   "1280px",
+   "1700px",
+   []
+  ],
+  [
+   "cascade",
+   ".pc-head",
+   "gap",
+   "8px",
+   "9px",
+   []
+  ],
+  [
+   "cascade",
+   ".pc-head",
+   "align-items",
+   "center",
+   "center",
+   []
+  ],
+  [
+   "cascade",
+   ".pc-head",
+   "display",
+   "flex",
+   "flex",
+   []
+  ],
+  [
+   "cascade",
+   ".header-logo",
+   "height",
+   "34px",
+   "auto",
+   []
+  ],
+  [
+   "cascade",
+   ".header-logo",
+   "width",
+   "34px",
+   "38px",
+   []
+  ],
+  [
+   "cascade",
+   ".ticker-item",
+   "gap",
+   "6px",
+   "8px",
+   []
+  ],
+  [
+   "cascade",
+   ".live-minute-pill",
+   "padding",
+   "2px 7px",
+   "4px 7px",
+   []
+  ],
+  [
+   "cascade",
+   ".nav-btn",
+   "padding",
+   "5px 0 4px 0",
+   "6px 0 5px 0",
+   []
+  ],
+  [
+   "cascade",
+   ".pitch-board",
+   "border",
+   "3px solid #e9ecea",
+   "1px solid #6b977c",
+   []
+  ],
+  [
+   "cascade",
+   ".pitch-board",
+   "background",
+   "repeating-linear-gradient(\n        to bottom,\n        #256e37 0px,\n        #256e37 35px,\n        #1f5e2e 35px,\n        #1f5e2e 70px\n    )",
+   "repeating-linear-gradient(90deg,#263d31 0 16%,#304b3b 16% 32%)",
+   []
+  ],
+  [
+   "cascade",
+   ".stat-box",
+   "padding",
+   "4px 6px",
+   "4px 8px",
+   []
+  ],
+  [
+   "cascade",
+   ".club-title-wrap",
+   "min-width",
+   "0",
+   "0",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container",
+   "height",
+   "100dvh",
+   "100vh",
+   []
+  ],
+  [
+   "cascade",
+   "#app-container",
+   "max-width",
+   "1024px",
+   "1700px",
+   []
+  ]
+ ]
+}

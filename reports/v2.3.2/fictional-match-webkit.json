@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "version": "2.3.2",
+  "db": "fcm-fictional-2026-27",
+  "club": "fiction-bl1-1",
+  "leagues": 37,
+  "players": 15410,
+  "bench": 10,
+  "match": {
+    "phase": "FULLTIME",
+    "home": 1,
+    "away": 1,
+    "bench": 10,
+    "maxSubs": 5
+  }
+}

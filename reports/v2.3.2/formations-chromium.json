@@ -1,0 +1,3439 @@
+{
+ "usedBefore": 0,
+ "changed": true,
+ "errors": [],
+ "results": [
+  {
+   "width": 320,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 320,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 375,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 390,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 393,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 402,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 430,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 768,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1024,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1280,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1366,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-4-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-4-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-4-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-3-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-3-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-3-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-2-3-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-2-3-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-2-3-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-5-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-5-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-5-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "5-3-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "5-3-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "5-3-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-1-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-1-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-1-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-3-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-3-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-3-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-4-2 Raute",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-4-2 Raute",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-4-2 Raute",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-2-2-2",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-2-2-2",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-2-2-2",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-4-3",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-4-3",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-4-3",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-4-2-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-4-2-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "3-4-2-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "5-4-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "5-4-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "5-4-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-5-1",
+   "group": "lineup",
+   "count": 11,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-5-1",
+   "group": "bench",
+   "count": 10,
+   "collisions": [],
+   "overflow": 0
+  },
+  {
+   "width": 1920,
+   "formation": "4-5-1",
+   "group": "controls",
+   "count": 7,
+   "collisions": [],
+   "overflow": 0
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "from": "2.3.0",
+  "to": "2.3.2",
+  "dormantSaveByteIdentical": true,
+  "activeCareerEquivalent": true,
+  "pwaCacheRefreshWithThreePackages": true,
+  "legacyCrestMigrated": true,
+  "offlineAfterUpdate": true,
+  "packages": 4,
+  "club": "fiction-bl1-1",
+  "bench": 10,
+  "layout": "{\"density\":\"compact\",\"views\":{},\"tiles\":{}}"
+}
