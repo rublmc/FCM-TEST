@@ -30,6 +30,8 @@ roots.forEach(visit);
 let out="// Generated from FCM-TEST 91237f8 by reports/v3.1.0/extract.cjs\nconst FCM_TEST_MODE=true, FCM_TEST_BUILD='3100';\nfunction setStatus(message){window.dispatchEvent(new CustomEvent('fcm-status',{detail:message}))}\n";
 let last='';
 for(const d of decls.filter(d=>used.has(d))){
+ // The old timestamp + Math.random ID can repeat in seeded tests and concurrent sessions.
+ if(d.names.includes('createSlotId'))d.text=d.text.replace('return ', 'const base = ').replace('; }', '; let id=base; while(storeGet(slotKey(id))!=null || getSlotIndex().some(s=>s.id===id)) id=base+crypto.getRandomValues(new Uint32Array(2)).join(""); return id; }');
  if(d.names.includes('setStatus'))continue;
  if(d.names.includes('loadGame'))d.text=d.text.replace('loadGame()', 'loadGame(saved)').replace(/    const id = getActiveSlotId.*\n    const saved = .*\n/,'');
  if(d.names.includes('saveGameNow'))d.text=d.text.replace('getActiveSlotId()', 'sessionSlot');

@@ -1,3 +1,7 @@
+# Integration 3.1.0
+
+Aktiv sind Start, Karriere, Paketverwaltung, Spielstände, Zentrale B, Stadionanzeige, Nachrichten, Aufgaben- und Terminübersicht sowie ein Teil der Einstellungen. Alle anderen Seiten sind ausschließlich Vorschau. Die folgende Zuordnung beschreibt die Referenz, keine Vollintegration.
+
 # Phase 1 · Ansichten aus 2.3.3 und Designvorlagen
 
 | Nr. | Entwurf | Zuordnung in 2.3.3 |

@@ -6,7 +6,7 @@ export function notification(count){
 }
 const badge=src=>src?`<img class="crest" alt="" src="${e(src)}">`:icon('shield');
 export function clubbar(g){
-  return g?`<section class="clubbar"><div>${badge(g.crest)}<span><b>${e(g.name)}</b><small>${e(g.league)}</small></span></div><div>${icon('calendar')}<span><small>Saison</small><b>${e(g.season)}</b></span></div><div>${icon('pitch')}<span><small>Spieltag</small><b>${g.day} / ${g.total}</b></span></div></section>`:'';
+  return g?`<section class="clubbar"><div>${badge(g.crest)}<span><b>${e(g.name)}</b><small>${e(g.league)}</small></span></div><div>${icon('calendar')}<span><small>Saison</small><b>${e(g.season)}</b></span></div><div>${icon('pitch')}<span><small>Spieltag</small><b>${e(g.day)} / ${e(g.total)}</b></span></div></section>`:'';
 }
 function stadium(s){
   const art=stadiumGraphic({...s,name:e(s.name)},true);
@@ -15,14 +15,14 @@ function stadium(s){
 function next(g){
   const f=g.next;
   if(!f)return '<p>Keine Begegnung angesetzt.</p>';
-  const team=(src,name)=>`<div>${badge(src)}<b>${e(name)}</b></div>`;
+  const team=(src,name)=>`<div>${badge(src)}<b title="${e(name)}">${e(name)}</b></div>`;
   const pair=[team(g.crest,g.name),team(f.crest,f.opp)];
   if(f.isHome===false)pair.reverse();
   return `<div class="match"><small>${e(f.label)}</small><div class="duel">${pair.join('<strong>VS</strong>')}</div>
     <div class="match-meta">${icon('calendar')} ${e(f.date)} ${f.time?icon('clock')+e(f.time):''}</div></div>`+link('Spielvorbereitung ›','prep',{primary:true});
 }
 function messages(g,n){
-  return g.messages.slice(0,n).map((m,i)=>row((m.read?'':'<strong class="new-dot">● </strong>')+e(m.title),e(String(m.text||'').slice(0,68))+(m.text?.length>68?'…':''),'message:'+i,'mail',e(m.date))).join('')||'<p>Keine Nachrichten.</p>';
+  return g.messages.slice(0,n).map((m,i)=>row((m.read?'':'<strong class="new-dot">● </strong>')+e(m.title),e(String(m.text||'').slice(0,n===3?36:68))+(m.text?.length>(n===3?36:68)?'…':''),'message:'+i,'mail',n===3?'›':e(m.date))).join('')||'<p>Keine Nachrichten.</p>';
 }
 function tasks(g){
   const targets={inbox:'office',contracts:'market',sponsors:'sponsor',tactics:'tactics',squadmarket:'market',calendar:'calendar',agenda:'calendar',intl:'league',natlive:'league'};

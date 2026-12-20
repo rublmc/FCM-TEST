@@ -1,0 +1,150 @@
+{
+  "engine": "chromium",
+  "dimensions": [
+    [
+      320,
+      568
+    ],
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      480,
+      960
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "screens": [
+    "initial-390",
+    "manager-390",
+    "clubs-390",
+    "home-320",
+    "start-390",
+    "slots-390",
+    "home-390",
+    "office-390",
+    "squad-390",
+    "tactics-390",
+    "stadium-390",
+    "settings-390",
+    "live-390",
+    "start-1280",
+    "home-1280",
+    "office-1280",
+    "squad-1280",
+    "tactics-1280",
+    "stadium-1280",
+    "settings-1280",
+    "live-1280",
+    "home-1920",
+    "stadium-small"
+  ],
+  "errors": [],
+  "seed": {
+    "players": true,
+    "clubs": true,
+    "leagues": true,
+    "schedule": true,
+    "finance": true,
+    "tactics": true,
+    "cups": true,
+    "preseason": true,
+    "staff": true,
+    "sponsors": true,
+    "training": true,
+    "internationalWorld": true
+  },
+  "counts": [
+    37,
+    670,
+    15410
+  ],
+  "changedKeys": [
+    "meta"
+  ],
+  "metaChanges": [
+    "coreVersion"
+  ],
+  "export": true,
+  "reload": {
+    "players": true,
+    "clubs": true,
+    "leagues": true,
+    "schedule": true,
+    "finance": true,
+    "tactics": true,
+    "cups": true,
+    "preseason": true,
+    "staff": true,
+    "sponsors": true,
+    "training": true,
+    "internationalWorld": true
+  },
+  "import": {
+    "players": true,
+    "clubs": true,
+    "leagues": true,
+    "schedule": true,
+    "finance": true,
+    "tactics": true,
+    "cups": true,
+    "preseason": true,
+    "staff": true,
+    "sponsors": true,
+    "training": true,
+    "internationalWorld": true
+  },
+  "stages": {
+    "name": "Arena Cevanfels",
+    "capacity": 14580,
+    "rings": 2,
+    "sides": 2,
+    "image": ""
+  },
+  "packages": [
+    {
+      "name": "Fiktive Testliga",
+      "key": "database:neutral-database",
+      "version": "1.0.0"
+    },
+    {
+      "name": "Neutrales Testsignal",
+      "key": "sound",
+      "version": "1.0.0"
+    },
+    {
+      "name": "Neutrale Testgrafiken",
+      "key": "graphics",
+      "version": "1.0.0"
+    }
+  ],
+  "packageClub": "Neutralstadt 1",
+  "db": [
+    "fcm27-test-2303",
+    "fcm27-test-2303-packages",
+    "fcm27-test-3100",
+    "fcm27-test-3100-packages"
+  ],
+  "cached": 22,
+  "offline": true
+}

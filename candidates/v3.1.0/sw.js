@@ -4,16 +4,16 @@ const files={
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
   "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
-  "app.js": "f13514cfd2ca570c66860f4e6638328f4c8ee809db1b2e2a0a66bc9b4a2f3d56",
+  "app.js": "0a8638e8893d2d829dedd52ac620269ec56baedf394407734c8ddc76e2e2449c",
   "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
   "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
   "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
-  "career.js": "ab38957e320e98025f6221408652c5e494ede5a1826bc8b0cba819eb85704e72",
+  "career.js": "a3d0f3f61b84c88bc7f5960067ade11bc3748325af6dde00d3b8411347d70651",
   "data.js": "3c4120b3fcd899a9208dd548ff0af8c2fa71bedd155bc33798e5c578b5481d7c",
-  "design.css": "f30a678b2aa031fb780887f063c4a29c5e6fa1270ac0debb73d79886b2e278f6",
+  "design.css": "1e321e3c2cdcc5a57ad6f5e4e049bb4e69e34b6b25821f4687c8e386483be9b3",
   "index.html": "2ef889f9d91f1791f490508fb7883cdc6a1621f19543fae3300b51bd870c9ede",
-  "kernel.js": "351b08e3045aedfa0591f251d5398e621fc922cb37a4663cf792bcc70d46d25d",
+  "kernel.js": "3d2def4636c216c6ef03d97ccb41b10dc9542faf85adee41175a12bf5bce690c",
   "manifest.webmanifest": "467c3f688e83b8c64751e7c73c62deadd05c7a495c3d612bf2e904d6cee4ef5e",
   "model.js": "ba1f49061d2e6c5ac7f4f06c552c3c3ddca35a01ce0dc16fd4a5dfd18f33c77e",
   "routes.js": "ada5c0a24ebfae648248f285fe165527de7a7a4a1f30e0263100c529f694f369",
@@ -24,7 +24,7 @@ const files={
 };
 
 const prefix='fcm-test-3100:'+self.registration.scope+':';
-const version=prefix+'b97709b47ceefc2d';
+const version=prefix+'f8fa4c615b558e5f';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

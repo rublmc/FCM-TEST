@@ -67,6 +67,10 @@ function updateTicker() {
   if(!state.playing)return;
   timer=setInterval(()=>{model.advance();renderContent();if(!state.playing)clearInterval(timer);},state.speed==='Schnell'?800:1800);
 }
+function saveLayout(){
+  core.preference('dashboard',{order:[...state.dashboardOrder],compact:state.compact})
+    .catch(error=>show('Anordnung nicht gespeichert',escape(error.message)));
+}
 function layout(){
   const titles={next:'Nächstes Spiel',table:'Tabelle',news:'Nachrichten',tasks:'Aufgaben'};
   show('Zentrale anordnen',`<label class="toggle">Kompakte Ansicht <input type="checkbox" data-setting="compact" ${state.compact?'checked':''}></label>`+state.dashboardOrder.map(key=>`<div class="layout-line"><b>${titles[key]}</b>${btn('↑','arrange:'+key+',-1',{attrs:`aria-label="${titles[key]} nach oben"`})}${btn('↓','arrange:'+key+',1',{attrs:`aria-label="${titles[key]} nach unten"`})}</div>`).join(''));
@@ -116,7 +120,7 @@ function act(action) {
   }
   if(key==='choose-talk'){state.chosenTalk=value;dialog.close();renderContent();return;}
   if(key==='layout'){layout();return;}
-  if(key==='arrange'){const [id,direction]=value.split(',');model.moveSection(id,Number(direction));render();layout();dialog.querySelector(`[data-action="arrange:${value}"]`)?.focus();return;}
+  if(key==='arrange'){const [id,direction]=value.split(',');model.moveSection(id,Number(direction));saveLayout();render();layout();dialog.querySelector(`[data-action="arrange:${value}"]`)?.focus();return;}
   if(key==='info')show(value,'<p>Detailansicht der Beispielkarriere.</p>');
 }
 document.addEventListener('click',event=>{
@@ -128,7 +132,7 @@ document.addEventListener('change',event=>{
   if(!key)return;
   if(key==='filter-pos'){currentFilter().pos=input.value;renderContent();document.querySelector('[data-setting="filter-pos"]')?.focus();return;}
   state[key]=input.type==='checkbox'?input.checked:input.type==='range'||key==='stadium'?Number(input.value):input.value;
-  if(key==='compact')render();
+  if(key==='compact'){saveLayout();render();}
   else if(!dialog.open){renderContent();document.querySelector(`[data-setting="${key}"]`)?.focus({preventScroll:true});}
 });
 document.addEventListener('input',event=>{
@@ -143,6 +147,10 @@ document.addEventListener('input',event=>{
 const command=connect({show,go,render});
 try{
   await core.initialize();
+  const saved=core.profile().dashboard;
+  if(Array.isArray(saved?.order)&&saved.order.length===state.dashboardOrder.length&&
+    state.dashboardOrder.every(id=>saved.order.includes(id)))state.dashboardOrder=saved.order;
+  state.compact=saved?.compact===true;
   window.addEventListener('hashchange',routeFromHash);
   routeFromHash();
 }catch(err){

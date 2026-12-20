@@ -259,7 +259,7 @@ function getActiveSlotId() {
 function setActiveSlotId(id) {
     return queueSlotWrite(() => id ? storeSet(ACTIVE_SLOT_KEY, id) : storeRemove(ACTIVE_SLOT_KEY));
 }
-function createSlotId() { return 's' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36); }
+function createSlotId() { const base = 's' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36); let id=base; while(storeGet(slotKey(id))!=null || getSlotIndex().some(s=>s.id===id)) id=base+crypto.getRandomValues(new Uint32Array(2)).join(""); return id; }
 function buildSlotMeta(gs) {
     const club = gs && gs.clubs ? gs.clubs[gs.activeClubId] : null;
     const lg = club && gs.leagues ? gs.leagues[club.leagueId] : null;
@@ -10247,7 +10247,7 @@ function nextMatch(club){
         date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:other?clubCrestSource(other):null};
 }
 function dashboard(){
-    const g=GameState,c=g.clubs[g.activeClubId],cap=c.stadium.capacity;
+    const g=GameState,c=g.clubs[g.activeClubId],cap=Number(c.stadium.capacity);
     const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
     const first=Math.max(0,Math.min(rank-2,standings.length-5));
     return {

@@ -99,7 +99,7 @@ function nextMatch(club){
         date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:other?clubCrestSource(other):null};
 }
 function dashboard(){
-    const g=GameState,c=g.clubs[g.activeClubId],cap=c.stadium.capacity;
+    const g=GameState,c=g.clubs[g.activeClubId],cap=Number(c.stadium.capacity);
     const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
     const first=Math.max(0,Math.min(rank-2,standings.length-5));
     return {

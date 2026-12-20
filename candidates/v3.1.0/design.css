@@ -238,3 +238,9 @@ dialog>header,.layout-line{display:flex;align-items:center;justify-content:space
 #dialog-body .letter{white-space:pre-line}
 #dialog-body .toggle{min-height:44px}
 #dialog-body [type=file]{width:100%;font-size:14px}
+
+@media(min-width:366px) and (max-width:460px){
+  [data-route=home] .duel{gap:2px}
+  [data-route=home] .duel b{font-size:.92rem;hyphens:auto}
+  [data-route=home] .duel>strong{font-size:1.04rem}
+}
