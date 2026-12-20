@@ -25,6 +25,7 @@ function render(scroll=false) {
   const active=primaryGroup[route]||route;
   document.title=`${name(route)} · FC Manager 27`;
   document.documentElement.dataset.compact=String(state.compact);
+  app.dataset.route=route;
   app.innerHTML=`
     <aside class="rail">${brand}${groups.map(([label,ids])=>`<nav aria-label="${label}"><h2>${label}</h2>${ids.map(id=>navItem([id,name(id)],id===route)).join('')}</nav>`).join('')}</aside>
     <div class="frame"><div class="chrome"><header class="topbar">

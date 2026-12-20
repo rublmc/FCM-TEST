@@ -48,7 +48,7 @@ export function renderPage(route, tab, model, filter) {
   switch(route){
     case 'home': {
       const blocks={
-        next:next(),table:panel('Tabelle · 1. Bundesliga',standings(),{symbol:'cup',side:link('›','league')}),
+        next:next(),table:panel('Ligatabelle',standings(),{symbol:'cup',side:link('›','league'),classes:'standings'}),
         news:panel('Aktuelle Nachrichten',news(),{symbol:'mail'}),
         tasks:panel('Aufgaben (3)',tasks(),{symbol:'check'})
       };
@@ -79,14 +79,14 @@ export function renderPage(route, tab, model, filter) {
       return panel('Nächstes Spiel',match(),{symbol:'calendar'})+grid(panel('Taktische Hinweise','<p>Abstimmung zwischen Abwehr und Mittelfeld prüfen.</p>'+link('Taktik öffnen','tactics',{icon:'pitch'}),{symbol:'pitch'}),panel('Formvergleich',summary([['Karlsfeld','S · U · S · N · S'],['Darmstadt','N · S · U · S · U']]),{symbol:'chart'}),panel('Aufstellung',pitch(true),{symbol:'team'}),panel('Mannschaft',meter('Fitness',92)+meter('Moral',78)+btn('Kabinenansprache','talk',{icon:'mail'}),{symbol:'team'}))+btn('Spiel starten','start-live',{primary:true,icon:'play',className:'wide'});
     case 'live': {
       const half=s.tick===3;
-      const statsCard=panel('Spielstatistik',statistics(),{symbol:'chart'});
+      const statsCard=panel('Spielstatistik',s.tick===0?'<p class="empty">Noch keine Spielstatistik.</p>':statistics(),{symbol:'chart'});
       const chosen=s.chosenTalk?escape(s.chosenTalk):'Ansprache auswählen';
       const controls=half?btn(chosen,'talk',{icon:'mail'})+btn('Zweite Halbzeit','resume',{primary:true,attrs:s.chosenTalk?'':'disabled'}):s.tick===7?link('Spielauswertung','report',{primary:true}):btn(s.playing?'Pause':'Fortsetzen','toggle-live',{primary:true,icon:'play'})+btn('Nächstes Ereignis','advance');
       const detail=tab==='Aufstellungen'?grid(panel(club,table(['Nr.','Spieler','Pos'],roster.slice(0,11).map(p=>[p.id,playerName(p),p.pos])),{symbol:'team'}),panel(rival,table(['Nr.','Spieler','Pos'],d.market.slice(0,11).map((p,i)=>[i+1,playerName(p),p.pos])),{symbol:'team'})):tab==='Statistik'?statsCard:panel(tab,timeline(played),{symbol:'clock'});
-      return panel(half?'Halbzeit':s.tick===7?'Abpfiff':`Live · ${minutes}′`,match(score)+`<div class="toolbar">${controls}${link('Taktik','tactics')}${btn('Neustart','reset-live')}</div>`,{symbol:'play',classes:'scoreboard'})+grid(detail,tab==='Statistik'?'':statsCard,panel('Torschützen',scorers(s.tick),{symbol:'cup'}));
+      return panel(half?'Halbzeit':s.tick===7?'Abpfiff':`Live · ${minutes}′`,match(score)+`<div class="toolbar">${controls}${link('Taktik','tactics')}${btn('Neustart','reset-live')}</div>`,{symbol:'play',classes:'scoreboard'})+grid(detail,tab==='Statistik'||s.tick===0?'':statsCard,s.tick>=1?panel('Torschützen',scorers(s.tick),{symbol:'cup'}):'');
     }
     case 'report':
-      return panel('Abpfiff',match('3 : 1')+scorers(),{symbol:'cup',classes:'scoreboard'})+grid(tab==='Spielverlauf'?panel(tab,timeline(d.events),{symbol:'clock'}):panel('Spielstatistik',statistics(),{symbol:'chart'}),panel('Spielerbewertungen',table(['Spieler','Pos','Note'],roster.slice(0,tab==='Spielerbewertungen'?11:5).map((p,i)=>[playerName(p),p.pos,(1.8+i%6*.3).toFixed(1)])),{symbol:'team'}),panel('Spielverlauf',timeline(d.events),{symbol:'clock'}));
+      return panel('Abpfiff',match('3 : 1')+scorers(),{symbol:'cup',classes:'scoreboard'})+grid(tab==='Spielverlauf'?panel(tab,timeline(d.events),{symbol:'clock'}):panel('Spielstatistik',statistics(),{symbol:'chart'}),panel('Spielerbewertungen',table(['Spieler','Pos','Note'],roster.slice(0,tab==='Spielerbewertungen'?11:5).map((p,i)=>[playerName(p),p.pos,(1.8+i%6*.3).toFixed(1)])),{symbol:'team'}),tab==='Spielverlauf'?'':panel('Spielverlauf',timeline(d.events),{symbol:'clock'}));
     case 'league':
       return grid(panel('Wettbewerbe',select('Wettbewerb','competition',['1. Bundesliga','DFB-Pokal','Europapokal','Nationalmannschaften'],s.competition)+summary([['Spieltag','12 / 34'],['Tabellenplatz','3']]),{symbol:'cup'}),next(),panel(s.competition||'1. Bundesliga',tab==='Spielplan'?steps():tab==='Ergebnisse'?table(['Spiel','Ergebnis'],[[club+' – '+rival,'3 : 1'],[d.clubs[4]+' – '+d.clubs[3],'0 : 2']]):s.competition&&s.competition!=='1. Bundesliga'?steps() :standings(),{symbol:'chart'}));
     case 'office':

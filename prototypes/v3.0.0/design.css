@@ -194,3 +194,32 @@ dialog>header,.layout-line{display:flex;align-items:center;justify-content:space
   .start-hero{min-height:78dvh}
 }
 @media(prefers-reduced-motion:no-preference){.button,button{transition:border-color .15s,filter .15s}button:active,.button:active{filter:brightness(1.2)}}
+
+.standings tbody :is(td:nth-child(3),td:nth-child(4),td:nth-child(5)),
+.standings th:not(:nth-child(2)){white-space:nowrap;text-align:center}
+.standings th,.standings td{padding:3px}
+.standings .panel-heading .button{min-height:44px}
+.standings .panel-heading{padding-right:3px}
+#content>.grid:has(.standings){align-items:stretch}
+.shortcuts:not(.metrics){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.shortcuts .button{min-width:0;padding:4px 2px;font-size:.92rem}
+.metrics .tile{font-size:.92rem}
+.metrics .tile span,.metrics .tile strong{overflow-wrap:normal}
+@media(min-width:366px) and (max-width:560px){
+  .panel:has(.standings),.standings{--pad:5px}
+  .standings table{font-size:.88rem}
+  .standings .panel-heading h2{font-size:1rem}
+  .metrics .tile{flex-direction:column;text-align:center}
+  .metrics .tile .icon{height:16px}
+}
+@media(max-width:365px){
+  .shortcuts:not(.metrics){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shortcuts.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:610px){
+  [data-route=live] #content>.grid,[data-route=settings] #content>.grid{grid-template-columns:1fr}
+  [data-route=league] .grid>.panel:last-child{grid-column:1/-1}
+  [data-route=start] .dock{display:none}
+  [data-route=start] .frame{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  [data-route=start] .start-hero{min-height:calc(100dvh - 75px);padding-bottom:22px}
+}
