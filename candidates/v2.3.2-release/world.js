@@ -844,7 +844,7 @@ function buildAiCoachWorldHtml(){
     const own=GameState.clubs[GameState.activeClubId],local=aiCareerClubList().filter(c=>c.leagueId===own.leagueId&&c.id!==own.id);
     const rows=local.map(c=>{const p=getAiCareerCoach(c.id);return p?`<div class="fixture-row" data-ui="text-caption"><span data-ui="flex-1"><strong>${escHtml(c.name)}</strong><br>${escHtml(p.name)} • seit ${escHtml(p.since)}</span><span>${escHtml(AI_COACH_STYLES[p.style]?.label||p.style)}<br>Ruf ${p.rep}/100</span></div>`:'';}).join('');
     const news=w.news.slice(0,8).map(e=>`<p data-ui="text-caption">${escHtml(e.season)} • ${escHtml(e.coach)}: ${escHtml(getAnyClubName(e.clubId))} – ${e.type==='dismissal'?'entlassen':e.type==='move'?'Vereinswechsel':'verpflichtet'}</p>`).join('');
-    return `<div class="bmh-box" data-ui="p-8"><h3 data-ui="text-caption">🎓 KI-TRAINERKARRIEREN</h3><p data-ui="text-caption">Fiktive Trainerprofile der simulierten Fußballwelt. Trainer behalten ihre Philosophie auch bei einem Vereinswechsel.</p>${rows}<strong data-ui="text-caption">TRAINERKARUSSELL</strong>${news||'<p data-ui="text-caption">Noch keine Trainerwechsel.</p>'}</div>`;
+    return `<div class="bmh-box" data-ui="p-8"><h3 data-ui="text-caption">🎓 KI-TRAINERKARRIEREN</h3><p data-ui="text-caption">Fiktive Trainerprofile der simulierten Fußballwelt. Trainer behalten ihre Philosophie auch bei einem Vereinswechsel.</p>${rows}<strong data-ui="text-caption">TRAINERKARUSSELL</strong>${news||'<p class="empty-note" data-ui="text-caption">Noch keine Trainerwechsel.</p>'}</div>`;
 }
 
  // v1.49: Ruf beruht auf langfristiger sportlicher Leistung; kein direktes Geld oder Stärke-Boost.

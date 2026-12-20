@@ -160,8 +160,8 @@ function renderLiveTickerView(viewport) {
                 ${[1,2,4].map(speed=>`<button type="button" class="speed-btn btn-live-speed ${st.speed===speed?'active':''}" data-spd="${speed}">${speed}×</button>`).join('')}
             </div>
             <button type="button" id="btn-live-skip" class="bmh-btn">${st.phase === 'FIRST_HALF' ? 'Bis zur Halbzeit' : 'Bis zur nächsten Unterbrechung'}</button>
-            <button type="button" id="btn-toggle-autopause" class="sort-btn" aria-pressed="${st.autoPause}">Auto-Stopp ${st.autoPause?'an':'aus'}</button>
-            <span class="next-match-subs">Wechsel ${st.subsUsed}/${st.maxSubs} · 🟨 ${st.yellowCardIds.length} · 🟥 ${st.sentOffIds.length}</span>
+            <div class="pause-options"><button type="button" id="btn-toggle-autopause" class="sort-btn" aria-pressed="${st.autoPause}">Auto-Stopp ${st.autoPause?'an':'aus'}</button>
+            <span class="next-match-subs">Wechsel ${st.subsUsed}/${st.maxSubs} · 🟨 ${st.yellowCardIds.length} · 🟥 ${st.sentOffIds.length}</span></div>
         </section>` : ''}
         ${!um || st.phase === 'HALFTIME' ? '' : `<div id="live-pressure-slot">${buildLivePressureHtml(st)}</div>`}
         ${um && (um.homeGoals || um.awayGoals) ? `<details id="fresh-live-scorers" class="next-scorers" ${UI.freshLiveScorersOpen!==false?'open':''}>
@@ -442,7 +442,7 @@ function renderLiveTickerView(viewport) {
                          style="left:${posCoord.x}%; top:${posCoord.y}%; ${isRedLocked && !player ? 'border-color:#ff6b6b; background:rgba(168,36,36,0.88); color:var(--ink);' : ''}"
                          data-slot="${idx}" data-index="${idx}">
                         <span class="pitch-node-pos ng-pitch-position">${slotPos} ${player ? getFormArrow(player) : ''}</span>
-                        ${player ? `<span class="live-alt-pos">${secondPosHtml(player,slotPos)}</span>` : ''}
+                        ${player ? `<div class="live-alt-pos">${secondPosHtml(player,slotPos)}</div>` : ''}
                         ${player ? shirt(player,slotPos) : `<span class="ng-pitch-open">${isRedLocked?'🟥':'+'}</span>`}
                         <span class="ng-pitch-caption" title="${escAttr(player?.name || 'Freie Position')}">
                             <span class="pitch-node-name">${player ? escHtml(getShortName(player.name)) : isRedLocked ? 'Rot' : 'Frei'}</span>
@@ -472,7 +472,7 @@ function renderLiveTickerView(viewport) {
             pitchOrListHtml = `
                 <div class="bmh-box" data-ui="p-6 margin-0-0-6-0">
                     <p data-ui="text-caption fg-muted mb-4">📝 Noten (1,0 = Weltklasse • 6,0 = ungenügend). Ab 15 Spielminuten gibt es eine Note. Wer unter 4,0 liegt, ist ein Wechselkandidat.</p>
-                    ${gr.length === 0 ? '<p data-ui="text-caption">Noch keine Noten – das Spiel läuft erst kurz.</p>' : `
+                    ${gr.length === 0 ? '<p class="empty-note" data-ui="text-caption">Noch keine Noten – das Spiel läuft erst kurz.</p>' : `
                     <table class="bmh-table">
                         <thead><tr><th data-ui="width-12pct">POS</th><th data-ui="width-48pct">SPIELER</th><th data-ui="width-20pct">MIN</th><th data-ui="width-20pct">NOTE</th></tr></thead>
                         <tbody>${gr.map(r => `<tr><td><strong>${r.pos}</strong></td><td>${r.name}${st.subbedOutIds.includes(r.id) ? ' 🔄' : ''}${st.sentOffIds.includes(r.id) ? ' 🟥' : ''}</td><td>${r.mins}'</td><td>${gradeBadgeHtml(r.grade)}</td></tr>`).join('')}</tbody>
@@ -522,12 +522,12 @@ function renderLiveTickerView(viewport) {
 
         subContentHtml = `
             <div class="bmh-box" data-ui="p-8">
-                <div data-ui="show-flex justify-space-between items-center gap-6 mb-6">
-                    <h3 data-ui="text-table-text fg-ink margin-0"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> LIVE-TAKTIK & WECHSEL (${st.subsUsed}/${st.maxSubs})</h3>
+                <div class="live-tools">
+                    <h3 data-ui="text-table-text fg-ink margin-0"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> Taktik & Wechsel (${st.subsUsed}/${st.maxSubs})</h3>
                     <div data-ui="show-flex gap-4">
-                        <button type="button" class="sort-btn btn-live-tac-mode ${UI.liveTacticsDisplayMode === 'pitch' ? 'active' : ''}" data-mode="pitch" data-ui="p-2-7 text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#tactics"/></svg> SPIELFELD</button>
-                        <button type="button" class="sort-btn btn-live-tac-mode ${UI.liveTacticsDisplayMode === 'grades' ? 'active' : ''}" data-mode="grades" data-ui="p-2-7 text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#contracts"/></svg> NOTEN</button>
-                        <button type="button" class="sort-btn btn-live-tac-mode ${UI.liveTacticsDisplayMode === 'opp' ? 'active' : ''}" data-mode="opp" data-ui="p-2-7 text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#scout"/></svg> GEGNER</button>
+                        <button type="button" class="sort-btn btn-live-tac-mode ${UI.liveTacticsDisplayMode === 'pitch' ? 'active' : ''}" data-mode="pitch" data-ui="p-2-7 text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#tactics"/></svg> Spielfeld</button>
+                        <button type="button" class="sort-btn btn-live-tac-mode ${UI.liveTacticsDisplayMode === 'grades' ? 'active' : ''}" data-mode="grades" data-ui="p-2-7 text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#contracts"/></svg> Noten</button>
+                        <button type="button" class="sort-btn btn-live-tac-mode ${UI.liveTacticsDisplayMode === 'opp' ? 'active' : ''}" data-mode="opp" data-ui="p-2-7 text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#scout"/></svg> Gegner</button>
                     </div>
                 </div>
 

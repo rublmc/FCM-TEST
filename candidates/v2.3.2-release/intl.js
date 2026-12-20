@@ -1424,7 +1424,7 @@ function buildIntlGamesHtml() {
         ${groupHtml}
         <div class="bmh-box" data-ui="p-8">
             <h3 data-ui="text-caption fg-ink mb-4"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#matchprep"/></svg> SPIELE ${GameState.meta.season}</h3>
-            ${res.length === 0 && upcoming.length === 0 ? '<p data-ui="text-caption">Noch keine Länderspiele in dieser Saison.</p>' : ''}
+            ${res.length === 0 && upcoming.length === 0 ? '<p class="empty-note" data-ui="text-caption">Noch keine Länderspiele in dieser Saison.</p>' : ''}
             <table class="bmh-table finance-table"><tbody>
                 ${res.map(r => `<tr><td data-ui="ws-normal"><span data-ui="text-caption fg-muted">${formatGameDate(r.d)} • ${r.c === 'Q' ? 'Qualifikation' : 'Test'}</span><br>${natFlagSvg(r.h, 9)} ${natName(r.h)} <strong>${r.hg}:${r.ag}</strong> ${natName(r.a)} ${natFlagSvg(r.a, 9)}${r.sc && r.sc.length ? `<br><span data-ui="text-caption fg-muted">⚽ ${r.sc.map(s => `${s[1]} ${s[2]}'`).join(', ')}</span>` : ''}</td></tr>`).join('')}
                 ${upcoming.map(([d, m]) => `<tr><td><span data-ui="text-caption fg-muted">${formatGameDate(d)}</span><br>${natFlagSvg(m[0], 9)} ${natName(m[0])} – ${natName(m[1])} ${natFlagSvg(m[1], 9)}</td></tr>`).join('')}

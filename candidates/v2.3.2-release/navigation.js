@@ -177,7 +177,7 @@ function updateClassicTitle(view,destination) {
     if (title.textContent!==label) title.textContent=label;
     const crest = document.getElementById('classic-club');
     const division = document.getElementById('division-label');
-    const section = standardLabel(standardActiveSection(view));
+    const section = FRESH_SECTIONS[standardActiveSection(view)]?.label;
     const text = view==='office' ? club?.name || '' : section && section !== label ? section : club?.name || '';
     if (division.textContent !== text) division.textContent=text;
     const source = club && clubCrestSource(club);

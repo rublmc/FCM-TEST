@@ -172,9 +172,9 @@ function buildStaffTabHtml() {
                     return `
                     <div data-ui="show-flex justify-space-between items-center gap-6 mt-4 text-caption bg-surface border-1-solid-b5bab7 p-4-6">
                         <span><strong>${o.name}</strong> (${o.age}) ${'★'.repeat(o.quality)}${'☆'.repeat(5 - o.quality)} • ${formatMoneyShort(o.salary)}/J.</span>
-                        <button type="button" class="mini-action-btn btn-open-staff" data-sid="${o.id}" data-ui="width-auto p-3-6" ${blocked ? 'disabled' : ''}>${blocked ? '🔒' : 'VERHANDELN'}</button>
+                        <button type="button" class="mini-action-btn btn-open-staff" data-sid="${o.id}" data-ui="width-auto p-3-6" ${blocked ? 'disabled' : ''}>${blocked ? '🔒' : 'Verhandeln'}</button>
                     </div>`;
-                }).join('') : `<p data-ui="text-caption fg-muted mt-4">Aktuell keine Bewerber – neue Kandidaten melden sich in Kürze.</p>`)}
+                }).join('') : `<p class="empty-note" data-ui="text-caption fg-muted mt-4">Aktuell keine Bewerber – neue Kandidaten melden sich in Kürze.</p>`)}
             </div>
         `;
     };

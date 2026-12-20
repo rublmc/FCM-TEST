@@ -37,11 +37,6 @@ function hasTrait(p, key) {
     return getPlayerTrait(p) === key;
 }
 
-function traitBadgeHtml(p) {
-    const t = PLAYER_TRAITS[getPlayerTrait(p)];
-    return t.icon ? `<span title="${t.label}: ${t.desc}">${t.icon}</span>` : '';
-}
-
 // Gewichtete Auswahl (für Karten, Verletzungen …)
 function pickWeighted(list, weightFn) {
     const total = list.reduce((s, x) => s + weightFn(x), 0);

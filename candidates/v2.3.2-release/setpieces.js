@@ -277,21 +277,25 @@ function buildOppPitchNodesHtml(list, formation, opts = {}) {
     const sentNames = opts.sentNames || [];
     return list.map((x, i) => {
         const c = coords[typeof x.slot === 'number' ? x.slot : i] || { x: 50, y: 50 };
-        const real = x.p || (x.id ? (opts.players ? opts.players.get(x.id) : GameState.players.find(pp => pp.id === x.id)) : null);
+        const real = x.p || opts.players.get(x.id);
         const sent = sentNames.includes(x.name);
         const kind = real ? positionFitKind(real, x.pos) : 'main';
         const mismatch = kind !== 'main' && kind !== 'second';
         const eff = typeof x.eff === 'number' ? x.eff : (real ? applyPositionPenalty(real.rating, real, x.pos) : null);
         return `<div class="pitch-node opp-node ${sent ? 'empty-slot' : ''} ${mismatch ? 'mismatch' : ''}" style="left:${c.x}%; top:${c.y}%;" title="${escAttr(x.name)}${real ? ` – ${getPlayerPositions(real).join('/')} • ${POSITION_FIT_LABEL[kind]}` : ''}">
-                    <div class="pitch-node-top"><span class="pitch-node-pos">${x.pos}</span>${eff !== null ? `<span class="pitch-node-rating">${eff.toFixed(1)}</span>` : ''}</div>
-                    ${real ? secondPosHtml(real, x.pos) : ''}
-                    <div class="pitch-node-name">${sent ? '🟥 ' : ''}${escHtml(getShortName(x.name))}${real && !opts.noSkills ? ' ' + skillIconsHtml(real) : ''}</div>
+                    <span class="pitch-node-pos ng-pitch-position">${x.pos}</span>
+                    ${opts.shirt(real, x.pos)}
+                    <span class="ng-pitch-caption">
+                        <span class="pitch-node-name">${sent ? '🟥 ' : ''}${escHtml(getShortName(x.name))}</span>
+                        ${eff !== null ? `<span class="pitch-node-rating">${eff.toFixed(1)}</span>` : ''}
+                    </span>
+                    <div class="opp-fit">${real ? secondPosHtml(real, x.pos) : ''}${real && !opts.noSkills ? skillIconsHtml(real) : ''}</div>
                 </div>`;
     }).join('');
 }
-function buildOppBenchHtml(players) {
+function buildOppBenchHtml(players,shirt) {
     if (!players || !players.length) return '';
-    return `<div class="opp-bench"><strong><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#bench"/></svg> Bank:</strong> ${players.map(p => `<span class="opp-bench-item">${posListHtml(p)} ${escHtml(getAbbrevName(p.name))} <b>${(p.rating || 0).toFixed(1)}</b></span>`).join('')}</div>`;
+    return `<div class="opp-bench"><strong><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#bench"/></svg> Bank:</strong> ${players.map(p => `<span class="opp-bench-item">${shirt(p,p.pos)}<span>${escHtml(getAbbrevName(p.name))}<br>${posListHtml(p)} <b>${(p.rating || 0).toFixed(1)}</b></span></span>`).join('')}</div>`;
 }
 
 function buildOpponentPitchHtml() {
@@ -310,13 +314,17 @@ function buildOpponentPitchHtml() {
         if (!wanted.size) break;
     }
     const bench = benchIds.map(id => players.get(id)).filter(Boolean);
+    const numbers = squadShirtNumbers([...players.values()]);
+    const shirt = (player,pos) => lineupJerseyHtml(GameState.clubs[oppId], numbers.get(player?.id), {
+        goalkeeper:pos==='TW', away:oppId===um.awayId, rival:GameState.clubs[GameState.activeClubId]
+    });
     const oppName = getAnyClubName(oppId);
     const off = list.filter(x => x.id && !['main','second'].includes(positionFitKind(players.get(x.id),x.pos))).length;
     return `
         <p data-ui="text-caption margin-2-0-4-0"><strong><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#scout"/></svg> ${escHtml(oppName)} • System ${formation}</strong>${(() => { const cs = getAiCoachStyleInfo(oppId); const t = st.aiTac; return cs ? ` • ${cs.icon} ${cs.label}${t && t.mood ? (t.mood > 0 ? ' • <span data-ui="fg-bad">⚔️ volles Risiko</span>' : ' • 🧱 mauert') : ''}${t && t.subs ? ` • ${t.subs} Wechsel` : ''}` : ''; })()} • Spielstärke ca. ${calculateLiveClubStrength(oppId, um.homeId === oppId).toFixed(1)}${off ? ` • <span data-ui="fg-bad">${off} Spieler auf ungewohnter Position</span>` : ''}${list.some(x => x.id) && getAiLineup(oppId).counter ? ' • 🧠 gezielt gegen dein System gewählt' : ''}<br>Dein System ${escHtml(GameState.tactics.formation === 'custom' ? describeCustomFormation() : GameState.tactics.formation)} gegen ${formation}: ${formationMatchupBadge(getFormationSlots(), FORMATIONS[formation] || FORMATIONS['4-4-2'])}</p>
-        <div class="pitch-board live-pitch-board opp-pitch">
+        <div class="pitch-board live-pitch-board ng-pitch live-eleven opp-pitch">
             <div class="pitch-halfline"></div><div class="pitch-circle"></div><div class="pitch-box-top"></div><div class="pitch-box-bottom"></div>
-            ${buildOppPitchNodesHtml(list, formation, { players, sentNames: st.oppSentOff || [] })}
+            ${buildOppPitchNodesHtml(list, formation, { players, shirt, sentNames: st.oppSentOff || [] })}
         </div>
-        ${buildOppBenchHtml(bench)}`;
+        ${buildOppBenchHtml(bench,shirt)}`;
 }

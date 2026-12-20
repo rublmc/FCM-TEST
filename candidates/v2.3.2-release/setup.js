@@ -176,8 +176,8 @@ function renderSetup() {
                 <input type="text" id="input-manager-name" class="bmh-input" placeholder="z.B. Michi" value="${escAttr(GameState.meta.managerName || '')}" maxlength="24">
                 <p id="setup-name-hint" class="setup-hint" data-ui="show-none">⚠️ Bitte gib deinen Manager-Namen ein.</p>
                 <div data-ui="show-flex gap-8 mt-8">
-                    <button id="btn-step1-back" class="bmh-btn" data-ui="flex-1">◀ ZURÜCK</button>
-                    <button id="btn-step1-next" class="bmh-btn primary" data-ui="flex-2">WEITER ZUM LAND ▶</button>
+                    <button id="btn-step1-back" class="bmh-btn" data-ui="flex-1">‹ Zurück</button>
+                    <button id="btn-step1-next" class="bmh-btn primary" data-ui="flex-2">WEITER ZUM LAND ›</button>
                 </div>
             </div>
         `;
@@ -235,11 +235,11 @@ function renderSetup() {
                     return `
                         <button class="bmh-btn country-select-btn" data-country="${code}" data-ui="width-100pct align-left mb-8 p-12 show-flex justify-space-between items-center">
                             <span data-ui="text-0-9rem">${COUNTRY_NAMES[code] || code}</span>
-                            <span data-ui="text-caption fg-good">${leagueCount} Ligen • ${clubCount} Vereine ▶</span>
+                            <span data-ui="text-caption fg-good">${leagueCount} Ligen • ${clubCount} Vereine ›</span>
                         </button>
                     `;
                 }).join('')}
-                <button id="btn-step2-back" class="bmh-btn" data-ui="width-100pct mt-4">◀ ZURÜCK</button>
+                <button id="btn-step2-back" class="bmh-btn" data-ui="width-100pct mt-4">‹ Zurück</button>
             </div>
         `;
 
@@ -285,7 +285,7 @@ function renderSetup() {
                         return `
                             <button class="bmh-btn club-pick-btn" data-club="${c.id}" data-ui="width-100pct align-left mb-6 p-9 show-flex justify-space-between items-center">
                                 <span data-ui="overflow-hidden text-overflow-ellipsis ws-nowrap max-width-62pct">${c.name}</span>
-                                <span data-ui="text-caption fg-ink">Ø ${avgRating} | ${formatMoneyShort(c.budget)} ▶</span>
+                                <span data-ui="text-caption fg-ink">Ø ${avgRating} | ${formatMoneyShort(c.budget)} ›</span>
                             </button>
                         `;
                     }).join('')}
@@ -296,7 +296,7 @@ function renderSetup() {
         viewport.innerHTML = `
             <h2 class="section-title">SCHRITT 4 / 4: VEREIN WÄHLEN</h2>
             ${leaguesHtml}
-            <button id="btn-step3-back" class="bmh-btn" data-ui="width-100pct mb-12">◀ ZURÜCK ZUR LÄNDERAUSWAHL</button>
+            <button id="btn-step3-back" class="bmh-btn" data-ui="width-100pct mb-12">‹ Zurück zur Länderauswahl</button>
         `;
 
         let creatingCareer = false;
@@ -366,7 +366,7 @@ function renderSlotsPage(viewport) {
             Jedes neue Spiel bekommt einen eigenen Spielstand. Gespeichert wird automatisch nach jedem Spieltag und jeder Woche.
             <strong>Zum Schutz vor dem Löschen durch Safari</strong> sichere wichtige Spielstände zusätzlich als <strong>Backup-Datei</strong> (z. B. in „Dateien“ oder iCloud).
         </div>
-        ${slots.length === 0 ? '<div class="bmh-box"><p data-ui="text-caption">Noch keine Spielstände vorhanden.</p></div>' : slots.map(s => `
+        ${slots.length === 0 ? '<div class="bmh-box"><p class="empty-note" data-ui="text-caption">Noch keine Spielstände vorhanden.</p></div>' : slots.map(s => `
             <div class="slot-card ${s.id === activeId ? 'active' : ''}">
                 <div class="slot-head">
                     <strong>${escHtml(s.club)}</strong>
@@ -378,9 +378,9 @@ function renderSlotsPage(viewport) {
                     💾 Gespeichert: ${s.savedAt ? new Date(s.savedAt).toLocaleString('de-DE') : '–'} • ${sizeKB(s.id)} KB
                 </div>
                 <div class="slot-actions">
-                    <button type="button" class="bmh-btn primary small-btn btn-slot-load" data-id="${s.id}">▶ LADEN</button>
+                    <button type="button" class="bmh-btn primary small-btn btn-slot-load" data-id="${s.id}">› LADEN</button>
                     <button type="button" class="bmh-btn gold-btn small-btn btn-slot-backup" data-id="${s.id}"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#save"/></svg> BACKUP</button>
-                    <button type="button" class="bmh-btn danger small-btn btn-slot-delete" data-id="${s.id}">🗑️ LÖSCHEN</button>
+                    <button type="button" class="bmh-btn danger small-btn btn-slot-delete" data-id="${s.id}">Löschen</button>
                 </div>
             </div>`).join('')}
         <div class="bmh-box">
@@ -389,7 +389,7 @@ function renderSlotsPage(viewport) {
             <input type="file" id="slot-backup-upload" accept=".json,application/json" class="bmh-input">
         </div>
         ${slots.length > 1 ? `<button id="btn-slots-delete-old" type="button" class="bmh-btn danger" data-ui="width-100pct mb-8">🗑️ ALLE AUSSER DEM ZULETZT GESPIELTEN LÖSCHEN</button>` : ''}
-        <button id="btn-slots-back" type="button" class="bmh-btn primary" data-ui="width-100pct">◀ ZURÜCK ZUM HAUPTMENÜ</button>
+        <button id="btn-slots-back" type="button" class="bmh-btn primary" data-ui="width-100pct">‹ Zurück zum Hauptmenü</button>
     `;
 
     const back = () => { setupStep = 0; loadGameState(); renderSetup(); };
@@ -486,8 +486,8 @@ function renderWorldChoice(viewport) {
                 </div>` : ''}
             <p id="world-hint" class="setup-hint" data-ui="show-none">⚠️ Bitte wähle mindestens ein Land aus.</p>
             <div data-ui="show-flex gap-8 mt-8">
-                <button id="btn-world-back" type="button" class="bmh-btn" data-ui="flex-1">◀ ZURÜCK</button>
-                <button id="btn-world-next" type="button" class="bmh-btn primary" data-ui="flex-2">WEITER ZUM LAND ▶</button>
+                <button id="btn-world-back" type="button" class="bmh-btn" data-ui="flex-1">‹ Zurück</button>
+                <button id="btn-world-next" type="button" class="bmh-btn primary" data-ui="flex-2">WEITER ZUM LAND ›</button>
             </div>
         </div>`;
     viewport.querySelectorAll('.world-opt').forEach(b => b.addEventListener('click', (e) => {

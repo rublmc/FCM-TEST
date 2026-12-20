@@ -11,7 +11,6 @@
 // ==========================================
 
 const MOT_BASE = 75;
-const MOT_FLOOR = 25;
 const MOT_DECAY = 0.18;          // Anteil der Lücke zur Zielmotivation, der pro Runde/Woche abgebaut wird
 const MOT_EMA_ALPHA = 0.30;      // Gewicht des letzten Spiels bei der Einsatzzeit-Bilanz
 

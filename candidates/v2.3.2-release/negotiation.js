@@ -350,15 +350,16 @@ function buildNegotiationPanelHtml(opts) {
     }
 
     return `
-        <div class="negotiation-box">
-            <div data-ui="show-flex justify-space-between items-center gap-6">
+        <section class="negotiation-box">
+            <header class="offer-heading">
+                ${navigationIcon('deals')}
                 <h3 data-ui="margin-0">${opts.title}</h3>
                 <span class="nego-dots">${dots}</span>
-            </div>
-            <div data-ui="margin-6-0">${opts.infoHtml || ''}</div>
+            </header>
+            <div class="offer-terms">${opts.infoHtml || ''}</div>
             ${logHtml}
-            ${footerHtml}
-        </div>
+            <footer class="offer-actions">${footerHtml}</footer>
+        </section>
     `;
 }
 

@@ -251,7 +251,7 @@ function renderChronicleView(viewport) {
     } else if (tab === 'records') {
         const R = c.records;
         const fmtRes = (r) => r ? `<strong>${r.gf}:${r.ga}</strong> ${r.home ? 'gegen' : 'bei'} ${escHtml(r.opp)} (${formatGameDate(r.date)})` : '–';
-        const list = (arr, key, unit) => arr.length ? `<ol class="chron-list">${arr.map(e => `<li><span>${e.y ? '🌱 ' : ''}${escHtml(e.n)} <span class="chron-sub">${e.pos} • ${e.s}${e.l !== e.s ? '–' + String(e.l).slice(-5) : ''}</span>${e.active ? '' : ' <span class="chron-sub">(ehem.)</span>'}</span><strong>${e[key]} ${unit}</strong></li>`).join('')}</ol>` : '<p data-ui="text-caption">Noch keine Daten.</p>';
+        const list = (arr, key, unit) => arr.length ? `<ol class="chron-list">${arr.map(e => `<li><span>${e.y ? '🌱 ' : ''}${escHtml(e.n)} <span class="chron-sub">${e.pos} • ${e.s}${e.l !== e.s ? '–' + String(e.l).slice(-5) : ''}</span>${e.active ? '' : ' <span class="chron-sub">(ehem.)</span>'}</span><strong>${e[key]} ${unit}</strong></li>`).join('')}</ol>` : '<p class="empty-note" data-ui="text-caption">Noch keine Daten.</p>';
         body = `
             <div class="chron-two">
                 <div><h4 class="chron-h"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#tactics"/></svg> REKORDTORSCHÜTZEN</h4>${list(all.filter(e => e.g > 0).sort((a, b) => b.g - a.g || a.a - b.a).slice(0, 10), 'g', 'Tore')}</div>
@@ -278,7 +278,7 @@ function renderChronicleView(viewport) {
             <div data-ui="show-flex gap-4 mb-6">
                 ${[['all', 'ALLE'], ['big', '⭐ GROSSE MOMENTE'], ['season', 'DIESE SAISON']].map(([k, l]) => `<button type="button" class="sort-btn ${filt === k ? 'active' : ''}" data-chf="${k}" data-ui="flex-1">${l}</button>`).join('')}
             </div>
-            ${stories.length ? stories.map(s => `<div class="chron-story ${s.big ? 'big' : ''}"><span class="chron-ic">${s.icon}</span><div><strong>${escHtml(s.title)}</strong> <span class="chron-sub">${s.date ? formatGameDate(s.date) : s.season}</span><br><span>${escHtml(s.text)}</span></div></div>`).join('') : '<p data-ui="text-caption">Noch keine Geschichten – das Spiel schreibt sie selbst: Joker-Helden, Last-Minute-Siege, Comebacks, Jubiläen …</p>'}`;
+            ${stories.length ? stories.map(s => `<div class="chron-story ${s.big ? 'big' : ''}"><span class="chron-ic">${s.icon}</span><div><strong>${escHtml(s.title)}</strong> <span class="chron-sub">${s.date ? formatGameDate(s.date) : s.season}</span><br><span>${escHtml(s.text)}</span></div></div>`).join('') : '<p class="empty-note" data-ui="text-caption">Noch keine Geschichten – das Spiel schreibt sie selbst: Joker-Helden, Last-Minute-Siege, Comebacks, Jubiläen …</p>'}`;
     }
     viewport.innerHTML = `
         ${sectionHeaderHtml('Vereinschronik', 'chronicle', club?.name || '')}

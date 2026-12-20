@@ -19,7 +19,6 @@ const NAT_LEAGUE_KEY = '__NAT';
 function natPid(code) { return 'NAT_' + code; }
 function isNatPid(id) { return typeof id === 'string' && id.startsWith('NAT_'); }
 function natCodeOfPid(id) { return String(id).slice(4); }
-function natCtxActive() { return Boolean(GameState.natCtx); }
 
 // ---------- Umleitungen während des Nationalmannschafts-Modus ----------
 // (tactics.js wird erst nach diesem Modul geladen – daher beim ersten Umschalten installieren)

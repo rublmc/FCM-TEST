@@ -301,7 +301,7 @@ function buildOfficeOverviewHtml() {
             </section><section class="fcm-layout-section" data-layout-section="report" data-layout-label="Spielbericht" data-layout-half>${buildCollapsibleLastReportHtml()}</section>
             <section class="fcm-layout-section" data-layout-section="dates" data-layout-label="Termine" data-layout-fold data-layout-half><section class="bmh-box office-section">
                 <h3>Anstehende Termine</h3>
-                ${events.length ? `<ul class="office-events">${events.map(e=>`<li><time datetime="${e.iso}">${formatGameDate(e.iso)}</time><span>${escHtml(e.text)}</span></li>`).join('')}</ul>` : '<p>Keine Termine in den nächsten drei Wochen.</p>'}
+                ${events.length ? `<ul class="office-events">${events.map(e=>`<li><time datetime="${e.iso}">${formatGameDate(e.iso)}</time><span>${escHtml(e.text)}</span></li>`).join('')}</ul>` : '<p class="empty-note">Keine Termine in den nächsten drei Wochen.</p>'}
                 <button type="button" class="bmh-btn small-btn clickable" data-goto="calendar">Kalender öffnen</button>
             </section>
             </section><section class="fcm-layout-section" data-layout-section="club" data-layout-label="Vereinsinformationen" data-layout-half><details class="bmh-box office-section" ${UI.officeFansOpen ? "open" : ""} id="office-fans-detail">

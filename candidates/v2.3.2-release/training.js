@@ -488,7 +488,7 @@ function buildTrainingPlanHtml() {
             ${upcoming.length === 0 ? '<p data-ui="text-caption">Bis zum nächsten Spiel ist kein Trainingstag mehr.</p>' : `
             <table class="bmh-table train-table">
                 <thead><tr><th data-ui="width-30pct">TAG</th><th data-ui="width-35pct">Vormittag</th><th data-ui="width-35pct">Nachmittag</th></tr></thead>
-                <tbody>${upcoming.map(d => `<tr><td>${formatGameDate(d.iso)}${d.daysTo === 1 ? ' <span class="train-tag">Vortag</span>' : ''}</td><td>${unitChip(d.am)}</td><td>${unitChip(d.pm)}</td></tr>`).join('')}</tbody>
+                <tbody>${upcoming.map(d => `<tr><th scope="row"><time datetime="${escAttr(d.iso)}">${formatGameDate(d.iso)}</time>${d.daysTo === 1 ? ' <span class="train-tag">Vortag</span>' : ''}</th><td>${unitChip(d.am)}</td><td>${unitChip(d.pm)}</td></tr>`).join('')}</tbody>
             </table>`}
             ${t.mode === 'co' ? '<p data-ui="text-caption fg-muted mt-4">Der Co-Trainer setzt nach dem Spiel auf Regeneration, am Vortag auf Taktik/Standards und dazwischen auf die größten Schwächen.</p>' : ''}
         </div></section>

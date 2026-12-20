@@ -705,7 +705,7 @@ function buildMarketResultsHtml() {
     const statusOf = (p) => p.clubId === 'free' ? 'vereinslos' : (p.aiListed ? 'gelistet' : 'nicht gelistet');
     return `
         <p data-ui="text-caption fg-muted margin-2-0-4-0"><strong>${rows.length}</strong> Treffer${useAll ? ' • gesucht in <strong>allen Spielern</strong>' : ' • nur Transfermarkt'}${rows.length > limit ? ` • ${limit} angezeigt` : ''}</p>
-        ${rows.length === 0 ? '<p data-ui="text-caption">Keine passenden Spieler gefunden. Tipp: Filter zurücksetzen oder „Alle Spieler“ wählen.</p>' : `
+        ${rows.length === 0 ? '<p class="empty-note" data-ui="text-caption">Keine passenden Spieler gefunden. Tipp: Filter zurücksetzen oder „Alle Spieler“ wählen.</p>' : `
         <table class="bmh-table classic-market">
             <thead>
                 <tr>
@@ -731,7 +731,7 @@ function buildMarketResultsHtml() {
                         <td>${p.age}</td>
                         <td><strong class="ng-rating">${p.rating.toFixed(1)}</strong></td>
                         <td><strong>${fee === 0 ? 'FREI' : formatMoneyShort(fee)}</strong></td>
-                        <td><button type="button" class="mini-action-btn btn-open-transfer" data-pid="${p.id}" ${blocked ? 'disabled title="Gesprächssperre"' : ''}>${blocked ? '🔒' : 'KAUF'}</button>${p.clubId !== 'free' && !blocked ? `<button type="button" class="mini-action-btn btn-open-loan" data-pid="${p.id}" data-ui="mt-2">LEIHE</button>` : ''}</td>
+                        <td><div class="market-actions"><button type="button" class="mini-action-btn btn-open-transfer" data-pid="${p.id}" ${blocked ? 'disabled title="Gesprächssperre"' : ''}>${blocked ? '🔒' : 'KAUF'}</button>${p.clubId !== 'free' && !blocked ? `<button type="button" class="mini-action-btn btn-open-loan" data-pid="${p.id}" data-ui="mt-2">LEIHE</button>` : ''}</div></td>
                     </tr>`;
                 }).join('')}
             </tbody>
@@ -750,7 +750,7 @@ function buildMarketFiltersHtml() {
     const active = ['marketAgeMin', 'marketAgeMax', 'marketMinRating', 'marketMaxFee', 'marketContractMax'].filter(k => UI[k] !== '' && UI[k] !== undefined && UI[k] !== null).length
         + ['marketStatus', 'marketLeague', 'marketNat'].filter(k => UI[k] && UI[k] !== 'ALL').length;
     return `
-        <input id="market-name-search" type="search" class="bmh-input" placeholder="Spielername suchen" aria-label="Spielername" value="${escAttr(UI.marketNameSearch || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" data-ui="margin-6-0-2-0">
+        <label class="player-query">${navigationIcon('scout')}<input id="market-name-search" type="search" class="bmh-input" placeholder="Spielername suchen" aria-label="Spielername" value="${escAttr(UI.marketNameSearch || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" data-ui="margin-6-0-2-0"></label>
         <details id="mkt-more-filters" ${UI.marketFiltersOpen ? 'open' : ''} data-ui="mb-4">
             <summary data-ui="text-caption weight-bold cursor-pointer">Suchfilter${active ? ` (${active} aktiv)` : ''}</summary>        <div class="market-filter-grid">
             <label>POSITION${sel('mkt-exact-pos', UI.marketExactPos || 'ALL', posOpts)}</label>
@@ -779,7 +779,7 @@ function buildTransferMarketTabHtml() {
     const newsHtml = `
         <details class="bmh-box transfer-news" data-ui="p-6">
             <summary data-ui="text-caption weight-bold fg-ink cursor-pointer">📰 LETZTE TRANSFERS (${(GameState.transferNews || []).length}) ${isTransferWindowOpen() ? '• 🟢 Transferfenster offen' : ''}</summary>
-            ${news.length === 0 ? '<p data-ui="text-caption mt-4">Noch keine Wechsel. KI-Vereine kaufen in der Vorbereitung und in der Winterpause ein.</p>' : news.map(t => `
+            ${news.length === 0 ? '<p class="empty-note" data-ui="text-caption mt-4">Noch keine Wechsel. KI-Vereine kaufen in der Vorbereitung und in der Winterpause ein.</p>' : news.map(t => `
                 <div class="fixture-row" data-ui="flow-wrap text-caption">
                     <span data-ui="flex-1 min-width-0"><strong>${t.pos}</strong> ${t.name} (${Number(t.rating).toFixed(1)})<br><span data-ui="fg-muted">${t.from} → <strong>${t.to}</strong></span></span>
                     <span data-ui="weight-bold ws-nowrap">${t.fee > 0 ? formatMoneyShort(t.fee) : 'ablösefrei'}</span>

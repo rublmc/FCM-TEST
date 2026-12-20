@@ -298,7 +298,7 @@ function buildScoutingTabHtml() {
             const ps = r.ids.map(id => GameState.players.find(p => p.id === id)).filter(Boolean);
             return `<div class="bmh-box" data-ui="p-6">
                 <strong data-ui="text-caption"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#tactics"/></svg> ${escHtml(describeScoutCrit(r.crit))} • ${formatGameDate(r.date)}</strong>
-                ${ps.length ? `<table class="bmh-table" data-ui="mt-3"><thead><tr><th data-ui="width-10pct">POS</th><th>SPIELER</th><th data-ui="width-9pct">ALT</th><th data-ui="width-10pct">STÄ</th><th data-ui="width-19pct">POTENZIAL</th><th data-ui="width-17pct">ABLÖSE</th></tr></thead><tbody>${ps.map(row).join('')}</tbody></table>` : '<p data-ui="text-caption">Keine passenden Spieler gefunden.</p>'}
+                ${ps.length ? `<table class="bmh-table" data-ui="mt-3"><thead><tr><th data-ui="width-10pct">POS</th><th>SPIELER</th><th data-ui="width-9pct">ALT</th><th data-ui="width-10pct">STÄ</th><th data-ui="width-19pct">POTENZIAL</th><th data-ui="width-17pct">ABLÖSE</th></tr></thead><tbody>${ps.map(row).join('')}</tbody></table>` : '<p class="empty-note" data-ui="text-caption">Keine passenden Spieler gefunden.</p>'}
             </div>`;
         }).join('')}
         ${reported.length ? `<div class="bmh-box" data-ui="p-6"><strong data-ui="text-caption">📁 SCOUT-BERICHTE</strong><table class="bmh-table" data-ui="mt-3"><thead><tr><th data-ui="width-10pct">POS</th><th>SPIELER</th><th data-ui="width-9pct">ALT</th><th data-ui="width-10pct">STÄ</th><th data-ui="width-19pct">POTENZIAL</th><th data-ui="width-17pct">ABLÖSE</th></tr></thead><tbody>${reported.map(row).join('')}</tbody></table></div>` : ''}
