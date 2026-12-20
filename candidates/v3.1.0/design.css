@@ -226,3 +226,15 @@ dialog>header,.layout-line{display:flex;align-items:center;justify-content:space
 @media(max-width:480px){
   .scoreboard .toolbar>*{flex:1 1 43%;white-space:normal;overflow-wrap:normal}
 }
+/* Phase 1 · variable club names, slot and setup forms */
+.clubbar>div:first-child,.clubbar span,.list-row span,.duel>div{min-width:0;overflow-wrap:anywhere}
+.venue{position:absolute;width:100%;height:100%;object-fit:cover;z-index:2}
+.venue-name{display:block;text-align:center;padding:3px}
+.new-dot{color:var(--lime)}
+.preview-note{color:var(--muted);text-align:center;padding:5px}
+#dialog-body,.setup{display:grid;gap:8px;overflow-wrap:anywhere}
+#dialog-body .toolbar{flex-wrap:wrap}
+#dialog-body input{max-width:100%}
+#dialog-body .letter{white-space:pre-line}
+#dialog-body .toggle{min-height:44px}
+#dialog-body [type=file]{width:100%;font-size:14px}

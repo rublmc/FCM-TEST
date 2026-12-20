@@ -1,3 +1,6 @@
+import {core} from './kernel.js';
+import {careerPage,notification,clubbar} from './career.js';
+import {connect} from './actions.js';
 import {createPrototypeModel} from './model.js';
 import {routes,direct,groups,tabs} from './routes.js';
 import {renderPage} from './views.js';
@@ -15,11 +18,15 @@ const menu=()=>groups.map(([label,ids])=>`<section class="menu-group"><h3>${labe
 const brand=`<a class="brand" href="#start">FC MANAGER <em>27</em><small>TEST · 3.1.0</small></a>`;
 function currentTab() {return tabs[route]?.[activeTabs[route]||0]||'';}
 function currentFilter() {return filters[route]||={};}
-function renderContent() {
+const integrated=['home','start','office','settings'];
+function renderContent(snapshot) {
   const filter={...currentFilter(),watch:currentTab()==='Beobachtung'};
-  document.querySelector('#content').innerHTML=renderPage(route,currentTab(),model,filter);
+  document.querySelector('#content').innerHTML=integrated.includes(route)
+    ?careerPage(route,currentTab(),snapshot??core.snapshot(),state)
+    :'<p class="preview-note">Designvorschau · Beispieldaten · nicht integriert</p>'+renderPage(route,currentTab(),model,filter);
 }
 function render(scroll=false) {
+  const snapshot=core.snapshot();
   const initial=!app.firstChild;
   const oldY=window.scrollY;
   const active=primaryGroup[route]||route;
@@ -29,14 +36,14 @@ function render(scroll=false) {
   app.innerHTML=`
     <aside class="rail">${brand}${groups.map(([label,ids])=>`<nav aria-label="${label}"><h2>${label}</h2>${ids.map(id=>navItem([id,name(id)],id===route)).join('')}</nav>`).join('')}</aside>
     <div class="frame"><div class="chrome"><header class="topbar">
-      ${btn(icon('menu'),'menu',{className:'icon-button',attrs:'aria-label="Menü öffnen"'})}${brand}<a class="icon-button notification" href="#office" aria-label="${state.unread.length} ungelesene Nachrichten">${icon('mail')}${state.unread.length?`<sup aria-hidden="true">${state.unread.length>99?"99+":state.unread.length}</sup>`:''}</a></header>
-      ${route==='start'?'':`<section class="clubbar"><div>${crest()}<span><b>${data.clubs[0]}</b><small>1. Bundesliga</small></span></div><div>${icon('calendar')}<span><small>Saison</small><b>2026 / 2027</b></span></div><div>${icon('pitch')}<span><small>Spieltag</small><b>12 / 34</b></span></div></section>`}</div>
+      ${btn(icon('menu'),'menu',{className:'icon-button',attrs:'aria-label="Menü öffnen"'})}${brand}${notification(snapshot?.unread||0)}</header>
+      ${route==='start'?'':clubbar(snapshot)}</div>
       <main id="main">${route==='start'?'':`<header class="page-title">${icon(symbol(route))}<h1>${name(route)}</h1>${route==='home'?btn(icon('gear'),'layout',{className:'icon-button',attrs:'aria-label="Bereiche anordnen"'}):''}</header>`}
        ${tabs[route]?`<nav class="tabs" aria-label="Unteransichten">${tabs[route].map((t,i)=>btn(t,'tab:'+i,{attrs:`aria-pressed="${t===currentTab()}"`})).join('')}</nav>`:''}
        <div id="content"></div></main>
        <nav class="dock" aria-label="Hauptnavigation">${direct.map(item=>navItem(item,item[0]===active)).join('')}</nav>
     </div>`;
-  if(route==='club') document.querySelector('#content').innerHTML=menu();else renderContent();
+  if(route==='club') document.querySelector('#content').innerHTML=menu();else renderContent(snapshot);
   if(scroll||initial)window.scrollTo(0,0);else window.scrollTo(0,oldY);
 }
 function show(title,contents) {
@@ -44,12 +51,13 @@ function show(title,contents) {
   document.querySelector('#dialog-title').textContent=title;
   document.querySelector('#dialog-body').innerHTML=contents;
   if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
 }
 dialog.addEventListener('close',()=>{if(modalTrigger?.isConnected)modalTrigger.focus()});
 function go(id){if(dialog.open)dialog.close(); if(route===id){render(true);return;}location.hash=id;}
 function routeFromHash() {
   const id=location.hash.substring(1);
-  route=Object.hasOwn(routes,id)||id==='club'?id:'home';
+  route=Object.hasOwn(routes,id)||id==='club'?id:'start';
   if(route!=='live')state.playing=false;
   if(dialog.open)dialog.close();
   render(true);
@@ -66,6 +74,7 @@ function layout(){
 function act(action) {
   const split=action.indexOf(':');
   const key=split<0?action:action.slice(0,split), value=split<0?'':action.slice(split+1);
+  if(command(key,value))return;
   if(key==='menu'){show('Menü',menu());return;}
   if(key==='go'){go(value);return;}
   if(key==='tab'){activeTabs[route]=Number(value);render();return;}
@@ -86,15 +95,6 @@ function act(action) {
     document.querySelector(`[data-action="pick:${id}"]`)?.focus({preventScroll:true});
     return;
   }
-  if(key==='message'){
-    const index=Number(value);
-    const [,title,desc,date]=data.messages[index];
-    state.unread=state.unread.filter(i=>i!==index);
-    const number=app.querySelector('.notification sup');
-    if(number)number.textContent=state.unread.length||'';
-    show(title,`<small>${date}</small><p>${desc}</p>`);return;
-  }
-  if(key==='mark-read'){state.unread=[];render();return;}
   if(key==='month'){const month=new Date(state.year,state.month+Number(value),1);state.month=month.getMonth();state.year=month.getFullYear();renderContent();return;}
   if(key==='date'||key==='fixture'){
     const fixture=data.fixtures.find(x=>x[0]===Number(value)&&(key==='fixture'||state.month===11&&x[1]==='Dez'));
@@ -117,19 +117,6 @@ function act(action) {
   if(key==='choose-talk'){state.chosenTalk=value;dialog.close();renderContent();return;}
   if(key==='layout'){layout();return;}
   if(key==='arrange'){const [id,direction]=value.split(',');model.moveSection(id,Number(direction));render();layout();dialog.querySelector(`[data-action="arrange:${value}"]`)?.focus();return;}
-  if(key==='import'){show('Daten importieren','<p>Die Dateiauswahl demonstriert den Importdialog. Dateien werden nicht eingelesen.</p>'+select('Paketart','package',['Datenbank','Grafiken','Sound','Spielstand'],state.package)+'<label class="field">Datei auswählen<input type="file" accept=".zip,.json" data-demo-file></label><p id="file-result" role="status"></p>');return;}
-  if(key==='export'){
-    const url=URL.createObjectURL(new Blob([JSON.stringify(model.exportExample(),null,2)],{type:'application/json'}));
-    const a=Object.assign(document.createElement('a'),{href:url,download:'FCM27_Prototypbeispiel.json'});
-    a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
-  }
-  if(key==='career'||key==='load'){
-    show(key==='career'?'Neue Karriere':'Spielstand laden',`<p>Beispielkarriere · Deutschland · 1. Bundesliga</p>${link(data.clubs[0],'home',{primary:true,icon:'shield'})}`);return;
-  }
-  if(key==='speed'){show('Spieltempo',select('Tempo','speed',['Normal','Schnell'],state.speed));return;}
-  if(key==='language'){show('Sprache','<p>Deutsch</p>');return;}
-  if(key==='offline'){show('App & Offline','<p>Diese Vorschau läuft als eigenständige Website. Offline-Installation gehört zur späteren Integration.</p>');return;}
-  if(key==='about'){show('FC Manager 27','<p>Version 3.1.0 · Designprototyp</p><p>Beispielkarriere mit fiktiven Vereinen und Daten.</p>');return;}
   if(key==='info')show(value,'<p>Detailansicht der Beispielkarriere.</p>');
 }
 document.addEventListener('click',event=>{
@@ -138,10 +125,6 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('change',event=>{
   const input=event.target, key=input.dataset.setting;
-  if(input.hasAttribute('data-demo-file')){
-    document.querySelector('#file-result').textContent=input.files[0]?.name||'';
-    return;
-  }
   if(!key)return;
   if(key==='filter-pos'){currentFilter().pos=input.value;renderContent();document.querySelector('[data-setting="filter-pos"]')?.focus();return;}
   state[key]=input.type==='checkbox'?input.checked:input.type==='range'||key==='stadium'?Number(input.value):input.value;
@@ -157,5 +140,13 @@ document.addEventListener('input',event=>{
   const next=app.querySelector('[data-filter="query"]');
   next.focus({preventScroll:true});next.setSelectionRange(position,position);
 });
-window.addEventListener('hashchange',routeFromHash);
-routeFromHash();
+const command=connect({show,go,render});
+try{
+  await core.initialize();
+  window.addEventListener('hashchange',routeFromHash);
+  routeFromHash();
+}catch(err){
+  console.error(err);
+  show('Start fehlgeschlagen','<p>'+escape(err.message)+'</p><a class="button" href="./">Erneut versuchen</a>');
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(error=>console.warn(error));

@@ -5,7 +5,7 @@ export function createPrototypeModel() {
   const state = {
     stadium:3, players:demo.players.map(p=>p.id), formation:'4-2-3-1',
     mentality:'Ausgewogen', press:'Normal', selected:null, tick:5, playing:false,
-    chosenTalk:'', sound:false, volume:70, compact:false, unread:[0,1,2],
+    chosenTalk:'', sound:false, volume:70, compact:false, 
     dashboardOrder:['next','table','news','tasks'], watch:[], month:11, year:2026
   };
   return {
@@ -26,8 +26,5 @@ export function createPrototypeModel() {
       if(from<0 || to<0 || to>=state.dashboardOrder.length)return;
       [state.dashboardOrder[from],state.dashboardOrder[to]]=[state.dashboardOrder[to],state.dashboardOrder[from]];
     },
-    exportExample() {
-      return {prototype:'3.0.0',configuration:{formation:state.formation,volume:state.volume,stadium:state.stadium}};
-    }
   };
 }

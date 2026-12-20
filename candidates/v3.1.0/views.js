@@ -14,10 +14,7 @@ export function renderPage(route, tab, model, filter) {
     <div class="match-meta">${icon('calendar')} Sa, 19.12.2026 ${icon('clock')} 15:30 Uhr</div></div>`;
   const next=()=>panel('Nächstes Spiel',match()+link('Spielvorbereitung ›','prep',{primary:true}),{symbol:'calendar'});
   const standings=()=>table(['#','Verein','Sp','Tore','Pkt'],d.table.map((r,i)=>[i+1,...r]),2);
-  const news=(count=3)=>d.messages.slice(0,count).map(([category,title,desc,date],i)=>row(title,desc,'message:'+i,category==='Stadion'?'stadium':category==='Jugend'?'team':'mail',date)).join('');
-  const tasks=()=>d.tasks.map(([title,target])=>`<a class="list-row" href="#${target}">${icon('check')}<span>${title}</span>›</a>`).join('');
   const steps=()=>d.fixtures.map(([day,mon,type,name,time])=>`<button class="list-row" data-action="fixture:${day}"><time>${day}<small>${mon}</small></time><span><b>${name}</b><small>${type} · ${time}</small></span>›</button>`).join('');
-  const shortcuts=()=>`<div class="shortcuts">${[['Kader','squad','team'],['Taktik','tactics','pitch'],['Training','training','training'],['Transfers','market','arrows'],['Scouting','academy','search'],['Stadion','stadium','stadium']].map(([label,route,ic])=>link(label,route,{icon:ic})).join('')}</div>`;
   const summary=values=>`<div class="summary">${values.map(([label,value])=>`<div><span>${label}</span><b>${value}</b></div>`).join('')}</div>`;
   const search=(label='Spieler suchen')=>`<label class="search">${icon('search')}<input aria-label="${label}" placeholder="${label} …" type="search" data-filter="query" value="${escape(filter.query||'')}"></label>`;
   const listPlayers=(items,transfer=false)=>{
@@ -46,16 +43,6 @@ export function renderPage(route, tab, model, filter) {
   const formations=()=>select('Formation','formation',['4-2-3-1','4-4-2','4-3-3'],s.formation);
 
   switch(route){
-    case 'home': {
-      const blocks={
-        next:next(),table:panel('Ligatabelle',standings(),{symbol:'cup',side:link('›','league'),classes:'standings'}),
-        news:panel('Aktuelle Nachrichten',news(),{symbol:'mail'}),
-        tasks:panel('Aufgaben (3)',tasks(),{symbol:'check'})
-      };
-      return `<section class="club-hero">${stadiumGraphic(stage,true)}
-        <div class="shortcuts metrics">${tile('Kader','25 Spieler','team','squad')}${tile('Finanzen','18,4 Mio. €','coins','finance')}${tile('Stadion',stage.capacity.toLocaleString('de-DE')+' Plätze','stadium','stadium')}${tile('Vereinswert',d.euro(d.players.reduce((sum,p)=>sum+p.value,0)),'chart','finance')}</div></section>
-        ${grid(...s.dashboardOrder.map(key=>blocks[key]))}${panel('Schnellaktionen',shortcuts(),{symbol:'bolt'})}`;
-    }
     case 'squad':
       return summary([['Spieler',25],['Ø Alter',(roster.reduce((sum,p)=>sum+p.age,0)/25).toFixed(1)],['Ø Stärke',(roster.reduce((sum,p)=>sum+Number(p.rating),0)/25).toFixed(1)],['Kondition',Math.round(roster.reduce((sum,p)=>sum+p.fit,0)/25)+' %']])+panel(tab,filterBar()+(tab==='Verträge'?table(['Spieler','Position','Vertrag'],roster.map(p=>[playerName(p),p.pos,'30.06.2028'])):tab==='Status'?table(['Spieler','Kondition','Status'],roster.filter(p=>p.fit<83).map(p=>[playerName(p),p.fit+' %','Verfügbar'])):listPlayers(roster)),{symbol:'team'});
     case 'tactics': {
@@ -89,8 +76,6 @@ export function renderPage(route, tab, model, filter) {
       return panel('Abpfiff',match('3 : 1')+scorers(),{symbol:'cup',classes:'scoreboard'})+grid(tab==='Spielverlauf'?panel(tab,timeline(d.events),{symbol:'clock'}):panel('Spielstatistik',statistics(),{symbol:'chart'}),panel('Spielerbewertungen',table(['Spieler','Pos','Note'],roster.slice(0,tab==='Spielerbewertungen'?11:5).map((p,i)=>[playerName(p),p.pos,(1.8+i%6*.3).toFixed(1)])),{symbol:'team'}),tab==='Spielverlauf'?'':panel('Spielverlauf',timeline(d.events),{symbol:'clock'}));
     case 'league':
       return grid(panel('Wettbewerbe',select('Wettbewerb','competition',['1. Bundesliga','DFB-Pokal','Europapokal','Nationalmannschaften'],s.competition)+summary([['Spieltag','12 / 34'],['Tabellenplatz','3']]),{symbol:'cup'}),next(),panel(s.competition||'1. Bundesliga',tab==='Spielplan'?steps():tab==='Ergebnisse'?table(['Spiel','Ergebnis'],[[club+' – '+rival,'3 : 1'],[d.clubs[4]+' – '+d.clubs[3],'0 : 2']]):s.competition&&s.competition!=='1. Bundesliga'?steps() :standings(),{symbol:'chart'}));
-    case 'office':
-      return tab==='Aufgaben'?panel(tab,tasks(),{symbol:'check'}):tab==='Termine'?panel(tab,steps(),{symbol:'calendar'}):tab==='Berichte'?panel(tab,link('Letzte Spielauswertung','report'),{symbol:'chart'}):panel('Nachrichten',news(4)+btn('Alle als gelesen','mark-read',{icon:'check'}),{symbol:'mail'});
     case 'finance':
       return panel('Kontostand','<span class="big">18,40 Mio. €</span>'+chart(),{symbol:'coins'})+(tab==='Übersicht'?grid(panel('Einnahmen',financeRows('Einnahmen'),{symbol:'chart'}),panel('Ausgaben',financeRows('Ausgaben'),{symbol:'coins'})):panel(tab,tab==='Gehälter'?table(['Spieler','Gehalt pro Saison'],roster.slice(0,8).map(p=>[p.name,d.euro(p.value*.12)])):tab==='Transfers'?table(['Buchung','Betrag'],[['Zugänge','−6,60 Mio. €'],['Abgänge','+4,00 Mio. €']]):financeRows(tab),{symbol:'coins'}));
     case 'sponsor': {
@@ -109,12 +94,6 @@ export function renderPage(route, tab, model, filter) {
       const cells='<span></span>'.repeat(start)+Array.from({length:days},(_,i)=>btn(i+1,'date:'+(i+1),{className:s.month===11&&i===18?'primary':''})).join('');
       return grid(tab==='Termine'?'':panel(label,`<div class="month-grid">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>'<small>'+x+'</small>').join('')}${tab==='Woche'?Array.from({length:7},(_,i)=>btn(i+17,'date:'+(i+17))).join(''):cells}</div>`,{symbol:'calendar',side:btn('‹','month:-1',{attrs:'aria-label="Voriger Monat"'})+btn('›','month:1',{attrs:'aria-label="Nächster Monat"'})}),panel('Termine',steps(),{symbol:'clock'}));
     }
-    case 'settings':
-      return grid(panel('Spiel',row('Spieltempo','Spielgeschwindigkeit für die Vorschau','speed','play')+row('Darstellung','Dichte und individuelle Anordnung','layout','pitch')+row('Anzeige und Sprache','Deutsch','language','gear'),{symbol:'gear'}),panel('Sound',`<label class="toggle">Sound <input type="checkbox" data-setting="sound" ${s.sound?'checked':''}></label><label class="field">Lautstärke <input type="range" min="0" max="100" data-setting="volume" value="${s.volume}"></label>`,{symbol:'play'}),panel('Daten & Import',row('Daten importieren','Datenbank-, Grafik- und Soundpakete','import','arrows')+row('JSON-Backup','Beispielkonfiguration exportieren','export','file')+row('App & Offline','Vorschau der App-Optionen','offline','power'),{symbol:'file'}),panel('Über FC Manager 27',row('Test · 3.1.0','Beispieldaten und Bedienung','about','shield'),{symbol:'shield'}));
-    case 'start':
-      return `<section class="start-hero"><div class="start-brand">FC MANAGER <em>27</em><small>TEST · 3.1.0</small></div>${crest()}<div class="start-actions">
-          ${row('Neue Karriere','Verein für die Vorschau auswählen','career','play')}${row('Spielstand laden','Beispielkarriere ansehen','load','file')}${row('Daten importieren','Importdialog ansehen','import','arrows')}${row('Einstellungen','Spiel, Anzeige und Daten','go:settings','gear')}${row('Über das Spiel','Version 3.1.0','about','shield')}
-        </div></section>`;
     default: return '';
   }
 }
