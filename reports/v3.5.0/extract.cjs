@@ -60,7 +60,7 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('startLiveSessionInner'))d.text=d.text.replace(
    "if (userMatchRef) SoundFX.playWhistle('kickoff');",
    "if (userMatchRef && liveMatchState.phase!=='PREMATCH') SoundFX.playWhistle('kickoff');");
- if(d.names.includes('getMarketFilteredPlayers'))d.text=d.text.replace('getMarketFilteredPlayers()', 'getMarketFilteredPlayers(view)').replace(/\bUI\./g,'view.');
+ if(d.names.includes('getMarketFilteredPlayers'))d.text=d.text.replace('getMarketFilteredPlayers()', 'getMarketFilteredPlayers(view)').replace(/\bUI\./g,'view.').replace('getPlayerNat(p) !== view.marketNat','p.nat !== view.marketNat');
  if(d.names.includes('loadGame'))d.text=d.text.replace('loadGame()', 'loadGame(saved)').replace(/    const id = getActiveSlotId.*\n    const saved = .*\n/,'');
  if(d.names.includes('saveGameNow'))d.text=d.text.replace('getActiveSlotId()', 'sessionSlot').replace('function saveGameNow() {','function saveGameNow() {\n    if (liveMatchState || GameState.natCtx) return Promise.resolve(false);');
  if(d.names.includes('saveGame'))d.text=d.text.replace('saveDirty = true;', 'if (activating || liveMatchState || GameState.natCtx) return;\n    saveDirty = true;');

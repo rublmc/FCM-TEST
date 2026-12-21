@@ -36,7 +36,7 @@ function negotiation(){
   return panel(e(negotiationLabel)+' · '+e(n.name),content,{symbol:'arrows'});
 }
 function market(tab){
-  const m=clubOps.market({...state,watch:tab==='Beobachtung'});
+  const m=clubOps.market({...state,mode:tab,watch:tab==='Beobachtung'});
   const w=m.window;
   const banner=panel('Transferfenster',items([['Status',w.label],['Termin',w.closesISO||w.nextOpenISO]]),{symbol:'calendar'});
   if(tab==='Personal')return staff();

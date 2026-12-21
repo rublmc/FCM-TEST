@@ -19385,7 +19385,7 @@ function getMarketFilteredPlayers(view) {
             if (view.marketLeague === 'free') { if (p.clubId !== 'free') continue; }
             else if (GameState.clubs[p.clubId]?.leagueId !== view.marketLeague) continue;
         }
-        if (view.marketNat && view.marketNat !== 'ALL' && getPlayerNat(p) !== view.marketNat) continue;
+        if (view.marketNat && view.marketNat !== 'ALL' && p.nat !== view.marketNat) continue;
         list.push(p);
     }
     const rows = list.map(p => ({ p, fee: calculateTransferFee(p) }))
@@ -22668,18 +22668,19 @@ function sponsorProjection(){
         penalty:getSponsorTerminationPenalty(id),offers:structuredClone(s[sponsorPoolKey(id)]||[])})),share:getSponsorSeasonShare()};
 }
 function marketProjection(criteria){
-    const c=managedClub(),view=criteria||{};
-    const list=view.watch?getScoutShortlist().map(playerById).filter(Boolean):getMarketFilteredPlayers({
+    const view=criteria||{};
+    const search=!view.mode||view.mode==='Spielersuche';
+    const list=view.watch?getScoutShortlist().map(playerById).filter(Boolean):search?getMarketFilteredPlayers({
         marketNameSearch:view.query,marketScope:view.scope,marketAgeMin:view.minAge,marketAgeMax:view.maxAge,
         marketMinRating:view.minRating,marketMaxFee:view.maxFee,marketContractMax:view.contract,
         marketExactPos:view.pos,marketPosFilter:'ALL',marketStatus:view.status,marketLeague:view.league,
         marketNat:view.nation,marketSortBy:view.sort
-    }).rows.map(row=>row.p);
+    }).rows.map(row=>row.p):[];
     const page=Math.max(0,Number(view.page)||0);
     return {total:list.length,players:list.slice(page*40,page*40+40).map(projectClubPlayer),window:getTransferWindow(),
-        filters:{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
-            nations:[...new Set(GameState.players.map(getPlayerNat).filter(Boolean))].sort().map(n=>[n,COUNTRY_LABELS[n]||n]),
-            years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)},
+        filters:search?{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
+            nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,COUNTRY_LABELS[n]||n]),
+            years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)}:null,
         own:getClubPlayers().map(projectClubPlayer),pending:getPendingTransfers().map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
         offers:(GameState.transferOffers||[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),
         loans:[...getLoanedInPlayers(),...getLoanedOutPlayers()].map(projectClubPlayer)};

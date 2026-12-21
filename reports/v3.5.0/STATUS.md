@@ -25,3 +25,7 @@ Commit `a47125b`. Die Original-MP3 wurde unverändert lokal getestet. Chromium u
 ## E – Restintegration
 
 Nationaltrainerangebote, Nominierung, Nationalkader, Nationaltaktik, Rücktritt, Trainervertragsgespräche, Präsidium und Kabinenentscheidungen verwenden Funktionen aus 2.3.3. Einstellungen ergänzen die ursprünglichen Planungs-, Ticker- und Anzeigeoptionen. Die ursprünglichen Saison- und Wertungsregeln bleiben in der Extraktion erhalten. Weitere seltene Sonderdialoge und Einzelprüfungen stehen in der Funktionsmatrix.
+
+## F – Performance
+
+Die Vertrags- und Personalansichten lösen keine globale Transfermarktsuche mehr aus. Die technische Messreihe steht in `PERFORMANCE.md`; der tatsächliche Zugewinn ist auf die gemessene Projektion begrenzt. Nächster Schritt: Langzeit-, Browser-, Auslieferungs- und Offline-Nachweise vervollständigen.
