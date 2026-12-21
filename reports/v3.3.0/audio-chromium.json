@@ -1,0 +1,10 @@
+{
+  "engine": "chromium",
+  "checks": [
+    "Installed sound package prefers 242",
+    "Real audio ended before the second half",
+    "Rejected audio releases the halftime gate",
+    "Muted halftime works and reload returns before kickoff without a partial result"
+  ],
+  "errors": []
+}

@@ -1,0 +1,307 @@
+{
+  "attempts": [
+    {
+      "seed": 3310,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3311,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        0,
+        6
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3312,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3313,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        0,
+        1
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3314,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        1,
+        3
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3315,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        1,
+        3
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3316,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3317,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF"
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "extra": true
+    },
+    {
+      "seed": 3318,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3319,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        0,
+        2
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3320,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "extra": true
+    },
+    {
+      "seed": 3321,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        0,
+        3
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3322,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        0,
+        2
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3323,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        0,
+        1
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3324,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        3,
+        2
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3325,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        1,
+        3
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3326,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3327,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3328,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "extra": false,
+      "pens": null
+    },
+    {
+      "seed": 3329,
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF",
+        "pens",
+        "SECOND_HALF"
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "extra": true,
+      "pens": "3:4"
+    }
+  ],
+  "passed": true,
+  "final": {
+    "seed": 3329,
+    "score": [
+      0,
+      0
+    ],
+    "penalties": "3:4",
+    "archived": true,
+    "rounds": 1
+  }
+}

@@ -9,3 +9,4 @@
 - Trainerbörse als Pflichtentscheidung über den bestehenden Vertragspfad ergänzt. Laufende Partien sind vom Schreibpfad ausgenommen. Entlassung, Nationalteam und Live-Ausnahmefälle getrennt bewerten.
 - Browser- und Saisonlauf sowie Tests von Sound 242 und Halbzeit-Audiopause laufen auf dem neuen Auszug. Fortschritt und Datendateien stehen im Testverzeichnis.
 - Saisonlauf abgeschlossen. 34 Ligaspiele plus 22 Cup-Partien und Wechsel zu 2027/28. Kontrollierter Pokaltest mit Verlängerung und Elfmetern archiviert. Chromiums Vergleichslauf und Basisregression bestanden. Im nächsten Schritt die restlichen Browserläufe und das ZIP prüfen.
+- Browservergleich, Audio, Pokal, Speicherkopien und Saisonprotokoll ausgewertet. ZIP und Offline-Kaltstart aus separatem Verzeichnis geprüft. Implementierungsstand 1c77d32. Detaillierte Restliste im Abschlussbericht, bis zur Abnahme nur dieser Teststand.
