@@ -3,17 +3,19 @@ const fs=require('fs'), acorn=require('acorn'), scope=require('eslint-scope');
 const source='candidates/v2.3.3-release/', target='candidates/v3.3.0/';
 const read=f=>fs.readFileSync(source+f,'utf8');
 const files=[...read('index.html').matchAll(/src="(\w+\.js)\?/g)].map(m=>m[1]).filter(x=>!['appearance.js','pwa.js','layout.js','navigation.js'].includes(x)).concat('setup.js');
-const decls=[], byName=new Map();
+const decls=[], byName=new Map(), initializers=[];
 for(const f of files){
  const src=read(f);
  const program=acorn.parse(src,{ecmaVersion:2024,ranges:true});
  for(const node of program.body){
-  if(!['VariableDeclaration','FunctionDeclaration'].includes(node.type))continue;
+  const initializer=node.type==='ExpressionStatement'&&['interview.js','texts.js'].includes(f);
+  if(!initializer&&!['VariableDeclaration','FunctionDeclaration'].includes(node.type))continue;
   const text=src.slice(node.start,node.end);
-  const names=node.id?[node.id.name]:node.declarations.map(d=>d.id.name);
+  const names=initializer?[]:node.id?[node.id.name]:node.declarations.map(d=>d.id.name);
   const deps=scope.analyze({...program,body:[node]},{ecmaVersion:2024}).globalScope.through.map(x=>x.identifier.name);
   const decl={f,names,text,deps};
   decls.push(decl);
+  if(initializer)initializers.push(decl);
   for(const name of names) if(!byName.has(name))byName.set(name,decl);
  }
 }
@@ -29,6 +31,8 @@ function visit(name){
  d.deps.forEach(visit);
 }
 roots.forEach(visit);
+// The original scripts extend action and injury tables and replace interview callbacks at load time.
+for(const statement of initializers){used.add(statement);statement.deps.forEach(visit)}
 for(const file of ['bridge.js','team-bridge.js','match-bridge.js']){
  const code=fs.readFileSync('reports/v3.3.0/'+file,'utf8');
  const ast=acorn.parse(code,{ecmaVersion:2024,sourceType:'module',ranges:true});
@@ -46,6 +50,7 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('loadGame'))d.text=d.text.replace('loadGame()', 'loadGame(saved)').replace(/    const id = getActiveSlotId.*\n    const saved = .*\n/,'');
  if(d.names.includes('saveGameNow'))d.text=d.text.replace('getActiveSlotId()', 'sessionSlot').replace('function saveGameNow() {','function saveGameNow() {\n    if (liveMatchState || GameState.natCtx) return Promise.resolve(false);');
  if(d.names.includes('saveGame'))d.text=d.text.replace('saveDirty = true;', 'if (activating || liveMatchState || GameState.natCtx) return;\n    saveDirty = true;');
+ if(d.f==='texts.js')d.text=d.text.replace("if (typeof renderInterviewView === 'function' && document.getElementById('main-viewport')) renderView('interview');","renderView('interview');");
  if(last!==d.f)out+='\n// '+(last=d.f)+'\n';
  out+=d.text.replace('const GAME_VERSION = "2.3.3"','const GAME_VERSION = "3.3.0"').replace("|| compatible(manifest.compatibleGameVersions,'2.3.2')","|| compatible(manifest.compatibleGameVersions,'3.2.0') || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2')")+'\n';
 }

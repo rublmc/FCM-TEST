@@ -46,6 +46,12 @@ function fixtureProjection(m) {
         kickoffTime:m.kickoffTime
     };
 }
+function careerAdvanceLabel() {
+    if(GameState.natCtx)return 'Länderspiel starten';
+    if(GameState.meta.phase==='preseason')return 'Vorbereitungswoche fortsetzen';
+    if(GameState.meta.phase==='winter')return 'Winterpause fortsetzen';
+    return isSeasonComplete()?'Saison abschließen':'Fortsetzen';
+}
 function preparation() {
     if(!sessionSlot)return null;
     const club=GameState.clubs[GameState.activeClubId];
@@ -53,18 +59,32 @@ function preparation() {
     const other=ev&&getEventOpponentId(ev);
     const opponent=GameState.clubs[other];
     const table=computeLeagueStandings(club.leagueId);
+    // The original preview uses the same deterministic opponent lineup helper.
+    // Restore both caches to keep opening this view independent of match execution.
+    let prediction;
+    if(opponent&&!isExtClub(other)&&!GameState.natCtx&&!liveMatchState){
+        const index=new Map(aiStrCache), formations=new Map(aiFormationPick), tick=aiStrCacheTick;
+        try{
+            const lineup=getAiLineup(other);
+            prediction={formation:lineup.formation,strength:calculateClubMatchStrength(other,false),
+                players:lineup.xi.filter(v=>v.p).map(v=>({name:v.p.name,pos:v.pos}))};
+        }finally{
+            aiStrCache.clear();for(const [k,v] of index)aiStrCache.set(k,v);
+            aiFormationPick.clear();for(const [k,v] of formations)aiFormationPick.set(k,v);
+            aiStrCacheTick=tick;
+        }
+    }
     return {
         fixture:nextMatch(club), week:UI.currentView==='weekplan', national:Boolean(GameState.natCtx),
-        phase:GameState.meta.phase, status:getLineupStatus(), warnings:getPrepWarnings().map(w=>w.t),
-        rank:table.findIndex(row=>row.clubId===club.id)+1,
+        phase:GameState.meta.phase, status:getLineupStatus(), prediction, rotations:getRotationSuggestions(), warnings:getPrepWarnings().map(w=>w.t),
+        prepMode:getSetting('matchPrep'), rank:table.findIndex(row=>row.clubId===club.id)+1,
         form:getRecentResultsOf(club.id), opponent:opponent?{
             name:opponent.name,rank:computeLeagueStandings(opponent.leagueId).findIndex(row=>row.clubId===other)+1,
             form:getRecentResultsOf(other),style:getAiCoachStyleInfo(other)?.label,
             stadium:getStadiumDisplayName(opponent)
         }:null,
         date:GameState.meta.currentDate, venue:getStadiumDisplayName(club),
-        nextAction:GameState.natCtx?'Länderspiel starten':GameState.meta.phase==='preseason'?'Vorbereitungswoche fortsetzen':
-           GameState.meta.phase==='winter'?'Winterpause fortsetzen':isSeasonComplete()?'Saison abschließen':'Fortsetzen'
+        nextAction:careerAdvanceLabel()
     };
 }
 function currentLive() {
@@ -79,9 +99,10 @@ function currentLive() {
         kickHeading:Boolean(st.teamTalkApplied), subUsed:st.subsUsed, maxSubs:st.maxSubs, autoPause:st.autoPause,
         alert:st.inAppAlert?{title:st.inAppAlert.title,text:st.inAppAlert.text}:null,
         penaltyPick:structuredClone(st.penState?.userPick||[]), talk:st.phase==='PREMATCH'?PRE_TALK_OPTIONS:st.phase==='HALFTIME'?TEAM_TALK_OPTIONS:st.etBreak?ET_TALKS:[],
+        opponent:match?((st.xiCache?.[match.homeId===GameState.activeClubId?match.awayId:match.homeId])||[]).map(p=>[p.pos,p.name]):[],
         selected:st.phase==='PREMATCH'?st.preTalk?.id:st.teamTalkId,
         events:st.tickerLog.slice(0,100).map(row=>({...row,club:getTickerClubLabel(row,st)?.name})),
-        stats:classicMatchStatisticsHtml(stats,begun?st.matchMetrics:null),
+        stats:classicMatchStatisticsHtml(stats,begun?st.metrics:null),
         scorers:match?matchReportScorersHtml(match,st.tickerLog):'',
         decision:match?matchReportDecisionHtml(match):'',
         conference:Object.values(st.leaguesMatches).flat().filter(m=>m!==match).slice(0,40).map(m=>{
@@ -101,7 +122,7 @@ function liveChoice(action, value) {
         case 'pre': applyPreMatchTalk(value); break;
         case 'half': applyHalfTimeTeamTalk(value); break;
         case 'ex': applyEtTalk(value); break;
-        case 'stop-audio': PackageAudio.stopAll(true); break;
+        case 'stop-audio': PackageAudio.skipHalf(); break;
         case 'alert': dismissLiveInAppAlert(); break;
         case 'auto-pause': st.autoPause=!st.autoPause; break;
     }
@@ -136,7 +157,7 @@ function historyReports(){
         return {match:fixtureProjection(m), label:r.label||'Spieltag '+(r.matchday||''), date:r.date,
             cancelled:r.cancelled?.line, stats:classicMatchStatisticsHtml(r.stats,r.analysis?.metrics),
             decision:m?matchReportDecisionHtml(m):'', scorers:m?matchReportScorersHtml(m,r.highlights):'',
-            events:(r.highlights||[]).map(h=>({minute:h.min,text:h.text,type:h.type})),grades:structuredClone(r.grades||[]),
+            events:(r.highlights||[]).map(h=>({minute:h.min,text:h.text,type:h.type})),grades:(r.grades||[]).map(row=>({...row,label:gradeLabel(row.grade)})),
             netBalance:r.netBalance};
     });
 }
@@ -186,7 +207,7 @@ function interviewProjection(){
 }
 function showPendingCelebration(){queueMatchUpdate();return Boolean(GameState.pendingCelebrations?.length)}
 export const matchOps={
-    advance:advanceCareer, busy:matchBusy, prep:preparation, live:currentLive, control:liveChoice,tactic:liveTacticControl,
+    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, control:liveChoice,tactic:liveTacticControl,
     sub:liveSub, pickPenalty(slot,id){
         if(liveMatchState?.etBreak!=='pens'||!(/^[0-4]$/.test(slot)))return;
         const p=getUserPenaltyCandidates().find(p=>String(p.id)===id);
@@ -205,7 +226,25 @@ export const matchOps={
         else if(st.answers[st.idx]?.[n]) chooseInterviewAnswer(n);
         queueMatchUpdate();
     },
-    rotation(){if(UI.currentView==='weekplan'){applyRotationSuggestions(getRotationSuggestions());saveGame();queueMatchUpdate()}},
+    rotation(){if(!matchBusy()){applyRotationSuggestions(getRotationSuggestions());saveGame();queueMatchUpdate()}},
+    coachLineup(){if(!matchBusy()){coTrainerLineup();queueMatchUpdate()}},
+    careerOffers(){return {block:careerSwitchBlockReason(),offers:getCareerContractOffers().map(o=>({
+        id:o.clubId,name:o.name,league:o.league,years:o.years,salary:formatMoneyShort(o.salary),goal:COACH_GOALS[o.goal]?.label
+    }))}},
+    async acceptOffer(id){
+        const accepted=await acceptCareerOffer(id);
+        if(!accepted.ok)throw Error(accepted.error);
+        switchToView('office');
+    },
     unlock(){SoundFX.unlock()},
-    resumeAudio(){SoundFX.syncAmbience()}
+    resumeAudio(){SoundFX.syncAmbience()},
+    visibility(){
+        if(document.hidden){SoundFX.stopAmbience();SoundFX.ctx?.suspend().catch(()=>{});}
+        else if(SoundFX.enabled()){
+            SoundFX.unlocked=false;
+            SoundFX.ctx?.resume().catch(()=>{});
+            SoundFX.syncAmbience();
+        }
+        queueMatchUpdate();
+    }
 };

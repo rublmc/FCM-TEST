@@ -63,9 +63,8 @@ export function careerPage(route,tab,g,state){
     return panel('Nachrichten',messages(g,g.messages.length)+(g.unread?btn('Alle als gelesen','mark-read',{icon:'check'}):''),{symbol:'mail'});
   }
   const s=g.stadium;
-  const prep=matchOps.prep();
   const blocks={
-    next:panel('Nächstes Spiel',next(g)+btn(e(prep.nextAction),'match-go:normal',{icon:'play',primary:true,className:'wide'}),{symbol:'calendar'}),
+    next:panel('Nächstes Spiel',next(g)+btn(e(matchOps.advanceLabel()),'match-go:normal',{icon:'play',primary:true,className:'wide'}),{symbol:'calendar'}),
     table:panel('Ligatabelle',table(['#','Verein','Sp','Tore','Pkt'],g.table.map(([pos,name,played,goals,points,source])=>[e(pos),`<span class="standings-club">${crest(source)}<span>${e(name)}</span></span>`,e(played),e(goals),e(points)]),g.rank),{symbol:'cup',side:link('›','league'),classes:'standings'}),
     news:panel('Aktuelle Nachrichten',messages(g,3),{symbol:'mail'}),
     tasks:panel('Aufgaben ('+g.tasks.length+')',tasks(g),{symbol:'check'})

@@ -4805,6 +4805,125 @@ function reviewClubReputations(w,plan){
 }
 
 // negotiation.js
+const NEGO_QUOTES = {
+    player: {
+        happy: ["Das klingt hervorragend – ich bin dabei!", "Perfekt, wo soll ich unterschreiben?", "Danke für das Vertrauen, Trainer! Deal!",
+            "Genau so habe ich mir das vorgestellt. Abgemacht!", "Mein Berater strahlt – wir haben einen Deal!", "Da muss ich nicht lange überlegen: Ich nehme an.",
+            "Das ist ein faires Angebot, ich freue mich auf die Aufgabe!", "Hand drauf, Trainer – ich will hier etwas bewegen!"],
+        concede: ["Na gut – Sie haben mich überzeugt. Wir sind uns einig!", "Okay, mein Berater ist einverstanden. Deal!",
+            "Ich komme Ihnen noch ein Stück entgegen – dann machen wir das so.", "Eigentlich wollte ich mehr, aber die Perspektive stimmt. Einverstanden!",
+            "Gut, bevor es an Kleinigkeiten scheitert: Ich unterschreibe."],
+        positive: ["Wir sind nah dran – ein kleines bisschen mehr und wir haben einen Deal.", "Das gefällt mir schon ganz gut, aber mein Berater hätte gern noch etwas mehr.",
+            "Der Ansatz stimmt, jetzt müssen wir nur noch die Details glattziehen.", "Ich kann mir das gut vorstellen – ein bisschen Bewegung noch, dann klappt das.",
+            "Fast da! Legen Sie noch etwas drauf, dann reden wir über die Unterschrift.", "Das ist schon ordentlich. Gehen Sie noch ein kleines Stück auf uns zu?"],
+        skeptical: ["Hm … das ist nicht ganz das, was ich mir vorgestellt habe.", "Mein Berater runzelt die Stirn. Da muss mehr kommen.",
+            "Ich habe auch andere Optionen auf dem Tisch, Trainer.", "Für meine Leistungen der letzten Jahre erscheint mir das zu wenig.",
+            "Das reicht mir noch nicht – ich möchte mich wertgeschätzt fühlen.", "Da sind wir noch ein gutes Stück auseinander.",
+            "Ich schlafe mal drüber – aber so unterschreibe ich nicht."],
+        angry: ["Ist das ein Witz? So wenig bin ich nicht wert!", "Das empfinde ich als respektlos. Überleg dir das gut!",
+            "Mit so einem Angebot brauchen Sie gar nicht erst anzufangen!", "Mein Berater schüttelt nur noch den Kopf – das ist eine Beleidigung.",
+            "Wollen Sie mich provozieren? Das ist weit unter meinem Niveau!", "So geht man nicht mit einem Profi um!"],
+        quit: ["Das reicht. Ich habe kein Interesse mehr – die Gespräche sind beendet.", "Mein Berater hat die Verhandlungen abgebrochen.",
+            "Ich sehe keine Basis mehr. Schönen Tag noch, Trainer.", "Wir stehen auf. Das hat keinen Sinn.", "So kommen wir nicht zusammen – ich bin raus."]
+    },
+    // Typische Sprüche je Charakter (werden in ca. 45 % der Fälle statt der Standardsätze genutzt)
+    persona: {
+        diva: {
+            happy: ["Ein Star wie ich verdient das – gut, dass Sie das erkannt haben!", "Endlich jemand, der meinen Wert versteht."],
+            positive: ["Sie wissen, wer ich bin? Dann legen Sie noch etwas drauf."],
+            skeptical: ["Meinen Namen kennt halb Europa – das spiegelt das Angebot nicht wider.", "Für mein Gesicht auf den Plakaten braucht es mehr."],
+            angry: ["Wissen Sie, wen Sie vor sich haben?! Das ist ein Skandal!", "Ich bin doch kein Mitläufer – das ist eine Frechheit!"],
+            quit: ["Ich muss mich nicht bei Ihnen bewerben. Auf Wiedersehen."]
+        },
+        loyal: {
+            happy: ["Ich bin gern hier – das Geld ist nicht alles. Deal!", "Der Verein ist meine Familie. Ich unterschreibe sehr gern."],
+            positive: ["Mir liegt viel an diesem Klub, wir kriegen das hin – ein bisschen mehr noch."],
+            skeptical: ["Ich war immer loyal, da erwarte ich ein bisschen mehr Anerkennung."],
+            angry: ["Nach allem, was ich für diesen Verein getan habe? Das tut weh."],
+            quit: ["Das enttäuscht mich sehr. Ich glaube, wir sind hier fertig."]
+        },
+        hothead: {
+            happy: ["Läuft! Lass uns den Laden aufmischen!", "Super – jetzt wird gearbeitet!"],
+            positive: ["Fast – aber komm mir nicht mit Kleinkram!"],
+            skeptical: ["Das ist mir zu lasch. Mehr, aber zackig!"],
+            angry: ["WAS?! Willst du mich verarschen?!", "Sag mal, hast du sie noch alle? Das ist lächerlich!"],
+            quit: ["Mir reicht's! Ich bin weg – tschüss!"]
+        },
+        pro: {
+            happy: ["Sachlich und fair. So arbeite ich gern – abgemacht.", "Das passt. Ich freue mich auf die Zusammenarbeit."],
+            positive: ["Wir liegen eng beieinander. Eine kleine Anpassung, dann ist das erledigt."],
+            skeptical: ["Rein rational betrachtet liegt das unter dem Marktniveau."],
+            angry: ["Ich bleibe professionell – aber dieses Angebot ist nicht angemessen."],
+            quit: ["Aus sportlicher Sicht sehe ich hier keine gemeinsame Basis mehr."]
+        },
+        lazy: {
+            happy: ["Super, dann muss ich ja nicht weiter diskutieren – deal!", "Läuft. Hauptsache, die Extraschichten bleiben freiwillig."],
+            positive: ["Passt schon fast – ein bisschen mehr, dann bin ich zufrieden."],
+            skeptical: ["Hm, für den Stress, den ich hier habe, ist das nicht gerade viel."],
+            angry: ["Dafür soll ich auch noch mehr trainieren? Vergiss es."],
+            quit: ["Ach, ist mir zu anstrengend. Ich lass es."]
+        }
+    },
+    staff: {
+        happy: ["Abgemacht! Ich freue mich auf die Arbeit mit der Mannschaft.", "Sehr gern – wann ist das erste Training?", "Das ist ein starkes Paket. Ich bin dabei!",
+            "Genau die Aufgabe, auf die ich gewartet habe. Deal!", "Prima – ich krempele die Ärmel hoch."],
+        concede: ["In Ordnung – ich komme Ihnen entgegen. Abgemacht!", "Weil mir das Projekt gefällt, bin ich einverstanden.", "Na gut, eine Hand wäscht die andere – abgemacht."],
+        positive: ["Die Aufgabe reizt mich, beim Gehalt müssten wir uns aber noch annähern.", "Fast – legen Sie noch eine Schippe drauf?",
+            "Das klingt vernünftig. Noch ein kleines Stück, dann sind wir uns einig.", "Mit etwas mehr Gehalt oder Laufzeit sehe ich uns zusammen."],
+        skeptical: ["Ich habe auch andere Angebote auf dem Tisch …", "Für meine Erfahrung ist das etwas wenig.", "In meinem Lebenslauf stehen größere Namen – das sollte sich auch im Gehalt zeigen.",
+            "Da müsste schon noch einiges passieren."],
+        angry: ["Dafür stehe ich nicht morgens um sieben auf dem Platz!", "Das ist weit unter meinem Marktwert.", "Wollen Sie mich verkaufen für ein Taschengeld?",
+            "Mit diesem Angebot würde ich mich unter Wert verkaufen!"],
+        quit: ["Danke, aber ich habe mich für einen anderen Verein entschieden.", "Ich ziehe meine Bewerbung zurück.", "Das passt nicht zusammen – ich suche mir etwas anderes."]
+    },
+    seller: {
+        happy: ["Einverstanden – für diese Summe geben wir ihn ab.", "Unser Vorstand hat zugestimmt. Sie dürfen mit dem Spieler sprechen!",
+            "Die Zahlen passen – wir haben einen Deal.", "Gut, dann machen wir das. Sie hören von unserer Rechtsabteilung.", "Der Sportdirektor nickt: Der Wechsel ist genehmigt!"],
+        concede: ["Na gut, wir kommen Ihnen entgegen – die Ablöse ist vereinbart.", "Schweren Herzens: einverstanden.", "Bevor es daran scheitert: Wir lassen uns darauf ein.",
+            "Wir teilen den Unterschied – abgemacht."],
+        positive: ["Wir sind nah dran – legen Sie noch etwas drauf.", "Knapp unter unserer Schmerzgrenze …", "Das ist ein Schritt in die richtige Richtung. Noch ein bisschen.",
+            "Unser Vorstand ist gesprächsbereit – ein kleines Stück fehlt noch."],
+        skeptical: ["Für diese Summe geben wir einen Stammspieler nicht ab.", "Unser Sportdirektor schüttelt den Kopf.", "Das deckt nicht einmal den Marktwert. Wir brauchen mehr.",
+            "Wir haben andere Interessenten, die tiefer in die Tasche greifen.", "So kommen wir nicht zusammen – es braucht mehr Substanz."],
+        angry: ["Das ist eine Frechheit – so viel ist uns der Spieler nicht wert?!", "Mit solchen Angeboten brauchen Sie nicht wiederzukommen!",
+            "Sind Sie auf dem Basar? Das ist unseriös!", "Unser Präsident lacht über so ein Angebot."],
+        quit: ["Der Spieler ist für Sie nicht mehr zu haben. Die Gespräche sind beendet.", "Wir brechen die Verhandlungen ab.", "Das war's. Suchen Sie sich einen anderen Spieler.",
+            "Wir sehen keine Grundlage – ich verabschiede mich."]
+    },
+    club: {
+        happy: ["Einverstanden – wir haben einen Deal!", "Unser Sportdirektor sagt zu. Der Transfer ist perfekt!", "So machen wir das. Auf gute Zusammenarbeit!",
+            "Der Vorstand hat grünes Licht gegeben – Abschluss!"],
+        concede: ["Na gut, wir legen noch etwas drauf – abgemacht!", "Bevor wir uns streiten: Wir treffen uns in der Mitte.", "Wir gehen noch einen Schritt auf Sie zu – Einigung!"],
+        positive: ["Wir sind nah dran – ein kleines Stück müssen Sie uns noch entgegenkommen.", "Das ist knapp über unserem Limit …", "Das könnte klappen – ein wenig Bewegung bitte noch.",
+            "Sie sind auf dem richtigen Weg."],
+        skeptical: ["Diese Ablöse ist uns deutlich zu hoch.", "Unser Vorstand wird das so nicht absegnen.", "Das liegt klar über unserem Budget – so nicht.",
+            "Da müssen Sie uns schon mehr entgegenkommen."],
+        angry: ["Das ist völlig überzogen – so viel ist der Spieler niemals wert!", "Wenn Sie so weitermachen, ziehen wir uns zurück!", "Das ist doch nicht ernst gemeint!",
+            "So sprechen wir nicht mit Geschäftspartnern."],
+        quit: ["Wir ziehen unser Angebot zurück und schauen uns anderweitig um.", "Die Gespräche sind für uns beendet.", "Wir sind raus – viel Erfolg anderswo."]
+    },
+    sponsor: {
+        happy: ["Einverstanden – auf eine erfolgreiche Partnerschaft!", "Unser Vorstand hat zugestimmt. Wir sind dabei!", "Ein starkes Paket. Wir unterschreiben!",
+            "Da sind wir uns einig – freuen wir uns auf die gemeinsame Saison!", "Die Marketingabteilung ist begeistert. Abgemacht!"],
+        concede: ["Gut, wir legen noch etwas drauf – einverstanden!", "Weil uns die Zusammenarbeit wichtig ist, gehen wir mit.", "Wir treffen uns in der Mitte – abgemacht."],
+        positive: ["Das ist sportlich – ein kleines Stück müssen Sie uns noch entgegenkommen.", "Wir sind fast beieinander.", "Das Konzept überzeugt uns, bei den Zahlen müssen wir noch feilen.",
+            "Ein bisschen Spielraum noch, dann ist das ein Deal."],
+        skeptical: ["Unsere Marketingabteilung hält das für überzogen.", "Das sprengt unser Budget ein wenig.", "Für diese Reichweite ist das zu teuer.", "Der Controller rechnet nach – und schüttelt den Kopf."],
+        angry: ["Diese Forderung ist völlig unrealistisch!", "So verhandeln wir nicht weiter, wenn Sie nicht nachgeben!", "Wir sind ein Sponsor, kein Geldautomat!",
+            "Das ist maßlos – so viel sind wir nicht bereit zu zahlen."],
+        quit: ["Wir ziehen unser Angebot zurück.", "Die Gespräche sind für uns beendet.", "Wir investieren unser Geld lieber anderswo."]
+    },
+    board: {
+        happy: ["Das Präsidium sagt Ja – wir wollen mit Ihnen weiterarbeiten.", "Gut, dann machen wir das offiziell. Sie haben unser Vertrauen.", "Einstimmig beschlossen: Wir sind einverstanden!",
+            "So stellen wir uns die Zusammenarbeit vor – abgemacht."],
+        concede: ["Wir kommen Ihnen entgegen – nehmen Sie es als Zeichen des Vertrauens.", "Gut, wir einigen uns darauf, auch wenn es uns schwerfällt.", "Wir treffen uns in der Mitte – Einigung."],
+        positive: ["Wir sind nicht weit auseinander – ein wenig Entgegenkommen bitte.", "Grundsätzlich sehr gern, nur bei den Zahlen müssen wir noch etwas feilen.", "Das geht in die richtige Richtung."],
+        skeptical: ["Nach den letzten Wochen fällt uns das nicht leicht – das ist zu viel.", "Der Verwaltungsrat sieht das kritisch.", "So viel können wir bei der aktuellen Lage nicht rechtfertigen.",
+            "Liefern Sie erst Ergebnisse, dann reden wir über mehr Geld."],
+        angry: ["Das ist unverschämt, nach allem, was wir in Sie investiert haben!", "Mit dieser Forderung stellen Sie das Vertrauen infrage.", "Wir sind hier nicht beim Wunschkonzert!"],
+        quit: ["Wir beenden das Gespräch. Wir melden uns, wenn wir weiterreden wollen.", "Das Präsidium zieht sich zur Beratung zurück – ohne Ergebnis.", "So kommen wir nicht zusammen. Wir brechen ab."]
+    }
+};
 function cleanupExpiredNegoBlocks() {
     const t = GameState.meta.tick || 0;
     const b = GameState.negoBlocks || {};
@@ -5016,6 +5135,19 @@ function setupDomesticCup(userCountry, slots, dbNames) {
     GameState.cups.comps.national = nat;
     drawNationalRound(nat, 0);
     return nat;
+}
+function replaceCareerDomesticCup(country) {
+    const cups=GameState.cups;
+    const previous=cups.comps.national;
+    if (previous?.rounds.some(round=>round.played || round.matches.some(m=>m.played))) {
+        throw Error('Der bisherige Landespokal läuft bereits.');
+    }
+    const euro=new Set(Object.values(cups.comps).filter(c=>c.type==='euro').flatMap(c=>c.teams));
+    for (const id of previous?.teams || []) {
+        if (!euro.has(id) && cups.extClubs[id]) delete cups.extClubs[id];
+    }
+    const names=new Set([...Object.values(GameState.clubs),...Object.values(cups.extClubs)].map(c=>c.name.toLowerCase()));
+    setupDomesticCup(country,allocateCupSlots(),names);
 }
 function setupSeasonCompetitions() {
     const userClub = GameState.clubs[GameState.activeClubId];
@@ -5639,6 +5771,23 @@ function getUserCupCalendarEntries() {
         });
     });
     return out;
+}
+function rescheduleCareerCupCalendar() {
+    const cups=GameState.cups;
+    if (!cups || cups.season!==GameState.meta.season) throw Error('Pokalspielplan fehlt.');
+    const slots=allocateCupSlots();
+    for (const comp of Object.values(cups.comps || {})) {
+        for (let i=0;i<comp.rounds.length;i++) {
+            const round=comp.rounds[i];
+            if (round.played || (round.matches || []).some(m=>m.played)) throw Error('Pokalrunde bereits gespielt.');
+            const national=comp.type==='national';
+            const slot=national ? slots.nat[i] : slots.euro[i<comp.lpRounds?i:8+i-comp.lpRounds];
+            const weekday=round.stage==='final' ? (national || comp.id==='cl'?0:comp.id==='el'?-3:-4) : comp.weekday;
+            if (!Number.isInteger(slot)) throw Error('Ungültiger Pokaltermin.');
+            round.slot=slot;
+            round.date=getSlotDate(slot,weekday);
+        }
+    }
 }
 
 // gameflow.js
@@ -8122,6 +8271,12 @@ function applyWinterDevelopment() {
 }
 
 // interview.js
+const INTERVIEW_STYLES = {
+    serious:     { icon: '🎙️', label: 'Ernst' },
+    funny:       { icon: '😂', label: 'Witzig' },
+    provocative: { icon: '🔥', label: 'Provokant' },
+    angry:       { icon: '😡', label: 'Ärgerlich' }
+};
 const INTERVIEW_BANK = {
     pre_opp: { q: 'Wie schätzen Sie den heutigen Gegner ein?', a: [
         ['serious', 'Ein unbequemer Gegner. Wir haben ihn analysiert und gehen konzentriert in die Partie.', 1, 0, 2, 0],
@@ -8237,6 +8392,174 @@ const INTERVIEW_REACTIONS = {
     provocative: ['Im Raum wird es still. Dann beginnen die Kameras zu klicken.', 'Der Reporter hebt die Augenbrauen: „Das wird für Gesprächsstoff sorgen.“', 'Ein Raunen geht durch den Pressesaal.'],
     angry: ['Der Reporter weicht zurück: „Das schreibe ich so auf.“', 'Der Pressesprecher schaut betreten auf den Boden.', 'Es herrscht betretenes Schweigen im Saal.']
 };
+INTERVIEW_STYLES.humble = { icon: '🙏', label: 'Bescheiden' };
+INTERVIEW_STYLES.cool = { icon: '😎', label: 'Souverän' };
+INTERVIEW_REACTIONS.humble = ['Der Reporter lächelt: „Das sind Töne, die man gern hört.“', 'Die Journalisten nicken anerkennend.', 'Eine ehrliche, bescheidene Antwort – das kommt gut an.'];
+INTERVIEW_REACTIONS.cool = ['Der Reporter notiert: „Der Mann lässt sich nicht aus der Ruhe bringen.“', 'Gelassenes Nicken im Saal – so macht man das.', 'Souverän. Die Presse ist beeindruckt.'];
+const IV_DEFAULT_EFFECT = {
+    serious: [1, 0, 2, 1], funny: [0, 2, 2, 0], provocative: [-1, 3, -1, 1],
+    angry: [-1, -2, -2, -1], humble: [1, 1, 2, 1], cool: [0, 1, 1, 2]
+};
+const IV_TONE_SHIFT = {
+    neutral: {},
+    crisis: { serious: [1, 1, 0, 0], humble: [1, 1, 0, 0], cool: [0, 0, 0, 0], funny: [-2, -3, -2, 0], provocative: [-2, -2, -1, 0], angry: [-1, -1, -1, -1] },
+    success: { provocative: [1, 1, 1, 0], funny: [0, 1, 0, 0], humble: [0, 0, 1, 0], angry: [-1, -1, -1, 0] }
+};
+function mkQ(q, answers, tone = 'neutral') {
+    const shift = IV_TONE_SHIFT[tone] || {};
+    return {
+        q,
+        a: answers.map(x => {
+            const [style, text, ov] = x;
+            const eff = ov || IV_DEFAULT_EFFECT[style].map((v, i) => v + ((shift[style] || [0, 0, 0, 0])[i] || 0));
+            return [style, text, eff[0], eff[1], eff[2], eff[3]];
+        })
+    };
+}
+const INTERVIEW_EXTRA = {
+    pre_opp: [['humble', 'Wir haben großen Respekt vor dem Gegner und müssen heute am Limit spielen.', 1, 1, 2, 0], ['cool', 'Wir kennen unsere Stärken – der Gegner darf sich Gedanken über uns machen.', 0, 2, 1, 1]],
+    pre_squad: [['humble', 'Wir haben ein, zwei Sorgen, aber die Jungs aus der zweiten Reihe haben jede Chance verdient.', 1, 1, 2, 3], ['cool', 'Die Aufstellung steht. Wer spielt, spielt – Namen sind Schall und Rauch.', 0, 1, 1, 1]],
+    pre_points: [['humble', 'Jeder Punkt zählt – wir nehmen Spiel für Spiel, ohne uns zu überschätzen.', 1, 1, 2, 0], ['cool', 'Ich denke nicht an Punkte, sondern an gute Leistungen. Die Punkte folgen.', 1, 1, 1, 1]],
+    pre_big: [['humble', 'Ehrlich gesagt: Wir sind Außenseiter. Aber wir haben nichts zu verlieren.', 1, 2, 2, 1], ['cool', 'Druck haben die anderen. Wir fahren hin und genießen es.', 0, 3, 1, 2]],
+    pre_cup: [['humble', 'Wir wissen, wie schnell man im Pokal draußen ist – deshalb zählt jeder Zweikampf.', 1, 1, 2, 1], ['cool', 'Pokalspiele sind mein Lieblingsformat. Wir sind bereit.', 0, 2, 1, 1]],
+    win_key: [['humble', 'Heute hat vieles gepasst – ein bisschen Glück gehört auch dazu.', 1, 1, 3, 1], ['cool', 'Das war genau der Plan. Ich bin nicht überrascht.', 0, 1, 0, 2]],
+    win_players: [['humble', 'Das Team hat gewonnen, nicht einzelne Spieler. Das ist mir wichtig.', 1, 1, 2, 4], ['cool', 'Ich habe eine klare Meinung zu jedem – die behalte ich in der Kabine.', 0, 0, 1, 1]],
+    bigwin: [['humble', 'So ein Ergebnis darf uns nicht blenden. Morgen geht die Arbeit weiter.', 2, 1, 3, 2], ['cool', 'Man gewöhnt sich an so etwas – aber ich nehme es gern mit.', 0, 2, 0, 2]],
+    loss_fans: [['humble', 'Die Enttäuschung teile ich. Wir schulden den Fans eine Reaktion.', 2, 3, 3, 1], ['cool', 'Niederlagen gehören dazu. Wir stehen wieder auf, wie immer.', 1, 1, 1, 2]],
+    loss_ref: [['humble', 'Fehler machen alle – auch wir. Daran arbeiten wir, nicht an Schiedsrichtern.', 2, 1, 3, 1], ['cool', 'Ich habe die Szenen gesehen, äußere mich aber nicht. Fußball ist kein Wunschkonzert.', 1, 0, 1, 0]],
+    loss_chair: [['humble', 'Ich stehe in der Verantwortung und nehme jede Kritik ernst.', 2, 1, 2, 0], ['cool', 'Ich schlafe gut. Meine Arbeit sieht man spätestens in ein paar Wochen.', 0, 2, 0, 1]],
+    bigloss: [['humble', 'Dafür kann ich mich nur entschuldigen. Wir müssen den Fans etwas zurückgeben.', 2, 3, 2, 0], ['cool', 'Das sieht schlimm aus, die Ursachen sind aber klar benennbar. Wir ändern das.', 1, 0, 1, 1]],
+    draw_point: [['humble', 'Wir nehmen den Punkt mit – so ein Spiel hätte auch verloren gehen können.', 1, 1, 2, 0], ['cool', 'Ein Punkt mehr als vorher. Passt schon.', 0, 0, 0, 0]],
+    gen_transfer: [['humble', 'Ich kenne die finanzielle Lage des Vereins und arbeite mit dem Kader, den ich habe.', 2, 1, 2, 1], ['cool', 'Der Kader hat Qualität. Wenn sich etwas ergibt, schauen wir es uns an.', 1, 1, 1, 1]],
+    gen_dressing: [['humble', 'In jeder Mannschaft knirscht es mal – entscheidend ist, wie wir damit umgehen.', 1, 0, 2, 1], ['cool', 'Gerüchte sind Gerüchte. In der Kabine sind alle auf einer Linie.', 1, 1, 1, 2]],
+    gen_develop: [['humble', 'Es gibt noch viel zu tun, aber die Richtung ist klar.', 1, 1, 2, 0], ['cool', 'Entwicklung findet man nicht in Interviews, sondern auf dem Trainingsplatz.', 0, 0, 0, 1]],
+    gen_future: [['humble', 'Ich konzentriere mich auf den Moment – morgen zählt das Training.', 2, 1, 2, 0], ['cool', 'Ich habe einen Vertrag und liefere. Alles Weitere wird sich zeigen.', 1, 0, 1, 0]],
+    gen_tickets: [['humble', 'Ich verstehe die Sorgen der Fans und gebe sie weiter.', 0, 2, 2, 0], ['cool', 'Ticketpreise sind Sache des Vereins. Ich kümmere mich um den Fußball.', 0, 0, 0, 0]],
+    gen_fans: [['humble', 'Ohne die Fans macht Fußball keinen Spaß. Wir sind dankbar für jede Unterstützung.', 1, 3, 2, 1], ['cool', 'Die Fans spüren, wenn wir alles geben – dann tragen sie uns auch.', 1, 2, 1, 1]],
+    gen_goals: [['humble', 'Wir wollen uns Schritt für Schritt verbessern und keine Wunschziele ausrufen.', 2, 0, 2, 0], ['cool', 'Wir wollen jedes Spiel gewinnen. Die Tabelle rechnen wir im Mai zusammen.', 0, 2, 1, 1]],
+    gen_rival: [['humble', 'Jeder darf seine Meinung haben – ich schätze den Kollegen.', 1, 0, 3, 0], ['cool', 'Das lässt mich kalt. Ich bin mit mir und meiner Arbeit im Reinen.', 0, 1, 0, 0]]
+};
+Object.keys(INTERVIEW_EXTRA).forEach(k => { if (INTERVIEW_BANK[k]) INTERVIEW_EXTRA[k].forEach(a => INTERVIEW_BANK[k].a.push(a)); });
+Object.assign(INTERVIEW_BANK, {
+    pre_form: mkQ('Wie ist die Form Ihrer Mannschaft vor dem Spiel?', [
+        ['serious', 'Die Trainingswoche war gut, die Mannschaft wirkt fokussiert und frisch.'], ['funny', 'Die Form ist bestens – nur der Zeugwart hat sie noch nicht in der Waschmaschine gefunden.'],
+        ['provocative', 'Wir sind in Topform. Das merken die anderen spätestens heute.'], ['angry', 'Immer diese Formfragen! Gespielt wird am Wochenende, nicht im Interview.'],
+        ['humble', 'Es gibt Luft nach oben, aber die Mannschaft arbeitet hart dafür.'], ['cool', 'Die Form kommt, wenn sie gebraucht wird. Darauf vertraue ich.']]),
+    pre_keyplayer: mkQ('Auf wen kommt es heute besonders an?', [
+        ['serious', 'Auf die Mannschaft als Ganzes – ein Team gewinnt, nicht ein Spieler.'], ['funny', 'Auf den Mann, der den Ball ins Tor bringt – wer das auch immer sein mag.'],
+        ['provocative', 'Auf unsere Stürmer. Wenn die treffen, gibt es nur einen Sieger.'], ['angry', 'Das verrate ich Ihnen bestimmt nicht – der Gegner liest mit!'],
+        ['humble', 'Auf jeden Einzelnen. Wir brauchen heute alle elf, die Bank und die Fans.'], ['cool', 'Ich habe einen Plan, und der geht mit jedem aus dem Kader auf.']]),
+    pre_rotation: mkQ('Wird es heute Veränderungen in der Startelf geben?', [
+        ['serious', 'Ich entscheide nach Form und Belastung. Jeder im Kader ist bereit.'], ['funny', 'Ich werfe die Aufstellung per Münzwurf aus – die Münze ist ein hervorragender Co-Trainer.'],
+        ['provocative', 'Wer ein Problem mit meiner Aufstellung hat, kann gern selbst Trainer werden.'], ['angry', 'Das erfahren Sie wie alle anderen kurz vor dem Anpfiff!'],
+        ['humble', 'Der Kader ist breit aufgestellt – das gibt mir Optionen, für die ich dankbar bin.'], ['cool', 'Rotation ist ein Werkzeug. Ich nutze es, wenn es nötig ist.']]),
+    pre_home: mkQ('Wie wichtig ist das eigene Publikum im Heimspiel?', [
+        ['serious', 'Die Fans geben uns Energie. Zu Hause wollen wir unbedingt punkten.'], ['funny', 'Ohne Fans wäre es hier so still wie beim Bügeln – wir brauchen die Lautstärke!'],
+        ['provocative', 'Unser Stadion ist eine Festung. Wer hierherkommt, hat es schwer.'], ['angry', 'Wer meint, Heimspiele seien Selbstläufer, soll mal im Training zuschauen!'],
+        ['humble', 'Wir wollen unseren Fans etwas zurückgeben – dafür brauchen wir ihre Unterstützung.'], ['cool', 'Heim oder auswärts – ich erwarte immer dieselbe Leistung.']]),
+    pre_away: mkQ('Auswärts wartet eine schwierige Atmosphäre. Wie bereiten Sie das Team darauf vor?', [
+        ['serious', 'Wir haben das besprochen: kompakt stehen, ruhig bleiben, die Chancen nutzen.'], ['funny', 'Wir bringen Ohrstöpsel mit und schauen, dass wir die Pfiffe überhören.'],
+        ['provocative', 'Gegen pfeifende Zuschauer spiele ich besonders gern – das motiviert.'], ['angry', 'Die Atmosphäre ist egal. Entscheidend ist, was auf dem Platz passiert!'],
+        ['humble', 'Das wird ein schwerer Gang, aber wir freuen uns auf die Herausforderung.'], ['cool', 'Atmosphäre ist Kopfsache. Meine Jungs sind professionell genug.']]),
+    pre_euro: mkQ('Der Europapokal ruft. Welchen Stellenwert hat der Wettbewerb für Sie?', [
+        ['serious', 'Ein Highlight. Wir wollen uns international beweisen und möglichst weit kommen.'], ['funny', 'Ich liebe Europa – die Flüge sind lang, aber die Spiele sind schön.'],
+        ['provocative', 'Wir sind nicht zum Spaß da. Europa soll vor uns zittern.'], ['angry', 'Spielen Sie nicht die Belastung gegen uns aus – wir freuen uns auf diese Spiele!'],
+        ['humble', 'Es ist eine große Ehre, den Verein international zu vertreten.'], ['cool', 'Der Europapokal ist eine tolle Bühne. Wir nutzen sie wie jede andere auch.']]),
+    pre_bottom: mkQ('Sie stehen unten in der Tabelle. Wie groß ist die Sorge um den Klassenerhalt?', [
+        ['serious', 'Wir sind uns der Lage bewusst. Wir arbeiten hart und glauben an die Wende.'], ['funny', 'Unten ist es kuschelig – aber ich ziehe die frische Luft weiter oben vor.'],
+        ['provocative', 'Wir sind zu gut für unten. Die Tabelle wird bald anders aussehen.'], ['angry', 'Hören Sie auf mit dem Abstiegsgerede! Das hilft keinem!'],
+        ['humble', 'Die Situation ist ernst. Wir müssen demütig arbeiten und jeden Punkt erkämpfen.'], ['cool', 'Ruhig bleiben. Die Saison ist lang, die Qualität ist da.']], 'crisis'),
+    pre_top: mkQ('Sie stehen oben in der Tabelle. Spricht man schon über die Meisterschaft?', [
+        ['serious', 'Wir schauen nur auf das nächste Spiel – alles andere wäre fahrlässig.'], ['funny', 'Das M-Wort ist bei uns verboten – wer es ausspricht, zahlt in die Mannschaftskasse!'],
+        ['provocative', 'Warum nicht? Wir haben die Qualität, ganz oben mitzuspielen.'], ['angry', 'Lassen Sie diese Spekulationen! Das setzt die Jungs nur unter Druck.'],
+        ['humble', 'Die Tabelle ist eine Momentaufnahme. Wir bleiben auf dem Boden.'], ['cool', 'Ich kenne die Tabelle. Das ändert nichts an meiner Arbeit.']], 'success'),
+    pre_streakL: mkQ('Mehrere Niederlagen in Folge: Wie groß ist der Druck?', [
+        ['serious', 'Der Druck ist da, aber wir lösen ihn mit Arbeit, nicht mit Worten.'], ['funny', 'Druck gehört zum Beruf – ich bin Trainer, kein Wellness-Berater.'],
+        ['provocative', 'Die Serie reißt heute. Das verspreche ich Ihnen.'], ['angry', 'Das nervt! Wir wissen selbst, dass wir liefern müssen!'],
+        ['humble', 'Wir haben Fehler gemacht. Jetzt müssen wir zeigen, dass wir aus ihnen lernen.'], ['cool', 'Serien reißen irgendwann. Ich bleibe gelassen.']], 'crisis'),
+    pre_streakW: mkQ('Mehrere Siege in Folge – wie hoch fliegt die Mannschaft?', [
+        ['serious', 'Wir bleiben fokussiert. Serien sind schön, aber sie spielen heute keine Rolle.'], ['funny', 'Hoch fliegen wir nicht – nur der Torwart hat Höhenangst.'],
+        ['provocative', 'Wir haben noch lange nicht genug. Es darf gern so weitergehen!'], ['angry', 'Und wenn wir verlieren, heißt es wieder: Krise! Lassen Sie uns einfach arbeiten.'],
+        ['humble', 'Wir sind dankbar für die Serie, wissen aber, wie schnell es kippen kann.'], ['cool', 'Wir spielen unser Spiel, ob Serie oder nicht.']], 'success'),
+    win_home: mkQ('Ein Heimsieg vor den eigenen Fans – was bedeutet Ihnen das?', [
+        ['serious', 'Heimsiege sind das Fundament einer guten Saison. Die Fans haben uns getragen.'], ['funny', 'Wenn das Stadion so schön singt, spielen die Jungs gleich zwei Klassen besser!'],
+        ['provocative', 'Heimsiege sind Pflicht. Die Konkurrenz soll sich daran gewöhnen.'], ['angry', 'Warum so zaghaft in der zweiten Halbzeit?! Das war nur okay, nicht mehr!'],
+        ['humble', 'Ich danke den Fans. Ohne sie wäre dieser Sieg nicht möglich gewesen.'], ['cool', 'Drei Punkte, nächstes Spiel. So einfach ist das.']], 'success'),
+    win_away: mkQ('Ein Auswärtssieg! Was war der Schlüssel?', [
+        ['serious', 'Disziplin, Geduld und Effizienz. Auswärts muss man leiden können.'], ['funny', 'Die Hotelbetten waren hervorragend – das hat die Beine frisch gehalten.'],
+        ['provocative', 'Wir können überall gewinnen. Die Liga weiß, dass mit uns zu rechnen ist.'], ['angry', 'Warum so spät das erlösende Tor? So eng muss es nicht sein!'],
+        ['humble', 'Wir hatten Glück in manchen Szenen – aber ich nehme es dankbar mit.'], ['cool', 'Wir haben das Spiel kontrolliert. Das Ergebnis war folgerichtig.']], 'success'),
+    win_narrow: mkQ('Das war ein Arbeitssieg. Wie zufrieden sind Sie?', [
+        ['serious', 'Solche Siege gewinnen Meisterschaften. Zufrieden, aber nicht euphorisch.'], ['funny', 'Ein Arbeitssieg? Dann gibt es heute Feierabend-Bier für alle.'],
+        ['provocative', 'Ob schön oder hässlich – wir haben drei Punkte, der Gegner nicht.'], ['angry', 'Arbeitssieg hin oder her – spielerisch war das viel zu wenig!'],
+        ['humble', 'Es war nicht schön, aber wir haben gekämpft. Dafür ziehe ich den Hut.'], ['cool', 'Das Ergebnis zählt. Ob 1:0 oder 5:0 – drei Punkte sind drei Punkte.']], 'success'),
+    loss_tactics: mkQ('Haben Sie taktisch danebengelegen?', [
+        ['serious', 'Das analysieren wir. Die Aufstellung war überlegt, die Umsetzung hat nicht gestimmt.'], ['funny', 'Die Taktiktafel hat gelacht, die Mannschaft nicht – das Training bringt die Wende.'],
+        ['provocative', 'Die Taktik war richtig. Wenn man die Chancen nicht nutzt, bringt das nichts.'], ['angry', 'Danebengelegen? Sie haben das Spiel doch gesehen – das war Pech!'],
+        ['humble', 'Ja, ich habe Fehler gemacht. Dafür trage ich die Verantwortung.'], ['cool', 'Ich habe die Taktik gewählt und stehe dazu. Wir passen Details an.']], 'crisis'),
+    loss_fitness: mkQ('Wirkte die Mannschaft müde?', [
+        ['serious', 'Die Belastung ist hoch, aber das ist keine Ausrede. Wir müssen besser rotieren.'], ['funny', 'Müde? Nur die Zuschauer auf der Haupttribüne – wir hatten Energie!'],
+        ['provocative', 'Die Fitness stimmt, nur der Wille hat gefehlt. Das ist einfach zu ändern.'], ['angry', 'Müde war höchstens die Mannschaftsleistung – aber die Kondition ist gut!'],
+        ['humble', 'Da müssen wir ehrlich sein: Wir waren nicht frisch genug. Das liegt in meiner Verantwortung.'], ['cool', 'Die Werte sind in Ordnung. Wir schauen uns die Details nochmal an.']], 'crisis'),
+    draw_late: mkQ('Ein Punkt – hätte es mehr sein müssen?', [
+        ['serious', 'Natürlich ärgert uns das. Dennoch bleibt ein Punkt, auf dem wir aufbauen.'], ['funny', 'Ich bin so ruhig wie ein Mönch – innerlich koche ich gerade.'],
+        ['provocative', 'Der Gegner hat Glück gehabt. Beim nächsten Mal schlagen wir zu.'], ['angry', 'Dieses Spiel hätten wir gewinnen müssen – unverzeihlich!'],
+        ['humble', 'Ein Remis ist verdient. Wir hätten aber noch mehr tun müssen.'], ['cool', 'Passiert. Wir nehmen den Punkt und machen weiter.']]),
+    cup_win: mkQ('Weiter im Pokal! Wovon träumen Sie jetzt?', [
+        ['serious', 'Wir träumen nicht, wir arbeiten. Aber ein Finale wäre schön.'], ['funny', 'Von einem Pokalfinale und einer Mannschaftsfeier, bei der ich nicht zahlen muss.'],
+        ['provocative', 'Vom Titel! Wer uns im Pokal begegnet, darf sich warm anziehen.'], ['angry', 'Warum tun wir uns immer so schwer? Das war zu zäh!'],
+        ['humble', 'Wir freuen uns einfach, eine Runde weiter zu sein. Alles andere sehen wir später.'], ['cool', 'Pokal ist Pokal. Wir nehmen die nächste Aufgabe, wie sie kommt.']], 'success'),
+    cup_loss: mkQ('Das Pokal-Aus tut weh. Wie groß ist die Enttäuschung?', [
+        ['serious', 'Sehr groß. Wir haben uns viel vorgenommen, nun müssen wir uns auf die Liga konzentrieren.'], ['funny', 'Immerhin entfällt der Stress im Terminkalender – ein schwacher Trost.'],
+        ['provocative', 'Das Ausscheiden war unnötig. Die Jungs wissen, dass sie es besser können.'], ['angry', 'Ich bin stinksauer! So darf man im Pokal nicht auftreten!'],
+        ['humble', 'Wir müssen uns bei den Fans entschuldigen. Es war nicht gut genug.'], ['cool', 'Passiert. Fokus auf das Wesentliche – die Liga wartet.']], 'crisis'),
+    gen_youth: mkQ('Spielen bei Ihnen auch junge Talente eine Rolle?', [
+        ['serious', 'Talente bekommen ihre Chance, wenn sie Leistung bringen und reif genug sind.'], ['funny', 'Unsere Talente sind so jung, die brauchen noch Hausaufgabenhilfe vom Physio.'],
+        ['provocative', 'Alter spielt keine Rolle – wer besser ist, spielt. Auch wenn er 17 ist.'], ['angry', 'Natürlich! Wer anderes behauptet, hat unsere Nachwuchsarbeit nicht verstanden.'],
+        ['humble', 'Wir haben tolle Talente. Ich will sie behutsam, aber mutig entwickeln.'], ['cool', 'Wer reif ist, spielt. Ich schaue nicht in den Pass.']]),
+    gen_media: mkQ('Fühlen Sie sich von den Medien fair behandelt?', [
+        ['serious', 'Im Großen und Ganzen ja. Kritik gehört zu meinem Beruf.'], ['funny', 'Ich lese keine Zeitung mehr – wenn ich gewinne, erfahre ich es ja vom Platz.'],
+        ['provocative', 'Manche schreiben mehr, als sie wissen. Das fällt auf.'], ['angry', 'Teilweise ist das unter der Gürtellinie! Ich verbitte mir persönliche Angriffe.'],
+        ['humble', 'Ich verstehe, dass wir kritisiert werden müssen, wenn die Leistung nicht stimmt.'], ['cool', 'Medienberichte beeinflussen meine Arbeit nicht.']]),
+    gen_idol: mkQ('Welcher Trainer ist Ihr großes Vorbild?', [
+        ['serious', 'Mich beeindrucken Trainer, die Mannschaften entwickeln und Werte vorleben.'], ['funny', 'Mein Vorbild ist meine Oma – die hat jeden Mittag Kartoffeln auf den Tisch gebracht, ohne zu murren.'],
+        ['provocative', 'Ich schaue nicht auf andere. Ich will selbst ein Vorbild sein.'], ['angry', 'Was soll die Frage? Ich bin hier der Trainer, nicht der Fan!'],
+        ['humble', 'Von vielen Kollegen kann man lernen – ich bin täglich Schüler.'], ['cool', 'Ich nehme von jedem etwas mit und mache dann mein eigenes Ding.']]),
+    gen_captain: mkQ('Wie wichtig sind Führungsspieler in Ihrer Kabine?', [
+        ['serious', 'Sehr wichtig. Sie tragen Verantwortung auf und neben dem Platz.'], ['funny', 'Unser Kapitän ist so cool, der könnte sogar den Wasserspender anführen.'],
+        ['provocative', 'Ich habe genug Leader. Wer keine Verantwortung will, hat es bei mir schwer.'], ['angry', 'Viele reden von Führung, aber zu wenige übernehmen sie!'],
+        ['humble', 'Eine Mannschaft braucht Persönlichkeiten – ich bin dankbar für unsere.'], ['cool', 'Führung entsteht von allein, wenn der Rahmen stimmt.']]),
+    gen_fitness: mkQ('Wie gehen Sie mit der Belastung im Spielplan um?', [
+        ['serious', 'Mit Rotation, Regeneration und viel Kommunikation mit Spielern und Ärzten.'], ['funny', 'Ich verteile Schlafmasken und Smoothies – die Spieler sind begeistert (zumindest der Koch).'],
+        ['provocative', 'Wer Profi sein will, muss das aushalten. Ich verlange viel – und bekomme viel.'], ['angry', 'Beschweren Sie sich bei den Verbänden – nicht bei mir!'],
+        ['humble', 'Es ist schwer, den richtigen Mix zu finden, aber wir lernen jede Woche dazu.'], ['cool', 'Wir haben ein klares Konzept. Das passt schon.']]),
+    gen_contract: mkQ('Ihr Vertrag – ist das ein Thema im Verein?', [
+        ['serious', 'Ich spreche vertrauensvoll mit dem Präsidium – alles zur richtigen Zeit.'], ['funny', 'Mein Vertrag ist so geheim wie das Kantinenrezept – aber der Kaffee darf bleiben.'],
+        ['provocative', 'Wenn man mir vertraut, wird verlängert. Wenn nicht, finde ich andere Aufgaben.'], ['angry', 'Das geht Sie nichts an! Gespräche führt man intern, nicht in der Presse!'],
+        ['humble', 'Ich bin froh, hier zu arbeiten. Alles andere liegt in den Händen des Vereins.'], ['cool', 'Entspannt. Ich konzentriere mich auf die Mannschaft.']]),
+    gen_loan: mkQ('Würden Sie Spieler ausleihen oder verleihen?', [
+        ['serious', 'Leihen sind ein sinnvolles Instrument – für Spielpraxis und für gezielte Verstärkungen.'], ['funny', 'Ausleihen ist wie bei der Bücherei: Man bringt sie zurück, möglichst ohne Knicke.'],
+        ['provocative', 'Wer bei uns nicht spielt, sammelt woanders Spielzeit. Wer gut ist, bleibt.'], ['angry', 'Das entscheide ich – und nicht die Boulevardpresse!'],
+        ['humble', 'Das hängt von den Möglichkeiten ab. Wir prüfen jede Option sorgfältig.'], ['cool', 'Leihen sind Alltagsgeschäft. Wenn es passt, machen wir sie.']]),
+    gen_stadium: mkQ('Was wünschen Sie sich für das Stadion?', [
+        ['serious', 'Eine gute Atmosphäre. Das Stadion soll ein Ort sein, an dem man gern Fußball erlebt.'], ['funny', 'Eine beheizte Trainerbank und einen Kaffeeautomaten in Reichweite.'],
+        ['provocative', 'Ein größeres Stadion! Unser Publikum hat mehr verdient.'], ['angry', 'Sagen Sie das dem Bauamt – nicht mir!'],
+        ['humble', 'Wir sind dankbar für das, was wir haben, und blicken nach vorn.'], ['cool', 'Das Stadion ist in Ordnung. Spiele gewinnt man auf dem Platz.']]),
+    gen_sponsor: mkQ('Der Verein sucht Sponsoren. Können Sie dabei helfen?', [
+        ['serious', 'Gute Leistungen sind das beste Argument – das ist mein Beitrag.'], ['funny', 'Ich trage jedes Logo, solange der Anzug passt.'],
+        ['provocative', 'Wenn Sponsoren Siege wollen, brauchen wir Spieler dafür – das sollten alle wissen.'], ['angry', 'Ich bin Trainer, kein Vertriebler!'],
+        ['humble', 'Ich stehe zur Verfügung, wo immer ich helfen kann.'], ['cool', 'Das macht die Geschäftsstelle. Ich liefere den Erfolg.']]),
+    gen_fans_low: mkQ('Die Fans sind unzufrieden. Verstehen Sie die Proteste?', [
+        ['serious', 'Ich verstehe die Enttäuschung. Wir werden die Fans mit Leistung überzeugen.'], ['funny', 'Die Choreos waren kreativ – nur die Botschaft gefällt mir nicht.'],
+        ['provocative', 'Wer pfeift, soll später applaudieren. Wir werden es allen zeigen.'], ['angry', 'Wer die Mannschaft auspfeift, schadet dem Verein!'],
+        ['humble', 'Die Fans haben das Recht, unzufrieden zu sein. Wir müssen besser werden.'], ['cool', 'Kritik gehört dazu. Ich antworte mit Taten.']], 'crisis'),
+    gen_board_low: mkQ('Das Präsidium scheint unzufrieden. Wie ist Ihr Verhältnis?', [
+        ['serious', 'Wir sind im Austausch und arbeiten gemeinsam an Lösungen.'], ['funny', 'Das Verhältnis ist exzellent – wir trinken sogar gemeinsam Kaffee, nur schweigend.'],
+        ['provocative', 'Das Präsidium soll mich an Ergebnissen messen – und die kommen.'], ['angry', 'Das ist reine Spekulation! Fragen Sie das Präsidium selbst!'],
+        ['humble', 'Das Vertrauen muss ich mir erarbeiten. Das tue ich jeden Tag.'], ['cool', 'Meine Arbeit spricht für mich.']], 'crisis')
+});
+const INTERVIEW_GENERAL_EXT = ['gen_youth', 'gen_media', 'gen_idol', 'gen_captain', 'gen_fitness', 'gen_contract', 'gen_loan', 'gen_stadium', 'gen_sponsor'];
+INTERVIEW_GENERAL.push(...INTERVIEW_GENERAL_EXT);
 function ensureBoardPress() {
     if (!GameState.board || typeof GameState.board.mood !== 'number') GameState.board = { mood: 70, log: [] };
     if (!GameState.press || typeof GameState.press.mood !== 'number') GameState.press = { mood: 60, log: [] };
@@ -8487,6 +8810,62 @@ function finishInterview() {
     saveGame();
     if (typeof after === 'function') after();
     else switchToView('office');
+}
+function renderInterviewView(viewport) {
+    const st = interviewState;
+    if (!st) { switchToView('office'); return; }
+    const titleCtx = st.ctx.kind === 'pre' ? 'VOR DEM SPIEL' : 'NACH DEM SPIEL';
+    if (st.done) {
+        const t = st.totals;
+        viewport.innerHTML = `
+            <h2 class="section-title"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#mic"/></svg> INTERVIEW BEENDET</h2>
+            <div class="bmh-box">
+                <p data-ui="text-caption mb-6">Das war's! ${st.reporter} bedankt sich. So kamen deine Antworten an:</p>
+                <div class="iv-meters">
+                    <div class="iv-meter ${t.b >= 0 ? 'pos' : 'neg'}">🏛️ PRÄSIDIUM<br><strong>${t.b >= 0 ? '+' : ''}${t.b}</strong></div>
+                    <div class="iv-meter ${t.f >= 0 ? 'pos' : 'neg'}">📣 FANS<br><strong>${t.f >= 0 ? '+' : ''}${Math.round(t.f * 0.8)}</strong></div>
+                    <div class="iv-meter ${t.p >= 0 ? 'pos' : 'neg'}">📰 ÖFFENTLICHKEIT<br><strong>${t.p >= 0 ? '+' : ''}${t.p}</strong></div>
+                </div>
+                <p data-ui="text-caption margin-8-0">Deine Antworten: ${Object.keys(st.counts).filter(k => st.counts[k] > 0).map(k => `${INTERVIEW_STYLES[k].icon} ${INTERVIEW_STYLES[k].label} ×${st.counts[k]}`).join(' • ')}</p>
+                <button id="btn-interview-finish" type="button" class="bmh-btn primary" data-ui="width-100pct p-10">${st.ctx.kind === 'pre' ? '⚽ ZUM ANPFIFF ▶' : '🏢 INS BÜRO ▶'}</button>
+            </div>`;
+        document.getElementById('btn-interview-finish').addEventListener('click', () => finishInterview());
+        return;
+    }
+    const q = INTERVIEW_BANK[st.questions[st.idx]];
+    const picked = st.picked;
+    viewport.innerHTML = `
+        <h2 class="section-title"><svg class="ui-symbol" aria-hidden="true"><use href="symbols.svg#mic"/></svg> PRESSEKONFERENZ ${titleCtx} (${st.idx + 1}/${st.questions.length})</h2>
+        <div class="bmh-box">
+            <div class="iv-reporter">📸 ${st.reporter} ${st.fuIds && st.fuIds.includes(st.questions[st.idx]) ? 'hakt nach:' : 'fragt:'}</div>
+            ${st.fuIds && st.fuIds.includes(st.questions[st.idx]) ? '<span class="iv-followup">↪ NACHFRAGE</span>' : (st.cbInfo && st.cbInfo[st.questions[st.idx]] ? '<span class="iv-followup">🗂️ DIE PRESSE ERINNERT SICH</span>' : '')}
+            <p class="iv-question">„${(st.dynQ && st.dynQ[st.questions[st.idx]]) || q.q}“</p>
+            ${st.answers[st.idx].map((a, i) => {
+                const s = INTERVIEW_STYLES[a[0]];
+                const isPicked = picked === i;
+                return `
+                    <button type="button" class="iv-answer ${a[0]} ${isPicked ? 'picked' : ''} ${picked !== null && !isPicked ? 'dim' : ''}" data-ans="${i}" ${picked !== null ? 'disabled' : ''}>
+                        <span class="iv-tag">${s.icon} ${s.label.toUpperCase()}</span>
+                        <span>${a[1]}</span>
+                    </button>`;
+            }).join('')}
+            ${picked !== null ? `
+                <div class="iv-feedback">
+                    <p data-ui="text-caption">${st.reaction}</p>
+                    <div class="iv-meters" data-ui="mt-6">
+                        <div class="iv-meter ${st.lastEff.b >= 0 ? 'pos' : 'neg'}">🏛️ PRÄSIDIUM<br><strong>${st.lastEff.b >= 0 ? '+' : ''}${st.lastEff.b}</strong></div>
+                        <div class="iv-meter ${st.lastEff.f >= 0 ? 'pos' : 'neg'}">📣 FANS<br><strong>${st.lastEff.f >= 0 ? '+' : ''}${Math.round(st.lastEff.f * 0.8)}</strong></div>
+                        <div class="iv-meter ${st.lastEff.p >= 0 ? 'pos' : 'neg'}">📰 ÖFFENTL.<br><strong>${st.lastEff.p >= 0 ? '+' : ''}${st.lastEff.p}</strong></div>
+                    </div>
+                    <button id="btn-interview-next" type="button" class="bmh-btn gold-btn" data-ui="width-100pct mt-8">${st.idx + 1 >= st.questions.length ? '✅ INTERVIEW ABSCHLIESSEN' : 'NÄCHSTE FRAGE ▶'}</button>
+                </div>` : '<p data-ui="text-caption fg-muted mt-6">Wähle klug: Witz kommt bei Fans gut an, provokante Sprüche spalten, Ärger kostet Sympathien.</p>'}
+        </div>`;
+    viewport.querySelectorAll('.iv-answer').forEach(btn => btn.addEventListener('click', (e) => {
+        chooseInterviewAnswer(parseInt(e.currentTarget.dataset.ans, 10));
+        renderInterviewView(viewport);
+    }));
+    const nextBtn = document.getElementById('btn-interview-next');
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextInterviewStep(); renderInterviewView(viewport); });
 }
 function expectedResultScore(myStr, oppStr, isHome, neutral) {
     const adv = neutral ? 0 : 0.35;
@@ -9770,6 +10149,12 @@ function getCareerMarketCandidates(profile = careerProfile(ensureCareerInitializ
     const foreign=candidates.filter(c=>c.foreign).slice(0,2);
     return [...candidates.filter(c=>!c.foreign).slice(0,6-foreign.length),...foreign];
 }
+const CAREER_CLUB_FIELDS = ['finance','fans','seasonEvents','board','coach','training','preseason','winterBreak',
+    'lastBreakReport','lastMatchReport','lastSeasonDevelopmentReport','matchReports','transferOffers','staff','staffOffers',
+    'staffOffersSeason','negoBlocks','tactics','youthAcademy','sponsors','stadiumProject','captain','chemistry',
+    'scouting','nlz','credit','boardBudget','agenda','playerCommits','inbox'];
+const CAREER_CLUB_META = ['welcomedClubId','lastSeasonTitles','lastSeasonTitlesSeason','lastDayRun','finStatus',
+    'finLastWeekly','lastStaffApplicantMsg','pendingYouthExtra','worldNewsLast','worldRumorLast','worldTeamLast','worldCoachRumorLast'];
 function careerSwitchBlockReason() {
     const s = GameState;
     if (s.natCtx || (typeof liveMatchState !== 'undefined' && liveMatchState)) return 'Beende zuerst das laufende Spiel.';
@@ -9816,6 +10201,81 @@ function getCareerContractOffersInner() {
         const goal=frac<=.2?'top':frac<=.4?'upper':frac<=.65?'mid':'none';
         return {...x,salary,years:x.score>=68?2:1,goal,expected,season:GameState.meta.season};
     });
+}
+let careerSwitchRunning=false;
+async function acceptCareerOffer(clubId) {
+    if (careerSwitchRunning) return {ok:false,error:'Ein Wechsel wird bereits verarbeitet.'};
+    const block=careerSwitchBlockReason();
+    if (block) return {ok:false,error:block};
+    const offer=getCareerContractOffers().find(x=>x.clubId===clubId);
+    if (!offer) return {ok:false,error:'Das Angebot ist nicht mehr verfügbar.'};
+    if (typeof getActiveSlotId==='function' && !getActiveSlotId()) return {ok:false,error:'Kein aktiver Spielstand.'};
+    careerSwitchRunning=true;
+    const original=GameState;
+    const body=typeof document!=='undefined'?document.body:null;
+    const wasInert=body?.inert;
+    if(body) body.inert=true;
+    try {
+        // A confirmed save of the existing club is required before modifying the working copy.
+        if (typeof saveGameNow==='function' && !(await saveGameNow())) throw Error('Sichern des bisherigen Spielstands fehlgeschlagen.');
+        GameState=JSON.parse(JSON.stringify(original));
+        const gs=GameState, old=gs.activeClubId, season=gs.meta.season;
+        const c=ensureCareerInitialized();
+        if (!c.clubArchives || typeof c.clubArchives!=='object') c.clubArchives={};
+        const archive={season,clubId:old};
+        CAREER_CLUB_FIELDS.forEach(k=>{if(gs[k]!==undefined)archive[k]=gs[k];});
+        c.clubArchives[old]=archive;
+        const oldStation=getCurrentStation();
+        if (oldStation) {oldStation.to=season;oldStation.departure=c.dismissal?.clubId===old?'Vertragsende / Präsidium':'Vereinswechsel';}
+        const returning=c.clubArchives[clubId];
+        // Restore durable club assets only; expired contracts and past-season balances are not resurrected.
+        CAREER_CLUB_FIELDS.forEach(k=>{gs[k]=null;});
+        gs.activeClubId=clubId;
+        gs.finance=null;gs.staff={};gs.staffOffers=[];gs.negoBlocks={};gs.inbox=[];gs.agenda=[];
+        gs.transferOffers=[];gs.matchReports=[];gs.playerCommits={};
+        gs.tactics={formation:'4-4-2',mentality:'normal',aggression:'normal',lineup:[],bench:[]};
+        gs.youthAcademy={clubId,players:[]};
+        gs.sponsors={clubId,main:null,boards:null,kit:null,naming:null,offersMain:[],offersBoards:[],offersKit:[],offersNaming:[]};
+        gs.board={mood:65,log:[]};
+        gs.coach={salary:offer.salary,untilYear:getCurrentSeasonEndYear()+offer.years-1,goal:offer.goal,signedSeason:season,reminded:false};
+        if (returning) {
+            const year=getCurrentSeasonEndYear();
+            if (returning.nlz) gs.nlz={...returning.nlz,clubId,build:null,lastMonth:null};
+            for (const [k,v] of Object.entries(returning.staff || {})) if(v && v.untilYear>=year) gs.staff[k]=v;
+            for (const k of ['main','boards','kit','naming']) if(returning.sponsors?.[k]?.untilYear>=year) gs.sponsors[k]=returning.sponsors[k];
+            // Retain youth prospects while aging them over elapsed seasons.
+            const years=Math.max(0,parseInt(season)-parseInt(returning.season));
+            if (returning.youthAcademy?.players) gs.youthAcademy.players=returning.youthAcademy.players.map(p=>({...p,age:(p.age||17)+years})).filter(p=>p.age<=19);
+        }
+        CAREER_CLUB_META.forEach(k=>delete gs.meta[k]);
+        c.lastSwitchSeason=season;c.dismissal=null;c.worldDecision=null;c.expectation=null;
+        // Keep the existing cup qualification, draws and already awarded entry premiums.
+        // A coaching change must not redraw the world or pay participation money twice.
+        if (gs.cups?.season !== season) throw Error('Der Pokalspielplan ist noch nicht initialisiert.');
+        const oldLeague=gs.clubs[old].leagueId, newLeague=gs.clubs[clubId].leagueId;
+        const foreign=getLeagueCountry(oldLeague)!==getLeagueCountry(newLeague);
+        if (oldLeague !== newLeague) rescheduleCareerCupCalendar();
+        if (foreign) replaceCareerDomesticCup(getLeagueCountry(newLeague));
+        ensureCareerInitialized();
+        ensureFinanceLedger();
+        initGameWorld();
+        if (foreign && gs.cups.comps.national?.teams.includes(clubId)) {
+            bookMoney('prizes',NATIONAL_CUP_PRIZES[0],clubId,`domestic-entry:${season}`);
+        }
+        const ledger=ensureFinanceLedger();
+        const balance=gs.clubs[clubId].budget;
+        const booked=Object.values(ledger.items || {}).reduce((sum,v)=>sum+v,0);
+        if (ledger.openingBalance + booked !== balance) throw Error('Finanzbuchhaltung des neuen Vereins ist nicht ausgeglichen.');
+        addInbox('🤝','Trainervertrag unterschrieben','Du übernimmst '+gs.clubs[clubId].name+'. Deine bisherige Karriere bleibt erhalten.','board');
+        if (!(await saveGameNow())) throw Error('Der neue Vertrag konnte nicht gespeichert werden.');
+        return {ok:true,clubId};
+    } catch (e) {
+        GameState=original;
+        // Cancel any deferred save from initializers and restore the old committed state.
+        try { await saveGameNow(); } catch (_) {}
+        console.error('Trainerwechsel abgebrochen:',e);
+        return {ok:false,error:String(e.message||e)};
+    } finally {if(body) body.inert=Boolean(wasInert);careerSwitchRunning=false;}
 }
 function ensureCareerSeasonExpectation() {
     const club=GameState.clubs[GameState.activeClubId];
@@ -15723,6 +16183,192 @@ function getConfScore(m, cur) {
 
 // texts.js
 const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+INTERVIEW_STYLES.yes = { icon: '✅', label: 'Ja' };
+INTERVIEW_STYLES.no = { icon: '❌', label: 'Nein' };
+INTERVIEW_STYLES.dodge = { icon: '🤷', label: 'Ausweichen' };
+INTERVIEW_REACTIONS.yes = ['Der Reporter hakt sofort nach: „Ein klares Ja – das wird die Schlagzeile!“', 'Kameras klicken. Ein deutliches Bekenntnis.', 'Die Journalisten schreiben eifrig mit.'];
+INTERVIEW_REACTIONS.no = ['„Ein klares Nein – danke für die Offenheit.“', 'Der Reporter nickt knapp und blättert zur nächsten Frage.', 'Eine deutliche Ansage. Der Saal raunt.'];
+INTERVIEW_REACTIONS.dodge = ['Der Reporter lächelt säuerlich: „Das war keine Antwort, Herr Trainer.“', 'Ausweichend – die Presse merkt sich das.', 'Ein Profi-Konter. Die Frage verpufft.'];
+IV_DEFAULT_EFFECT.yes = [0, 1, 1, 0];
+IV_DEFAULT_EFFECT.no = [0, 0, 1, 0];
+IV_DEFAULT_EFFECT.dodge = [0, 0, -1, 0];
+function ynQ(q, yes, no, dodge) {
+    return { q, yn: true, a: [['yes', yes[0], ...yes.slice(1)], ['no', no[0], ...no.slice(1)], ['dodge', dodge || 'Dazu sage ich heute nichts. Fragen Sie mich nach dem Spiel noch mal.', 0, 0, -1, 0]] };
+}
+Object.assign(INTERVIEW_BANK, {
+    // ---- Ja/Nein ----
+    yn_title: ynQ('Ganz ehrlich: Wollen Sie in dieser Saison einen Titel holen?',
+        ['Ja. Wer nicht nach Titeln greift, ist im falschen Geschäft.', -1, 3, 1, 2],
+        ['Nein. Wir sind noch nicht so weit – erst kommt die Entwicklung.', 2, -1, 2, 0]),
+    yn_topclub: ynQ('Würden Sie ein Angebot eines Topclubs annehmen, wenn es käme?',
+        ['Ja – ich bin ehrgeizig, das weiß hier jeder.', -4, -3, 1, -2],
+        ['Nein. Ich habe hier eine Aufgabe und will sie zu Ende bringen.', 3, 3, 2, 1],
+        'Ich denke nur an das nächste Spiel. Alles andere ist Spekulation.'),
+    yn_ref: ynQ('Brauchen wir mehr Videobeweis im Fußball?',
+        ['Ja! Gerechtigkeit geht vor Spielfluss.', 0, 1, 1, 0],
+        ['Nein. Fußball lebt auch von Emotionen und Fehlern.', 0, 2, 1, 0]),
+    yn_captain: ynQ('Bleibt der Kapitän auch nach den letzten Leistungen gesetzt?',
+        ['Ja, ohne Diskussion. Er hat mein volles Vertrauen.', 0, 1, 1, 3],
+        ['Nein, bei mir gibt es keine Erbhöfe. Jeder muss sich beweisen.', 0, 0, 1, -2]),
+    yn_transfer: ynQ('Kommt in der nächsten Transferphase noch ein Neuzugang?',
+        ['Ja, wir arbeiten an einer Lösung – Namen gibt es aber keine.', -1, 3, 1, -1],
+        ['Nein, ich vertraue dem aktuellen Kader voll und ganz.', 2, -1, 1, 3]),
+    yn_sell: ynQ('Würden Sie Ihren besten Spieler für eine Rekordablöse verkaufen?',
+        ['Ja – wenn die Summe stimmt, muss man rechnen können.', 3, -4, 0, -3],
+        ['Nein. Er ist unverkäuflich, Punkt.', -2, 4, 1, 3]),
+    yn_tickets: ynQ('Sollten die Ticketpreise gesenkt werden?',
+        ['Ja, Fußball muss für alle bezahlbar bleiben.', -3, 4, 2, 0],
+        ['Nein, der Verein braucht die Einnahmen für die Mannschaft.', 3, -3, 0, 0]),
+    yn_youth: ynQ('Bekommen die Talente aus dem eigenen Nachwuchs bald mehr Einsätze?',
+        ['Ja. Wer gut trainiert, der spielt – egal wie alt.', 2, 3, 2, 1],
+        ['Nein, aktuell zählen nur Ergebnisse. Die Jungen müssen warten.', 0, -2, -1, 0]),
+    yn_pressure: ynQ('Spüren Sie den Druck nach den letzten Ergebnissen?',
+        ['Ja, natürlich. Ich bin auch nur ein Mensch.', 1, 1, 3, 0],
+        ['Nein. Druck haben andere – ich habe eine Aufgabe.', 0, 2, 0, 1]),
+    yn_derby: ynQ('Ist das nächste Derby für Sie ein Spiel wie jedes andere?',
+        ['Ja. Es gibt drei Punkte, wie immer.', 1, -3, 1, 0],
+        ['Nein! Das ist das Spiel des Jahres für unsere Fans.', 0, 4, 1, 1]),
+    yn_stadium: ynQ('Soll das Stadion vergrößert werden?',
+        ['Ja, die Nachfrage ist riesig – wir brauchen mehr Plätze.', 0, 3, 1, 0],
+        ['Nein, zuerst muss die Mannschaft stimmen, dann der Beton.', 2, -1, 1, 0]),
+    yn_nationalteam: ynQ('Würden Sie irgendwann gern Nationaltrainer werden?',
+        ['Ja, das ist ein Traum von mir – irgendwann.', -1, 0, 2, 0],
+        ['Nein, ich brauche den Trainingsplatz jeden Tag.', 1, 1, 1, 0]),
+    yn_win_next: ynQ('Gewinnen Sie das nächste Spiel?',
+        ['Ja! Das verspreche ich den Fans.', -1, 4, 0, 2],
+        ['Das kann niemand versprechen – aber wir geben alles.', 1, 0, 2, 0],
+        'Fragen Sie mich das am Sonntagabend noch mal.'),
+    yn_coach_fault: ynQ('Ist die Niederlage heute Ihre Schuld?',
+        ['Ja. Ich habe falsch aufgestellt, das nehme ich auf meine Kappe.', 2, 2, 3, 2],
+        ['Nein. Die Mannschaft hat den Plan nicht umgesetzt.', -1, -1, -1, -5]),
+    yn_rotation_cup: ynQ('Schonen Sie im Pokal Ihre Stammspieler?',
+        ['Ja, die Liga hat Vorrang.', 1, -2, 0, 1],
+        ['Nein, wir spielen mit der besten Elf. Jeder Wettbewerb zählt.', 0, 2, 1, 0]),
+    yn_social: ynQ('Sollten Ihre Spieler weniger Zeit in den sozialen Medien verbringen?',
+        ['Ja – Konzentration gehört auf den Platz, nicht aufs Handy.', 1, 1, 1, -1],
+        ['Nein, das gehört heute dazu. Die Jungs wissen, was sie tun.', 0, 1, 1, 1]),
+    yn_promotion: ynQ('Ist der Aufstieg das klare Ziel?',
+        ['Ja. Alles andere wäre eine Enttäuschung.', 0, 3, 0, 1],
+        ['Nein, wir denken von Spiel zu Spiel.', 1, -1, 1, 0])
+});
+Object.assign(INTERVIEW_BANK, {
+    // ---- weitere normale Fragen (je 6 Antworten) ----
+    gen_weather: mkQ('Spielt das Wetter am Wochenende eine Rolle?', [
+        ['serious', 'Wir haben uns auf alle Bedingungen vorbereitet.'], ['funny', 'Ich habe extra meine Regenjacke gebügelt – wir sind bereit.'],
+        ['provocative', 'Bei schlechtem Wetter jammern die anderen. Wir nicht.'], ['angry', 'Das Wetter macht keine Tore. Nächste Frage!'],
+        ['humble', 'Das Wetter trifft beide Teams gleich – wir passen uns an.'], ['cool', 'Sonne, Regen, Schnee – Hauptsache Fußball.']]),
+    gen_tactics: mkQ('Viele rätseln über Ihr Spielsystem. Verraten Sie es uns?', [
+        ['serious', 'Unser System ist flexibel und richtet sich nach dem Gegner.'], ['funny', 'Wir spielen ein 1-10-0. Oder war es 0-10-1? Ich verwechsle das ständig.'],
+        ['provocative', 'Wer unser System verstehen will, muss einfach öfter zuschauen.'], ['angry', 'Ich bin nicht hier, um dem Gegner meine Taktik zu erklären!'],
+        ['humble', 'Wir lernen jede Woche dazu – das System ist noch nicht fertig.'], ['cool', 'Das System ist das, was gewinnt. Mehr muss niemand wissen.']]),
+    gen_injuries: mkQ('Ihr Lazarett ist voll. Ist das noch normal?', [
+        ['serious', 'Wir analysieren jede Verletzung genau und passen die Belastung an.'], ['funny', 'Unser Physio hat mehr Spielminuten als mancher Stürmer.'],
+        ['provocative', 'Andere Vereine haben auch Verletzte – reden aber weniger darüber.'], ['angry', 'Sollen die Jungs etwa mit Gips spielen?'],
+        ['humble', 'Das ist bitter. Wir hoffen, dass alle bald zurückkommen.'], ['cool', 'Es gibt keine Ausreden. Wer da ist, spielt.']]),
+    gen_referee: mkQ('Wie zufrieden sind Sie generell mit den Schiedsrichtern?', [
+        ['serious', 'Die Schiedsrichter haben einen schweren Job und machen ihn meist gut.'], ['funny', 'Ich würde gern mal tauschen – aber nur bei schönem Wetter.'],
+        ['provocative', 'Manche Entscheidungen gegen uns kann ich mir nur mit Fantasie erklären.'], ['angry', 'Das Thema ist für mich durch. Sonst gibt es wieder eine Strafe!'],
+        ['humble', 'Wir machen Fehler, die Schiedsrichter auch. So ist der Sport.'], ['cool', 'Schiedsrichter? Ich konzentriere mich aufs Spiel.']]),
+    gen_media2: mkQ('Lesen Sie eigentlich, was über Sie geschrieben wird?', [
+        ['serious', 'Ich informiere mich, lasse mich davon aber nicht leiten.'], ['funny', 'Nur die Horoskope. Die sind meistens treffsicherer.'],
+        ['provocative', 'Wenn ich das alles glauben würde, wäre ich schon dreimal entlassen.'], ['angry', 'Was manche hier schreiben, ist einfach unseriös!'],
+        ['humble', 'Kritik gehört dazu – manchmal ist sie sogar berechtigt.'], ['cool', 'Ich lese lieber Spielanalysen als Schlagzeilen.']]),
+    gen_holiday: mkQ('Wie schalten Sie nach so einer Woche ab?', [
+        ['serious', 'Ein Spaziergang mit der Familie, dann geht es weiter mit der Videoanalyse.'], ['funny', 'Ich schaue mir alte Spiele von uns an – zum Einschlafen.'],
+        ['provocative', 'Abschalten? Das können andere. Ich will gewinnen.'], ['angry', 'Mein Privatleben gehört mir!'],
+        ['humble', 'Ehrlich gesagt kaum. Fußball ist meine Leidenschaft.'], ['cool', 'Mit einem guten Buch und ohne Handy.']]),
+    gen_motto: mkQ('Haben Sie ein Motto für die kommenden Wochen?', [
+        ['serious', 'Konzentration, Disziplin, Leidenschaft.'], ['funny', 'Mehr Tore schießen als der Gegner – klingt simpel, ist aber genial.'],
+        ['provocative', 'Angriff ist die beste Verteidigung – und wir greifen an.'], ['angry', 'Ein Motto? Arbeiten statt reden!'],
+        ['humble', 'Schritt für Schritt, ohne abzuheben.'], ['cool', 'Ruhig bleiben, wenn andere hektisch werden.']]),
+    gen_superstition: mkQ('Sind Sie abergläubisch?', [
+        ['serious', 'Nein, ich verlasse mich auf Training und Analyse.'], ['funny', 'Nur bei Siegen. Dann trage ich dieselben Socken, bis wir verlieren.'],
+        ['provocative', 'Glück hat auf Dauer nur der Tüchtige – und das sind wir.'], ['angry', 'Was ist das für eine Frage vor so einem wichtigen Spiel?'],
+        ['humble', 'Ein kleines Ritual habe ich schon – das bleibt aber geheim.'], ['cool', 'Ich glaube an meine Spieler. Das reicht.']]),
+    gen_star: mkQ('Ein Star der Liga hat Sie als Lieblingstrainer bezeichnet. Ihre Reaktion?', [
+        ['serious', 'Das ehrt mich. Aber meine Spieler sind mir wichtiger.'], ['funny', 'Ich habe ihm gleich ein Trikot von uns geschickt – mit Rückumschlag.'],
+        ['provocative', 'Vielleicht sehen wir uns ja bald öfter …'], ['angry', 'Spieler anderer Vereine interessieren mich nicht!'],
+        ['humble', 'Schöne Worte – aber ich bin nur Teil eines großen Teams.'], ['cool', 'Freut mich. Er weiß, wo er mich findet.']]),
+    pre_revenge: mkQ('Gegen diesen Gegner gab es zuletzt eine Niederlage. Ist das heute ein Revanche-Spiel?', [
+        ['serious', 'Das Hinspiel ist abgehakt. Wir lernen daraus und schauen nach vorn.'], ['funny', 'Ich habe ein Elefantengedächtnis – aber nur für Tore, die wir schießen.'],
+        ['provocative', 'Die Jungs brennen. Heute gibt es die Quittung.'], ['angry', 'Erinnern Sie mich bitte nicht an dieses Spiel!'],
+        ['humble', 'Der Gegner war damals besser. Wir wollen zeigen, dass wir dazugelernt haben.'], ['cool', 'Revanche ist ein großes Wort. Wir wollen einfach gewinnen.']]),
+    win_late: mkQ('Der Siegtreffer fiel spät. Hat Ihre Mannschaft die besseren Nerven?', [
+        ['serious', 'Wir haben bis zum Schluss an unseren Plan geglaubt.'], ['funny', 'Ich habe drei Jahre meiner Lebenszeit verloren – aber es hat sich gelohnt.'],
+        ['provocative', 'Wir gewinnen eben auch dreckige Spiele. Das macht ein Spitzenteam aus.'], ['angry', 'Das hätten wir viel früher entscheiden müssen!'],
+        ['humble', 'Heute hatten wir auch etwas Glück. Das nehmen wir dankbar mit.'], ['cool', 'Ein Spiel dauert 90 Minuten plus Nachspielzeit. Wir nutzen jede Sekunde.']]),
+    loss_late: mkQ('Ein Gegentor in letzter Minute – wie bitter ist das?', [
+        ['serious', 'Sehr bitter. Wir müssen lernen, solche Spiele über die Zeit zu bringen.'], ['funny', 'Ich wollte gerade den Sekt aufmachen. Jetzt bleibt er im Kühlschrank.'],
+        ['provocative', 'So ein Tor fällt nur, wenn der Schiedsrichter fünf Minuten nachspielen lässt.'], ['angry', 'Unerklärlich! Das darf einer erfahrenen Mannschaft nicht passieren!'],
+        ['humble', 'Das tut weh. Aber der Gegner hat bis zum Schluss daran geglaubt.'], ['cool', 'Abhaken. Fehler analysieren. Weiter.']]),
+    draw_boring: mkQ('Viele Zuschauer fanden das Spiel langweilig. Ihre Meinung?', [
+        ['serious', 'Es war ein taktisch geprägtes Spiel. Nicht schön, aber intensiv.'], ['funny', 'Ich fand es spannend – aber ich bin auch Trainer, ich finde Hütchen spannend.'],
+        ['provocative', 'Wer Spektakel will, soll ins Kino gehen. Wir spielen auf Ergebnis.'], ['angry', 'Dann sollen die Leute das nächste Mal selbst auflaufen!'],
+        ['humble', 'Die Kritik ist berechtigt – wir müssen mutiger spielen.'], ['cool', 'Ein Punkt ist ein Punkt. Schönheitspreise gibt es nicht.']])
+});
+INTERVIEW_GENERAL.push('gen_weather', 'gen_tactics', 'gen_referee', 'gen_media2', 'gen_holiday', 'gen_motto', 'gen_superstition', 'gen_star',
+    'yn_title', 'yn_topclub', 'yn_ref', 'yn_captain', 'yn_transfer', 'yn_sell', 'yn_tickets', 'yn_youth', 'yn_stadium', 'yn_nationalteam', 'yn_social', 'yn_pressure');
+const IV_CTX_EXTRA = {
+    pre: ['yn_win_next', 'yn_derby', 'pre_revenge'],
+    win: ['win_late', 'yn_win_next'],
+    loss: ['loss_late', 'yn_coach_fault', 'yn_pressure'],
+    draw: ['draw_boring'],
+    cup: ['yn_rotation_cup'],
+    lower: ['yn_promotion']
+};
+const _pickAnswerSubsetOrig = pickAnswerSubset;
+pickAnswerSubset = function (qid) {
+    const q = INTERVIEW_BANK[qid];
+    if (q && q.yn) return q.a.slice();
+    return _pickAnswerSubsetOrig(qid);
+};
+const _pickQuestionsOrig = pickQuestions;
+pickQuestions = function (ctx) {
+    const ids = _pickQuestionsOrig(ctx);
+    const extra = [];
+    if (ctx.kind === 'pre') extra.push(...IV_CTX_EXTRA.pre);
+    if (ctx.result === 'win') extra.push(...IV_CTX_EXTRA.win);
+    if (ctx.result === 'loss') extra.push(...IV_CTX_EXTRA.loss);
+    if (ctx.result === 'draw') extra.push(...IV_CTX_EXTRA.draw);
+    if (ctx.cup) extra.push(...IV_CTX_EXTRA.cup);
+    const club = GameState.clubs[GameState.activeClubId];
+    const lg = club && GameState.leagues[club.leagueId];
+    if (lg && (lg.tier || 1) > 1) extra.push(...IV_CTX_EXTRA.lower);
+    // Mit ca. 45 % Wahrscheinlichkeit eine Kontextfrage gegen eine allgemeine tauschen
+    if (Math.random() < 0.45) {
+        const seen = GameState.interviews.seen || [];
+        const cand = extra.filter(id => INTERVIEW_BANK[id] && !ids.includes(id) && !seen.slice(-10).includes(id));
+        if (cand.length && ids.length) ids[ids.length - 1] = pickOne(cand);
+    }
+    return ids;
+};
+const _startInterviewOrig = startInterview;
+startInterview = function (ctx, afterFn) {
+    _startInterviewOrig(ctx, afterFn);
+    if (interviewState && interviewState.counts) ['yes', 'no', 'dodge'].forEach(k => { if (typeof interviewState.counts[k] !== 'number') interviewState.counts[k] = 0; });
+};
+ACTION_LIB.push(
+    [2, 'free', false, c => `${c.a} läuft an, stoppt, läuft wieder an – und zirkelt den Freistoß knapp über die Latte.`],
+    [2, 'free', true,  c => `Freistoß ${c.a}! Der Ball senkt sich gefährlich – ${c.gk} kratzt ihn mit den Fingerspitzen raus!`],
+    [1, 'free', false, c => `Die Mauer steht nur sechs Meter entfernt – der Schiedsrichter schreitet nach. ${c.a} schießt trotzdem in die Mauer.`],
+    [2, 'cornerL', false, c => `${c.a} bringt die Ecke von links mit viel Effet – ${c.d} köpft knapp vor ${c.b} weg.`],
+    [2, 'cornerR', true, c => `Ecke von rechts, ${c.a} serviert perfekt auf ${c.b} – Kopfball an die Latte!`],
+    [1, 'cornerL', false, c => `${c.a} täuscht die Ecke an und spielt kurz – das Publikum stöhnt, der Ball ist weg.`],
+    [2, 'shot', true,  c => `Fallrückzieher von ${c.a}! Spektakulär – aber zwei Meter am Tor vorbei.`],
+    [2, 'shot', false, c => `${c.a} versucht es mit einem Lupfer – ${c.gk} ist aufmerksam und fängt den Ball.`],
+    [2, 'shot', true,  c => `${c.a} tanzt zwei Gegenspieler aus, schießt – ${c.gk} wirft sich in den Schuss!`],
+    [1, 'shot', true,  c => `Riesenchance! ${c.a} steht frei vor dem Tor – und schiebt den Ball neben den Pfosten. Unfassbar!`],
+    [2, 'shot', false, c => `Weitschuss ${c.a} – der Ball landet eher bei den Fans in Reihe 12 als im Tor.`],
+    [2, 'play', false, c => `${c.a} mit einem Traumpass in die Tiefe, ${c.b} ist einen Schritt zu spät.`],
+    [2, 'play', false, c => `Ballstafette über 14 Stationen – am Ende verliert ${c.a} das Leder an ${c.d}.`],
+    [1, 'play', false, c => `${c.a} fordert lautstark den Ball – ${c.b} spielt ihn lieber quer. Kleines Wortgefecht.`],
+    [2, 'play', false, c => `${c.d} klärt mit der Brust, ${c.a} setzt nach – Einwurf.`],
+    [1, 'play', false, c => `Der Ball fliegt ins Publikum – ein Fan köpft ihn gekonnt zurück. Applaus!`],
+    [1, 'play', false, c => `${c.a} versucht den Übersteiger und stolpert über den eigenen Fuß. Das Publikum lacht.`],
+    [2, 'play', false, c => `Gelungener Doppelpass zwischen ${c.a} und ${c.b} – ${c.d} grätscht in höchster Not.`],
+    [1, 'play', false, c => `Der Schiedsrichter muss kurz unterbrechen: Ein Hund rennt auf den Platz! ${c.gk} lockt ihn freundlich heraus.`],
+    [1, 'play', false, c => `${c.a} beschwert sich beim Linienrichter – das Fähnchen bleibt unten. Weiter geht's.`]
+);
 const TICKER_QUIPS = [
     'Wie sagt man so schön: Der Ball ist rund – und ein Spiel dauert 90 Minuten.',
     'Alte Fußballweisheit: Nach dem Spiel ist vor dem Spiel. Aber erst einmal läuft dieses hier noch.',
@@ -15790,6 +16436,18 @@ function buildBirthdayText(p, dateLabel) {
     else if (p.age >= 35) t += ' Er ist damit einer der Routiniers der Liga.';
     return t + ' (+3% Motivation)';
 }
+INJURY_REASONS.push(
+    { label: "Umgeknickt beim Torjubel", min: 1, max: 2 },
+    { label: "Bänderdehnung im Sprunggelenk", min: 2, max: 3 },
+    { label: "Prellung nach Zusammenprall", min: 1, max: 1 },
+    { label: "Leistenprobleme", min: 2, max: 4 },
+    { label: "Wadenverhärtung", min: 1, max: 2 },
+    { label: "Platzwunde am Kopf (genäht)", min: 1, max: 1 },
+    { label: "Rippenprellung", min: 1, max: 3 },
+    { label: "Muskelverhärtung im hinteren Oberschenkel", min: 1, max: 2 },
+    { label: "Sehnenreizung", min: 2, max: 3 },
+    { label: "Ausgekugelte Schulter", min: 3, max: 5 }
+);
 const INJURY_TICKER_TEXTS = [
     (n, r) => `🚑 ${n} bleibt nach einem Zweikampf liegen – ${r}. Er muss raus.`,
     (n, r) => `🚑 Bittere Szene: ${n} greift sich an die Wade und signalisiert sofort den Wechsel (${r}).`,
@@ -15797,6 +16455,280 @@ const INJURY_TICKER_TEXTS = [
     (n, r) => `🚑 ${n} humpelt vom Feld. Diagnose am Spielfeldrand: ${r}.`,
     (n, r) => `🚑 Schock für ${n}: ${r}. Das Publikum applaudiert, als er vom Platz begleitet wird.`
 ];
+(function extendNegoQuotes() {
+    const add = (voice, key, list) => { if (NEGO_QUOTES[voice] && NEGO_QUOTES[voice][key]) NEGO_QUOTES[voice][key].push(...list); };
+    add('player', 'happy', ['Meine Frau hat schon die Umzugskartons gepackt – ich bin dabei!', 'Ich spüre, dass Sie mich wirklich wollen. Das ist mir wichtig. Deal!', 'Wenn ich zusage, dann richtig: Ich unterschreibe!']);
+    add('player', 'concede', ['Mein Berater ist nicht begeistert, aber ich will zu diesem Verein. Abgemacht!', 'Ich gebe nach – das Projekt überzeugt mich.', 'Na schön – über ein paar Euro streite ich mich nicht.']);
+    add('player', 'positive', ['Ich sehe uns schon zusammen – fehlt nur noch ein kleiner Schritt.', 'Mein Berater zückt schon den Kugelschreiber … aber noch nicht ganz.', 'Wir sind auf einem guten Weg, Trainer.']);
+    add('player', 'skeptical', ['Ich hatte mir ehrlich gesagt mehr erhofft.', 'Mein Berater macht sich Notizen – kein gutes Zeichen.', 'Das muss ich erst mit meiner Familie besprechen. So eher nicht.']);
+    add('player', 'angry', ['Dafür ziehe ich nicht mal die Schuhe an!', 'Mein Berater lacht – und zwar nicht aus Freude.']);
+    add('player', 'quit', ['Ich glaube, wir passen nicht zusammen. Alles Gute.', 'Mein Berater hat schon den nächsten Termin. Tschüss.']);
+    add('staff', 'happy', ['Ich bringe meine Pfeife schon morgen mit. Abgemacht!', 'Das passt perfekt – ich freue mich auf die Kabine.']);
+    add('staff', 'concede', ['Okay, für das Projekt verzichte ich auf ein paar Euro.', 'Sie verhandeln hart – aber fair. Einverstanden.']);
+    add('staff', 'positive', ['Wir sind fast da. Ein kleines Stück noch?', 'Die Aufgabe reizt mich – das Gehalt fast schon.']);
+    add('staff', 'skeptical', ['Für das Geld bekommen Sie einen Praktikanten, keinen Experten.', 'Hm. Andere Vereine zahlen besser.']);
+    add('sponsor', 'happy', ['Wir freuen uns auf eine erfolgreiche Partnerschaft!', 'Unsere Marketingabteilung jubelt – Deal!']);
+    add('sponsor', 'concede', ['Gut, wir legen noch etwas drauf – Ihre Reichweite ist es wert.', 'Unser Vorstand hat zugestimmt. Sie sind ein harter Verhandler!']);
+    add('sponsor', 'positive', ['Interessant. Wenn wir uns bei den Details einigen, sind wir dabei.', 'Unser Budget ist fast ausgereizt – fast.']);
+    add('sponsor', 'skeptical', ['Unsere Marktforschung sieht das anders.', 'Für diese Summe bekommen wir woanders mehr Sichtbarkeit.']);
+    add('seller', 'positive', ['Unser Präsident ist noch nicht ganz überzeugt. Ein bisschen mehr?', 'Wir verstehen Ihr Interesse – aber er ist uns etwas mehr wert.']);
+    add('seller', 'skeptical', ['Für diesen Betrag geben wir nicht einmal den Zeugwart ab.', 'Der Sportdirektor hat gerade herzhaft gelacht.']);
+})();
+Object.assign(INTERVIEW_BANK, {
+    // ---- Nachfragen im selben Interview ----
+    fu_big_bold: mkQ('Sie lehnen sich weit aus dem Fenster. Was, wenn es heute schiefgeht?', [
+        ['serious', 'Dann stehe ich dafür gerade. Aber ich glaube an diese Mannschaft.'], ['funny', 'Dann lade ich Sie zum Essen ein – Sie dürfen sich das Restaurant aussuchen.'],
+        ['provocative', 'Es geht nicht schief. Schreiben Sie das ruhig groß.'], ['angry', 'Warum reden Sie die Mannschaft schon vor dem Anpfiff schlecht?'],
+        ['humble', 'Vielleicht war das etwas forsch. Wir geben jedenfalls alles.'], ['cool', 'Dann ist es eben so. Ich bereue keine Kampfansage.']]),
+    fu_win_next_sure: ynQ('Ein Sieg ist also fest eingeplant?',
+        ['Ja. Ich erwarte drei Punkte – nichts anderes.', -1, 2, 0, 2],
+        ['Nein, eingeplant ist gar nichts. Aber wir wollen ihn unbedingt.', 1, 0, 2, 0],
+        'Wir spielen auf Sieg, wie immer. Mehr sage ich nicht.'),
+    fu_goals_title: ynQ('Ist das ein Versprechen an die Fans – Platz ganz oben?',
+        ['Ja. Daran können Sie mich am Saisonende messen.', -2, 4, 0, 2],
+        ['Nein, ein Versprechen ist das nicht – ein Ziel, auf das wir hinarbeiten.', 2, -1, 2, 0],
+        'Fragen Sie mich das im Frühjahr noch einmal.'),
+    fu_future_offer: ynQ('Gibt es bereits Kontakte zu anderen Vereinen?',
+        ['Ja, es gab Anfragen. Das ist in diesem Geschäft normal.', -6, -4, 1, -3],
+        ['Nein. Das war allgemein gemeint – ich bin hier voll bei der Sache.', 2, 1, 0, 1],
+        'Kein Kommentar. Ich konzentriere mich auf meine Arbeit.'),
+    fu_ref_fine: ynQ('Rechnen Sie nach diesen Worten mit einer Strafe des Verbands?',
+        ['Ja – das nehme ich in Kauf. Gesagt ist gesagt.', -2, 3, -2, 1],
+        ['Nein. Ich habe nur meine Meinung gesagt, das muss erlaubt sein.', -1, 1, -1, 0],
+        'Darüber mache ich mir jetzt keine Gedanken.'),
+    fu_board_money: ynQ('Ist das eine Kritik am Präsidium?',
+        ['Ja. Ohne Investitionen werden wir unsere Ziele nicht erreichen.', -6, 3, 1, 0],
+        ['Nein, wir sind im engen Austausch. Das war nicht als Kritik gemeint.', 3, -1, 1, 0],
+        'Ich spreche intern mit dem Präsidium, nicht über die Presse.'),
+    fu_names: mkQ('Wen genau meinen Sie damit?', [
+        ['serious', 'Namen nenne ich nicht öffentlich. Die Betroffenen wissen Bescheid.', [1, 0, 1, 1]], ['funny', 'Wer sich angesprochen fühlt, hat schon verloren.', [0, 1, 1, -1]],
+        ['provocative', 'Die Abwehr. Die sollte sich das Spiel heute Abend noch einmal anschauen.', [-1, 1, 1, -6]], ['angry', 'Das klären wir in der Kabine – und zwar deutlich!', [-1, 0, -1, -3]],
+        ['humble', 'Eigentlich meine ich vor allem mich selbst. Ich muss die Jungs besser vorbereiten.', [1, 1, 2, 3]], ['cool', 'Der Satz steht für sich. Mehr gibt es nicht zu sagen.', [0, 0, 0, 0]]]),
+    fu_dressing: ynQ('Also gibt es doch Probleme in der Kabine?',
+        ['Ja, es gab Reibereien. Wir haben sie angesprochen und gelöst.', 1, 0, 2, -2],
+        ['Nein! Das Klima ist gut – die Gerüchte sind falsch.', 0, 0, -1, 2],
+        'Was in der Kabine passiert, bleibt in der Kabine.'),
+    fu_chair: ynQ('Ist das eine Rücktrittsdrohung?',
+        ['Ja. Wenn das Vertrauen fehlt, ziehe ich Konsequenzen.', -7, -1, 0, -2],
+        ['Nein. Ich will hier weiterarbeiten und kämpfe um jeden Punkt.', 3, 2, 2, 2],
+        'Ich habe gesagt, was ich gesagt habe.'),
+    fu_captain_doubt: ynQ('Heißt das, der Kapitän steht zur Disposition?',
+        ['Ja. Auch die Binde muss man sich jede Woche verdienen.', 0, 0, 1, -2],
+        ['Nein. Er bleibt Kapitän – ich wollte nur sagen, dass alle Leistung bringen müssen.', 0, 1, 1, 2],
+        'Personalfragen bespreche ich mit dem Spieler, nicht mit der Presse.'),
+    fu_fans_whistle: ynQ('Die Ultras kündigen Protest an. Entschuldigen Sie sich für Ihre Worte?',
+        ['Ja. Das war im Eifer des Gefechts – die Fans sind wichtig für uns.', 1, 4, 2, 0],
+        ['Nein. Ich stehe zu dem, was ich gesagt habe.', -1, -4, -1, 1],
+        'Ich suche das Gespräch mit den Fanvertretern – nicht über die Medien.'),
+    // ---- Rückgriffe auf frühere Aussagen (Fragetext wird beim Start mit echten Zahlen gefüllt) ----
+    cb_win_broken: mkQ('Vor dem Spiel haben Sie den Sieg angekündigt – jetzt diese Niederlage. Wie erklären Sie das?', [
+        ['serious', 'Ich habe mich zu weit aus dem Fenster gelehnt. Die Verantwortung liegt bei mir.'], ['funny', 'Die Kristallkugel ist offenbar kaputt. Ich lasse sie reparieren.'],
+        ['provocative', 'Ich stehe zu meinen Worten – heute hat einfach das Glück gefehlt.'], ['angry', 'Müssen Sie mir das jetzt unter die Nase reiben?!'],
+        ['humble', 'Das war ein Fehler von mir. Wir müssen erst liefern und dann reden.'], ['cool', 'Ankündigungen sind das eine. Wir lernen daraus und machen weiter.']], 'crisis'),
+    cb_win_kept: mkQ('Sie hatten den Sieg angekündigt – und Wort gehalten. Sind Sie unter die Propheten gegangen?', [
+        ['serious', 'Ich kenne meine Mannschaft. Sie hat die Vorgaben perfekt umgesetzt.'], ['funny', 'Morgen sage ich die Lottozahlen voraus – bitte nicht weitersagen.'],
+        ['provocative', 'Ich sage nur, was ich weiß. Die Konkurrenz sollte zuhören.'], ['angry', 'Ich war mir sicher – warum zweifelt hier eigentlich jeder?'],
+        ['humble', 'Ich hatte Glück, dass die Jungs mich nicht blamiert haben.'], ['cool', 'Ich mache keine leeren Versprechungen.']], 'success'),
+    cb_top_bad: mkQ('Sie wollten oben angreifen – jetzt stehen Sie auf einem Platz weit hinten. Wie passt das zusammen?', [
+        ['serious', 'Wir liegen hinter unseren Ansprüchen zurück. Daran gibt es nichts zu beschönigen.'], ['funny', 'Oben, unten – auf der Tabelle von hinten gelesen passt alles.'],
+        ['provocative', 'Die Saison ist lang. Abgerechnet wird am Schluss – nicht jetzt.'], ['angry', 'Ich habe es satt, ständig an alten Aussagen gemessen zu werden!'],
+        ['humble', 'Ich habe die Lage falsch eingeschätzt. Jetzt zählt nur noch harte Arbeit.'], ['cool', 'Ziele bleiben Ziele. Wir arbeiten in Ruhe weiter.']], 'crisis'),
+    cb_top_good: mkQ('Sie wollten oben angreifen – und stehen tatsächlich weit vorne. Bleibt es bei der Ansage?', [
+        ['serious', 'Wir bleiben fokussiert. Jede Woche zählt.'], ['funny', 'Die Höhenluft bekommt uns – noch keiner hat Nasenbluten.'],
+        ['provocative', 'Natürlich. Jetzt erst recht – die anderen müssen sich nach uns richten.'], ['angry', 'Was wollen Sie hören? Wir haben geliefert, oder?'],
+        ['humble', 'Wir freuen uns, aber es ist noch ein weiter Weg.'], ['cool', 'Ich habe es gesagt, wir machen es. Mehr nicht.']], 'success'),
+    cb_future_flirt: ynQ('Sie hatten mit einem größeren Verein kokettiert. Ist das Thema inzwischen vom Tisch?',
+        ['Ja. Ich bin hier und bleibe hier – das war unglücklich formuliert.', 3, 3, 2, 1],
+        ['Nein. Ich halte mir alle Optionen offen.', -6, -4, 0, -2],
+        'Ich habe dazu alles gesagt.'),
+    cb_ref_attack: ynQ('Nach Ihren Schiedsrichter-Aussagen: Haben Sie sich beim Verband entschuldigt?',
+        ['Ja, ich habe das Gespräch gesucht. Emotionen gehören dazu, aber Grenzen auch.', 2, 0, 3, 0],
+        ['Nein. Ich habe nichts gesagt, was nicht stimmt.', -2, 2, -3, 0],
+        'Das ist eine Sache zwischen mir und dem Verband.'),
+    cb_captain: mkQ('Sie haben den Kapitän selbst bestimmt – obwohl die Mannschaft jemand anderen gewählt hatte. Warum?', [
+        ['serious', 'Ich habe die Entscheidung nach sportlichen Kriterien getroffen und stehe dazu.', [1, 0, 2, -1]], ['funny', 'Demokratie ist toll – aber am Ende muss einer die Aufstellung schreiben.', [0, 1, 1, -1]],
+        ['provocative', 'Ich bin der Trainer. Ich entscheide, wer die Binde trägt.', [0, 0, -1, -3]], ['angry', 'Das ist eine interne Angelegenheit und geht Sie nichts an!', [-1, -1, -2, -1]],
+        ['humble', 'Ich verstehe die Enttäuschung in der Mannschaft und werde mit allen reden.', [1, 1, 2, 2]], ['cool', 'Der Kapitän hat mein Vertrauen. Mehr braucht es nicht.', [0, 0, 1, 0]]])
+});
+const IV_FOLLOWUP_RULES = {
+    pre_big: { provocative: { fu: 'fu_big_bold', mem: 'win' }, cool: { mem: 'win' } },
+    pre_points: { provocative: { mem: 'win' } },
+    pre_streakL: { provocative: { fu: 'fu_big_bold', mem: 'win' } },
+    yn_win_next: { yes: { fu: 'fu_win_next_sure', mem: 'win' } },
+    fu_win_next_sure: { yes: { mem: 'win' } },
+    gen_goals: { provocative: { fu: 'fu_goals_title', mem: 'top' } },
+    yn_title: { yes: { fu: 'fu_goals_title', mem: 'top' } },
+    yn_promotion: { yes: { mem: 'top' } },
+    pre_top: { provocative: { mem: 'top' } },
+    fu_goals_title: { yes: { mem: 'top' } },
+    gen_future: { provocative: { fu: 'fu_future_offer', mem: 'flirt' } },
+    yn_topclub: { yes: { fu: 'fu_future_offer', mem: 'flirt' } },
+    fu_future_offer: { yes: { mem: 'flirt' } },
+    loss_ref: { provocative: { fu: 'fu_ref_fine', mem: 'ref' }, angry: { fu: 'fu_ref_fine', mem: 'ref' } },
+    gen_transfer: { provocative: { fu: 'fu_board_money' }, angry: { fu: 'fu_board_money' } },
+    win_players: { provocative: { fu: 'fu_names' }, angry: { fu: 'fu_names' } },
+    bigwin: { angry: { fu: 'fu_names' } },
+    bigloss: { angry: { fu: 'fu_names' } },
+    loss_fans: { angry: { fu: 'fu_names' } },
+    gen_dressing: { angry: { fu: 'fu_dressing' }, provocative: { fu: 'fu_dressing' } },
+    loss_chair: { provocative: { fu: 'fu_chair' } },
+    yn_captain: { no: { fu: 'fu_captain_doubt' } },
+    gen_fans: { provocative: { fu: 'fu_fans_whistle' }, angry: { fu: 'fu_fans_whistle' } }
+};
+const IV_SPECIAL = {
+    fu_captain_doubt: { yes: () => { const c = typeof getCaptain === 'function' ? getCaptain() : null; if (c) { adjustPlayerMotivation(c, -6); return `${c.name} hat das Interview gelesen (−6 % Motivation).`; } return ''; } },
+    fu_chair: { yes: () => { changeBoardMood(-3, 'Rücktrittsdrohung im Interview'); return 'Das Präsidium reagiert verstimmt auf die Rücktrittsdrohung.'; } }
+};
+function ensureIvMemory() {
+    ensureBoardPress();
+    const iv = GameState.interviews;
+    if (!Array.isArray(iv.memory)) iv.memory = [];
+    // alte Einträge aufräumen: andere Saison (außer Flirt) oder schon verwendet und älter als 30 Ticks
+    const tick = GameState.meta.tick || 0;
+    iv.memory = iv.memory.filter(m => (m.season === GameState.meta.season || m.type === 'flirt') && !(m.used && tick - m.tick > 30) && tick - m.tick < 60);
+    return iv.memory;
+}
+function ivUserRank() {
+    try {
+        const club = GameState.clubs[GameState.activeClubId];
+        const st = computeLeagueStandings(club.leagueId);
+        return { rank: st.findIndex(r => r.clubId === club.id) + 1, size: st.length };
+    } catch (e) { return { rank: 0, size: 0 }; }
+}
+function ivRemember(type, extra = {}) {
+    const mem = ensureIvMemory();
+    const tick = GameState.meta.tick || 0;
+    if (mem.some(m => m.type === type && !m.used && tick - m.tick < 3)) return;
+    mem.push({ type, tick, season: GameState.meta.season, md: GameState.meta.matchday || 1, date: GameState.meta.currentDate || null, used: false, ...extra });
+}
+function ivCallbacksFor(ctx) {
+    const mem = ensureIvMemory();
+    const tick = GameState.meta.tick || 0;
+    const out = [];
+    const md = GameState.meta.matchday || 1;
+    if (ctx.kind === 'post') {
+        const w = mem.find(m => m.type === 'win' && !m.used && tick - m.tick === 1);
+        if (w) {
+            const opp = (GameState.lastMatchReport && GameState.lastMatchReport.match) ? (GameState.lastMatchReport.match.isHome ? GameState.lastMatchReport.match.awayName : GameState.lastMatchReport.match.homeName) : 'den Gegner';
+            if (ctx.result === 'loss') out.push({ id: 'cb_win_broken', text: `Vor dem Spiel gegen ${opp} haben Sie den Sieg angekündigt – jetzt diese Niederlage. Wie erklären Sie das?`, mem: w, broken: true });
+            else if (ctx.result === 'win') out.push({ id: 'cb_win_kept', text: `Sie hatten den Sieg gegen ${opp} angekündigt – und Wort gehalten. Sind Sie unter die Propheten gegangen?`, mem: w });
+            else w.used = true;
+        }
+    }
+    const top = mem.find(m => m.type === 'top' && !m.used && md - m.md >= 6 && GameState.meta.phase === 'season');
+    if (top) {
+        const r = ivUserRank();
+        if (r.rank > 0 && r.size > 4) {
+            const ago = md - top.md;
+            if (r.rank > Math.ceil(r.size * 0.4)) out.push({ id: 'cb_top_bad', text: `Vor ${ago} Spieltagen haben Sie angekündigt, oben anzugreifen. Jetzt stehen Sie auf Platz ${r.rank} von ${r.size}. Wie passt das zusammen?`, mem: top, broken: true });
+            else if (r.rank <= Math.max(2, Math.ceil(r.size * 0.2))) out.push({ id: 'cb_top_good', text: `Vor ${ago} Spieltagen haben Sie angekündigt, oben anzugreifen – jetzt Platz ${r.rank}. Bleibt es bei der Ansage?`, mem: top });
+        }
+    }
+    const flirt = mem.find(m => m.type === 'flirt' && !m.used && tick - m.tick >= 3);
+    if (flirt) out.push({ id: 'cb_future_flirt', text: `Vor einigen Wochen haben Sie mit einem größeren Verein kokettiert. Ist das Thema inzwischen vom Tisch?`, mem: flirt });
+    const ref = mem.find(m => m.type === 'ref' && !m.used && tick - m.tick >= 2);
+    if (ref) out.push({ id: 'cb_ref_attack', text: `Nach Ihren Aussagen über den Schiedsrichter${ref.opp ? ` beim Spiel gegen ${ref.opp}` : ''}: Haben Sie sich beim Verband entschuldigt?`, mem: ref });
+    const c = GameState.captain;
+    if (c && c.overrode && !c.overrode.asked && tick - c.overrode.tick >= 1) {
+        out.push({ id: 'cb_captain', text: `Sie haben ${c.overrode.capName} zum Kapitän gemacht – obwohl die Mannschaft ${c.overrode.winnerName} gewählt hatte. Warum?`, cap: true });
+    }
+    return out;
+}
+let ivPendingCallbacks = [];
+const _pickQuestionsV131 = pickQuestions;
+pickQuestions = function (ctx) {
+    const ids = _pickQuestionsV131(ctx);
+    ivPendingCallbacks = ivCallbacksFor(ctx).slice(0, 2);
+    if (!ivPendingCallbacks.length) return ids;
+    const rest = ids.filter(id => !ivPendingCallbacks.some(cb => cb.id === id));
+    return [...ivPendingCallbacks.map(cb => cb.id), ...rest].slice(0, Math.max(ids.length, ivPendingCallbacks.length + 3));
+};
+const _shouldTriggerV131 = shouldTriggerInterview;
+shouldTriggerInterview = function (kind, ctx) {
+    if (_shouldTriggerV131(kind, ctx)) return true;
+    if (!getSetting('interviews')) return false;
+    const cbs = ivCallbacksFor(ctx);
+    if (!cbs.length) return false;
+    const tick = GameState.meta.tick || 0;
+    const last = (GameState.interviews && GameState.interviews.lastTick) || -9;
+    if (cbs.some(cb => cb.id === 'cb_win_broken' || cb.id === 'cb_win_kept')) return Math.random() < (cbs[0].broken ? 0.8 : 0.5);
+    if (tick - last < 3) return false;
+    return Math.random() < 0.35;
+};
+const _startInterviewV131 = startInterview;
+startInterview = function (ctx, afterFn) {
+    _startInterviewV131(ctx, afterFn);
+    const st = interviewState;
+    if (!st) return;
+    st.dynQ = {};
+    st.cbInfo = {};
+    st.fuIds = [];
+    st.fuCount = 0;
+    st.notes = [];
+    st.newMem = [];
+    ivPendingCallbacks.forEach(cb => { st.dynQ[cb.id] = cb.text; st.cbInfo[cb.id] = cb; });
+    ivPendingCallbacks = [];
+    // Kontext für Gedächtnis-Einträge (Gegner)
+    if (ctx.kind === 'pre' && GameState.meta.phase === 'season') {
+        const ev = getNextUserEvent();
+        const oppId = ev ? getEventOpponentId(ev) : null;
+        st.oppName = oppId ? getAnyClubName(oppId) : null;
+    } else if (GameState.lastMatchReport && GameState.lastMatchReport.match) {
+        const m = GameState.lastMatchReport.match;
+        st.oppName = m.isHome ? m.awayName : m.homeName;
+    }
+    renderView('interview');
+};
+const _chooseAnswerV131 = chooseInterviewAnswer;
+chooseInterviewAnswer = function (ansIdx) {
+    const st = interviewState;
+    if (!st || st.picked !== null || st.done) return;
+    const qid = st.questions[st.idx];
+    const ans = st.answers[st.idx][ansIdx];
+    _chooseAnswerV131(ansIdx);
+    if (!ans || !st.dynQ) return;
+    const style = ans[0];
+    // Rückgriff beantwortet: Eintrag verbrauchen; gebrochene Versprechen kosten extra
+    const cb = st.cbInfo[qid];
+    if (cb) {
+        if (cb.mem) cb.mem.used = true;
+        if (cb.cap && GameState.captain && GameState.captain.overrode) GameState.captain.overrode.asked = true;
+        if (cb.broken && ['provocative', 'angry', 'funny', 'no'].includes(style)) {
+            changeBoardMood(-2, 'Gebrochenes Versprechen in der Presse');
+            changePressMood(-2, 'Gebrochenes Versprechen');
+            st.notes.push('Die Presse erinnert genüsslich an dein gebrochenes Versprechen (Präsidium −2, Öffentlichkeit −2).');
+        }
+    }
+    const sp = IV_SPECIAL[qid] && IV_SPECIAL[qid][style];
+    if (sp) { const t = sp(); if (t) st.notes.push(t); }
+    const rule = IV_FOLLOWUP_RULES[qid] && IV_FOLLOWUP_RULES[qid][style];
+    if (!rule) return;
+    if (rule.mem && !st.newMem.includes(rule.mem)) {
+        st.newMem.push(rule.mem);
+        ivRemember(rule.mem, { opp: st.oppName || null });
+    }
+    if (rule.fu && st.fuCount < 2 && INTERVIEW_BANK[rule.fu] && !st.questions.includes(rule.fu)) {
+        st.questions.splice(st.idx + 1, 0, rule.fu);
+        st.answers.splice(st.idx + 1, 0, pickAnswerSubset(rule.fu));
+        st.fuIds.push(rule.fu);
+        st.fuCount++;
+        st.reaction = `${st.reaction} Der Reporter hakt sofort nach …`;
+    }
+};
+const _finishInterviewV131 = finishInterview;
+finishInterview = function () {
+    const st = interviewState;
+    if (st && st.newMem && st.newMem.includes('ref') && Math.random() < 0.55) {
+        const club = GameState.clubs[GameState.activeClubId];
+        const tier = (club && GameState.leagues[club.leagueId] && GameState.leagues[club.leagueId].tier) || 1;
+        const fine = (tier === 1 ? 25000 : (tier === 2 ? 10000 : 5000)) * (1 + Math.floor(Math.random() * 3));
+        bookMoney('other', -fine);
+        changeBoardMood(-1, 'Geldstrafe wegen Schiri-Kritik');
+        addInbox('⚖️', `Geldstrafe: ${formatMoneyShort(fine)}`, `Der Verband hat dich wegen deiner Äußerungen über den Schiedsrichter zu einer Geldstrafe von ${formatMoneyShort(fine)} verurteilt.`, 'board');
+    }
+    if (st && st.notes && st.notes.length) addInbox('📰', 'Nachspiel zum Interview', st.notes.join('\n'), 'board');
+    _finishInterviewV131();
+};
 
 // agenda.js
 const AGENDA_TYPES = {
@@ -18785,6 +19717,12 @@ function fixtureProjection(m) {
         kickoffTime:m.kickoffTime
     };
 }
+function careerAdvanceLabel() {
+    if(GameState.natCtx)return 'Länderspiel starten';
+    if(GameState.meta.phase==='preseason')return 'Vorbereitungswoche fortsetzen';
+    if(GameState.meta.phase==='winter')return 'Winterpause fortsetzen';
+    return isSeasonComplete()?'Saison abschließen':'Fortsetzen';
+}
 function preparation() {
     if(!sessionSlot)return null;
     const club=GameState.clubs[GameState.activeClubId];
@@ -18792,18 +19730,32 @@ function preparation() {
     const other=ev&&getEventOpponentId(ev);
     const opponent=GameState.clubs[other];
     const table=computeLeagueStandings(club.leagueId);
+    // The original preview uses the same deterministic opponent lineup helper.
+    // Restore both caches to keep opening this view independent of match execution.
+    let prediction;
+    if(opponent&&!isExtClub(other)&&!GameState.natCtx&&!liveMatchState){
+        const index=new Map(aiStrCache), formations=new Map(aiFormationPick), tick=aiStrCacheTick;
+        try{
+            const lineup=getAiLineup(other);
+            prediction={formation:lineup.formation,strength:calculateClubMatchStrength(other,false),
+                players:lineup.xi.filter(v=>v.p).map(v=>({name:v.p.name,pos:v.pos}))};
+        }finally{
+            aiStrCache.clear();for(const [k,v] of index)aiStrCache.set(k,v);
+            aiFormationPick.clear();for(const [k,v] of formations)aiFormationPick.set(k,v);
+            aiStrCacheTick=tick;
+        }
+    }
     return {
         fixture:nextMatch(club), week:UI.currentView==='weekplan', national:Boolean(GameState.natCtx),
-        phase:GameState.meta.phase, status:getLineupStatus(), warnings:getPrepWarnings().map(w=>w.t),
-        rank:table.findIndex(row=>row.clubId===club.id)+1,
+        phase:GameState.meta.phase, status:getLineupStatus(), prediction, rotations:getRotationSuggestions(), warnings:getPrepWarnings().map(w=>w.t),
+        prepMode:getSetting('matchPrep'), rank:table.findIndex(row=>row.clubId===club.id)+1,
         form:getRecentResultsOf(club.id), opponent:opponent?{
             name:opponent.name,rank:computeLeagueStandings(opponent.leagueId).findIndex(row=>row.clubId===other)+1,
             form:getRecentResultsOf(other),style:getAiCoachStyleInfo(other)?.label,
             stadium:getStadiumDisplayName(opponent)
         }:null,
         date:GameState.meta.currentDate, venue:getStadiumDisplayName(club),
-        nextAction:GameState.natCtx?'Länderspiel starten':GameState.meta.phase==='preseason'?'Vorbereitungswoche fortsetzen':
-           GameState.meta.phase==='winter'?'Winterpause fortsetzen':isSeasonComplete()?'Saison abschließen':'Fortsetzen'
+        nextAction:careerAdvanceLabel()
     };
 }
 function currentLive() {
@@ -18818,9 +19770,10 @@ function currentLive() {
         kickHeading:Boolean(st.teamTalkApplied), subUsed:st.subsUsed, maxSubs:st.maxSubs, autoPause:st.autoPause,
         alert:st.inAppAlert?{title:st.inAppAlert.title,text:st.inAppAlert.text}:null,
         penaltyPick:structuredClone(st.penState?.userPick||[]), talk:st.phase==='PREMATCH'?PRE_TALK_OPTIONS:st.phase==='HALFTIME'?TEAM_TALK_OPTIONS:st.etBreak?ET_TALKS:[],
+        opponent:match?((st.xiCache?.[match.homeId===GameState.activeClubId?match.awayId:match.homeId])||[]).map(p=>[p.pos,p.name]):[],
         selected:st.phase==='PREMATCH'?st.preTalk?.id:st.teamTalkId,
         events:st.tickerLog.slice(0,100).map(row=>({...row,club:getTickerClubLabel(row,st)?.name})),
-        stats:classicMatchStatisticsHtml(stats,begun?st.matchMetrics:null),
+        stats:classicMatchStatisticsHtml(stats,begun?st.metrics:null),
         scorers:match?matchReportScorersHtml(match,st.tickerLog):'',
         decision:match?matchReportDecisionHtml(match):'',
         conference:Object.values(st.leaguesMatches).flat().filter(m=>m!==match).slice(0,40).map(m=>{
@@ -18840,7 +19793,7 @@ function liveChoice(action, value) {
         case 'pre': applyPreMatchTalk(value); break;
         case 'half': applyHalfTimeTeamTalk(value); break;
         case 'ex': applyEtTalk(value); break;
-        case 'stop-audio': PackageAudio.stopAll(true); break;
+        case 'stop-audio': PackageAudio.skipHalf(); break;
         case 'alert': dismissLiveInAppAlert(); break;
         case 'auto-pause': st.autoPause=!st.autoPause; break;
     }
@@ -18875,7 +19828,7 @@ function historyReports(){
         return {match:fixtureProjection(m), label:r.label||'Spieltag '+(r.matchday||''), date:r.date,
             cancelled:r.cancelled?.line, stats:classicMatchStatisticsHtml(r.stats,r.analysis?.metrics),
             decision:m?matchReportDecisionHtml(m):'', scorers:m?matchReportScorersHtml(m,r.highlights):'',
-            events:(r.highlights||[]).map(h=>({minute:h.min,text:h.text,type:h.type})),grades:structuredClone(r.grades||[]),
+            events:(r.highlights||[]).map(h=>({minute:h.min,text:h.text,type:h.type})),grades:(r.grades||[]).map(row=>({...row,label:gradeLabel(row.grade)})),
             netBalance:r.netBalance};
     });
 }
@@ -18925,7 +19878,7 @@ function interviewProjection(){
 }
 function showPendingCelebration(){queueMatchUpdate();return Boolean(GameState.pendingCelebrations?.length)}
 export const matchOps={
-    advance:advanceCareer, busy:matchBusy, prep:preparation, live:currentLive, control:liveChoice,tactic:liveTacticControl,
+    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, control:liveChoice,tactic:liveTacticControl,
     sub:liveSub, pickPenalty(slot,id){
         if(liveMatchState?.etBreak!=='pens'||!(/^[0-4]$/.test(slot)))return;
         const p=getUserPenaltyCandidates().find(p=>String(p.id)===id);
@@ -18944,7 +19897,25 @@ export const matchOps={
         else if(st.answers[st.idx]?.[n]) chooseInterviewAnswer(n);
         queueMatchUpdate();
     },
-    rotation(){if(UI.currentView==='weekplan'){applyRotationSuggestions(getRotationSuggestions());saveGame();queueMatchUpdate()}},
+    rotation(){if(!matchBusy()){applyRotationSuggestions(getRotationSuggestions());saveGame();queueMatchUpdate()}},
+    coachLineup(){if(!matchBusy()){coTrainerLineup();queueMatchUpdate()}},
+    careerOffers(){return {block:careerSwitchBlockReason(),offers:getCareerContractOffers().map(o=>({
+        id:o.clubId,name:o.name,league:o.league,years:o.years,salary:formatMoneyShort(o.salary),goal:COACH_GOALS[o.goal]?.label
+    }))}},
+    async acceptOffer(id){
+        const accepted=await acceptCareerOffer(id);
+        if(!accepted.ok)throw Error(accepted.error);
+        switchToView('office');
+    },
     unlock(){SoundFX.unlock()},
-    resumeAudio(){SoundFX.syncAmbience()}
+    resumeAudio(){SoundFX.syncAmbience()},
+    visibility(){
+        if(document.hidden){SoundFX.stopAmbience();SoundFX.ctx?.suspend().catch(()=>{});}
+        else if(SoundFX.enabled()){
+            SoundFX.unlocked=false;
+            SoundFX.ctx?.resume().catch(()=>{});
+            SoundFX.syncAmbience();
+        }
+        queueMatchUpdate();
+    }
 };

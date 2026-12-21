@@ -163,14 +163,18 @@ document.addEventListener('input',event=>{
 const teamCommand=connectTeam({show,refresh:render,currentRoute:()=>route});
 const command=connect({show,go,render});
 const matchCommand=connectMatch({show,refresh:renderContent});
-window.addEventListener('pointerdown',()=>matchOps.unlock(),{passive:true,capture:true});
-window.addEventListener('keydown',()=>matchOps.unlock(),{capture:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)matchOps.resumeAudio()});
+for(const event of ['touchend','click','keydown'])document.addEventListener(event,()=>matchOps.unlock(),{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>matchOps.visibility());
 const coreRoutes={liveticker:'live',weekplan:'prep',matchprep:'prep',intl:'league',trainer:'career-block'};
+let shownLivePhase;
 window.addEventListener('fcm-match',event=>{
   const target=event.detail.route;
   if(target){go(coreRoutes[target]||target);return;}
-  if(route==='live'&&document.activeElement?.matches('[data-match-change]')){
+  const live=route==='live'?matchOps.live():null;
+  const phase=live?.phase;
+  const samePhase=phase===shownLivePhase;
+  shownLivePhase=phase;
+  if(route==='live'&&samePhase&&document.activeElement?.matches('[data-match-change]')){
     const next=document.createElement('template');
     next.innerHTML=matchPage(route,currentTab());
     const score=next.content.querySelector('[data-live-score]');
