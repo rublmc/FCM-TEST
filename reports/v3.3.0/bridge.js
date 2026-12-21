@@ -109,7 +109,7 @@ function dashboard(){
         crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),
         stadium:{name:getStadiumDisplayName(c),capacity:cap,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
-        next:nextMatch(c),rank:rank-first,table:standings.slice(first,first+5).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
+        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+5).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
         tasks:buildActionItems().map(t=>({text:t.text.replace(/<\/?strong>/g,''),target:t.goto||t.act})),
         unread:getUnreadInboxCount(),messages:g.inbox.map(m=>({title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type})),
         events:getUpcomingOverview().map(e=>({date:formatGameDate(e.iso,true),text:e.text}))

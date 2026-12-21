@@ -71,6 +71,7 @@ function routeFromHash() {
   const id=location.hash.substring(1);
   teamView.selected=null;teamView.editing=false;teamView.philosophy=null;
   const live=matchOps.live();
+  if(!core.current&&id==='live'){location.replace('#start');return}
   if(live&&id!=='live'){location.replace('#live');return}
   if(matchOps.interview()&&id!=='interview'){location.replace('#interview');return}
   route=Object.hasOwn(routes,id)||id==='club'?id:'start';

@@ -1,6 +1,6 @@
-# Integration 3.2.0
+# Integration 3.3.0
 
-Aktiv sind die aus 3.1.0 übernommenen Bereiche sowie Kader, Spielerprofile, Mannschaftsgespräche, Aufstellung, Taktik und Trainingsplanung. Die nachstehende Liste führt den Stand der visuellen Vorlage mit den Kernbezügen zusammen.
+Aktiv sind die Bereiche der Versionen 3.1.0 und 3.2.0 sowie der in Phase 3 angebundene Spielbetrieb.
 
 | Nr. | Entwurf | Zuordnung in 2.3.3 |
 |---|---|---|
@@ -9,16 +9,16 @@ Aktiv sind die aus 3.1.0 übernommenen Bereiche sowie Kader, Spielerprofile, Man
 | 03 | Taktik | Aktiv · Formation, Standards, Kapitän, Bank, Tribüne, Rollen und Vorlagen. Live-Varianten später. |
 | 04 | Training | Aktiv · Wochenplan, Einheiten, Werte, gespeicherter Bericht. Ausführung im regulären Spielablauf später. |
 | 05 | Transfermarkt | market, contracts, loans, deals, planning |
-| 06 | Spielvorbereitung | matchprep, Gegner, Aufstellung, Interview und Ansprache |
-| 07 | Live-Spiel | liveticker, Steuerung, Konferenz, Taktik und Halbzeit |
-| 08 | Spielauswertung | reports, Statistik, Torschützen und Noten |
-| 09 | Wettbewerbe | fixtures, league, cups, eurocups, intl, statistics |
+| 06 | Spielvorbereitung | Spielvorbereitung und Wochenplanung, Gegnerdaten, Rotation und Vorbereitungseinstellungen |
+| 07 | Live-Spiel | Originalticker, Konferenz, klassische Statistikbalken, Spieltempo, Live-Änderungen und Ansprache |
+| 08 | Spielauswertung | Archivierte Spiele, Torschützen, Ereignisse und Noten |
+| 09 | Wettbewerbe | Ligatabelle, Torschützen, Spieltage sowie nationale und internationale Clubwettbewerbe |
 | 10 | Büro | inbox, office, tasks, Presse |
 | 11 | Finanzen | finance, Rückblick und Berichte |
 | 12 | Sponsoren | sponsors, Angebote und Verträge |
 | 13 | Stadion | stadium, 3D-Vorschau, Ausbaustufen |
 | 14 | Jugend und Scouting | youth, scout |
-| 15 | Kalender | calendar, weekplan, Freundschaftsspiel und Trainingslager |
+| 15 | Kalender | Kalender mit Spiel-, Ergebnis-, Trainings- und Agenda-Terminen |
 | 16 | Einstellungen | settings, App und Offline, Audio, Darstellung, Layout, Import/Export |
 | 17 | Start | start, Karriereanlage, Länderauswahl, Verein, Spielstandverwaltung |
 | 18 | PC | Gleiche Ziele mit eigener Sidebar und mehreren Spalten |
