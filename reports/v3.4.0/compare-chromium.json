@@ -1,0 +1,36 @@
+{
+  "engine": "chromium",
+  "checks": [
+    "Four preparation weeks, compared with original time processing",
+    "Original and new: identical score, events, substitutions, stats, players, finance and archive",
+    "Eight mobile and desktop widths, six views",
+    "A booked result survives reload with unchanged match archive"
+  ],
+  "errors": [],
+  "screens": [
+    "home-before",
+    "preparation",
+    "before-kickoff",
+    "halftime",
+    "live-tactics",
+    "fulltime-stats",
+    "report",
+    "home-390",
+    "prep-390",
+    "report-390",
+    "league-390",
+    "calendar-390",
+    "office-390",
+    "home-1440",
+    "prep-1440",
+    "report-1440",
+    "league-1440",
+    "calendar-1440",
+    "office-1440"
+  ],
+  "score": [
+    0,
+    0
+  ],
+  "events": 44
+}

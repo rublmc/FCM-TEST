@@ -1,0 +1,104 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const base=process.env.BASE||'http://127.0.0.1:3000/';
+const root=path.join(__dirname,'../../candidates/v3.4.0');
+const result={seed:3302, checkpoints:[], matches:[], exceptions:[]};
+const runner=`
+export async function playSeason(){
+    Math.random=(()=>{let x=3302;return ()=>((x=Math.imul(x,1664525)+1013904223>>>0)/4294967296)})();
+    Date.now=()=>1783339200000;
+    const d=core.prepare(0);
+    await core.preference('interviews',false);
+    await core.preference('sound',false);
+    await core.preference('preTalk',false);
+    await core.preference('matchPrep','co');
+    await core.preference('weekPlan','co');
+    await d.create('Michi',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);
+    const start=GameState.meta.season;
+    const snapshot=()=>{
+      const club=GameState.clubs[GameState.activeClubId];
+      const lid=club.leagueId;
+      const standings=computeLeagueStandings(lid);
+      const matches=GameState.schedule[lid].matchdays.flatMap(d=>d.matches);
+      const results=matches.filter(m=>Number.isFinite(m.homeGoals)&&Number.isFinite(m.awayGoals));
+      const ids=new Set(GameState.players.map(p=>String(p.id)));
+      if(ids.size!==GameState.players.length)throw Error('Doppelte Spieler-ID');
+      if(standings.reduce((n,r)=>n+r.played,0)!==results.length*2)throw Error('Tabellenspielzahl stimmt nicht');
+      if(standings.reduce((n,r)=>n+r.gf-r.ga,0)!==0)throw Error('Tordifferenz nicht ausgeglichen');
+      if(!Number.isFinite(club.budget))throw Error('Ungültiger Kontostand');
+      const report=GameState.matchReports||[];
+      if(new Set(report.map(r=>r.key)).size!==report.length)throw Error('Doppelte Archivbuchung');
+      return {season:GameState.meta.season,date:GameState.meta.currentDate,matchday:GameState.meta.matchday,
+        fixtures:matches.length,processed:results.length,clubCount:Object.keys(GameState.clubs).length,players:ids.size,budget:club.budget,
+        placement:standings.findIndex(r=>r.clubId===club.id)+1, news:GameState.inbox.length,bytes:serializeGameState().length,
+        competitions:Object.values(GameState.cups.comps).map(c=>[c.name,c.rounds.filter(r=>r.played).length])};
+    };
+    for(let n=0;n<120;n++){
+      if(interviewState||GameState.natCtx)throw Error('Pflichtentscheidung offen: '+UI.currentView);
+      if(GameState.meta.season!==start){
+        const end=snapshot();
+        await core.save();
+        await core.open(core.current);
+        const reloaded=snapshot();
+        await window.seasonLog('reload',reloaded);
+        if(['season','date','matchday','fixtures','processed','clubCount','players','budget','placement'].some(k=>end[k]!==reloaded[k]))throw Error('Spielrelevante Abweichung nach Wiederaufnahme');
+        await window.seasonLog('end',end);
+        return;
+      }
+      if(UI.currentView==='trainer')throw Error('Pflichtentscheidung: neuer Trainervertrag');
+      if(GameState.pendingCelebrations?.length)matchOps.dismissCelebration();
+      const elapsed=GameState.meta.tick||0;
+      if(!getLineupStatus().ok)team.tactic('auto');
+      lastAdvance=0;
+      await matchOps.advance(UI.currentView==='matchprep'?'prep':'normal');
+      if(liveMatchState){
+        const mode=liveMatchState.mode;
+        liveMatchState.autoPause=false;
+        const phases=[];
+        for(let i=0;i<30&&liveMatchState;i++){
+          const st=liveMatchState;
+          phases.push(st.etBreak||st.phase);
+          if(st.etBreak)matchOps.control('toggle');
+          else if(st.phase==='HALFTIME'){matchOps.control('half','none');matchOps.control('toggle')}
+          else if(st.phase==='FULLTIME'){matchOps.control('toggle');break}
+          else matchOps.control('skip');
+        }
+        if(liveMatchState)throw Error('Spiel wurde nicht beendet');
+        await window.seasonLog('match',{mode,phases,date:GameState.meta.currentDate,tick:GameState.meta.tick,
+          score:GameState.lastMatchReport?.match?[GameState.lastMatchReport.match.homeGoals,GameState.lastMatchReport.match.awayGoals]:null});
+      }
+      if((GameState.meta.tick||0)!==elapsed&&GameState.meta.tick%5===0){await core.save();await window.seasonLog('checkpoint',snapshot())}
+    }
+    throw Error('Saisonabschluss nach maximal 120 Fortschrittsaktionen nicht erreicht');
+}`;
+(async()=>{
+  const browser=await chromium.launch({executablePath:'/usr/bin/chromium'});
+  try{
+    const context=await browser.newContext({serviceWorkers:'block'});
+    await context.exposeBinding('seasonLog',(_,kind,data)=>{
+      console.log(kind,JSON.stringify(data));
+      if(kind==='match')result.matches.push(data);
+      else if(kind==='end')result.end=data;
+      else if(kind==='reload')result.reload=data;
+      else result.checkpoints.push(data);
+    });
+    await context.route('**/test-v3400/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:fs.readFileSync(root+'/kernel.js','utf8')+runner}));
+    const page=await context.newPage();
+    page.on('pageerror',err=>{result.exceptions.push(err.message);console.log(err)});
+    page.on('dialog',d=>{console.log('decision',d.message());d.dismiss()});
+    await page.goto(base+'test-v3400/');await page.waitForSelector('[data-action=career]');
+    // During the long loop the adapter still dispatches events; only the UI projection is disabled.
+    await page.evaluate(async()=>{
+      window.addEventListener('fcm-match',e=>e.stopImmediatePropagation(),true);
+      window.addEventListener('fcm-inbox',e=>e.stopImmediatePropagation(),true);
+      const {playSeason}=await import('./kernel.js');await playSeason();
+    });
+    assert(result.end);
+    assert.deepEqual(result.exceptions,[]);
+  } finally{
+    fs.writeFileSync(__dirname+'/season.json',JSON.stringify(result,null,2));
+    await browser.close();
+  }
+})().catch(err=>{console.error(err);process.exitCode=1});

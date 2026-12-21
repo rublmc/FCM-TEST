@@ -1,0 +1,31 @@
+{
+  "engine": "chromium",
+  "checks": [
+    {
+      "privateIds": [
+        null,
+        "s001",
+        "s247",
+        null
+      ],
+      "physicalSpeechEnded": true,
+      "missing242": true
+    },
+    "Roster, status and contracts have local scrolling and unbroken cells at eight widths",
+    "Live pitch with eleven slots and ten reserves, confirmed substitution at same minute, explicit resume; ticker has no pitch"
+  ],
+  "errors": [],
+  "screens": [
+    "squad-0-320",
+    "squad-1-320",
+    "squad-2-320",
+    "squad-0-1440",
+    "squad-1-1440",
+    "squad-2-1440",
+    "calendar-week",
+    "national",
+    "news",
+    "live-pitch",
+    "ticker"
+  ]
+}
