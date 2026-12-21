@@ -307,3 +307,7 @@ dialog>header{align-items:flex-start}
 .formation-marker{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;z-index:2;
   touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 .formation-marker.moving,.formation-marker:focus-visible{z-index:3;outline:2px solid var(--lime);cursor:grabbing}
+
+.stadium-viewer canvas{display:block;width:min(100%,720px);height:auto;margin-inline:auto;image-rendering:pixelated;
+  touch-action:none;user-select:none;cursor:grab}
+.stadium-viewer .toolbar{justify-content:center;margin-block:8px}

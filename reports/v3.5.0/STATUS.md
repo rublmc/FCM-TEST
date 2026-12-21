@@ -9,3 +9,7 @@ Der bisherige verschachtelte Editor ließ die native Pointer-Standardaktion zu, 
 Dateien: `formation-editor.js`, `team-actions.js`, `team.js`, `design.css`, `team-bridge.js`. Testergebnisse unter `editor.txt`.
 
 Nächster Schritt: Die ursprüngliche Stadionprojektion im neuen Dialog anbinden. Physisches iPhone steht für die persönliche Prüfung aus.
+
+## B – Stadionansicht
+
+Die Canvas-Projektion aus 2.3.3 wird mit dem tatsächlichen Verein und Bauzustand aufgebaut. Drehung per Pointer, Tasten und zuschaltbarer Automatik, Dachvorschau und Stopp beim Schließen sind verfügbar. Die Zentrale bleibt bei ihrer vorhandenen Darstellung. Browsernachweise unter `stadion.txt` und `screens/`. Nächster Schritt: Tabellen und Nationalitätsanzeige.

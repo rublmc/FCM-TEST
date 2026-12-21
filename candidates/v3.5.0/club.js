@@ -1,3 +1,4 @@
+import {showStadiumViewer} from './stadium-viewer.js';
 import {core,clubOps} from './kernel.js';
 import {btn,crest,escape as e,grid,link,panel,row,select,stadiumGraphic,table} from './ui.js';
 
@@ -91,7 +92,7 @@ function stadium(tab){
   const s=clubOps.stadium(),f=s.facilities;
   const visual=s.stadium.image?`<img class="venue club-venue" src="${e(s.stadium.image)}" alt="${e(s.stadium.name)}">`:
     stadiumGraphic({...s.stadium,name:e(s.stadium.name)},false);
-  const overview=panel(e(s.stadium.name),visual+items([['Kapazität',num(f.capacity)],['Stehplätze',num(f.standing)],['Sitzplätze',num(f.seated)],
+  const overview=panel(e(s.stadium.name),visual+action('Stadion von allen Seiten ansehen','stadium-view')+items([['Kapazität',num(f.capacity)],['Stehplätze',num(f.standing)],['Sitzplätze',num(f.seated)],
     ['Größenlimit',num(s.limit)],['Überdachung',f.roof?'Vorhanden':'–'],['Rasenheizung',f.heating?'Vorhanden':'–'],['VIP-Stufe',num(f.vipLevel||0)]]),{symbol:'stadium'});
   const project=s.project?panel('Laufender Ausbau',items([['Projekt',s.project.title],['Beginn',s.project.startISO],
     ['Fertigstellung',s.project.etaISO],['Restzeit',s.project.remainingDays+' Tage']])+
@@ -219,6 +220,7 @@ export function connectClub({show,refresh}){
     const [,key,encoded='',value='']=command.split(':');
     const id=decodeURIComponent(encoded);
     try{
+      if(key==='stadium-view'){showStadiumViewer(show);return true;}
       if(key==='player'){player(id);return true;}
       if(key==='youth-profile'){
         const y=clubOps.academy().players.find(y=>y.id===id);

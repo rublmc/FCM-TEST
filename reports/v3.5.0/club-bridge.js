@@ -376,3 +376,20 @@ Object.assign(clubOps,{
         queueMatchUpdate();
     }
 });
+
+// Retain the original camera, silhouettes, tiers, club colours and construction details.
+export function openStadiumScene(canvas){
+    requireCareer();
+    const club=managedClub();
+    let prepared, roof=false;
+    return (angle,preview=false)=>{
+        if(!prepared||roof!==preview){
+            roof=preview;
+            prepared=prepareStadium3D(club,roof?{override:{roof:true}}:{});
+        }
+        const previous=UI.st3dAngle;
+        UI.st3dAngle=angle;
+        try{drawStadium3D(canvas,club,{},prepared);}
+        finally{UI.st3dAngle=previous;}
+    };
+}
