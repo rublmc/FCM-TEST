@@ -60,6 +60,9 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('startLiveSessionInner'))d.text=d.text.replace(
    "if (userMatchRef) SoundFX.playWhistle('kickoff');",
    "if (userMatchRef && liveMatchState.phase!=='PREMATCH') SoundFX.playWhistle('kickoff');");
+ if(d.names.includes('natCtxSimulate'))d.text=d.text.replace(
+   'Das Spiel ohne Live-Ticker berechnen? Gespielt wird mit deiner Aufstellung.',
+   'Das Spiel ohne Live-Ticker mit automatisch gewählter Aufstellung berechnen?');
  if(d.names.includes('SNAP_FIELDS'))d.text=d.text.replace("'contractUntil']", "'contractUntil', 'nat']");
  if(d.names.includes('getMarketFilteredPlayers'))d.text=d.text.replace('getMarketFilteredPlayers()', 'getMarketFilteredPlayers(view)').replace(/\bUI\./g,'view.').replace('getPlayerNat(p) !== view.marketNat','p.nat !== view.marketNat');
  if(d.names.includes('ensureIntlInitialized'))d.text=d.text.replace(

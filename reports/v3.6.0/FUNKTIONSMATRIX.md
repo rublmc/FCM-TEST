@@ -1,4 +1,4 @@
-# Zuordnung 2.3.3 → 3.5.0
+# Zuordnung 2.3.3 → 3.6.0
 
 | Bestand in 2.3.3 | Status der Integration | Nachweis oder offener Punkt |
 | --- | --- | --- |
@@ -16,11 +16,11 @@
 | Ligatabellen, Spieltage, Pokal, internationale Vereinswettbewerbe, Saisonfortschritt | Integriert und getestet | Spielkernvergleich und Langzeitsimulation dokumentiert. |
 | Wettbewerbsarchive und historische Spezialstatistiken | Teilweise integriert | Spielberichte, Ranglisten und Turnierhistorie verfügbar; weitere historische Unteransichten fehlen. |
 | Nationaltrainerangebote, Nominierung, Taktik und Rücktritt | Integriert | Vorhandene Funktionen; kontrollierter Browsertest des Angebots und der Nominierung. |
-| Nationalteams, Freundschaft, Qualifikation, Rangliste und Turniere | Integriert, Detailtests offen | Nicht alle Turnier-/Trainerkonstellationen persönlich oder isoliert durchgespielt. |
+| Nationalteams, Freundschaft, Qualifikation, Rangliste und Turniere | Integriert, Detailtests offen | EM-Finale (live), Archiv, Vereinsrückkehr und Wiederladen in Chromium geprüft. Weitere Turnierkonstellationen offen. |
 | Berichtsarchiv und Trainerprofil, Trainervertrag, neue Vereinsangebote | Integriert, Detailtests offen | Originale Vertragsverhandlung und reale Vereinsangebote. Serientests des Vertragsabschlusses bei Sonderzielen fehlen. |
 | Präsidium, Kabinenentscheidungen, Pflichtnachrichten und Presse | Teilweise integriert | Vorstands- und Mannschaftsentscheidungen angebunden. Spezialformate und unabhängige Presse-Unteransichten verbleiben. |
-| Transferliste, Suche, Kauf, Verkauf, Verhandlungen, Leihe, Bieterverfahren, Verträge | Integriert | Persönlich in 3.4.0 abgenommen; zusätzliche Detailfälle zur Fenstergrenze und zu Konkurrenzangeboten sind offen. |
-| Finanzen, Kredite, Personalverträge, Sponsoren, Nachwuchs, Scouting | Integriert | Repräsentative Buchungen, Saisonentscheidungen und Wiederherstellung. Seltene Prämien-/Kündigungs-/Entwicklungszweige weiter einzeln zu prüfen. |
+| Transferliste, Suche, Kauf, Verkauf, Verhandlungen, Leihe, Bieterverfahren, Verträge | Integriert | Persönlich in 3.4.0 abgenommen; Fensterstart mit ausreichendem bzw. um 1 € zu kleinem Budget geprüft. Konkurrenzangebote bleiben offen. |
+| Finanzen, Kredite, Personalverträge, Sponsoren, Nachwuchs, Scouting | Integriert | Repräsentative Buchungen, Saisonentscheidungen und Wiederherstellung. Kreditaufnahme, Doppelantrag, Monatsrate und Sondertilgung in Chromium geprüft. Seltene Prämien-, Kündigungs- und Entwicklungsfälle offen. |
 | Stadion, Baustelle, Infrastruktur, Eintritt, Kapazität und Gesamtansicht | Integriert | Originaler drehbarer Canvas, Saisonlauf mit Ausbau. Alle Stufen wurden nicht auf einem physischen Gerät geprüft. |
 | Sound, Halbzeitpause, Import, 242 und Crossfade | Integriert und technisch getestet | Original-MP3 und neutrale Ereignissignale. Persönliche akustische Prüfung offen. |
 | Einstellungen und Administration | Teilweise integriert | Audio, Bildschirm-Wake-Lock, Schwierigkeit, Wochen-/Spielplanung, Dramaturgie und Datenpakete. Altes Administrationswerkzeug und bestimmte Spezialdialoge offen. |

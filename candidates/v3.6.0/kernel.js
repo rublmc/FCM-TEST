@@ -13138,7 +13138,7 @@ function natCtxKickoff() {
 function natCtxSimulate() {
     const c = GameState.natCtx;
     if (!c || liveMatchState) return;
-    if (!confirm('Das Spiel ohne Live-Ticker berechnen? Gespielt wird mit deiner Aufstellung.')) return;
+    if (!confirm('Das Spiel ohne Live-Ticker mit automatisch gewählter Aufstellung berechnen?')) return;
     natCtxExit();
     if (c.kind === 'window') {
         const entry = natLiveQueue().find(e => e.id === c.entryId);
