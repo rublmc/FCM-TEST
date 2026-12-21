@@ -239,3 +239,7 @@ Vorschlag (noch nicht freigegeben): 3.6.1 gezielte Korrekturen P01–P20 in Pake
 ## Abstimmung Arbeitspaket A
 
 Michi bestätigt die vorgeschlagene Reihenfolge: Spielfeld, direkt darunter Ersatzbank (zehn Spieler, Position, Name, Stärke, Fitness, Wechselaktion), anschließend Live-Taktik. Layoutskizze dient ausschließlich der Reihenfolge, nicht als neues Design. Bestehendes Design, Trikots und Spielfeld erhalten. Auf dem Spielfeld Name, Rückennummer, Stärke, aktuelle Note und Fitness anzeigen. Sound 242 kontinuierlich während aktiven Spiels, Ereignissounds zusätzlich, bestehende Crossfade-Regeln erhalten. Je eine Ansprache vor Spiel und zur Halbzeit; Spielsimulation unverändert. Paket A fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt: Paket B Tabellen besprechen.
+
+## Detailfreigabe Spieleranzeige auf dem Spielfeld
+
+Michi bestätigt für normale Aufstellung und Live-Team: Rückennummer im bestehenden Trikot, ausschließlich Nachname darunter, anschließend Spielerstärke in Grün (bestehende Skala), danach in normaler Aufstellung Haupt- und Alternativpositionen, im Live-Spiel aktuelle Note und Fitness. Keine Überlappungen bei engen Formationen. Keine Änderung des bestehenden Designs. Fachlich abgestimmt, keine Programmierfreigabe. Paket B insgesamt noch nicht ausdrücklich bestätigt.
