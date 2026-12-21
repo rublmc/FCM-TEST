@@ -20,6 +20,44 @@ Für 4.0.0 separaten Auftrag und isolierten TEST-Kandidaten nach Update-/Rückfa
 Die folgenden Originalberichte sind eingebettet, damit eine andere KI Anforderungen und tatsächlichen Nachweisstand unterscheiden kann. Bei Widerspruch gelten neuere ausdrückliche Nutzerentscheidungen; unklare Punkte rückfragen.
 
 
+## Ergänzung 21.12.2026 – persönliche Rückmeldung zu 3.6.0 und aktueller Plan
+
+Status: persönliche Abnahme nicht bestanden/freigegeben; technische Nachweise bleiben historisch gültig für die geprüften Szenarien, belegen aber nicht die Behebung der folgenden Befunde. Remote-Stand vor dieser Dokumentation: 6bbd214806351239f0a641b6b797744a98b42528; Vorgänger f44ecedd9ca27d749c0174760028b466fda4614a (Pages-Nachweis), Kandidat fc47539822bc467afa48bb0f537798a989e1f66f. Öffentliche Testseite konnte in dieser Sitzung nicht erneut unabhängig geöffnet werden. Keine neuen technischen Tests durchgeführt.
+
+### Ideensammlung / persönliche Befunde (offen, keine Programmierfreigabe)
+
+| ID | Bereich | Anforderung / Befund | Bezug |
+| --- | --- | --- | --- |
+| P01 | Aufstellung | Spielerstärken anzeigen, bestehende Stärkeskala unverändert. | IMG_5521 |
+| P02 | Aufstellung | Alternativpositionen aufgestellter Spieler anzeigen. | IMG_5521 |
+| P03 | Zentrale | Zwei bis drei weitere Mannschaften in der kompakten Ligatabelle anzeigen. | IMG_5522 |
+| P04 | Kopfbereich | Aktuelles Spieldatum generell oben sichtbar machen. | IMG_5523 |
+| P05 | Training | Aktuellen Spieltag im Wochenplan deutlich markieren. | IMG_5524–5525 |
+| P06 | Training | Übersicht und Trainingsplan haben dieselbe Funktion; sinnvoll trennen, bestehende Planung erhalten. | IMG_5524–5525 |
+| P07 | Transfermarkt | Nationalitäten im Suchfilter vollständig ausschreiben statt Ländercodes; Daten nicht unbelegt ändern. | IMG_5526 |
+| P08 | Nationalteams | Namens- und Tabellenumbrüche in Nationalkader, Qualifikation und Turnieren beheben. | IMG_5527–5528 |
+| P09 | Wettbewerbe/Tabellen | Vereinsnamen und Spalten mobil lesbar, keine extremen Wortumbrüche. | IMG_5529–5533 |
+| P10 | Wettbewerbe | Nur Wettbewerbe mit eigener Beteiligung anbieten. | IMG_5530–5531 |
+| P11 | Wettbewerbe | Torschützenliste des gewählten Wettbewerbs unter Tabelle bzw. Paarungen; unter Reiter Tabelle alle anderen Wettbewerbe zugänglich machen. | IMG_5530–5533 |
+| P12 | Jugend | Jugendspielerliste und Spalten/Vertragsaktion korrigieren. | IMG_5534 |
+| P13 | Vereinsrekorde | Teuerste Transfers lesbar darstellen, Saison, Namen, Vereine und Geldbeträge ohne extreme Umbrüche. | IMG_5535 |
+| P14 | Trainerarchiv | Vereins- und Nationaltrainerstationen einschließlich Saison und Zahlen lesbar darstellen. | IMG_5536 |
+| P15 | Postfach | Frühere Funktionen zum Löschen und Sortieren von Nachrichten wiederherstellen. | IMG_5537 |
+| P16 | Stadion | Realistische perspektivische Darstellung entsprechend tatsächlicher Kapazität, Dach und Ausbau; 75.000 Plätze dürfen nicht wie kleines Regionalligastadion aussehen. | IMG_5538 |
+| P17 | Live-Spiel | Grundrauschen 242 durchgehend abspielen; bestehende Crossfade-, Ereignis- und Halbzeitpausenregeln erhalten. | Nutzerbericht |
+| P18 | Live-Spiel | Ersatzbank direkt unter dem Spielfeld im Live-Team-Bereich, nicht neues Spielfeld im eigentlichen Ereignisticker; zehn Spieler, kompakte Liste, Wechselaktion erhalten. | IMG_5539 |
+| P19 | Live-Spiel | Spielernoten anzeigen, Fitnessanzeige erhalten. | IMG_5539 |
+| P20 | Ansprachen | Mehrere aufeinanderfolgende Halbzeitansprachen verhindern; Vor-Spiel-Ansprache auf denselben Fehler prüfen. | Nutzerbericht |
+
+19 Screenshots IMG_5521 bis IMG_5539 und Bildschirmaufnahme ScreenRecording_12-21-2026 23-11-51_1.mp4 wurden im Chat bereitgestellt. Aufnahme noch nicht ausgewertet; Medien nicht in GitHub hochgeladen. IDs sind neue Dokumentationskennungen, keine Ersetzung der historischen Anforderungen 018–030. P11 fasst die beiden zusammengehörigen bisherigen Listenpunkte zusammen; alle Nutzeranforderungen bleiben erhalten. Bei P18 gilt die Unterscheidung zwischen Live-Team-Ansicht und eigentlichem Ticker; bei abweichendem Nutzerwunsch rückfragen.
+
+### Weiterer Ablauf bis 4.0.0
+1. Ideensammlung mit Michi abschließen, Befunde und ursprüngliche Funktionsmatrix abgleichen, offene/teilweise integrierte Sonderfälle (Nationalteams, seltene Spielkonstellationen, Trainervertrags-Sonderziele, Presse/Präsidium, Administration/Spezialdialoge) einzeln bewerten. Keine neuen Mechaniken ohne Auftrag.
+2. Erst nach Freigabe einen gebündelten Codex-Auftrag mit eindeutigen IDs, Version (noch nicht festgelegt), Akzeptanzkriterien und gezielten Regressionstests erstellen. Modellwahl abstimmen; Sol Mittel für einfache Aufgaben, Astra 3 Mittel bei komplexen Fehlern/Tiefenprüfung erwägen. Keine pauschale Wiederholung bestandener Langzeitläufe; bei Kernänderungen oder konkreten Regressionen gezielt erneut testen.
+3. Nur FCM-TEST, isolierte Spielstände, Zwischencommits, versioniertes ZIP und SHA. Für jeden offenen Befund tatsächliche Funktion und iPhone-Layout prüfen; Screenshots aus laufender Anwendung, nicht Mockups. Status erst nach Nachweis ändern. Bei Audio private Originaldatei durch Michi prüfen lassen. Bestehende Funktionen, Stärkeskala, Design 3.0.0 und ursprüngliche Mechaniken schützen.
+4. Persönliche Abnahme der Korrekturen und verbleibenden offenen Punkte, physischer iPhone-/Hörtest. Danach separater Auftrag für isolierten 4.0.0-Kandidaten nach UPDATE-RUECKFALL.md; Migration, Offline, Cache, Import/Export und Rückfall prüfen. Live ausschließlich nach ausdrücklicher Freigabe durch Michi. Keine Programmierung, Veröffentlichung oder Änderung des Kandidaten durch diese Dokumentation.
+
+
 ## Originaldokument: uebergabe/AUFTRAG.md
 
 # Auftrag 3.6.0 TEST
