@@ -1,0 +1,16 @@
+{
+  "engine": "webkit",
+  "checks": [
+    "Four preparation weeks, compared with original time processing",
+    "Original and new: identical score, events, substitutions, stats, players, finance and archive",
+    "Eight mobile and desktop widths, six views",
+    "A booked result survives reload with unchanged match archive"
+  ],
+  "errors": [],
+  "screens": [],
+  "score": [
+    1,
+    1
+  ],
+  "events": 35
+}

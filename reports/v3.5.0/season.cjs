@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const base=process.env.BASE||'http://127.0.0.1:3000/';
 const root=path.join(__dirname,'../../candidates/v3.5.0');
-const result={seed:3302, checkpoints:[], matches:[], clubActions:[], exceptions:[]};
+const result={seed:3302, checkpoints:[], matches:[], clubActions:[], seasons:[], exceptions:[]};
 const runner=`
 export async function playSeason(){
     Math.random=(()=>{let x=3302;return ()=>((x=Math.imul(x,1664525)+1013904223>>>0)/4294967296)})();
@@ -16,7 +16,9 @@ export async function playSeason(){
     await core.preference('matchPrep','co');
     await core.preference('weekPlan','co');
     await d.create('Michi',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);
-    const start=GameState.meta.season;
+    let currentSeason=GameState.meta.season;
+    let completed=0;
+    let opening=null;
     const capacity=managedClub().stadium.capacity;
     const upgrade=STADIUM_UPGRADES.find(u=>u.id==='upg_standing');
     const offer=getUpgradeOffer(managedClub(),upgrade);
@@ -57,27 +59,41 @@ export async function playSeason(){
         placement:standings.findIndex(r=>r.clubId===club.id)+1, news:GameState.inbox.length,bytes:serializeGameState().length,
         competitions:Object.values(GameState.cups.comps).map(c=>[c.name,c.rounds.filter(r=>r.played).length])};
     };
-    for(let n=0;n<120;n++){
+    let previousState;
+    for(let n=0;n<650;n++){
       if(interviewState||GameState.natCtx)throw Error('Pflichtentscheidung offen: '+UI.currentView);
-      if(GameState.meta.season!==start){
+      if(GameState.meta.season!==currentSeason){
         const end=snapshot();
-        if(managedClub().stadium.capacity!==capacity+offer.amount||GameState.stadiumProject)
-          throw Error('Stadionausbau wurde im Saisonlauf nicht korrekt abgeschlossen');
-        if(!ensureScouting().results.length||ensureScouting().jobs.length)throw Error('Suchauftrag fehlt nach Kalenderfortschritt');
-        await window.seasonLog('club',{action:'Stadion und Scouting nach Saisonlauf',capacity:managedClub().stadium.capacity,
-          scoutingResults:ensureScouting().results.length});
+        if(completed===0){
+          if(managedClub().stadium.capacity!==capacity+offer.amount||GameState.stadiumProject)
+            throw Error('Stadionausbau wurde im Saisonlauf nicht korrekt abgeschlossen');
+          if(!ensureScouting().results.length||ensureScouting().jobs.length)throw Error('Suchauftrag fehlt nach Kalenderfortschritt');
+          await window.seasonLog('club',{action:'Stadion und Scouting nach Saisonlauf',capacity:managedClub().stadium.capacity,
+            scoutingResults:ensureScouting().results.length});
+        }
         await core.save();
         await core.open(core.current);
         const reloaded=snapshot();
         await window.seasonLog('reload',reloaded);
         if(['season','date','matchday','fixtures','processed','clubCount','players','budget','placement'].some(k=>end[k]!==reloaded[k]))throw Error('Spielrelevante Abweichung nach Wiederaufnahme');
-        await window.seasonLog('end',end);
-        return;
+        await window.seasonLog('season',{finished:currentSeason,opening,closing:previousState,next:reloaded});
+        completed++;
+        if(completed===5){await window.seasonLog('end',end);return;}
+        currentSeason=GameState.meta.season;
+        opening=reloaded;
       }
-      if(UI.currentView==='trainer')throw Error('Pflichtentscheidung: neuer Trainervertrag');
+      if(UI.currentView==='trainer'){
+        const offers=matchOps.careerOffers();
+        if(offers.block||!offers.offers.length)throw Error('Pflichtentscheidung Trainervertrag: '+(offers.block||'Kein Angebot'));
+        const offer=offers.offers[0];
+        await matchOps.acceptOffer(offer.id);
+        await window.seasonLog('club',{action:'Vorhandenes Trainerangebot angenommen',club:offer.name});
+      }
       if(GameState.pendingCelebrations?.length)matchOps.dismissCelebration();
       const elapsed=GameState.meta.tick||0;
       if(!getLineupStatus().ok)team.tactic('auto');
+      previousState=snapshot();
+      opening ||= previousState;
       lastAdvance=0;
       await matchOps.advance(UI.currentView==='matchprep'?'prep':'normal');
       if(liveMatchState){
@@ -98,7 +114,7 @@ export async function playSeason(){
       }
       if((GameState.meta.tick||0)!==elapsed&&GameState.meta.tick%5===0){await core.save();await window.seasonLog('checkpoint',snapshot())}
     }
-    throw Error('Saisonabschluss nach maximal 120 Fortschrittsaktionen nicht erreicht');
+    throw Error('Saisonabschluss nach maximal 650 Fortschrittsaktionen nicht erreicht');
 }`;
 (async()=>{
   const browser=await chromium.launch({executablePath:'/usr/bin/chromium'});
@@ -108,6 +124,7 @@ export async function playSeason(){
       console.log(kind,JSON.stringify(data));
       if(kind==='match')result.matches.push(data);
       else if(kind==='club')result.clubActions.push(data);
+      else if(kind==='season')result.seasons.push(data);
       else if(kind==='end')result.end=data;
       else if(kind==='reload')result.reload=data;
       else result.checkpoints.push(data);
@@ -124,6 +141,7 @@ export async function playSeason(){
       const {playSeason}=await import('./kernel.js');await playSeason();
     });
     assert(result.end);
+    assert.equal(result.seasons.length,5);
     assert.deepEqual(result.exceptions,[]);
   } finally{
     fs.writeFileSync(__dirname+'/season.json',JSON.stringify(result,null,2));

@@ -41,3 +41,12 @@ Geprüft wurden alle 17 separat beigefügten Dateien. Ein ZIP, Variante 01a und 
 - Seltene Vereins-/Bürodialoge mit eigenständiger Nutzerführung, insbesondere persönliche Karriereberichte und Sonderereignisse, bleiben noch nicht vollständig integriert.
 - Weitere Einstellungs-, Design- und Paketverwaltungsoptionen der Referenzversion sind teils weiterhin nur im Bestand 2.3.3 vorhanden.
 - Eine persönliche iPhone-Prüfung mit vollständigem Originalsoundpaket steht aus.
+
+## 3.5.0
+
+- Taktik: separater Formationseditor mit Positionszonen aus dem ursprünglichen Kern und einem gespeicherten eigenen Formationsplatz.
+- Stadion: drehbare Gesamtansicht auf Grundlage des ursprünglichen Stadionmodells.
+- Mannschaft und Vereinsverwaltung: Nationalität aus dem gespeicherten Länderfeld. Responsive Datensätze in schmalen Kacheln.
+- Nationalmannschaft: Trainerangebote, Nominierung, Startelf, Taktik und Rücktritt.
+- Büro: Trainervertragsgespräch, Kabinen- und Vorstandsentscheidungen. Weitere Spezialdialoge stehen in der Funktionsmatrix.
+- Spielstand: bestehende JSON-Kopien über den Import in den isolierten Test-Speicher übernehmen.

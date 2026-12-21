@@ -60,7 +60,7 @@ button:disabled{opacity:.55;cursor:default}
 .grid,.workspace{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .panel,.club-hero{background:linear-gradient(150deg,var(--card),var(--card-end));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--outline);overflow:hidden}
 .panel-heading{display:flex;align-items:center;gap:6px;padding:2px var(--pad);min-height:36px;border-bottom:1px solid #1e5870;background:linear-gradient(101deg,#10404c,#0b2433 70%)}
-.panel-heading h2{flex:1;overflow-wrap:normal}
+.panel-heading h2{flex:1;min-width:0;hyphens:auto;overflow-wrap:anywhere}
 .panel-heading .button,.panel-heading button{padding-inline:3px}
 .panel-heading .field{flex:0 1 43%}
 .panel-body{padding:var(--pad)}
@@ -109,7 +109,11 @@ table{width:100%;border-collapse:collapse;font-size:.96rem;text-align:left}
 .data-table .nat-flag,.nat-placeholder{display:inline-block;flex:none;width:21px;height:14px;vertical-align:middle}
 .nat-placeholder{text-align:center;border:1px solid var(--line);line-height:12px}
 .data-table-compact :is(td,th):not(:nth-child(2)){width:clamp(25px,12%,44px);text-align:center;white-space:nowrap}
-.data-table-compact .standings-club>span:last-child{overflow-wrap:anywhere}
+.data-table-compact .standings-club>span:last-child{hyphens:auto;overflow-wrap:anywhere}
+@container (max-width: 205px){
+  .data-table-compact .standings-club{flex-direction:column;align-items:flex-start}
+  .data-table-compact :is(td,th):not(:nth-child(2)){width:clamp(23px,15%,30px)}
+}
 @container (max-width: 650px){
   .data-table:not(.data-table-compact) :is(table,tbody){display:block}
   .data-table:not(.data-table-compact) thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}

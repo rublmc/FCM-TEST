@@ -29,3 +29,13 @@ Nationaltrainerangebote, Nominierung, Nationalkader, Nationaltaktik, Rücktritt,
 ## F – Performance
 
 Die Vertrags- und Personalansichten lösen keine globale Transfermarktsuche mehr aus. Die technische Messreihe steht in `PERFORMANCE.md`; der tatsächliche Zugewinn ist auf die gemessene Projektion begrenzt. Nächster Schritt: Langzeit-, Browser-, Auslieferungs- und Offline-Nachweise vervollständigen.
+
+## G – Qualitätssicherung und Sicherung
+
+- Fünf Spielzeiten bis zum Start 2031/32 mit 236 eigenen Begegnungen, Saisonwechseln und wiederholtem Laden abgeschlossen. [Nachweis](LANGZEIT.md)
+- Seed-Vergleich mit dem ursprünglichen Spielkern in Chromium und WebKit, Kapitel 4 Vorbereitungswochen plus Match und Buchungen.
+- Nach Browserbefund korrigierte die Kachelüberschrift ihre intrinsische Mindestbreite. Die erneute Breitenmatrix meldet 0 Überläufe und 0 JavaScript-Fehler in beiden Browsern.
+- Importkopien aus fünf Vorgängerversionen geprüft. Erhalt offener Nationaltrainerposten bei der Spielstandaktivierung korrigiert.
+- Versionierter Kandidat, Prüfsumme, Browser-Screenshots und Wiederherstellung aus dem separat entpackten ZIP geprüft.
+
+Betroffene Produktionsdateien: `design.css`, `kernel.js`, `sw.js`, `README.md`, `ZUORDNUNG.md`. Offene Sonderfunktionen und noch nicht geprüfte Fälle stehen in der Funktionsmatrix und dem Prüfbericht. Der Hash des abschließenden G-Commits ist über die Git-Historie dieses Dokuments abrufbar. Die Paketstände davor sind A `35744c2`, B `d05825d`, C `8313b53`, D `a47125b`, E `6372995` und F `89efae4`.

@@ -12501,7 +12501,7 @@ function ensureIntlInitialized() {
     const t = GameState.intl;
     NAT_CODES.forEach(c => {
         if (typeof t.elo[c] !== 'number') t.elo[c] = natEloStart(c);
-        if (!t.coaches[c]) t.coaches[c] = natRandomCoachName(c);
+        if (!t.coaches[c] && !(activating && (t.offers?.some(o=>o.nat===c) || t.vac?.includes(c)))) t.coaches[c] = natRandomCoachName(c);
     });
     ['offers', 'vac', 'windows', 'results', 'history', 'userSquad', 'liveQueue'].forEach(k => { if (!Array.isArray(t[k])) t[k] = []; });
     ensureIntlSeason(true);
