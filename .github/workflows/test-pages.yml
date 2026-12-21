@@ -598,6 +598,24 @@ jobs:
           python3 -m http.server 8766 --directory site > /tmp/fcm-2302-http.log 2>&1 &
           sleep 1
           NODE_PATH="$PWD/node_modules" node test-config/deploy/test-2302.cjs
+      - name: Checkout exact v3.5.0 candidate (test repository only)
+        uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM-TEST
+          ref: 0d8dadffa4ac08d7122ec1f7dc49be8be2ddff2f
+          persist-credentials: false
+          path: candidate-3500
+          sparse-checkout: candidates/v3.5.0
+      - name: Stage unchanged v3.5.0 under its isolated Pages path
+        shell: bash
+        run: |
+          candidate=candidate-3500/candidates/v3.5.0
+          test -f "$candidate/index.html"
+          test -f "$candidate/sw.js"
+          grep -Fq 'FC Manager 27 · Test · 3.5.0' "$candidate/index.html"
+          test -z "$(find "$candidate" -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.zip' \) -print -quit)"
+          mkdir site/test-v3500
+          cp -a "$candidate/." site/test-v3500/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
