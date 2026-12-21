@@ -243,3 +243,7 @@ Michi bestätigt die vorgeschlagene Reihenfolge: Spielfeld, direkt darunter Ersa
 ## Detailfreigabe Spieleranzeige auf dem Spielfeld
 
 Michi bestätigt für normale Aufstellung und Live-Team: Rückennummer im bestehenden Trikot, ausschließlich Nachname darunter, anschließend Spielerstärke in Grün (bestehende Skala), danach in normaler Aufstellung Haupt- und Alternativpositionen, im Live-Spiel aktuelle Note und Fitness. Keine Überlappungen bei engen Formationen. Keine Änderung des bestehenden Designs. Fachlich abgestimmt, keine Programmierfreigabe. Paket B insgesamt noch nicht ausdrücklich bestätigt.
+
+## Ergänzung P01 – dynamische positionsabhängige Spielerstärke
+
+Michi verlangt ausdrücklich die dynamische Anzeige der effektiven Stärke auf der tatsächlich zugewiesenen Position, nicht einer statischen Grundstärke. Normale Aufstellung und Live-Team: sofortige Aktualisierung bei Positionswechsel, Formationsänderung und Auswechslung. Vorhandene positionsabhängige Berechnung wiederverwenden; keine neue Spielmechanik oder willkürlichen Abschläge einführen. Falls vorhandene Berechnung nicht eindeutig verfügbar ist, vor Umsetzung klären. Abnahmetest: denselben Spieler auf unterschiedliche Positionen setzen und Anzeige mit vorhandener effektiver Stärkeberechnung vergleichen. Keine Programmierfreigabe.
