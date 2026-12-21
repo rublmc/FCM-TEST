@@ -44,6 +44,9 @@ async function activate(id, draft){
         const snapshot=dashboard();
         checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true}));
         sessionSlot=id;
+        activeNegotiation=null;
+        calendarFriendlyOffers=[];
+        PackageAudio.stopAll();
         return snapshot;
     } catch(error){ GameState=previous; throw error; }
     finally {activating=false;}

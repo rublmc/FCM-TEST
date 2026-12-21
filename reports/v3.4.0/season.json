@@ -9,10 +9,10 @@
       "processed": 9,
       "clubCount": 670,
       "players": 15410,
-      "budget": 39077634,
-      "placement": 6,
-      "news": 97,
-      "bytes": 4517439,
+      "budget": 37551216,
+      "placement": 7,
+      "news": 89,
+      "bytes": 4506392,
       "competitions": [
         [
           "DFB-Pokal",
@@ -37,13 +37,13 @@
       "date": "2026-09-12",
       "matchday": 5,
       "fixtures": 306,
-      "processed": 36,
+      "processed": 35,
       "clubCount": 670,
       "players": 15410,
-      "budget": 41939583,
-      "placement": 16,
-      "news": 124,
-      "bytes": 4963157,
+      "budget": 41996807,
+      "placement": 6,
+      "news": 123,
+      "bytes": 4960163,
       "competitions": [
         [
           "DFB-Pokal",
@@ -71,10 +71,10 @@
       "processed": 72,
       "clubCount": 670,
       "players": 15410,
-      "budget": 42754216,
+      "budget": 46668847,
       "placement": 8,
-      "news": 146,
-      "bytes": 5108642,
+      "news": 147,
+      "bytes": 5100149,
       "competitions": [
         [
           "DFB-Pokal",
@@ -102,10 +102,10 @@
       "processed": 99,
       "clubCount": 670,
       "players": 15410,
-      "budget": 47622157,
-      "placement": 4,
+      "budget": 50096971,
+      "placement": 3,
       "news": 150,
-      "bytes": 5231729,
+      "bytes": 5236357,
       "competitions": [
         [
           "DFB-Pokal",
@@ -133,10 +133,10 @@
       "processed": 126,
       "clubCount": 670,
       "players": 15410,
-      "budget": 52330373,
-      "placement": 6,
+      "budget": 56185691,
+      "placement": 2,
       "news": 150,
-      "bytes": 5324731,
+      "bytes": 5329494,
       "competitions": [
         [
           "DFB-Pokal",
@@ -164,10 +164,10 @@
       "processed": 153,
       "clubCount": 670,
       "players": 15410,
-      "budget": 55757730,
-      "placement": 6,
+      "budget": 61005835,
+      "placement": 2,
       "news": 150,
-      "bytes": 5844894,
+      "bytes": 5878056,
       "competitions": [
         [
           "DFB-Pokal",
@@ -195,10 +195,10 @@
       "processed": 171,
       "clubCount": 670,
       "players": 15410,
-      "budget": 56406207,
-      "placement": 4,
+      "budget": 62658801,
+      "placement": 3,
       "news": 150,
-      "bytes": 5911768,
+      "bytes": 5924407,
       "competitions": [
         [
           "DFB-Pokal",
@@ -226,10 +226,10 @@
       "processed": 189,
       "clubCount": 670,
       "players": 15410,
-      "budget": 59163309,
+      "budget": 66150768,
       "placement": 4,
       "news": 150,
-      "bytes": 5971428,
+      "bytes": 5979503,
       "competitions": [
         [
           "DFB-Pokal",
@@ -257,10 +257,10 @@
       "processed": 216,
       "clubCount": 670,
       "players": 15410,
-      "budget": 75032036,
-      "placement": 4,
+      "budget": 82590252,
+      "placement": 6,
       "news": 150,
-      "bytes": 6048456,
+      "bytes": 6059462,
       "competitions": [
         [
           "DFB-Pokal",
@@ -285,13 +285,13 @@
       "date": "2027-03-27",
       "matchday": 28,
       "fixtures": 306,
-      "processed": 243,
+      "processed": 242,
       "clubCount": 670,
       "players": 15410,
-      "budget": 76607007,
-      "placement": 4,
+      "budget": 84680171,
+      "placement": 5,
       "news": 150,
-      "bytes": 6036079,
+      "bytes": 6028525,
       "competitions": [
         [
           "DFB-Pokal",
@@ -313,16 +313,16 @@
     },
     {
       "season": "2026/27",
-      "date": "2027-04-24",
-      "matchday": 32,
+      "date": "2027-04-17",
+      "matchday": 31,
       "fixtures": 306,
-      "processed": 279,
+      "processed": 270,
       "clubCount": 670,
       "players": 15410,
-      "budget": 78389387,
-      "placement": 2,
+      "budget": 92124096,
+      "placement": 3,
       "news": 150,
-      "bytes": 6093302,
+      "bytes": 6150852,
       "competitions": [
         [
           "DFB-Pokal",
@@ -341,6 +341,37 @@
           13
         ]
       ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2027-06-01",
+      "matchday": 35,
+      "fixtures": 306,
+      "processed": 306,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 96040566,
+      "placement": 5,
+      "news": 150,
+      "bytes": 6119382,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          6
+        ],
+        [
+          "Champions League",
+          16
+        ],
+        [
+          "Europa League",
+          16
+        ],
+        [
+          "Conference League",
+          14
+        ]
+      ]
     }
   ],
   "matches": [
@@ -355,8 +386,8 @@
       "date": "2026-08-15",
       "tick": 5,
       "score": [
-        3,
-        3
+        2,
+        2
       ]
     },
     {
@@ -370,8 +401,8 @@
       "date": "2026-08-19",
       "tick": 6,
       "score": [
-        3,
-        1
+        1,
+        0
       ]
     },
     {
@@ -385,8 +416,8 @@
       "date": "2026-08-22",
       "tick": 7,
       "score": [
-        1,
-        2
+        0,
+        3
       ]
     },
     {
@@ -400,8 +431,8 @@
       "date": "2026-09-05",
       "tick": 8,
       "score": [
-        0,
-        2
+        4,
+        0
       ]
     },
     {
@@ -415,8 +446,8 @@
       "date": "2026-09-08",
       "tick": 9,
       "score": [
-        1,
-        0
+        0,
+        2
       ]
     },
     {
@@ -430,8 +461,8 @@
       "date": "2026-09-12",
       "tick": 10,
       "score": [
-        1,
-        0
+        4,
+        1
       ]
     },
     {
@@ -445,8 +476,8 @@
       "date": "2026-09-19",
       "tick": 11,
       "score": [
-        4,
-        1
+        2,
+        3
       ]
     },
     {
@@ -461,7 +492,7 @@
       "tick": 12,
       "score": [
         0,
-        1
+        0
       ]
     },
     {
@@ -475,7 +506,7 @@
       "date": "2026-09-26",
       "tick": 13,
       "score": [
-        4,
+        0,
         1
       ]
     },
@@ -490,8 +521,8 @@
       "date": "2026-10-10",
       "tick": 14,
       "score": [
-        3,
-        2
+        0,
+        1
       ]
     },
     {
@@ -505,8 +536,8 @@
       "date": "2026-10-17",
       "tick": 15,
       "score": [
-        4,
-        2
+        1,
+        0
       ]
     },
     {
@@ -520,7 +551,7 @@
       "date": "2026-10-20",
       "tick": 16,
       "score": [
-        1,
+        2,
         3
       ]
     },
@@ -535,8 +566,8 @@
       "date": "2026-10-24",
       "tick": 17,
       "score": [
-        2,
-        1
+        1,
+        2
       ]
     },
     {
@@ -550,8 +581,8 @@
       "date": "2026-10-28",
       "tick": 18,
       "score": [
-        1,
-        0
+        2,
+        1
       ]
     },
     {
@@ -565,8 +596,8 @@
       "date": "2026-10-31",
       "tick": 19,
       "score": [
-        4,
-        1
+        2,
+        3
       ]
     },
     {
@@ -581,7 +612,7 @@
       "tick": 20,
       "score": [
         1,
-        1
+        4
       ]
     },
     {
@@ -595,8 +626,8 @@
       "date": "2026-11-14",
       "tick": 21,
       "score": [
-        0,
-        0
+        2,
+        3
       ]
     },
     {
@@ -610,8 +641,8 @@
       "date": "2026-11-21",
       "tick": 22,
       "score": [
-        0,
-        1
+        1,
+        0
       ]
     },
     {
@@ -625,8 +656,8 @@
       "date": "2026-11-24",
       "tick": 23,
       "score": [
-        0,
-        2
+        2,
+        0
       ]
     },
     {
@@ -640,7 +671,7 @@
       "date": "2026-11-28",
       "tick": 24,
       "score": [
-        3,
+        1,
         1
       ]
     },
@@ -655,8 +686,8 @@
       "date": "2026-12-05",
       "tick": 25,
       "score": [
-        0,
-        2
+        2,
+        1
       ]
     },
     {
@@ -671,7 +702,7 @@
       "tick": 26,
       "score": [
         0,
-        0
+        1
       ]
     },
     {
@@ -701,7 +732,7 @@
       "tick": 28,
       "score": [
         2,
-        0
+        1
       ]
     },
     {
@@ -710,13 +741,17 @@
         "FIRST_HALF",
         "HALFTIME",
         "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF",
         "FULLTIME"
       ],
       "date": "2026-12-19",
       "tick": 29,
       "score": [
-        1,
-        4
+        2,
+        3
       ]
     },
     {
@@ -731,7 +766,7 @@
       "tick": 30,
       "score": [
         1,
-        2
+        3
       ]
     },
     {
@@ -745,8 +780,8 @@
       "date": "2027-01-23",
       "tick": 34,
       "score": [
-        0,
-        1
+        1,
+        0
       ]
     },
     {
@@ -761,7 +796,7 @@
       "tick": 35,
       "score": [
         2,
-        1
+        3
       ]
     },
     {
@@ -775,7 +810,7 @@
       "date": "2027-01-30",
       "tick": 36,
       "score": [
-        1,
+        0,
         1
       ]
     },
@@ -790,7 +825,7 @@
       "date": "2027-02-02",
       "tick": 37,
       "score": [
-        0,
+        2,
         0
       ]
     },
@@ -805,7 +840,7 @@
       "date": "2027-02-06",
       "tick": 38,
       "score": [
-        2,
+        0,
         0
       ]
     },
@@ -820,8 +855,8 @@
       "date": "2027-02-09",
       "tick": 39,
       "score": [
-        5,
-        1
+        3,
+        0
       ]
     },
     {
@@ -835,8 +870,8 @@
       "date": "2027-02-13",
       "tick": 40,
       "score": [
-        3,
-        4
+        2,
+        1
       ]
     },
     {
@@ -850,7 +885,7 @@
       "date": "2027-02-17",
       "tick": 41,
       "score": [
-        1,
+        0,
         0
       ]
     },
@@ -865,8 +900,8 @@
       "date": "2027-02-20",
       "tick": 42,
       "score": [
-        1,
-        2
+        0,
+        1
       ]
     },
     {
@@ -880,8 +915,8 @@
       "date": "2027-02-23",
       "tick": 43,
       "score": [
-        1,
-        0
+        0,
+        2
       ]
     },
     {
@@ -902,7 +937,7 @@
       "tick": 44,
       "score": [
         1,
-        2
+        0
       ]
     },
     {
@@ -916,8 +951,8 @@
       "date": "2027-03-02",
       "tick": 45,
       "score": [
-        0,
-        0
+        1,
+        1
       ]
     },
     {
@@ -932,7 +967,7 @@
       "tick": 46,
       "score": [
         1,
-        0
+        1
       ]
     },
     {
@@ -946,8 +981,8 @@
       "date": "2027-03-09",
       "tick": 47,
       "score": [
-        1,
-        0
+        3,
+        4
       ]
     },
     {
@@ -960,12 +995,14 @@
         "SECOND_HALF",
         "half",
         "SECOND_HALF",
+        "pens",
+        "SECOND_HALF",
         "FULLTIME"
       ],
       "date": "2027-03-13",
       "tick": 48,
       "score": [
-        2,
+        0,
         0
       ]
     },
@@ -980,7 +1017,7 @@
       "date": "2027-03-20",
       "tick": 49,
       "score": [
-        2,
+        1,
         0
       ]
     },
@@ -994,10 +1031,7 @@
       ],
       "date": "2027-03-27",
       "tick": 50,
-      "score": [
-        2,
-        1
-      ]
+      "score": null
     },
     {
       "mode": "league",
@@ -1007,10 +1041,25 @@
         "SECOND_HALF",
         "FULLTIME"
       ],
-      "date": "2027-04-03",
+      "date": "2027-03-31",
       "tick": 51,
       "score": [
-        1,
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "catchup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-04-03",
+      "tick": 52,
+      "score": [
+        2,
         0
       ]
     },
@@ -1023,10 +1072,10 @@
         "FULLTIME"
       ],
       "date": "2027-04-10",
-      "tick": 52,
+      "tick": 53,
       "score": [
-        1,
-        1
+        2,
+        2
       ]
     },
     {
@@ -1038,7 +1087,7 @@
         "FULLTIME"
       ],
       "date": "2027-04-14",
-      "tick": 53,
+      "tick": 54,
       "score": [
         1,
         0
@@ -1053,10 +1102,10 @@
         "FULLTIME"
       ],
       "date": "2027-04-17",
-      "tick": 54,
+      "tick": 55,
       "score": [
-        3,
-        1
+        1,
+        0
       ]
     },
     {
@@ -1068,10 +1117,10 @@
         "FULLTIME"
       ],
       "date": "2027-04-24",
-      "tick": 55,
+      "tick": 56,
       "score": [
-        4,
-        2
+        3,
+        0
       ]
     },
     {
@@ -1083,10 +1132,10 @@
         "FULLTIME"
       ],
       "date": "2027-05-01",
-      "tick": 56,
+      "tick": 57,
       "score": [
-        0,
-        1
+        2,
+        2
       ]
     },
     {
@@ -1098,7 +1147,7 @@
         "FULLTIME"
       ],
       "date": "2027-05-08",
-      "tick": 57,
+      "tick": 58,
       "score": [
         1,
         1
@@ -1113,11 +1162,45 @@
         "FULLTIME"
       ],
       "date": "2027-05-22",
-      "tick": 58,
+      "tick": 59,
       "score": [
-        4,
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-06-01",
+      "tick": 60,
+      "score": [
+        5,
         1
       ]
+    }
+  ],
+  "clubActions": [
+    {
+      "action": "Vertragsangebot",
+      "player": "Yorinas Averburg",
+      "old": 2027,
+      "after": 2031,
+      "status": "accepted"
+    },
+    {
+      "action": "Stadionauftrag, Sponsorenabschluss und Scoutingauftrag",
+      "capacity": 40500,
+      "sponsor": "Bavaria Tech AG"
+    },
+    {
+      "action": "Stadion und Scouting nach Saisonlauf",
+      "capacity": 43500,
+      "scoutingResults": 1
     }
   ],
   "exceptions": [],
@@ -1128,11 +1211,11 @@
     "fixtures": 306,
     "processed": 0,
     "clubCount": 670,
-    "players": 16324,
-    "budget": 82528501,
+    "players": 16317,
+    "budget": 101430566,
     "placement": 1,
     "news": 150,
-    "bytes": 4643554,
+    "bytes": 4648798,
     "competitions": [
       [
         "DFB-Pokal",
@@ -1159,11 +1242,11 @@
     "fixtures": 306,
     "processed": 0,
     "clubCount": 670,
-    "players": 16324,
-    "budget": 82528501,
+    "players": 16317,
+    "budget": 101430566,
     "placement": 1,
     "news": 150,
-    "bytes": 4635264,
+    "bytes": 4640458,
     "competitions": [
       [
         "DFB-Pokal",

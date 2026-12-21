@@ -33,8 +33,9 @@ function visit(name){
 roots.forEach(visit);
 // The original scripts extend action and injury tables and replace interview callbacks at load time.
 for(const statement of initializers){used.add(statement);statement.deps.forEach(visit)}
-for(const file of ['bridge.js','team-bridge.js','match-bridge.js']){
- const code=fs.readFileSync('reports/v3.4.0/'+file,'utf8');
+const bridges=['bridge.js','team-bridge.js','match-bridge.js','club-bridge.js'].map(file=>fs.readFileSync('reports/v3.4.0/'+file,'utf8'));
+bridges.push(require('./club-callbacks.cjs')(read,acorn));
+for(const code of bridges){
  const ast=acorn.parse(code,{ecmaVersion:2024,sourceType:'module',ranges:true});
  scope.analyze(ast,{ecmaVersion:2024,sourceType:'module'}).globalScope.through
    .map(r=>r.identifier.name).filter(name=>byName.has(name)).forEach(visit);
@@ -58,6 +59,7 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('startLiveSessionInner'))d.text=d.text.replace(
    "if (userMatchRef) SoundFX.playWhistle('kickoff');",
    "if (userMatchRef && liveMatchState.phase!=='PREMATCH') SoundFX.playWhistle('kickoff');");
+ if(d.names.includes('getMarketFilteredPlayers'))d.text=d.text.replace('getMarketFilteredPlayers()', 'getMarketFilteredPlayers(view)').replace(/\bUI\./g,'view.');
  if(d.names.includes('loadGame'))d.text=d.text.replace('loadGame()', 'loadGame(saved)').replace(/    const id = getActiveSlotId.*\n    const saved = .*\n/,'');
  if(d.names.includes('saveGameNow'))d.text=d.text.replace('getActiveSlotId()', 'sessionSlot').replace('function saveGameNow() {','function saveGameNow() {\n    if (liveMatchState || GameState.natCtx) return Promise.resolve(false);');
  if(d.names.includes('saveGame'))d.text=d.text.replace('saveDirty = true;', 'if (activating || liveMatchState || GameState.natCtx) return;\n    saveDirty = true;');
@@ -66,4 +68,4 @@ for(const d of decls.filter(d=>used.has(d))){
  out+=d.text.replace('const GAME_VERSION = "2.3.3"','const GAME_VERSION = "3.4.0"').replace("|| compatible(manifest.compatibleGameVersions,'2.3.2')","|| compatible(manifest.compatibleGameVersions,'3.2.0') || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2')")+'\n';
 }
 console.log(used.size,out.length,[...external].filter(x=>!(x in globalThis)).join(' '));
-fs.writeFileSync(target+'kernel.js',out+'\n'+fs.readFileSync('reports/v3.4.0/bridge.js','utf8')+'\n'+fs.readFileSync('reports/v3.4.0/team-bridge.js','utf8')+'\n'+fs.readFileSync('reports/v3.4.0/match-bridge.js','utf8'));
+fs.writeFileSync(target+'kernel.js',out+'\n'+bridges.join('\n'));

@@ -1,3 +1,4 @@
+import {clubPage,clubRoutes,connectClub} from './club.js';
 import {matchOps} from './kernel.js';
 import {matchPage,matchRoutes,connectMatch} from './match.js';
 import {teamPage, teamRoutes, filterRoster, view as teamView} from './team.js';
@@ -30,6 +31,7 @@ function renderContent(snapshot) {
     ?careerPage(route,currentTab(),snapshot??core.snapshot(),state)
     :matchRoutes.includes(route)?matchPage(route,currentTab())
     :teamRoutes.includes(route)?teamPage(route,currentTab())
+    :clubRoutes.includes(route)?clubPage(route,currentTab())
     :'<p class="preview-note">Designvorschau · Beispieldaten · nicht integriert</p>'+renderPage(route,currentTab(),model,filter);
   formatVisibleDates(document.querySelector('#content'));
   if(route==='squad')filterRoster();
@@ -98,7 +100,7 @@ function layout(){
 function act(action) {
   const split=action.indexOf(':');
   const key=split<0?action:action.slice(0,split), value=split<0?'':action.slice(split+1);
-  if(matchCommand(action)||teamCommand(action)||command(key,value))return;
+  if(matchCommand(action)||teamCommand(action)||clubCommand(action)||command(key,value))return;
   if(key==='menu'){show('Menü',menu());return;}
   if(key==='go'){go(value);return;}
   if(key==='tab'){
@@ -153,7 +155,7 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('change',event=>{
   const input=event.target, key=input.dataset.setting;
-  if(!key)return;
+  if(!key||key.startsWith('club-'))return;
   if(key==='filter-pos'){currentFilter().pos=input.value;renderContent();document.querySelector('[data-setting="filter-pos"]')?.focus();return;}
   state[key]=input.type==='checkbox'?input.checked:input.type==='range'||key==='stadium'?Number(input.value):input.value;
   if(key==='compact'){saveLayout();render();}
@@ -171,6 +173,7 @@ document.addEventListener('input',event=>{
 const teamCommand=connectTeam({show,refresh:render,currentRoute:()=>route});
 const command=connect({show,go,render});
 const matchCommand=connectMatch({show,refresh:renderContent});
+const clubCommand=connectClub({show,refresh:renderContent});
 for(const event of ['touchend','click','keydown'])document.addEventListener(event,()=>matchOps.unlock(),{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>matchOps.visibility());
 const coreRoutes={liveticker:'live',weekplan:'prep',matchprep:'prep',intl:'league',trainer:'career-block'};

@@ -17,7 +17,7 @@ export const tabs = {
   squad:['Kader','Verträge','Status'],
   tactics:['Aufstellung','Taktik','Standards','Kapitän'],
   training:['Übersicht','Trainingsplan','Spielerwerte','Einheiten'],
-  market:['Spielersuche','Beobachtung','Verhandlungen','Verträge','Leihen'],
+  market:['Spielersuche','Beobachtung','Verhandlungen','Verträge','Leihen','Personal'],
   live:['Live-Ticker','Aufstellungen','Statistik','Spielverlauf'],
   report:['Spielanalyse','Spielverlauf','Spielerbewertungen'],
   league:['Wettbewerbe','Tabelle','Spielplan','Ergebnisse','Nationalteams'],

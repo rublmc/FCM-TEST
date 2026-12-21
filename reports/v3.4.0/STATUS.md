@@ -17,3 +17,11 @@ Basis ist der bestätigte Stand `dcd4a769e4a619f19e8402a47b74a7431856add7` auf `
 Die Vereinsmodule über einen separaten Adapter desselben Spielzustands integrieren. Bestehende Transfer- und Vertragsdialoge enthalten Geschäftslogik direkt in Ereignisbindungen. Diese Zweige müssen separat gegen 2.3.3 geprüft werden, bevor die jeweilige Schreibaktion freigegeben wird.
 
 Git-Zwischenstand und Dateien sind mit `git log -1 --stat -- candidates/v3.4.0 reports/v3.4.0` nachvollziehbar.
+
+## Vereinsmanagement und Abschluss
+
+- Die fünf Vereinsansichten stehen auf echten Kerndaten. Personal ist über den Transfermarkt erreichbar. Club- und Kaderänderungen wirken in derselben Karriere.
+- `club-callbacks.cjs` extrahiert die Originalzweige für Verhandlungen und ersetzt DOM-Auslese durch validierte Felder. `club-bridge.js` kapselt den Zugriff auf den tatsächlichen Spielzustand.
+- Ein vollständiger Saisonlauf mit Stadionausbau, Sponsorenabschluss, Vertragsangebot und Scoutingauftrag endete nach 53 Begegnungen in 2027/28. Getrennte Tests prüften Verkauf, Buchungen und erneutes Laden.
+- Der Testkandidat enthält exakt den separaten Versionsordner. Die private Audioquelle und abgeleitete Test-ZIPs bleiben außerhalb der Git-Historie und des Backups.
+- Offene Spezialdialoge und Abnahmeszenarien stehen in `README.md` und in der Integrationsliste. Nächster Schritt ist die persönliche iPhone- und Originalsoundprüfung des 3.4.0-Kandidaten.

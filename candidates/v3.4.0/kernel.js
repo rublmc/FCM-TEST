@@ -5097,6 +5097,130 @@ const NEGO_QUOTES = {
         quit: ["Wir beenden das Gespräch. Wir melden uns, wenn wir weiterreden wollen.", "Das Präsidium zieht sich zur Beratung zurück – ohne Ergebnis.", "So kommen wir nicht zusammen. Wir brechen ab."]
     }
 };
+function negoStart(cfg) {
+    activeNegotiation = {
+        kind: cfg.kind,                 // 'transfer' | 'contract' | 'staff' | 'sponsor'
+        voice: cfg.voice || 'player',
+        key: cfg.key,
+        targetId: cfg.targetId,
+        name: cfg.name,
+        reservation: cfg.reservation,
+        minReservation: cfg.minReservation || null,  // v1.22: Untergrenze beim Nachgeben (z. B. Budget des Käufers)
+        maxReservation: cfg.maxReservation || null, // Obergrenze (z. B. Sponsor: eigenes Angebot ist immer annehmbar)
+        round: 0,
+        maxRounds: 3,
+        log: [],
+        status: 'open',
+        lastMood: null,
+        sel: cfg.sel || {},
+        extra: cfg.extra || {},
+        persona: cfg.persona || null,
+        usedQuotes: []
+    };
+    if (!activeNegotiation.persona && activeNegotiation.voice === 'player') {
+        const tp = GameState.players.find(p => p.id === cfg.targetId);
+        const tr = tp ? getPlayerTrait(tp) : null;
+        if (tr && tr !== 'normal' && NEGO_QUOTES.persona[tr]) activeNegotiation.persona = tr;
+    }
+    return activeNegotiation;
+}
+function pickQuote(voice, key, n = null) {
+    let set = (NEGO_QUOTES[voice] || NEGO_QUOTES.player)[key] || NEGO_QUOTES.player[key];
+    // Charakter-typische Sprüche (Diva, Hitzkopf, Vereinstreu …)
+    if (n && n.persona && voice === 'player') {
+        const ps = NEGO_QUOTES.persona[n.persona];
+        const extra = ps && (ps[key] || (key === 'concede' ? ps.happy : null));
+        if (extra && extra.length && Math.random() < 0.45) set = extra;
+    }
+    // Möglichst keinen Satz zweimal in derselben Verhandlung
+    const used = n ? (n.usedQuotes || (n.usedQuotes = [])) : [];
+    let pool = set.filter(q => !used.includes(q));
+    if (pool.length === 0) pool = set;
+    const q = pool[Math.floor(Math.random() * pool.length)];
+    if (n) used.push(q);
+    return q;
+}
+function negoSubmit(score, offerLabel, hintBuilder) {
+    const n = activeNegotiation;
+    if (!n || n.status !== 'open') return n;
+    n.round++;
+    let ratio = score / n.reservation;
+    let mood;
+    let accepted = false;
+    let quoteKey;
+
+    if (ratio >= 1) {
+        mood = 'happy';
+        accepted = true;
+        quoteKey = 'happy';
+    } else if (ratio >= 0.94) {
+        // Gegenseite kommt entgegen – reicht das Angebot danach, wird sofort zugesagt
+        n.reservation *= 0.98;
+        ratio = score / n.reservation;
+        if (ratio >= 1) {
+            mood = 'happy';
+            accepted = true;
+            quoteKey = 'concede';
+        } else if ((!n.minReservation || score >= n.minReservation) && Math.random() < negoConcedeChance(n, 0.28)) {
+            // v1.21: Ab und zu gibt die Gegenseite bei einem knappen Angebot einfach nach
+            mood = 'happy';
+            accepted = true;
+            quoteKey = 'concede';
+            n.reservation = score;
+            n.concessions = (n.concessions || 0) + 1;
+        } else {
+            mood = 'positive';
+        }
+    } else if (ratio >= 0.84) {
+        mood = 'skeptical';
+        // v1.21: Ab und zu kommt die Gegenseite ein großes Stück entgegen (höchstens einmal je Verhandlung)
+        if (!n.metHalfway && Math.random() < negoConcedeChance(n, 0.16)) {
+            n.metHalfway = true;
+            n.reservation = Math.max(n.minReservation || 0, (n.reservation + score) / 2);
+            n.concessions = (n.concessions || 0) + 1;
+            mood = 'positive';
+            ratio = score / n.reservation;
+        }
+    } else {
+        mood = 'angry';
+    }
+
+    let hint = "";
+    if (!accepted) {
+        let quitChance = mood === 'positive' ? 0 : (mood === 'skeptical' ? 0.08 * n.round : 0.22 + 0.14 * n.round);
+        if (n.lastMood === 'angry' && mood === 'angry') quitChance += 0.2;
+        if (n.round >= n.maxRounds) quitChance = 1;
+        if (Math.random() < quitChance) {
+            mood = 'quit';
+        } else {
+            if (mood === 'angry') n.reservation *= 1.02;
+            if (n.maxReservation) n.reservation = Math.min(n.reservation, n.maxReservation);
+            if (typeof hintBuilder === 'function') hint = hintBuilder(n.reservation, mood) || "";
+        }
+        quoteKey = mood;
+    }
+    const concededNow = (n.concessions || 0) > (n.loggedConcessions || 0);
+    n.loggedConcessions = n.concessions || 0;
+    n.log.push({ round: n.round, mood, offer: offerLabel, quote: pickQuote(n.voice, quoteKey, n), hint, conceded: concededNow });
+    n.lastMood = mood;
+    const audioEvent=({quit:'rejected',angry:'lowOffer',positive:'positive'})[mood];
+    const standardAudio=()=>SoundFX.playNegotiation(accepted?'happy':mood);
+    if (!PackageAudio.play('negotiation',[accepted?'accepted':audioEvent],PackageAudio.context(null),
+        {onDone:reason=>{if(reason==='error') standardAudio();}})) standardAudio();
+    n.status = accepted ? 'accepted' : (mood === 'quit' ? 'aborted' : 'open');
+    if (n.status === 'aborted' && n.key) blockNego(n.key, 3);
+    return n;
+}
+function negoConcedeChance(n, base) {
+    let c = base;
+    const per = { diva: 0.45, hothead: 0.7, loyal: 1.5, pro: 1.1, lazy: 1.2 }[n.persona];
+    if (per) c *= per;
+    if (n.round >= n.maxRounds) c *= 1.35;                  // letzte Chance: lieber einigen als scheitern
+    if (n.voice === 'sponsor' || n.voice === 'staff') c *= 1.1;
+    const d = getDifficulty();
+    if (d.nego <= 0) c *= 1.25; else if (d.nego >= 0.05) c *= 0.75;
+    return Math.min(0.6, c);
+}
 function cleanupExpiredNegoBlocks() {
     const t = GameState.meta.tick || 0;
     const b = GameState.negoBlocks || {};
@@ -5104,6 +5228,28 @@ function cleanupExpiredNegoBlocks() {
     const c = GameState.playerCommits || {};
     Object.keys(c).forEach(k => { if (!c[k] || (c[k].untilTick || 0) <= t) delete c[k]; });
 }
+function blockNego(key, ticks = 3) {
+    if (!GameState.negoBlocks) GameState.negoBlocks = {};
+    GameState.negoBlocks[key] = (GameState.meta.tick || 0) + ticks;
+}
+function isNegoBlocked(key) {
+    const until = GameState.negoBlocks && GameState.negoBlocks[key];
+    return typeof until === 'number' && (GameState.meta.tick || 0) < until;
+}
+function negoRandomReservation(min, max) {
+    return min + Math.random() * (max - min);
+}
+function findSufficientStep(steps, scoreFn, res) {
+    return steps.find(s => scoreFn(s.value) >= res - 1e-9) || null;
+}
+function findMaxAcceptableStep(steps, scoreFn, res) {
+    const ok = steps.filter(s => scoreFn(s.value) >= res - 1e-9);
+    return ok.length ? ok[ok.length - 1] : null;
+}
+const SALARY_STEPS = [0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.35, 1.40].map(v => ({
+    value: v,
+    label: v === 1 ? "marktüblich" : `${v > 1 ? '+' : '-'}${Math.round(Math.abs(v - 1) * 100)}%`
+}));
 
 // cups.js
 const NATIONAL_CUP_NAMES = {
@@ -6659,6 +6805,13 @@ function isTransferWindowOpen(iso) {
 function ensureTransferState() {
     if (!Array.isArray(GameState.pendingTransfers)) GameState.pendingTransfers = [];
 }
+function getPendingTransfers() {
+    ensureTransferState();
+    return GameState.pendingTransfers;
+}
+function getPendingFor(playerId) {
+    return getPendingTransfers().find(pt => pt.playerId === playerId) || null;
+}
 function getAgentFee(fee) {
     return fee > 0 ? Math.max(25000, Math.round((fee * 0.08) / 25000) * 25000) : 0;
 }
@@ -6689,6 +6842,44 @@ function executeUserSigning(p, fee, salary, years, bonus) {
     addInbox('✍️', `Neuzugang: ${p.name}`, `${p.name} (${p.pos}, ${p.rating.toFixed(1)}) kommt von ${oldClubName}. Ablöse: ${fee === 0 ? 'ablösefrei' : formatMoneyShort(fee)}${agentFee ? ` (+ ${formatMoneyShort(agentFee)} Beraterhonorar)` : ''}, Gehalt: ${formatMoneyShort(salary)}/J. bis ${p.contractUntil}.`, 'transfer');
     setStatus(`Transfer perfekt: ${p.name} wechselt zu ${club.name}!`);
     return true;
+}
+function finalizeUserSigning(p, fee, salary, years, bonus) {
+    const w = getTransferWindow();
+    if (p.clubId === 'free' || w.open) {
+        executeUserSigning(p, fee, salary, years, bonus);
+        return 'done';
+    }
+    ensureTransferState();
+    GameState.pendingTransfers.push({
+        id: `pt_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e5)}`,
+        dir: 'in', playerId: p.id, name: p.name, fromId: p.clubId, toId: GameState.activeClubId,
+        fee, salary, years, bonus, executeFrom: w.nextOpenISO, createdISO: getTransferDateISO()
+    });
+    p.pendingMove = true;
+    addInbox('📝', `Vorvertrag: ${p.name}`, `Ihr habt euch mit ${p.name} (${getAnyClubName(p.clubId)}) geeinigt: Ablöse ${fee === 0 ? '–' : formatMoneyShort(fee)}, Gehalt ${formatMoneyShort(salary)}/J. Weil das Transferfenster geschlossen ist, wechselt er erst am ${formatGameDate(w.nextOpenISO, true)}. Halte bis dahin das Budget bereit!`, 'transfer');
+    setStatus(`📝 Vorvertrag mit ${p.name} – Wechsel am ${formatGameDate(w.nextOpenISO)}.`);
+    return 'pending';
+}
+function finalizePlayerSale(p, buyerId, fee) {
+    if (!canCompletePlayerSale(p, buyerId, fee)) return 'failed';
+    const w = getTransferWindow();
+    const buyerName = getAnyClubName(buyerId);
+    if (w.open) {
+        if (!completePlayerSale(p, buyerId, fee)) return 'failed';
+        addInbox('✅', `Verkauft: ${p.name}`, `${p.name} wechselt für ${formatMoneyShort(fee)} zu ${buyerName}.`, 'transfer');
+        return 'done';
+    }
+    ensureTransferState();
+    GameState.pendingTransfers.push({
+        id: `pt_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e5)}`,
+        dir: 'out', playerId: p.id, name: p.name, fromId: GameState.activeClubId, toId: buyerId,
+        fee, executeFrom: w.nextOpenISO, createdISO: getTransferDateISO()
+    });
+    p.pendingMove = true;
+    p.transferListed = false;
+    GameState.transferOffers.forEach(o => { if (o.playerId === p.id && o.status === 'open') o.status = 'closed'; });
+    addInbox('📝', `Verkauf vereinbart: ${p.name}`, `${p.name} wechselt für ${formatMoneyShort(fee)} zu ${buyerName}. Weil das Transferfenster geschlossen ist, erfolgt der Wechsel erst am ${formatGameDate(w.nextOpenISO, true)}. Bis dahin steht er dir noch zur Verfügung.`, 'transfer');
+    return 'pending';
 }
 let pendingTransfersRunning = false;
 function executePendingTransfers() {
@@ -6844,6 +7035,9 @@ function onTransferClockAdvance(oldISO, newISO) {
     }
     executePendingTransfers();
 }
+function roundFee(v) {
+    return v >= 1000000 ? Math.round(v / 100000) * 100000 : Math.round(v / 25000) * 25000;
+}
 function getTransferPriority(p) {
     const trait=getPlayerTrait(p), age=Number(p.age)||25;
     if(trait==='diva')return {key:'salary',label:'Gehalt',salary:0.70,prestige:0.18,playtime:0.12};
@@ -6865,6 +7059,161 @@ function getTransferOutlook(p,clubId=GameState.activeClubId) {
     const priority=getTransferPriority(p);
     const adjustment=Math.max(-0.09,Math.min(0.13,loyalty-playtime*priority.playtime*0.16-progress*priority.prestige*0.16));
     return {playtime,progress,loyalty,adjustment};
+}
+function aiRivalFeeCap(club,asking) {
+    const cap=Math.min(Math.max(0,Number(club?.budget)||0)*0.90,Math.max(0,Number(asking)||0)*1.7,
+        club ? getAiTransferLiquidity(club).available : 0);
+    return Math.floor(cap/25000)*25000;
+}
+function isEligibleTransferRival(target,bid,asking) {
+    const club=GameState.clubs[bid.clubId];
+    if(!club||club.id===GameState.activeClubId||club.id===target.clubId)return false;
+    const squad=getClubPlayers(club.id);
+    if(squad.length>=MAX_SQUAD_SIZE||!aiPositionAllows(squad,target,getClubTop11Strength(club.id)))return false;
+    if(!Number.isFinite(bid.fee)||bid.fee<0||!Number.isFinite(bid.salary)||bid.salary<0)return false;
+    if(target.clubId==='free')return bid.fee===0&&(club.budget||0)>=bid.salary*1.2;
+    return bid.fee>0&&bid.fee<=aiRivalFeeCap(club,asking);
+}
+function getEligibleTransferRivals(target,rivals,asking) {
+    return (rivals||[]).filter(r=>isEligibleTransferRival(target,r,asking));
+}
+function rollTransferRivals(target, asking) {
+    const uid = GameState.activeClubId;
+    const isFree = target.clubId === 'free';
+    let p = 0.10 + Math.max(0, target.rating - 6.5) * 0.12;
+    if ((target.age || 25) <= 24) p += 0.10;
+    if (target.aiListed) p += 0.06;
+    if (isFree) p += 0.08;
+    p = Math.max(0.08, Math.min(0.75, p));
+    if (Math.random() > p) return [];
+    const marketSal = calculateExpectedSalary(target);
+    const cands = Object.values(GameState.clubs).filter(c => {
+        if (c.id === uid || c.id === target.clubId) return false;
+        const sq=getClubPlayers(c.id);
+        if (sq.length >= MAX_SQUAD_SIZE) return false;
+        const avg = getClubTop11Strength(c.id);
+        if(!aiPositionAllows(sq,target,avg))return false;
+        if (avg > target.rating + 0.7 || avg < target.rating - 1.4) return false;
+        return isFree ? (c.budget||0)>=marketSal*1.2 : aiRivalFeeCap(c,asking)>=roundFee(asking*0.92);
+    });
+    if (cands.length === 0) return [];
+    let n = Math.random() < 0.30 ? 2 : 1;
+    if (target.rating >= 8.5 && Math.random() < 0.30) n = 3;
+    const rivals = [];
+    for (let i = 0; i < n && cands.length > 0; i++) {
+        const c = pickWeighted(cands, x => Math.max(0.2, 1 - Math.abs(getClubTop11Strength(x.id) - target.rating) * 0.5));
+        cands.splice(cands.indexOf(c), 1);
+        rivals.push({
+            clubId: c.id, name: c.name, leagueId: c.leagueId,
+            fee: isFree ? 0 : Math.min(aiRivalFeeCap(c,asking),roundFee(asking * (0.92 + Math.random() * 0.28))),
+            salary: Math.round((marketSal * (0.95 + Math.random() * 0.25)) / 10000) * 10000,
+            years: 3, bonus: 0
+        });
+    }
+    return getEligibleTransferRivals(target,rivals,asking);
+}
+function escalateRivals(rivals, asking, chance = 0.55) {
+    (rivals || []).forEach(r => {
+        if (Math.random() > chance) return;
+        const club = GameState.clubs[r.clubId];
+        const up = 1.02 + Math.random() * 0.05;
+        if (r.fee > 0) {
+            const cap=aiRivalFeeCap(club,asking);
+            // Sinkendes Budget kann ein bestehendes Gebot ungültig machen.
+            // Nicht stillschweigend die vereinbarte Ablöse kürzen.
+            if(r.fee<=cap)r.fee=Math.min(cap,Math.max(r.fee,roundFee(r.fee*up)));
+        }
+        r.salary = Math.round((r.salary * (1 + (up - 1) * 0.8)) / 10000) * 10000;
+    });
+}
+function computeBidTotal(bid, target, ctx) {
+    const club = GameState.clubs[bid.clubId];
+    const isFree = target.clubId === 'free';
+    const avg = getClubTop11Strength(bid.clubId);
+    const sellerClub = ctx.sellerId ? GameState.clubs[ctx.sellerId] : null;
+    const feeScore = isFree ? 1 : (bid.fee / Math.max(1, ctx.asking));
+    const sameLeague = !isFree && club && sellerClub && club.leagueId === sellerClub.leagueId;
+    const sellerScore = feeScore - (sameLeague ? 0.05 : 0);
+    const salaryScore = (bid.salary + (bid.bonus || 0) / Math.max(1, bid.years || 3)) / Math.max(1, ctx.marketSalary);
+    const prestige = 1 + Math.max(-0.30, Math.min(0.30, (avg - target.rating) * 0.20)) + (getClubReputation(bid.clubId)-50)*0.002;
+    const tier = (GameState.leagues[club && club.leagueId] && GameState.leagues[club.leagueId].tier) || 1;
+    const tierBonus = tier === 1 ? 0.03 : (tier === 2 ? -0.02 : -0.05);
+    const grp = POS_GROUP_OF[target.pos] || 'MID';
+    const better = getClubPlayers(bid.clubId).filter(p => POS_GROUP_OF[p.pos] === grp && p.rating >= target.rating).length;
+    const need = GROUP_STARTERS[grp] || 2;
+    const playtime = better < need ? 0.13 : (better > need ? -0.16 : -0.03);
+    let extra = 0;
+    if (bid.isUser) { ensureBoardPress(); extra = (GameState.press.mood - 60) * 0.0006; }
+    const priority=getTransferPriority(target);
+    const playerScore=priority.salary*salaryScore+priority.prestige*(prestige+tierBonus)+priority.playtime*(1+playtime)+extra;
+    const total = isFree ? playerScore : (0.40 * sellerScore + 0.60 * playerScore);
+    const pw=isFree?1:0.60;
+    return {total,parts:{seller:sellerScore,salary:salaryScore,prestige:prestige+tierBonus,playtime},
+        weights:{seller:isFree?0:0.40,salary:pw*priority.salary,prestige:pw*priority.prestige,playtime:pw*priority.playtime}};
+}
+function explainBid(win, lose) {
+    const d = [
+        { k: 'seller', v: (win.parts.seller - lose.parts.seller) * (win.weights?.seller??0.40), t: 'die höhere Ablöse für den Verein' },
+        { k: 'salary', v: (win.parts.salary - lose.parts.salary) * (win.weights?.salary??0.33), t: 'das bessere Gehalt' },
+        { k: 'prestige', v: (win.parts.prestige - lose.parts.prestige) * (win.weights?.prestige??0.27), t: 'mehr sportliches Prestige (stärkerer Kader / höhere Liga)' },
+        { k: 'playtime', v: (win.parts.playtime - lose.parts.playtime) * (win.weights?.playtime??0.27), t: 'bessere Aussichten auf Einsatzzeiten' }
+    ].filter(x => x.v > 0.008).sort((a, b) => b.v - a.v).slice(0, 2);
+    return d.map(x => x.t);
+}
+function startTransferBid(target, deal) {
+    activeNegotiation = {
+        kind: 'transferBid', voice: 'player', key: 'bid:' + target.id, targetId: target.id, name: target.name,
+        reservation: 1, maxReservation: null, round: 0, maxRounds: 3, log: [], status: 'open', lastMood: null, sel: {},
+        extra: {
+            asking: deal.asking, sellerId: target.clubId === 'free' ? null : target.clubId,
+            marketSalary: calculateExpectedSalary(target),
+            fee: deal.fee, salary: deal.salary, years: deal.years, bonus: deal.bonus,
+            rivals: deal.rivals, raises: 0, result: null
+        }
+    };
+}
+function resolveTransferBid(target) {
+    const n = activeNegotiation;
+    const x = n.extra;
+    const ctx = { asking: x.asking, sellerId: x.sellerId, marketSalary: x.marketSalary };
+    const user = { clubId: GameState.activeClubId, fee: x.fee, salary: x.salary, years: x.years, bonus: x.bonus, isUser: true };
+    const eligible=getEligibleTransferRivals(target,x.rivals,x.asking);
+    const all = [user, ...eligible.map(r => ({ ...r, isUser: false }))].map(b => {
+        const c = computeBidTotal(b, target, ctx);
+        return { b, c, total: c.total + (Math.random() * 0.07 - 0.035) };
+    }).sort((a, b) => b.total - a.total);
+    const win = all[0];
+    const userEntry = all.find(a => a.b.isUser);
+    const fromName = target.clubId === 'free' ? 'der Spieler' : getAnyClubName(target.clubId);
+    if (win.b.isUser) {
+        const best = all.find(a => !a.b.isUser);
+        const state = finalizeUserSigning(target, x.fee, x.salary, x.years, x.bonus);
+        const reasons = best ? explainBid(win.c, best.c) : [];
+        x.result = { won: true, state, reasons };
+        addInbox('🏆', `Bieterkampf gewonnen: ${target.name}`, `${eligible.length?'Du hast dich gegen '+eligible.map(r=>r.name).join(' und ')+' durchgesetzt.':'Es liegt kein gültiges Konkurrenzangebot mehr vor.'}${reasons.length ? ' Den Ausschlag gaben ' + reasons.join(' und ') + '.' : ''}`, 'transfer');
+    } else {
+        const reasons = explainBid(win.c, userEntry.c);
+        const rivalState = applyRivalSigning(target, win.b);
+        x.result = { won: false, winner: win.b, winnerFrom: fromName, reasons, rivalState };
+        blockNego('club:' + target.id, 3);
+        addInbox('💔', `Überboten: ${target.name}`, `${target.name} ${rivalState === 'done' ? 'wechselt' : (rivalState === 'failed' ? 'hatte sich für' : 'wechselt zum Fensterstart')} ${rivalState === 'failed' ? `${win.b.name} entschieden – der Verein konnte die Ablöse aber nicht aufbringen, er bleibt vorerst bei ${fromName}` : `zu ${win.b.name}`}. Dein Angebot: Ablöse ${x.fee > 0 ? formatMoneyShort(x.fee) : '–'}, Gehalt ${formatMoneyShort(x.salary)}/J.${reasons.length ? ' Den Ausschlag gaben ' + reasons.join(' und ') + '.' : ''}`, 'transfer');
+    }
+}
+function applyRivalSigning(target, rival) {
+    const fromId = target.clubId;
+    const w = getTransferWindow();
+    if (fromId === 'free' || w.open) {
+        return executeAiDeal(target, rival, fromId) ? 'done' : 'failed';
+    }
+    ensureTransferState();
+    GameState.pendingTransfers.push({
+        id: `pt_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e5)}`,
+        dir: 'ai', playerId: target.id, name: target.name, fromId, toId: rival.clubId,
+        fee: rival.fee, salary: rival.salary, years: rival.years || 3, executeFrom: w.nextOpenISO, createdISO: getTransferDateISO()
+    });
+    target.pendingMove = true;
+    target.aiListed = false;
+    return 'pending';
 }
 function executeAiDeal(p, rival, fromId) {
     const buyer = GameState.clubs[rival.clubId];
@@ -6903,6 +7252,19 @@ function executeAiSigning(pt, p) {
     if (relevant) {
         addInbox('📰', `Wechsel vollzogen: ${p.name}`, `${p.name} (${p.pos}, ${p.rating.toFixed(1)}) ist jetzt offiziell bei ${buyer.name} (Ablöse ${pt.fee > 0 ? formatMoneyShort(pt.fee) : 'ablösefrei'}).`, 'transfer');
     }
+}
+const SALE_DEMAND_STEPS = [
+    { value: 1.00, label: "Angebot annehmen (100%)" },
+    { value: 1.05, label: "+5% fordern" },
+    { value: 1.10, label: "+10% fordern" },
+    { value: 1.15, label: "+15% fordern" },
+    { value: 1.20, label: "+20% fordern" },
+    { value: 1.30, label: "+30% fordern" },
+    { value: 1.40, label: "+40% fordern" }
+];
+function getQuickSalePrice(player) {
+    // Notverkauf: deutlich unter Marktwert
+    return Math.max(50000, Math.round((calculateMarketValue(player) * 0.55) / 50000) * 50000);
 }
 function getOpenOffersForPlayer(pid) {
     return (GameState.transferOffers || []).filter(o => o.playerId === pid && o.status === 'open');
@@ -7220,13 +7582,181 @@ function maybeUnsolicitedOffer() {
     GameState.transferOffers.push(offer);
     addInbox('📨', `Anfrage für ${p.name}: ${formatMoneyShort(fee)}`, `${buyer.name} (${GameState.leagues[buyer.leagueId]?.name || ''}) möchte ${p.name} (${p.pos}, ${p.rating.toFixed(1)}, Marktwert ${formatMoneyShort(value)}) verpflichten und bietet ${formatMoneyShort(fee)} Ablöse – obwohl er nicht auf der Transferliste steht.\nDu kannst verhandeln oder ablehnen. Das Angebot gilt für 2 Wochen/Spiele.`, 'transfer', null, { type: 'transferOffer', offerId: offer.id });
 }
+const SALE_SCORE = (demand) => 1 / demand;
+function startSaleNegotiation(offerId) {
+    const off = (GameState.transferOffers || []).find(o => o.id === offerId && o.status === 'open');
+    if (!off) {
+        alert("Dieses Angebot ist nicht mehr aktiv.");
+        return false;
+    }
+    const p = GameState.players.find(x => x.id === off.playerId);
+    if (!p || p.clubId !== GameState.activeClubId) return false;
+    // Gegenseite akzeptiert maximal off.maxFee -> Anforderung = fee / maxFee (<= 1: Basisangebot ist immer annehmbar)
+    negoStart({
+        kind: 'sale', voice: 'club', key: 'sale:' + off.id, targetId: off.id, name: getAnyClubName(off.clubId),
+        reservation: off.fee / off.maxFee, maxReservation: 1.0, extra: { offerId: off.id },
+        // v1.22: Mehr als sein Budget kann der Käufer auch beim Nachgeben nicht zahlen
+        minReservation: off.fee / Math.max(off.fee, Math.min(off.maxFee * 1.1, (GameState.clubs[off.clubId] || {}).budget || off.maxFee))
+    });
+    return true;
+}
+function rejectTransferOffer(offerId) {
+    const off = (GameState.transferOffers || []).find(o => o.id === offerId);
+    if (!off) return;
+    off.status = 'rejected';
+    const p = GameState.players.find(x => x.id === off.playerId);
+    setStatus(`Angebot von ${getAnyClubName(off.clubId)} für ${p ? p.name : 'Spieler'} abgelehnt.`);
+    saveGame();
+}
+function setTransferListed(p, listed, askingMult = 1) {
+    p.transferListed = listed;
+    p.askingMult = askingMult;
+    if (listed) {
+        adjustPlayerMotivation(p, -4);
+        addInbox('📋', `${p.name} auf der Transferliste`, `${p.name} steht ab sofort zum Verkauf (Preisvorstellung ${formatMoneyShort(Math.round(calculateMarketValue(p) * askingMult / 50000) * 50000)}). Angebote anderer Vereine landen hier im Postfach. Der Spieler ist darüber nicht begeistert (-4% Motivation).`, 'transfer');
+    } else {
+        GameState.transferOffers.forEach(o => { if (o.playerId === p.id && o.status === 'open') o.status = 'rejected'; });
+    }
+}
+function quickSellPlayer(p) {
+    const price = getQuickSalePrice(p);
+    const w = getTransferWindow();
+    const avgOk = Object.values(GameState.clubs).filter(c => c.id !== GameState.activeClubId && getClubPlayers(c.id).length < MAX_SQUAD_SIZE && getAiTransferLiquidity(c).available >= price);
+    const fitting = avgOk.filter(c => Math.abs(getClubAverageRating(c.id) - p.rating) < 1.0);
+    const pool = fitting.length ? fitting : avgOk;
+    if (pool.length > 0) {
+        const buyer = pool[Math.floor(Math.random() * pool.length)];
+        const state = finalizePlayerSale(p, buyer.id, price);
+        return state === 'failed' ? null : { name: buyer.name, state };
+    }
+    if (!w.open) return null;
+    bookMoney('transfersIn', price);
+    GameState.tactics.lineup = GameState.tactics.lineup.map(id => (id === p.id ? null : id));
+    GameState.tactics.bench = GameState.tactics.bench.map(id => (id === p.id ? null : id));
+    movePlayerToClub(p, 'free');
+    // v1.29: Er ist ins Ausland gewechselt – kein ablösefreies Zurückholen
+    p.awayUntilSeason = getCurrentSeasonEndYear() + 1;
+    p.contractUntil = getCurrentSeasonEndYear() + 1;
+    blockNego('player:' + p.id, 60);
+    return { name: 'einen ausländischen Verein', state: 'done' };
+}
+const FEE_STEPS = [0.60, 0.70, 0.80, 0.90, 1.00, 1.10, 1.20, 1.35, 1.50, 1.75, 2.00].map(v => ({
+    value: v,
+    label: v === 1 ? 'Forderung' : `${v > 1 ? '+' : '-'}${Math.round(Math.abs(v - 1) * 100)}%`
+}));
+function feeForStep(askingFee, step) {
+    const v = askingFee * step;
+    return v >= 1000000 ? Math.round(v / 100000) * 100000 : Math.round(v / 25000) * 25000;
+}
+function isTransferBlocked(pid) {
+    return isNegoBlocked('player:' + pid) || isNegoBlocked('club:' + pid);
+}
+function computeSellerReservation(target) {
+    // Steht auf der Transferliste: Der Verein will seinen Preis – kaum Spielraum
+    if (target.aiListed) return negoRandomReservation(0.97, 1.04);
+    const seller = GameState.clubs[target.clubId];
+    let r = negoRandomReservation(0.92, 1.12) + getDifficulty().nego;
+    const sq = [...getClubPlayers(target.clubId)].sort((a, b) => b.rating - a.rating);
+    const rank = sq.findIndex(p => p.id === target.id) + 1;
+    if (rank > 0 && rank <= 3) r += 0.25;          // Leistungsträger
+    else if (rank > 0 && rank <= 6) r += 0.12;
+    if (sq.length <= 18) r += 0.15;                 // dünner Kader
+    const fee = calculateTransferFee(target);
+    if (seller && (seller.budget || 0) < 0) r -= 0.15;              // Verein braucht Geld
+    else if (seller && (seller.budget || 0) > fee * 4) r += 0.05;   // reicher Verein muss nicht verkaufen
+    const seasonEnd = getCurrentSeasonEndYear();
+    if (target.contractUntil === seasonEnd + 1) r -= 0.05;         // Vertrag läuft bald aus
+    const userLeague = GameState.clubs[GameState.activeClubId]?.leagueId;
+    if (seller && seller.leagueId === userLeague) r += 0.05;       // ungern an direkte Konkurrenz
+    r += 0.10;                                                     // steht nicht zum Verkauf -> Aufschlag
+    return Math.max(0.6, r);
+}
+const PLAYER_COMMIT_TICKS = 2;
+function getPlayerCommit(pid, kind) {
+    const all = GameState.playerCommits;
+    const c = all && all[pid];
+    if (!c) return null;
+    if ((GameState.meta.tick || 0) >= c.untilTick) { delete all[pid]; return null; }
+    if (kind && c.kind !== kind) return null;
+    // Spieler inzwischen bei einem anderen Verein? Dann ist die Zusage hinfällig
+    const pl = GameState.players.find(x => x.id === pid);
+    if (!pl || (c.sellerId && pl.clubId !== c.sellerId)) { delete all[pid]; return null; }
+    return c;
+}
+function setPlayerCommit(pid, kind, terms) {
+    if (!GameState.playerCommits || typeof GameState.playerCommits !== 'object') GameState.playerCommits = {};
+    const pl = GameState.players.find(x => x.id === pid);
+    GameState.playerCommits[pid] = { kind, ...terms, sellerId: pl ? pl.clubId : null, untilTick: (GameState.meta.tick || 0) + PLAYER_COMMIT_TICKS };
+}
+function clearPlayerCommit(pid) {
+    if (GameState.playerCommits) delete GameState.playerCommits[pid];
+}
+function playerCommitLeftText(c) {
+    const left = Math.max(1, (c.untilTick || 0) - (GameState.meta.tick || 0));
+    return left === 1 ? 'noch 1 Spieltag/Woche' : `noch ${left} Spieltage/Wochen`;
+}
+function startTransferNegotiation(target) {
+    const asking = calculateTransferFee(target);
+    const commit = asking > 0 ? getPlayerCommit(target.id, 'transfer') : null;
+    // Liegt schon eine Spielerzusage vor, bleibt die Konkurrenz von damals bestehen
+    const rivals = commit ? getEligibleTransferRivals(target,commit.rivals,asking) : rollTransferRivals(target, asking);
+    if (!commit && rivals.length > 0) {
+        addInbox('⚔️', `Konkurrenz um ${target.name}`, `Bei den Gesprächen um ${target.name} haben auch ${rivals.map(r => r.name).join(' und ')} Interesse angemeldet. Am Ende entscheiden der Spieler und sein Verein.`, 'transfer');
+    }
+    if (asking <= 0) {
+        // Vereinslos / Vertrag ausgelaufen: direkt mit dem Spieler verhandeln
+        negoStart({ kind: 'transfer', voice: 'player', key: 'player:' + target.id, targetId: target.id, name: target.name, reservation: computePlayerReservation(target, 'transfer'), extra: { agreedFee: 0, rivals, asking: 0 } });
+        return;
+    }
+    if (commit) {
+        // Spieler hat bereits zugesagt -> direkt zur Ablöse-Verhandlung mit dem Verein
+        startTransferFeeStep(target, asking, rivals, { salary: commit.salary, years: commit.years, bonus: commit.bonus });
+        return;
+    }
+    // Schritt 1/2: Verhandlung mit dem Spieler
+    negoStart({
+        kind: 'transfer', voice: 'player', key: 'player:' + target.id, targetId: target.id, name: target.name,
+        reservation: computePlayerReservation(target, 'transfer'),
+        extra: { agreedFee: null, playerFirst: true, rivals, asking, sellerId: target.clubId }
+    });
+}
+function startTransferFeeStep(target, asking, rivals, playerTerms) {
+    negoStart({
+        kind: 'transferFee', voice: 'seller', key: 'club:' + target.id, targetId: target.id,
+        name: GameState.clubs[target.clubId]?.name || 'Verein',
+        reservation: computeSellerReservation(target),
+        sel: { fee: 1.0 },
+        extra: { askingFee: asking, sellerId: target.clubId, rivals, playerTerms }
+    });
+}
 
 // loans.js
+const LOAN_FEE_STEPS = [0.50, 0.70, 0.85, 1.00, 1.15, 1.30, 1.50, 1.80, 2.20].map(v => ({
+    value: v,
+    label: v === 1 ? 'Forderung' : `${v > 1 ? '+' : '-'}${Math.round(Math.abs(v - 1) * 100)}%`
+}));
+const LOAN_SHARE_STEPS = [
+    { value: 0.5, label: '50 % des Gehalts' },
+    { value: 0.75, label: '75 % des Gehalts' },
+    { value: 1.0, label: '100 % des Gehalts' }
+];
+const LOAN_OPTION_STEPS = [
+    { value: 0, label: 'Keine Kaufoption', score: 1.00 },
+    { value: 1.5, label: 'Kaufoption: 150 % Marktwert', score: 1.06 },
+    { value: 1.2, label: 'Kaufoption: 120 % Marktwert', score: 1.03 },
+    { value: 1.0, label: 'Kaufoption: 100 % Marktwert', score: 0.98 }
+];
 function isLoanedIn(p) {
     return Boolean(p && p.loanFrom && p.clubId === GameState.activeClubId);
 }
+function isLoanedOut(p) {
+    return Boolean(p && p.loanFrom && p.loanFrom === GameState.activeClubId && p.clubId !== GameState.activeClubId);
+}
 function getLoanedInPlayers() {
     return GameState.players.filter(isLoanedIn);
+}
+function getLoanedOutPlayers() {
+    return GameState.players.filter(isLoanedOut);
 }
 function getUserPayroll() {
     const uid = GameState.activeClubId;
@@ -7238,10 +7768,122 @@ function getUserPayroll() {
     });
     return total;
 }
+function loanBaseFee(p) {
+    let v = calculateMarketValue(p) * 0.09;
+    if ((p.age || 25) <= 23) v *= 1.2;
+    const seasonEnd = getCurrentSeasonEndYear();
+    if ((p.contractUntil || seasonEnd + 1) <= seasonEnd) v *= 0.5;
+    return Math.max(50000, Math.round(v / 25000) * 25000);
+}
+function loanFeeForStep(base, step) {
+    const v = base * step;
+    return v >= 1000000 ? Math.round(v / 100000) * 100000 : Math.max(25000, Math.round(v / 25000) * 25000);
+}
 function loanOptionPrice(p, mult) {
     if (!mult) return null;
     const v = calculateMarketValue(p) * mult;
     return v >= 1000000 ? Math.round(v / 100000) * 100000 : Math.round(v / 50000) * 50000;
+}
+function loanScore(feeStep, share, optionMult) {
+    const opt = LOAN_OPTION_STEPS.find(o => o.value === optionMult) || LOAN_OPTION_STEPS[0];
+    return feeStep * (0.55 + 0.45 * share) * opt.score;
+}
+function computeLoanReservation(target) {
+    let r = negoRandomReservation(0.92, 1.10) + getDifficulty().nego;
+    if (target.aiListed) r -= 0.10;
+    const sq = [...getClubPlayers(target.clubId)].sort((a, b) => b.rating - a.rating);
+    const rank = sq.findIndex(p => p.id === target.id) + 1;
+    if (rank > 0 && rank <= 3) r += 0.22;
+    else if (rank > 0 && rank <= 6) r += 0.10;
+    if (sq.length <= 18) r += 0.15;
+    const seasonEnd = getCurrentSeasonEndYear();
+    if (target.contractUntil <= seasonEnd) r -= 0.05;
+    const seller = GameState.clubs[target.clubId];
+    const userLeague = GameState.clubs[GameState.activeClubId] && GameState.clubs[GameState.activeClubId].leagueId;
+    if (seller && seller.leagueId === userLeague) r += 0.05;
+    return Math.max(0.6, r);
+}
+function playerAcceptsLoanMove(target) {
+    const myTop = getClubTop11Strength(GameState.activeClubId);
+    if (target.rating > myTop + 0.7 && (target.age || 25) < 30) return false;
+    return true;
+}
+function startLoanNegotiation(target) {
+    const base = loanBaseFee(target);
+    const commit = getPlayerCommit(target.id, 'loan');
+    const rivals = commit ? (commit.rivals || []) : rollLoanRivals(target, base);
+    if (!commit && rivals.length > 0) {
+        addInbox('⚔️', `Konkurrenz um ${target.name}`, `Bei den Gesprächen über eine Leihe von ${target.name} haben auch ${rivals.map(r => r.name).join(' und ')} Interesse angemeldet. Am Ende entscheiden der Spieler und sein Verein.`, 'transfer');
+    }
+    if (commit) {
+        startLoanClubStep(target, base, rivals, { raise: commit.raise || 0, bonus: commit.bonus || 0 });
+        return;
+    }
+    negoStart({
+        kind: 'loanPlayer', voice: 'player', key: 'loanp:' + target.id, targetId: target.id, name: target.name,
+        reservation: computeLoanPlayerReservation(target, false),
+        sel: { raise: 0, bonus: 0 },
+        extra: { baseFee: base, sellerId: target.clubId, playerFirst: true, fee: null, share: null, option: null, rivals }
+    });
+}
+function startLoanClubStep(target, base, rivals, playerTerms) {
+    negoStart({
+        kind: 'loan', voice: 'seller', key: 'loan:' + target.id, targetId: target.id,
+        name: GameState.clubs[target.clubId] ? GameState.clubs[target.clubId].name : 'Verein',
+        reservation: computeLoanReservation(target),
+        sel: { fee: 1.0, share: 1.0, option: 0 },
+        extra: { baseFee: base, sellerId: target.clubId, rivals, playerTerms }
+    });
+}
+function rollLoanRivals(target, base) {
+    const uid = GameState.activeClubId;
+    let p = 0.08 + Math.max(0, target.rating - 6.5) * 0.08;
+    if ((target.age || 25) <= 24) p += 0.06;
+    if (target.aiListed) p += 0.05;
+    p = Math.max(0.06, Math.min(0.50, p));
+    if (Math.random() > p) return [];
+    const ref = Math.max(1, target.salary || 1);
+    const cands = Object.values(GameState.clubs).filter(c => {
+        if (c.id === uid || c.id === target.clubId) return false;
+        if (getClubPlayers(c.id).length >= MAX_SQUAD_SIZE) return false;
+        const avg = getClubTop11Strength(c.id);
+        if (avg > target.rating + 0.7 || avg < target.rating - 1.4) return false;
+        return (c.budget || 0) >= base + ref * 0.6;
+    });
+    if (cands.length === 0) return [];
+    const n = Math.random() < 0.20 ? 2 : 1;
+    const rivals = [];
+    const shares = [0.5, 0.75, 0.75, 1.0];
+    for (let i = 0; i < n && cands.length > 0; i++) {
+        const c = pickWeighted(cands, x => Math.max(0.2, 1 - Math.abs(getClubTop11Strength(x.id) - target.rating) * 0.5));
+        cands.splice(cands.indexOf(c), 1);
+        rivals.push({
+            clubId: c.id, name: c.name, leagueId: c.leagueId,
+            fee: roundFee(base * (0.90 + Math.random() * 0.30)),
+            share: shares[Math.floor(Math.random() * shares.length)],
+            salary: Math.round((ref * (1 + Math.random() * 0.18)) / 10000) * 10000,
+            years: 1, bonus: 0
+        });
+    }
+    return rivals;
+}
+function finalizeLoanIn(p, fee, share, option, raise = 0, bonus = 0) {
+    const w = getTransferWindow();
+    // Kaufpreis wird bei der Einigung in Euro festgeschrieben (ändert sich bis zum Leihstart nicht mehr)
+    const optionPrice = option ? loanOptionPrice(p, option) : null;
+    if (w.open) {
+        executeLoanIn(p, { fee, share, option, optionPrice, raise, bonus, fromId: p.clubId });
+        return 'done';
+    }
+    ensureTransferState();
+    GameState.pendingTransfers.push({
+        id: `pt_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e5)}`,
+        dir: 'loanIn', playerId: p.id, name: p.name, fromId: p.clubId, toId: GameState.activeClubId,
+        fee, share, option, optionPrice, raise, bonus, executeFrom: w.nextOpenISO, createdISO: getTransferDateISO()
+    });
+    p.pendingMove = true;
+    addInbox('📝', `Leih-Vorvertrag: ${p.name}`, `Ihr habt euch mit ${getAnyClubName(p.clubId)} und ${p.name} auf die Leihe geeinigt (Gebühr ${formatMoneyShort(fee)}, ${Math.round(share * 100)}% Gehalt${raise ? `, +${Math.round(raise * 100)}% Zulage` : ''}${bonus ? `, ${formatMoneyShort(bonus)} Leihprämie` : ''}${optionPrice ? `, Kaufoption ${formatMoneyShort(optionPrice)}` : ''}). Weil das Transferfenster geschlossen ist, kommt er am ${formatGameDate(w.nextOpenISO, true)}.`, 'transfer');
+    return 'pending';
 }
 function executeLoanIn(p, d) {
     const uid = GameState.activeClubId;
@@ -7266,6 +7908,63 @@ function executeLoanIn(p, d) {
     p.pendingMove = false;
     addInbox('🔁', `Leihe: ${p.name}`, `${p.name} (${p.pos}, ${p.rating.toFixed(1)}) ist bis Saisonende von ${getAnyClubName(owner)} ausgeliehen.Leihgebühr ${formatMoneyShort(d.fee)}${d.bonus ? `, Leihprämie ${formatMoneyShort(d.bonus)}` : ''}, du zahlst ${Math.round(d.share * 100)}% des Gehalts (${formatMoneyShort(Math.round((p.salary || 0) * d.share))}/J.${d.raise ? `, inkl. ${Math.round(d.raise * 100)}% Zulage` : ''}).${p.loanOption ? ` Kaufoption: ${formatMoneyShort(p.loanOption)}.` : ''}`, 'transfer');
     setStatus(`🔁 Leihe perfekt: ${p.name} kommt von ${getAnyClubName(owner)}!`);
+}
+function exerciseLoanOption(p) {
+    const club = GameState.clubs[GameState.activeClubId];
+    if (!isLoanedIn(p) || !p.loanOption || !club) return false;
+    if (club.budget < p.loanOption) {
+        alert(`Nicht genügend Budget für die Kaufoption (${formatMoneyShort(p.loanOption)}).`);
+        return false;
+    }
+    const owner = p.loanFrom;
+    const price = p.loanOption;
+    bookMoney('transfersOut', -price);
+    if (GameState.clubs[owner]) GameState.clubs[owner].budget = (GameState.clubs[owner].budget || 0) + price;
+    const seasonEnd = getCurrentSeasonEndYear();
+    const baseSal = typeof p.loanBaseSalary === 'number' ? p.loanBaseSalary : (p.salary || 0);
+    p.loanFrom = undefined; p.loanUntil = undefined; p.loanShare = undefined; p.loanOption = undefined;
+    p.loanFee = undefined; p.loanSince = undefined; p.loanOptionWarned = undefined; p.loanBaseSalary = undefined;
+    p.contractUntil = seasonEnd + 3;
+    p.salary = Math.max(baseSal, calculateExpectedSalary(p));
+    adjustPlayerMotivation(p, 8);
+    p.clubApps = p.clubApps || 0;
+    recordTransferNews(p, owner, GameState.activeClubId, price);
+    addInbox('✅', `Kaufoption gezogen: ${p.name}`, `${p.name} gehört jetzt fest zu deinem Verein (${formatMoneyShort(price)} Ablöse). Neuer Vertrag bis ${p.contractUntil} mit ${formatMoneyShort(p.salary)}/J.`, 'transfer');
+    return true;
+}
+function loanOutPlayer(p, share) {
+    const uid = GameState.activeClubId;
+    const w = getTransferWindow();
+    if (!w.open) return { ok: false, msg: `Verleihen ist nur im Transferfenster möglich (nächstes Fenster ab ${formatGameDate(w.nextOpenISO, true)}).` };
+    if (getClubPlayers().length <= MIN_SQUAD_SIZE) return { ok: false, msg: `Dein Kader darf nicht unter ${MIN_SQUAD_SIZE} Spieler fallen.` };
+    if (p.loanFrom || p.pendingMove) return { ok: false, msg: 'Dieser Spieler ist bereits verliehen oder hat einen Wechsel vereinbart.' };
+    const fee = Math.max(25000, Math.round(loanBaseFee(p) * (0.55 + 0.45 * share) * (0.85 + Math.random() * 0.3) / 25000) * 25000);
+    const cands = Object.values(GameState.clubs).filter(c => {
+        if (c.id === uid) return false;
+        if (getClubPlayers(c.id).length >= MAX_SQUAD_SIZE) return false;
+        const avg = getClubTop11Strength(c.id);
+        if (p.rating > avg + 1.0 || p.rating < avg - 1.8) return false;
+        return getAiTransferLiquidity(c).available >= fee + (p.salary || 0) * share * 0.5;
+    });
+    if (cands.length === 0 || Math.random() > 0.80) return { ok: false, msg: 'Aktuell findet sich kein Verein, der den Spieler ausleihen möchte. Versuche es später noch einmal oder ändere den Gehaltsanteil.' };
+    const buyer = cands[Math.floor(Math.random() * cands.length)];
+    const seasonEnd = getCurrentSeasonEndYear();
+    GameState.tactics.lineup = GameState.tactics.lineup.map(id => (id === p.id ? null : id));
+    GameState.tactics.bench = GameState.tactics.bench.map(id => (id === p.id ? null : id));
+    bookMoney('transfersIn', fee);
+    buyer.budget = (buyer.budget || 0) - fee;
+    const salary = p.salary;
+    movePlayerToClub(p, buyer.id);
+    p.salary = salary;
+    p.loanFrom = uid;
+    p.loanUntil = seasonEnd;
+    p.loanShare = share;
+    p.loanFee = fee;
+    p.loanSince = GameState.meta.season;
+    p.loanOption = null;
+    ensureValidSquadAssignment();
+    addInbox('🔁', `Verliehen: ${p.name}`, `${p.name} (${p.pos}, ${p.rating.toFixed(1)}) wird bis Saisonende an ${buyer.name} verliehen. Leihgebühr: +${formatMoneyShort(fee)}. ${buyer.name} übernimmt ${Math.round(share * 100)}% des Gehalts. Nach der Saison kehrt er zurück.`, 'transfer');
+    return { ok: true, buyer: buyer.name, fee };
 }
 function returnLoanedPlayers() {
     const uid = GameState.activeClubId;
@@ -7314,6 +8013,90 @@ function loanReminders() {
         addInbox('⏰', `Kaufoption läuft aus: ${p.name}`, `Die Leihe von ${p.name} endet bald. Willst du ihn behalten, musst du die Kaufoption (${formatMoneyShort(p.loanOption)}) bis zum Saisonende ziehen – auf der Spielerkarte (👥 KADER). Sonst kehrt er zu ${getAnyClubName(p.loanFrom)} zurück.`, 'transfer');
     });
 }
+const LOAN_RAISE_STEPS = [0, 0.10, 0.20, 0.30, 0.40, 0.50].map(v => ({
+    value: v,
+    label: v === 0 ? 'keine Gehaltszulage' : `+${Math.round(v * 100)} % Gehalt`
+}));
+const LOAN_BONUS_STEPS = [0, 100000, 250000, 500000, 1000000];
+function loanPlayerScore(target, raise, bonus) {
+    const ref = Math.max(1, target.salary || 1);
+    return 1 + raise + (bonus / ref) * 0.9;
+}
+function computeLoanPlayerReservation(target, hasOption) {
+    let r = negoRandomReservation(0.93, 1.06) - getPressNegoBonus() + getDifficulty().nego;
+    // Einsatzchancen bei dir
+    const myXI = [...getClubPlayers()].sort((a, b) => b.rating - a.rating).slice(0, 11);
+    const cut = myXI.length ? myXI[myXI.length - 1].rating : 6.0;
+    if (target.rating >= cut) r -= 0.03; else r += 0.06;
+    // Bindung an den Stammverein
+    const sq = [...getClubPlayers(target.clubId)].sort((a, b) => b.rating - a.rating);
+    const rank = sq.findIndex(p => p.id === target.id) + 1;
+    if (rank > 0 && rank <= 3) r += 0.05;
+    if (target.aiListed) r -= 0.04;
+    if (hasOption) r -= 0.02;
+    if (hasTrait(target, 'diva')) r += 0.05;
+    if (hasTrait(target, 'loyal')) r += 0.06;
+    if ((target.age || 25) <= 22) r -= 0.03;            // junge Spieler wollen Spielpraxis
+    return Math.max(0.85, r);
+}
+function loanOptionScore(mult) {
+    const o = LOAN_OPTION_STEPS.find(s => s.value === mult);
+    return o ? o.score : 1.0;
+}
+function loanBidToBid(b, isUser, ref) {
+    const share = typeof b.share === 'number' ? b.share : 1.0;
+    return {
+        clubId: b.clubId || GameState.activeClubId,
+        fee: b.fee * (0.55 + 0.45 * share) * (isUser ? loanOptionScore(b.option || 0) : 1),
+        salary: isUser ? Math.round(ref * (1 + (b.raise || 0))) : b.salary,
+        years: 1, bonus: b.bonus || 0, isUser
+    };
+}
+function startLoanBid(target, deal) {
+    activeNegotiation = {
+        kind: 'loanBid', voice: 'player', key: 'loanbid:' + target.id, targetId: target.id, name: target.name,
+        reservation: 1, maxReservation: null, round: 0, maxRounds: 3, log: [], status: 'open', lastMood: null, sel: {},
+        extra: { ...deal, ref: target.salary || 0, raises: 0, result: null }
+    };
+}
+function resolveLoanBid(target) {
+    const n = activeNegotiation;
+    const x = n.extra;
+    const ctx = { asking: x.baseFee, sellerId: x.sellerId, marketSalary: Math.max(1, x.ref) };
+    const all = [{ ...x, isUser: true, clubId: GameState.activeClubId }, ...x.rivals.map(r => ({ ...r, isUser: false }))].map(b => {
+        const c = computeBidTotal(loanBidToBid(b, b.isUser, x.ref), target, ctx);
+        return { b, c, total: c.total + (Math.random() * 0.07 - 0.035) };
+    }).sort((a, b) => b.total - a.total);
+    const win = all[0];
+    const userEntry = all.find(a => a.b.isUser);
+    const ownerName = getAnyClubName(x.sellerId);
+    const fix = (arr) => arr.map(t => t.replace('Ablöse', 'Leihgebühr'));
+    if (win.b.isUser) {
+        const best = all.find(a => !a.b.isUser);
+        const state = finalizeLoanIn(target, x.fee, x.share, x.option, x.raise, x.bonus);
+        const reasons = best ? fix(explainBid(win.c, best.c)) : [];
+        x.result = { won: true, state, reasons };
+        addInbox('🏆', `Bieterkampf gewonnen: ${target.name}`, `Du hast dich bei der Leihe gegen ${x.rivals.map(r => r.name).join(' und ')} durchgesetzt.${reasons.length ? ' Den Ausschlag gaben ' + reasons.join(' und ') + '.' : ''}`, 'transfer');
+    } else {
+        const reasons = fix(explainBid(win.c, userEntry.c));
+        applyRivalLoan(target, win.b, x.sellerId);
+        x.result = { won: false, winner: win.b, ownerName, reasons };
+        blockNego('loan:' + target.id, 3);
+        addInbox('💔', `Überboten: ${target.name}`, `${target.name} wird an ${win.b.name} verliehen. Dein Angebot: Leihgebühr ${formatMoneyShort(x.fee)}, ${Math.round(x.share * 100)}% Gehalt.${reasons.length ? ' Den Ausschlag gaben ' + reasons.join(' und ') + '.' : ''}`, 'transfer');
+    }
+}
+function applyRivalLoan(target, rival, ownerId) {
+    const w = getTransferWindow();
+    if (w.open) { executeRivalLoan(target, rival, ownerId); return; }
+    ensureTransferState();
+    GameState.pendingTransfers.push({
+        id: `pt_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e5)}`,
+        dir: 'aiLoan', playerId: target.id, name: target.name, fromId: ownerId, toId: rival.clubId,
+        fee: rival.fee, share: rival.share, salary: rival.salary, executeFrom: w.nextOpenISO, createdISO: getTransferDateISO()
+    });
+    target.pendingMove = true;
+    target.aiListed = false;
+}
 function executeRivalLoan(p, rival, ownerId) {
     const buyer = GameState.clubs[rival.clubId];
     const owner = GameState.clubs[ownerId];
@@ -7343,8 +8126,62 @@ function executeRivalLoan(p, rival, ownerId) {
 }
 
 // stadium.js
+const STADIUM_UPGRADES = [
+    { id: 'upg_standing', type: 'standing', title: 'Stehplatztribüne', unit: 'Plätze', cost: 2400000, days: 60, amount: 3000, desc: 'Mehr Stimmung & günstige Tickets für Fans' },
+    { id: 'upg_seated', type: 'seated', title: 'Sitzplatztribüne', unit: 'Plätze', cost: 4500000, days: 90, amount: 3000, desc: 'Hohe Ticket-Einnahmen pro Heimspiel' },
+    { id: 'upg_roof', type: 'roof', title: 'Komplett-Überdachung', cost: 3500000, days: 110, amount: 1, desc: '+6% wetterunabhängige Zuschauer-Auslastung' },
+    { id: 'upg_vip', type: 'vip', title: 'VIP-Logen', cost: 5000000, days: 75, amount: 1, desc: '+15% höhere Erlöse auf alle Sitzplätze' },
+    { id: 'upg_heating', type: 'heating', title: 'Rasenheizung', cost: 2800000, days: 35, amount: 1, desc: 'Bespielbarer Platz bei Frost & Schnee – Absagen werden sehr selten' }
+];
+function getStadiumBaseCapacity(club) {
+    const st = club.stadium || {};
+    if (typeof st.baseCapacity !== 'number') st.baseCapacity = st.capacity || 20000;
+    return st.baseCapacity;
+}
+function getStadiumMaxCapacity(club) {
+    const lg = GameState.leagues[club.leagueId];
+    const tier = (lg && lg.tier) || 1;
+    const base = getStadiumBaseCapacity(club);
+    const hard = tier === 1 ? 105000 : 70000;
+    const soft = tier === 1 ? Math.max(45000, Math.round((base * 1.5) / 1000) * 1000) : Math.max(28000, Math.round((base * 1.6) / 1000) * 1000);
+    return Math.min(hard, soft);
+}
+function getUpgradeOffer(club, up) {
+    const st = club.stadium;
+    let amount = up.amount;
+    let cost = up.cost;
+    let blocked = '';
+    if (up.type === 'standing' || up.type === 'seated') {
+        const room = getStadiumMaxCapacity(club) - (st.capacity || 0);
+        if (room < 500) {
+            blocked = `Kapazitätsgrenze erreicht (max. ${getStadiumMaxCapacity(club).toLocaleString('de-DE')} Plätze)`;
+            amount = 0;
+        } else if (room < up.amount) {
+            amount = Math.floor(room / 100) * 100;
+            cost = Math.round((up.cost * amount / up.amount) / 100000) * 100000;
+        }
+    } else if (up.type === 'roof' && st.roof) blocked = 'Bereits vorhanden';
+    else if (up.type === 'vip' && (st.vipLevel || 0) >= 3) blocked = 'Max. Stufe 3 erreicht';
+    else if (up.type === 'heating' && st.heating) blocked = 'Bereits vorhanden';
+    const days = (up.type === 'standing' || up.type === 'seated') ? Math.max(30, Math.round(up.days * (0.5 + 0.5 * amount / up.amount))) : up.days;
+    let title = up.title;
+    if (amount && up.unit) title += ` (+${amount.toLocaleString('de-DE')} ${up.unit})`;
+    if (up.type === 'vip') title += ` – Stufe ${(st.vipLevel || 0) + 1}/3`;
+    return { amount, cost: Math.max(100000, cost), days, blocked, title };
+}
 function dayDiff(isoA, isoB) {
     return Math.round((fromISODate(isoB) - fromISODate(isoA)) / 86400000);
+}
+function startStadiumProject(club, up) {
+    const offer = getUpgradeOffer(club, up);
+    if (offer.blocked) return null;
+    const start = GameState.meta.currentDate || getCurrentGameDate();
+    bookMoney('stadium', -offer.cost);
+    GameState.stadiumProject = {
+        clubId: club.id, type: up.type, title: offer.title, amount: offer.amount, cost: offer.cost,
+        startISO: start, totalDays: offer.days, etaISO: toISODate(addDaysDate(fromISODate(start), offer.days)), log: []
+    };
+    return GameState.stadiumProject;
 }
 function migrateStadiumProject(proj) {
     if (proj.etaISO) return;
@@ -7354,6 +8191,17 @@ function migrateStadiumProject(proj) {
     proj.totalDays = remaining * 14;
     proj.etaISO = toISODate(addDaysDate(fromISODate(now), remaining * 14));
     proj.log = proj.log || [];
+}
+function getStadiumProjectInfo(proj) {
+    migrateStadiumProject(proj);
+    const now = GameState.meta.currentDate || getCurrentGameDate();
+    const total = Math.max(1, dayDiff(proj.startISO, proj.etaISO));
+    const done = Math.max(0, Math.min(total, dayDiff(proj.startISO, now)));
+    return {
+        pct: Math.max(5, Math.min(100, Math.round((done / total) * 100))),
+        remainingDays: Math.max(0, dayDiff(now, proj.etaISO)),
+        etaISO: proj.etaISO
+    };
 }
 function processStadiumProject() {
     const proj = GameState.stadiumProject;
@@ -7637,6 +8485,64 @@ function computeRevenueCalibrationInner() {
     GameState.meta.revCalib = result;
     return result;
 }
+function estimateUserSeasonMatchCosts(playerPayroll, visitors, mds, home, winRate = 0.40, drawRate = 0.25) {
+    const club = GameState.clubs[GameState.activeClubId];
+    const tier = GameState.leagues[club.leagueId]?.tier || 1;
+    const bonuses = playerPayroll * (0.0085 * mds * winRate + 0.0028 * mds * drawRate);
+    const ops = home * ((tier === 1 ? 50000 : (tier === 2 ? 22000 : 10000)) + (visitors || 0) * 3.8);
+    const travel = (mds - home) * (tier === 1 ? 80000 : (tier === 2 ? 40000 : 15000));
+    return Math.round(bonuses + ops + travel);
+}
+function buildClubFinancePlan() {
+    const club = GameState.clubs[GameState.activeClubId];
+    const currentEnd = getCurrentSeasonEndYear();
+    const standings = computeLeagueStandings(club.leagueId);
+    const rank = (GameState.meta.matchday || 1) > 3 ?
+        Math.max(1, standings.findIndex(r => r.clubId === club.id) + 1) : Math.ceil(standings.length / 2);
+    const mds = getLeagueTotalMatchdays(club.leagueId);
+    const matches = (GameState.schedule[club.leagueId]?.matchdays || []).flatMap(md => md.matches)
+        .filter(m => (m.homeId === club.id || m.awayId === club.id) &&
+            m.homeId !== 'BYE' && m.awayId !== 'BYE');
+    const today = GameState.meta.currentDate || getCurrentGameDate();
+    const [year, month] = today.split('-').map(Number);
+    const monthsLeft = Math.max(0, Math.min(12, (currentEnd - year) * 12 + 6 - month));
+    const payroll = getUserPayroll();
+    const staff = getStaffAnnualCost();
+    const operations = getAnnualOperatingCosts(club.id);
+    const nlz = getNlzInfo().monthly;
+    const credit = GameState.credit?.active;
+    const remaining = credit ? Math.max(0, credit.months - credit.paidMonths) : 0;
+    const ticketForecasts = [calculateStadiumForecast(club), calculateStadiumForecast(club, null, null, null, 0.90)];
+
+    return ticketForecasts.map((gate, scenario) => {
+        let cash = club.budget;
+        let ratesLeft = remaining;
+        return Array.from({ length: 3 }, (_, offset) => {
+            const end = currentEnd + offset;
+            const fixtures = offset ? matches : matches.filter(m => m.homeGoals == null && m.awayGoals == null);
+            const home = fixtures.filter(m => m.homeId === club.id).length;
+            const games = fixtures.length;
+            const share = games / Math.max(1, mds);
+            const months = offset ? 12 : monthsLeft;
+            const rates = Math.min(months, ratesLeft);
+            ratesLeft -= rates;
+            const seasonRank = Math.min(standings.length, rank + scenario * 3);
+            const winRate = scenario ? 0.30 : 0.40;
+            const drawRate = 0.25;
+            const tickets = home * gate.totalMatchRevenue;
+            const sponsors = home * getSponsorMatchIncome(true, winRate, end) +
+                (games - home) * getSponsorMatchIncome(false, winRate, end);
+            const tvAndMerch = (getAnnualTvMoney(club.leagueId, seasonRank, club.id) +
+                getAnnualMerchMoney(club.id, end)) * share;
+            const fixed = (payroll + staff + operations) * share + nlz * months;
+            const matchCosts = estimateUserSeasonMatchCosts(payroll, gate.totalVisitors, games, home, winRate, drawRate);
+            const debtService = rates * (credit?.inst || 0) + Math.max(0, -cash) * 0.08 * share;
+            const net = Math.round(tickets + sponsors + tvAndMerch - fixed - matchCosts - debtService);
+            cash += net;
+            return { end, home, games, seasonRank, tickets, sponsors, tvAndMerch, fixed, matchCosts, debtService, net, cash };
+        });
+    });
+}
 function ensureFinanceLedger() {
     const club = GameState.clubs[GameState.activeClubId];
     if (!GameState.finance || GameState.finance.season !== GameState.meta.season) {
@@ -7774,6 +8680,15 @@ function getFinanceStatus(clubId = GameState.activeClubId) {
     if (b < 0) return { key: 'minus', label: 'Im Minus (Zinsen)', icon: '🟡', lim };
     return { key: 'ok', label: 'Solide', icon: '🟢', lim };
 }
+function isTransferEmbargo() {
+    return getFinanceStatus().key === 'embargo';
+}
+function checkTransferEmbargo(target) {
+    if (!isTransferEmbargo() || !target || target.clubId === 'free') return false;
+    const lim = getFinanceStatus().lim;
+    alert(`🔴 TRANSFERSPERRE\n\nDer Kontostand liegt unter ${formatMoneyShort(lim.embargo)}. Das Präsidium hat Ablöse- und Leihgeschäfte gestoppt.\nErlaubt sind nur ablösefreie (vereinslose) Spieler. Die Sperre endet, sobald der Kontostand wieder über ${formatMoneyShort(lim.embargo)} liegt – z. B. durch Spielerverkäufe.`);
+    return true;
+}
 function processFinanceHealth(newISO) {
     const club = GameState.clubs[GameState.activeClubId];
     if (!club) return;
@@ -7896,6 +8811,11 @@ function processStaffApplicants(oldISO, newISO) {
         addInbox('📨', `${fresh.length} neue Bewerbung${fresh.length === 1 ? '' : 'en'} für den Stab`, `Neue Bewerber für deine freien Stellen:\n${fresh.map(c => `• ${STAFF_ROLES[c.role].icon} ${STAFF_ROLES[c.role].title}: ${c.name} (${c.age}) ${'★'.repeat(c.quality)} – ${formatMoneyShort(c.salary)}/J.`).join('\n')}\nZu finden unter ✍️ VERTRÄGE → STAB.`, 'staff', newISO);
     }
 }
+function getStaffSeverance(s) {
+    if (!s) return 0;
+    const remaining = Math.max(1, (s.untilYear || getCurrentSeasonEndYear()) - getCurrentSeasonEndYear() + 1);
+    return Math.round((s.salary || 0) * 0.5 * remaining / 10000) * 10000;
+}
 function processStaffContractsAtSeasonEnd(seasonEnd) {
     Object.keys(GameState.staff || {}).forEach(role => {
         const s = GameState.staff[role];
@@ -7906,6 +8826,8 @@ function processStaffContractsAtSeasonEnd(seasonEnd) {
         }
     });
 }
+const STAFF_SALARY_STEPS = [0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.30].map(v => ({ value: v, label: v === 1 ? 'Forderung' : `${v > 1 ? '+' : '-'}${Math.round(Math.abs(v - 1) * 100)}%` }));
+const staffScore = (step, years) => step + 0.02 * (years - 1);
 
 // sponsors.js
 function ensureSponsorOffersInitialized(forceRegenerate = false) {
@@ -8028,8 +8950,26 @@ function generateKitOffers(scale) {
         };
     });
 }
+function ensureKitOffers() {
+    if (!Array.isArray(GameState.sponsors.offersKit) || (GameState.sponsors.offersKit.length === 0 && !GameState.sponsors.kit)) {
+        const club = GameState.clubs[GameState.activeClubId];
+        const lg = club ? GameState.leagues[club.leagueId] : null;
+        const avg = getClubAverageRating(GameState.activeClubId);
+        const top = !lg || (lg.tier || 1) === 1;
+        const scale = (top ? Math.max(0.8, Math.pow(avg / 7.0, 6) * 1.2) : Math.max(0.3, (avg / 6.5) * 0.45)) * getRevCalib(club.id);
+        GameState.sponsors.offersKit = decorateSponsorOffers(generateKitOffers(scale * getSponsorFormFactor()));
+    }
+}
 function isSponsorInSeason() {
     return GameState.meta.phase === 'season' || GameState.meta.phase === 'winter';
+}
+function getSponsorSeasonShare() {
+    if (!isSponsorInSeason()) return 1;
+    const club = GameState.clubs[GameState.activeClubId];
+    if (!club) return 1;
+    const total = getLeagueTotalMatchdays(club.leagueId) || 34;
+    const left = Math.max(0, total - (GameState.meta.matchday || 1) + 1);
+    return Math.max(0.25, Math.min(1, left / total));
 }
 function getSponsorFormFactor() {
     const club = GameState.clubs[GameState.activeClubId];
@@ -8090,6 +9030,31 @@ function processSponsorMarket(oldISO, newISO) {
         addInbox('💼', 'Sponsorenmarkt', `${withdrawn.length ? `Zurückgezogene Angebote: ${withdrawn.join(', ')}.` : ''}${withdrawn.length && fresh.length ? '\n' : ''}${fresh.length ? `Neue Angebote für freie Werbeflächen: ${fresh.join(', ')}.` : ''}`, 'sponsor', newISO);
     }
 }
+function getSponsorTerminationPenalty(slot) {
+    const d = GameState.sponsors[slot];
+    if (!d) return 0;
+    const club = GameState.clubs[GameState.activeClubId];
+    const total = club ? getLeagueTotalMatchdays(club.leagueId) || 34 : 34;
+    const perSeason = d.perMatch * (['boards', 'naming'].includes(slot) ? total / 2 : total);
+    const seasonsLeft = Math.max(0, (d.untilYear || 0) - getCurrentSeasonEndYear()) + getSponsorSeasonShare();
+    return Math.round((perSeason * seasonsLeft * 0.25) / 10000) * 10000;
+}
+function createSponsorRenewalOffer(slot) {
+    const d = GameState.sponsors[slot];
+    if (!d) return null;
+    const key = sponsorPoolKey(slot);
+    if (!Array.isArray(GameState.sponsors[key])) GameState.sponsors[key] = [];
+    const existing = GameState.sponsors[key].find(o => o.renewalOf === slot);
+    if (existing) return existing;
+    const f = getSponsorFormFactor();
+    const offer = {
+        id: `sp_ren_${slot}_${Date.now()}`, slot, renewalOf: slot, name: d.name, sector: d.sector, style: 'Treue',
+        stadiumName: d.stadiumName, perMatch: Math.round(d.perMatch * f / 5000) * 5000, winBonus: Math.round(d.winBonus * f / 5000) * 5000,
+        signOnBonus: Math.round(d.perMatch * 1.5 * f / 10000) * 10000, successBonus: d.successBonus || 0
+    };
+    GameState.sponsors[key].push(offer);
+    return offer;
+}
 function settleSponsorsAtSeasonEnd(seasonEnd, success) {
     const paid = [];
     ['main', 'boards', 'kit', 'naming'].forEach(slot => {
@@ -8138,6 +9103,17 @@ function generateNamingOffers() {
         };
     });
 }
+function ensureNamingOffers() {
+    if (!Array.isArray(GameState.sponsors.offersNaming) || (GameState.sponsors.offersNaming.length === 0 && !GameState.sponsors.naming)) {
+        GameState.sponsors.offersNaming = GameState.sponsors.naming ? [] : generateNamingOffers();
+    }
+}
+const KIT_SHARE_STEPS = [
+    { value: 0.10, label: '10% Fanartikel-Erlösanteil (+20% Fanartikel-Erlös)' },
+    { value: 0.15, label: '15% Fanartikel-Erlösanteil (+30% Fanartikel-Erlös)' },
+    { value: 0.20, label: '20% Fanartikel-Erlösanteil (+40% Fanartikel-Erlös)' },
+    { value: 0.25, label: '25% Fanartikel-Erlösanteil (+50% Fanartikel-Erlös)' }
+];
 function ensureClubStadiumInitialized() {
     const club = GameState.clubs[GameState.activeClubId];
     if (!club) return;
@@ -8213,6 +9189,17 @@ function calculateStadiumForecast(club, weatherKey = null, compId = null, oppone
 
     return { occupancyPct: capacity ? Math.round(totalVisitors / capacity * 100) : 0, totalVisitors, totalMatchRevenue };
 }
+const SPONSOR_DEMAND_STEPS = [
+    { value: 1.00, label: "Angebot annehmen (100%)" },
+    { value: 1.05, label: "+5% fordern" },
+    { value: 1.10, label: "+10% fordern" },
+    { value: 1.15, label: "+15% fordern" },
+    { value: 1.20, label: "+20% fordern" },
+    { value: 1.25, label: "+25% fordern" },
+    { value: 1.30, label: "+30% fordern" }
+];
+const sponsorScore = (demand, years) => (1 + 0.03 * (years - 1)) / demand;
+const sponsorYearsMult = (years) => (years >= 5 ? 1.25 : (years === 3 ? 1.16 : (years === 2 ? 1.08 : 1.0)));
 
 // grades.js
 function gradeLabel(g) {
@@ -8782,6 +9769,10 @@ function getBoardMoodInfo(m) {
 function getPressMerchMult() {
     ensureBoardPress();
     return 0.96 + GameState.press.mood * 0.0008;
+}
+function getPressNegoBonus() {
+    ensureBoardPress();
+    return (GameState.press.mood - 60) * 0.0006;
 }
 function evaluateBoardAfterSeason(rank, size, promoted, relegated, titles, isTopTier) {
     ensureBoardPress();
@@ -11551,6 +12542,34 @@ function natCurrentStation() {
     if (!c || !Array.isArray(c.national)) return null;
     const st = c.national[c.national.length - 1];
     return st && !st.to ? st : null;
+}
+function intlAcceptOffer(nat) {
+    const t = GameState.intl;
+    const off = t.offers.find(o => o.nat === nat);
+    if (!off || off.until < (GameState.meta.currentDate || getCurrentGameDate())) return false;
+    if (t.user) intlUserLeaves('switch', true);
+    t.offers.forEach(o => { if (o.nat !== nat) t.coaches[o.nat] = natRandomCoachName(o.nat); });
+    t.offers = [];
+    const Y = getCurrentSeasonEndYear();
+    const nextY = nextTournamentYear(Y, nat);
+    t.user = { nat, since: GameState.meta.season, untilYear: nextY, g: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 };
+    t.coaches[nat] = 'USER';
+    t.userSquad = autoNatSquad(nat, 23, 0, (t.lastCalled && t.lastCalled[nat]) || []);
+    const c = ensureCareerInitialized();
+    if (!Array.isArray(c.national)) c.national = [];
+    c.national.push({ nat, from: GameState.meta.season, to: null, g: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, titles: [], best: null });
+    // Offenes Fenster: neuen Kader übernehmen
+    const w = t.windows.find(x => x.nominated && !x.done && x.called[nat]);
+    if (w) { w.called[nat] = natUserSquadValid(23).ids; natDutyCache.delete(w.id); }
+    addInbox('🤝', `Du bist Nationaltrainer von ${natName(nat)}!`, `Herzlichen Glückwunsch! Dein Vertrag läuft bis zur ${intlTourComp(nextY)} ${nextY}. Stelle unter 🌍 NATIONALTEAM → KADER deine Mannschaft zusammen. Der Co-Trainer hat dir schon einen Vorschlag gemacht.`, 'board');
+    saveGame();
+    return true;
+}
+function intlDeclineOffer(nat) {
+    const t = GameState.intl;
+    t.offers = t.offers.filter(o => o.nat !== nat);
+    t.coaches[nat] = natRandomCoachName(nat);
+    saveGame();
 }
 function intlUserLeaves(reason, silent = false) {
     const t = GameState.intl;
@@ -17571,6 +18590,59 @@ function addYouthTalentsToAcademy(count) {
     ensureYouthPool();
     return populateYouthRoster(count);
 }
+function salaryForStep(player, step) {
+    const v = calculateExpectedSalary(player) * step;
+    return v >= 1000000 ? Math.round(v / 50000) * 50000 : Math.round(v / 10000) * 10000;
+}
+function computePlayerReservation(player, kind) {
+    let r = negoRandomReservation(0.95, 1.08) - getPressNegoBonus() + getDifficulty().nego;
+    const mot = player.motivation || 78;
+    const ref = calculateExpectedSalary(player);
+    if (kind === 'contract') {
+        if (mot >= 85) r -= 0.05;
+        else if (mot < 55) r += 0.08;
+        if (player.isYouthProduct) r -= 0.03;
+        // Wer aktuell mehr verdient als marktüblich, will keine großen Einbußen
+        if ((player.salary || 0) > ref) r += Math.min(0.15, ((player.salary / ref) - 1) * 0.5);
+        if (hasTrait(player, 'loyal')) r -= 0.06;
+        if ((player.talkPrepUntil || -1) >= (GameState.meta.tick || 0)) r -= 0.04;     // v1.22: vorbereitetes Vertragsgespräch (Termin)
+    } else {
+        const myAvg = getClubAverageRating(GameState.activeClubId);
+        if (player.rating > myAvg + 0.8) r += 0.06;
+        if (player.clubId === 'free') r -= 0.03;
+        r += getTransferOutlook(player).adjustment; // v1.49: sportliche Perspektive und Bindung
+        if ((player.talkPrepUntil || -1) >= (GameState.meta.tick || 0)) r -= 0.05;     // v1.29: Transfergespräch (Termin)
+    }
+    if (hasTrait(player, 'diva')) r += 0.05;
+    return r;
+}
+function playerOfferScore(player, salaryStep, years, bonus) {
+    const ref = calculateExpectedSalary(player);
+    let score = salaryStep + (bonus / Math.max(1, ref * years)) * 0.9;
+    const age = player.age || 25;
+    if (age >= 30) score += 0.03 * (years - 2);   // Ältere wollen Sicherheit
+    if (age <= 22) score -= 0.01 * Math.max(0, years - 3);
+    return score;
+}
+function playerHintBuilder(player, sel) {
+    return (res, mood) => {
+        const step = findSufficientStep(SALARY_STEPS, v => playerOfferScore(player, v, sel.years, sel.bonus), res);
+        if (mood === 'positive' || mood === 'skeptical') {
+            if (step) return `Berater-Tipp: Bei ${sel.years} J. Laufzeit${sel.bonus > 0 ? ' und gleichem Handgeld' : ''} würden ${formatMoneyShort(salaryForStep(player, step.value))}/J. reichen.`;
+            return 'Berater-Tipp: Mit dieser Laufzeit reicht selbst das Höchstgehalt nicht – biete Handgeld an oder ändere die Laufzeit.';
+        }
+        return step && step.value <= 1.15
+            ? 'Das Angebot liegt weit unter seinen Vorstellungen – er erwartet mindestens ein marktübliches Gehalt.'
+            : 'Das Angebot liegt weit unter seinen Vorstellungen!';
+    };
+}
+function contractExtensionBlockReason(player) {
+    if (!player) return 'Spieler nicht gefunden.';
+    if (player.clubId !== GameState.activeClubId) return `${player.name} steht nicht bei deinem Verein unter Vertrag.`;
+    if (player.loanFrom) return `${player.name} ist nur ausgeliehen – den Vertrag kann nur ${getAnyClubName(player.loanFrom)} verlängern. Für eine feste Verpflichtung die Kaufoption ziehen.`;
+    if (player.pendingMove) return `${player.name} hat bereits einen Wechsel vereinbart.`;
+    return '';
+}
 function matchesPosGroup(pos, filter) {
     if (filter === 'ALL') return true;
     if (filter === 'TW') return pos === 'TW';
@@ -17578,6 +18650,129 @@ function matchesPosGroup(pos, filter) {
     if (filter === 'MID') return ['DM', 'ZM', 'LM', 'RM', 'OM'].includes(pos);
     if (filter === 'FWD') return ['LA', 'RA', 'ST'].includes(pos);
     return pos === filter;
+}
+const MARKET_POS_LABELS = { TW: 'Torwart', LV: 'Linksverteidiger', IV: 'Innenverteidiger', RV: 'Rechtsverteidiger', DM: 'Defensives Mittelfeld', ZM: 'Zentrales Mittelfeld', LM: 'Linkes Mittelfeld', RM: 'Rechtes Mittelfeld', OM: 'Offensives Mittelfeld', LA: 'Linksaußen', RA: 'Rechtsaußen', ST: 'Stürmer' };
+const marketSearchNames = new WeakMap();
+function normSearchText(s) {
+    return String(s || '').toLocaleLowerCase('de').replace(/ß/g, 'ss')
+        .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+}
+function getMarketFilteredPlayers(view) {
+    const seasonEnd = getCurrentSeasonEndYear();
+    const q = normSearchText(view.marketNameSearch).trim();
+    const useAll = view.marketScope === 'all' || q.length >= 2;     // Namenssuche: alle Spieler weltweit
+    const num = (v) => (v === '' || v === null || v === undefined || isNaN(Number(v))) ? null : Number(v);
+    const ageMin = num(view.marketAgeMin), ageMax = num(view.marketAgeMax), minR = num(view.marketMinRating);
+    const maxFee = num(view.marketMaxFee), cMax = num(view.marketContractMax);
+    const exact = view.marketExactPos || 'ALL';
+    const st = view.marketStatus || 'ALL';
+    const list = [];
+    for (const p of GameState.players) {
+        if (!p.clubId || p.clubId === GameState.activeClubId) continue;
+        if (q) {
+            let item=marketSearchNames.get(p);
+            if (!item || item.name!==p.name) {
+                item={name:p.name,normalized:normSearchText(p.name)};
+                marketSearchNames.set(p,item);
+            }
+            if (!item.normalized.includes(q)) continue;
+        }
+        const onMarket = isOnTransferMarket(p);
+        if (!useAll && !onMarket) continue;
+        if (useAll && (p.pendingMove || p.loanFrom)) continue;
+        if (exact !== 'ALL') { if (p.pos !== exact && !getSecondPositions(p).includes(exact)) continue; }
+        else if (!matchesPosGroup(p.pos, view.marketPosFilter)) continue;
+        if (ageMin !== null && (p.age || 0) < ageMin) continue;
+        if (ageMax !== null && (p.age || 0) > ageMax) continue;
+        if (minR !== null && p.rating < minR) continue;
+        if (cMax !== null && p.clubId !== 'free' && (p.contractUntil || seasonEnd + 9) > cMax) continue;
+        if (st === 'listed' && !p.aiListed) continue;
+        if (st === 'free' && p.clubId !== 'free') continue;
+        if (st === 'unlisted' && (p.clubId === 'free' || p.aiListed)) continue;
+        if (st === 'expiring' && (p.clubId === 'free' || (p.contractUntil || seasonEnd + 9) > seasonEnd)) continue;
+        if (view.marketLeague && view.marketLeague !== 'ALL') {
+            if (view.marketLeague === 'free') { if (p.clubId !== 'free') continue; }
+            else if (GameState.clubs[p.clubId]?.leagueId !== view.marketLeague) continue;
+        }
+        if (view.marketNat && view.marketNat !== 'ALL' && getPlayerNat(p) !== view.marketNat) continue;
+        list.push(p);
+    }
+    const rows = list.map(p => ({ p, fee: calculateTransferFee(p) }))
+        .filter(r => maxFee === null || r.fee <= maxFee * 1000000);
+    rows.sort((a, b) => {
+        if (view.marketSortBy === 'fee') return a.fee - b.fee;
+        if (view.marketSortBy === 'age') return (a.p.age || 0) - (b.p.age || 0);
+        if (view.marketSortBy === 'name') return a.p.name.localeCompare(b.p.name, 'de');
+        return b.p.rating - a.p.rating;
+    });
+    return { rows, useAll, q };
+}
+function youthAsPlayer(y) {
+    if (!y) return null;
+    const p = { ...y, id: `pro_${y.id}`, clubId: GameState.activeClubId, talent: 5, isYouthProduct: true, motivation: 90 };
+    if (!y.nat) y.nat = getPlayerNat(p);
+    p.nat = y.nat;
+    return p;
+}
+const YOUTH_YEAR_FACTOR = { 2: 0.97, 3: 1.0, 4: 1.02, 5: 1.03 };
+function startYouthNegotiation(y) {
+    let r = negoRandomReservation(0.88, 1.06) + getDifficulty().nego - getPressNegoBonus();
+    if (y.potential === 'Jahrhundert-Talent') r += 0.07;
+    const p = youthAsPlayer(y);
+    if (hasTrait(p, 'diva')) r += 0.06;
+    if (hasTrait(p, 'loyal')) r -= 0.06;
+    negoStart({ kind: 'youth', voice: 'player', key: 'youth:' + y.id, targetId: p.id, name: y.name, reservation: Math.max(0.8, r), sel: { years: 3, salary: 1.0 }, extra: { yid: y.id } });
+}
+function getYouthPromotionBlock(talent) {
+    const academy = GameState.youthAcademy;
+    if (!talent || academy?.clubId !== GameState.activeClubId) return 'Talent ist nicht verfügbar.';
+    if (getClubPlayers().length >= MAX_SQUAD_USER) return 'Der Profikader ist voll.';
+    const league = academy.league;
+    if (league && league.played >= league.matchdays.length) return '';
+    if (academy.players.length <= 11) return 'Die U19 braucht mindestens elf Spieler.';
+    if (talent.pos === 'TW' && academy.players.filter(y => y.pos === 'TW').length <= 1) {
+        return 'Die U19 braucht einen Torwart.';
+    }
+    return '';
+}
+function promoteYouthTalent(yid, years = 3, salary = null) {
+    const club = GameState.clubs[GameState.activeClubId];
+    const yIndex = GameState.youthAcademy.players.findIndex(y => y.id === yid);
+    if (!club || yIndex === -1) return null;
+    const talent = GameState.youthAcademy.players[yIndex];
+    const id = `pro_${talent.id}`;
+    const wage = salary ?? talent.salary;
+    if (getYouthPromotionBlock(talent) || !Number.isSafeInteger(talent.fee) || talent.fee < 0 ||
+        talent.fee > club.budget || !Number.isSafeInteger(wage) || wage <= 0 ||
+        !Object.hasOwn(YOUTH_YEAR_FACTOR, years) || GameState.players.some(p => p.id === id)) return null;
+    const asP = youthAsPlayer(talent);
+    if (!bookMoney('youth', -talent.fee)) return null;
+    const p = {
+        id,
+        clubId: GameState.activeClubId,
+        pos: talent.pos,
+        name: talent.name,
+        age: talent.age,
+        rating: talent.rating,
+        salary: wage,
+        contractUntil: getCurrentSeasonEndYear() + years,
+        isYouthProduct: true,
+        clubSince: GameState.meta.season,
+        seasonApps: 0, seasonMinutes: 0, seasonGoals: 0, seasonCleanSheets: 0,
+        motivation: 90, talent: 5, campDevBonus: 0,
+        nat: asP.nat,
+        academyHistory: [...talent.history, {
+            season: GameState.meta.season, rating: talent.rating, apps: talent.apps, minutes: talent.minutes
+        }].slice(-4)
+    };
+    if (typeof talent.pot === 'number') p.pot = Math.max(talent.pot, talent.rating);   // v1.35: Potenzial aus dem NLZ
+    GameState.players.push(p);
+    GameState.youthAcademy.players.splice(yIndex, 1);
+    setStatus(`🌱 ${talent.name} (${talent.pos}, ${talent.rating.toFixed(1)}) unterschreibt Profivertrag!`);
+    addInbox('🌱', `Profivertrag: ${talent.name}`, `${talent.name} (${talent.pos}, ${talent.age} J., Stärke ${talent.rating.toFixed(1)}) hat seinen ersten Profivertrag unterschrieben: ${formatMoneyShort(p.salary)}/J. bis ${p.contractUntil}. Ausbildungsgebühr: ${formatMoneyShort(talent.fee)}.`, 'squad');
+    return p;
 }
 function calculateAiRenewalSalary(p) {
     const expected = calculateExpectedSalary(p);
@@ -18154,6 +19349,20 @@ function ensureScouting() {
     if (!s.shortlists || typeof s.shortlists!=='object' || Array.isArray(s.shortlists)) s.shortlists={};
     return s;
 }
+function getScoutShortlist() {
+    const s=ensureScouting(),uid=GameState.activeClubId;
+    if(!Array.isArray(s.shortlists[uid]))s.shortlists[uid]=[];
+    const valid=new Set(GameState.players.filter(p=>p.clubId!==uid&&!p.virtual).map(p=>p.id));
+    s.shortlists[uid]=[...new Set(s.shortlists[uid])].filter(id=>valid.has(id)).slice(0,30);
+    return s.shortlists[uid];
+}
+function toggleScoutShortlist(pid) {
+    const list=getScoutShortlist(),i=list.indexOf(pid);
+    if(i>=0){list.splice(i,1);return true;}
+    const p=GameState.players.find(x=>x.id===pid);
+    if(!p||p.clubId===GameState.activeClubId||p.virtual||list.length>=30)return false;
+    list.push(pid);return true;
+}
 function scoutSquadFit(p,squad=getClubPlayers()) {
     const group=POS_GROUP_OF[p.pos]||'MID',need=GROUP_STARTERS[group]||2;
     const groupPlayers=squad.filter(x=>(POS_GROUP_OF[x.pos]||'MID')===group).sort((a,b)=>b.rating-a.rating);
@@ -18187,6 +19396,53 @@ function getScoutedPotential(p) {
     return { lo: Math.max(getBaseRating(p), mid - spread), hi: Math.min(9.9, mid + spread), lvl };
 }
 function scoutQuality() { return getStaffQuality('scout'); }
+function scoutMaxJobs() { return 2 + Math.floor(scoutQuality() / 2); }
+function scoutPlayerCost(p) {
+    const club = GameState.clubs[GameState.activeClubId];
+    const abroad = club && p.clubId !== 'free' && GameState.clubs[p.clubId] && getLeagueCountry(GameState.clubs[p.clubId].leagueId) !== getLeagueCountry(club.leagueId);
+    const tier = acTier();
+    return Math.round((abroad ? 45000 : 18000) * (tier === 1 ? 1 : (tier === 2 ? 0.6 : 0.4)) / 1000) * 1000;
+}
+function scoutPlayerDays(p) {
+    const club = GameState.clubs[GameState.activeClubId];
+    const abroad = club && p.clubId !== 'free' && GameState.clubs[p.clubId] && getLeagueCountry(GameState.clubs[p.clubId].leagueId) !== getLeagueCountry(club.leagueId);
+    return Math.max(3, Math.round(10 - scoutQuality() * 1.2 + (abroad ? 4 : 0)));
+}
+function startScoutPlayer(pid) {
+    const p = GameState.players.find(x => x.id === pid);
+    if (!p) return false;
+    const s = ensureScouting();
+    if (getScoutLevel(p) >= 2) { alert(`Über ${p.name} liegt bereits ein Scout-Bericht vor.`); return false; }
+    if (s.jobs.some(j => j.type === 'player' && j.pid === pid)) { alert(`Der Scout beobachtet ${p.name} bereits.`); return false; }
+    if (s.jobs.length >= scoutMaxJobs()) { alert(`Deine Scouts sind ausgelastet (${s.jobs.length}/${scoutMaxJobs()} Aufträge). Ein besserer Chefscout schafft mehr gleichzeitig.`); return false; }
+    const cost = scoutPlayerCost(p), days = scoutPlayerDays(p);
+    const club = GameState.clubs[GameState.activeClubId];
+    if (club.budget < cost) { alert(`Nicht genug Geld für die Reise des Scouts (${formatMoneyShort(cost)}).`); return false; }
+    bookMoney('youth', -cost);
+    const today = GameState.meta.currentDate || getCurrentGameDate();
+    s.jobs.push({ id: `sj_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e4)}`, type: 'player', pid, name: p.name, startISO: today, doneISO: toISODate(addDaysDate(fromISODate(today), days)), cost });
+    setStatus(`🔭 Scout beobachtet ${p.name} – Bericht in ca. ${days} Tagen (${formatMoneyShort(cost)}).`);
+    saveGame();
+    return true;
+}
+function scoutSearchCost(crit) {
+    const tier = acTier();
+    return Math.round((crit.region === 'ALL' ? 120000 : 60000) * (tier === 1 ? 1 : (tier === 2 ? 0.6 : 0.4)) / 1000) * 1000;
+}
+function startScoutSearch(crit) {
+    const s = ensureScouting();
+    if (s.jobs.length >= scoutMaxJobs()) { alert(`Deine Scouts sind ausgelastet (${s.jobs.length}/${scoutMaxJobs()} Aufträge).`); return false; }
+    const cost = scoutSearchCost(crit);
+    const club = GameState.clubs[GameState.activeClubId];
+    if (club.budget < cost) { alert(`Nicht genug Geld für den Suchauftrag (${formatMoneyShort(cost)}).`); return false; }
+    bookMoney('youth', -cost);
+    const days = Math.max(5, Math.round(15 - scoutQuality() * 1.5 + (crit.region === 'ALL' ? 3 : 0)));
+    const today = GameState.meta.currentDate || getCurrentGameDate();
+    s.jobs.push({ id: `sj_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e4)}`, type: 'search', crit: { ...crit }, startISO: today, doneISO: toISODate(addDaysDate(fromISODate(today), days)), cost });
+    setStatus(`🔭 Suchauftrag gestartet – Ergebnisse in ca. ${days} Tagen (${formatMoneyShort(cost)}).`);
+    saveGame();
+    return true;
+}
 function describeScoutCrit(c) {
     return `${c.pos === 'ALL' ? 'alle Positionen' : c.pos} • bis ${c.maxAge} J. • Ablöse bis ${c.maxFee > 0 ? formatMoneyShort(c.maxFee) : 'egal'} • ${c.region === 'ALL' ? 'weltweit' : (COUNTRY_LABELS[c.region] || c.region)}`;
 }
@@ -18291,6 +19547,23 @@ function ensureNlz() {
 }
 function getNlzLevel() { return ensureNlz().level || 1; }
 function getNlzInfo(l = getNlzLevel()) { return NLZ_LEVELS[Math.max(1, Math.min(5, l))]; }
+function startNlzUpgrade() {
+    const n = ensureNlz();
+    if (n.build) { alert('Der Ausbau läuft bereits.'); return false; }
+    if (n.level >= 5) { alert('Dein NLZ hat bereits die höchste Stufe.'); return false; }
+    const next = NLZ_LEVELS[n.level + 1];
+    const club = GameState.clubs[GameState.activeClubId];
+    if (isTransferEmbargo()) { alert('Bei kritischer Finanzlage genehmigt das Präsidium keinen Ausbau.'); return false; }
+    if (club.budget < next.cost) { alert(`Nicht genug Geld: Der Ausbau kostet ${formatMoneyShort(next.cost)}. Tipp: Ein Bankkredit (💶 FINANZEN) kann eine Investition vorfinanzieren.`); return false; }
+    if (!confirm(`NLZ ausbauen auf Stufe ${n.level + 1} „${next.label}“?\n\nKosten: ${formatMoneyShort(next.cost)} • Bauzeit ${next.days} Tage\nLaufende Kosten danach: ${formatMoneyShort(next.monthly)} pro Monat (bisher ${formatMoneyShort(getNlzInfo().monthly)})`)) return false;
+    bookMoney('youth', -next.cost);
+    const today = GameState.meta.currentDate || getCurrentGameDate();
+    n.build = { to: n.level + 1, doneISO: toISODate(addDaysDate(fromISODate(today), next.days)) };
+    changeBoardMood(1, 'Investition in den Nachwuchs');
+    addInbox('🏗️', `NLZ-Ausbau gestartet`, `Der Ausbau zur Stufe ${n.level + 1} „${next.label}“ hat begonnen (${formatMoneyShort(next.cost)}). Fertigstellung am ${formatGameDate(n.build.doneISO)}.`, 'youth');
+    saveGame();
+    return true;
+}
 function processNlz(oldISO, newISO) {
     const n = ensureNlz();
     if (n.build && n.build.doneISO <= newISO) {
@@ -18371,6 +19644,62 @@ function ensureCredit() {
     if (!Array.isArray(GameState.credit.history)) GameState.credit.history = [];
     return GameState.credit;
 }
+function getCreditLimit() {
+    const tier = acTier();
+    const base = tier === 1 ? 25000000 : (tier === 2 ? 6000000 : 2000000);
+    const club = GameState.clubs[GameState.activeClubId];
+    const cap = (club && club.stadium && club.stadium.capacity) || 20000;
+    const ref = tier === 1 ? 45000 : (tier === 2 ? 22000 : 10000);
+    return Math.round(base * clampNum(cap / ref, 0.6, 1.6) / 100000) * 100000;
+}
+function getCreditRate() {
+    const club = GameState.clubs[GameState.activeClubId];
+    let r = 0.05 + (acTier() > 1 ? 0.01 : 0);
+    if (club && club.budget < 0) r += 0.03;
+    const st = getFinanceStatus().key;
+    if (st === 'warn') r += 0.02;
+    const bm = (GameState.board && typeof GameState.board.mood === 'number') ? GameState.board.mood : 60;
+    if (bm < 35) r += 0.01;
+    return parseFloat(r.toFixed(3));
+}
+function creditInstallment(amount, rate, months) {
+    const i = rate / 12;
+    return Math.round(amount * i / (1 - Math.pow(1 + i, -months)));
+}
+function takeCredit(amount, years) {
+    const c = ensureCredit();
+    if (c.active) { alert('Du hast bereits einen laufenden Kredit. Zahle ihn zuerst zurück.'); return false; }
+    if (isTransferEmbargo()) { alert('Bei kritischer Finanzlage (Transfersperre) gibt die Bank keinen Kredit.'); return false; }
+    const limit = getCreditLimit();
+    if (amount <= 0 || amount > limit) { alert(`Der Kreditrahmen liegt bei ${formatMoneyShort(limit)}.`); return false; }
+    const rate = getCreditRate(), months = years * 12;
+    const inst = creditInstallment(amount, rate, months);
+    if (!confirm(`Kredit über ${formatMoneyShort(amount)} aufnehmen?\n\nZins ${(rate * 100).toFixed(1)} % p. a. • Laufzeit ${years} ${years === 1 ? 'Jahr' : 'Jahre'}\nMonatliche Rate: ${formatMoneyShort(inst)} (gesamt ${formatMoneyShort(inst * months)})\n\nDie Rate wird jeden Monat automatisch abgebucht – auch wenn das Konto im Minus ist.`)) return false;
+    const today = GameState.meta.currentDate || getCurrentGameDate();
+    c.active = { amount, rate, months, inst, remaining: amount, paidMonths: 0, interestPaid: 0, startISO: today, lastMonth: acMonthKey(today) };
+    bookMoney('credit', amount);
+    changeBoardMood(amount > limit * 0.5 ? -3 : -1, 'Bankkredit aufgenommen');
+    addInbox('🏦', `Kredit aufgenommen: ${formatMoneyShort(amount)}`, `Laufzeit ${years} ${years === 1 ? 'Jahr' : 'Jahre'}, ${(rate * 100).toFixed(1)} % Zinsen. Monatliche Rate ${formatMoneyShort(inst)}. Das Präsidium beobachtet die Verschuldung genau.`, 'board');
+    saveGame();
+    return true;
+}
+function repayCreditEarly() {
+    const c = ensureCredit();
+    const a = c.active;
+    if (!a) return false;
+    const fee = Math.round(a.remaining * 0.01);
+    const club = GameState.clubs[GameState.activeClubId];
+    if (club.budget < a.remaining + fee) { alert(`Für die Sondertilgung brauchst du ${formatMoneyShort(a.remaining + fee)} (Restschuld + 1 % Gebühr).`); return false; }
+    if (!confirm(`Kredit vorzeitig zurückzahlen?\n\nRestschuld ${formatMoneyShort(a.remaining)} + 1 % Gebühr (${formatMoneyShort(fee)})`)) return false;
+    bookMoney('credit', -a.remaining);
+    bookMoney('interest', -fee);
+    c.history.unshift({ amount: a.amount, start: a.startISO, end: GameState.meta.currentDate, interest: a.interestPaid + fee, early: true });
+    c.active = null;
+    changeBoardMood(2, 'Kredit getilgt');
+    addInbox('🏦', 'Kredit vollständig getilgt', 'Der Verein ist schuldenfrei bei der Bank. Das Präsidium ist erleichtert.', 'board');
+    saveGame();
+    return true;
+}
 function processCredit(oldISO, newISO) {
     const c = ensureCredit();
     const a = c.active;
@@ -18449,6 +19778,11 @@ function evaluateBoardBudgetAtSeasonEnd() {
         changeBoardMood(-pen, 'Budgetvorgabe verfehlt');
         addInbox('❌', 'Budgetvorgabe verfehlt', `${s.overT ? `Transfers netto ${formatMoneyShort(s.spent)} statt höchstens ${formatMoneyShort(s.transfer)}. ` : ''}${s.overP ? `Gehälter ${formatMoneyShort(s.payroll)} statt höchstens ${formatMoneyShort(s.payrollCap)}. ` : ''}Das Präsidium zieht Vertrauen ab (−${pen}).`, 'board');
     }
+}
+function confirmBoardBudgetForFee(fee, what) {
+    const s = getBoardBudgetStatus();
+    if (!s || fee <= 0 || fee <= s.left) return true;
+    return confirm(`📋 Budgetvorgabe des Präsidiums\n\n${what}: ca. ${formatMoneyShort(fee)} – verbleibendes Transferbudget nur ${formatMoneyShort(Math.max(0, s.left))}.\nÜberschreitungen kosten Rückhalt im Präsidium. Trotzdem verhandeln?`);
 }
 function processAcademyDaily(oldISO, newISO) {
     if (!GameState.activeClubId) return;
@@ -19837,6 +21171,9 @@ async function activate(id, draft){
         const snapshot=dashboard();
         checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true}));
         sessionSlot=id;
+        activeNegotiation=null;
+        calendarFriendlyOffers=[];
+        PackageAudio.stopAll();
         return snapshot;
     } catch(error){ GameState=previous; throw error; }
     finally {activating=false;}
@@ -20551,3 +21888,808 @@ export const matchOps={
         queueMatchUpdate();
     }
 };
+
+const clubSponsorSlots={main:'Trikotsponsor',boards:'Bandenwerbung',kit:'Ausrüster',naming:'Stadionnamensrechte'};
+const managedClub=()=>GameState.clubs[GameState.activeClubId];
+const playerById=id=>GameState.players.find(p=>String(p.id)===String(id));
+const saveClubChange=()=>{saveGame();queueMatchUpdate()};
+function requireClubAction(){
+    requireCareer();
+    if(matchBusy())throw Error('Diese Vereinsaktion ist erst nach der Begegnung möglich.');
+}
+function projectClubPlayer(p){
+    return {id:p.id,name:p.name,pos:p.pos,age:p.age,rating:p.rating,club:getAnyClubName(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,
+        fee:calculateTransferFee(p),value:calculateMarketValue(p),salary:p.salary,until:p.contractUntil,nat:p.nat,
+        listed:p.transferListed,asking:p.askingMult||1,listedForSale:isOnTransferMarket(p),canTransfer:!p.loanFrom&&!p.pendingMove,loanFrom:p.loanFrom,
+        loanUntil:p.loanUntil,loanShare:p.loanShare,loanOption:p.loanOption};
+}
+function financeProjection(){
+    const f=ensureFinanceLedger();
+    return {budget:managedClub().budget,labels:Object.fromEntries(Object.entries(FINANCE_CATEGORIES).map(([k,v])=>[k,v.label])),ledger:structuredClone(f),plan:buildClubFinancePlan(),status:getFinanceStatus(),
+        prior:structuredClone(f.lastSeason),staff:getStaffAnnualCost(),payroll:getUserPayroll(),
+        costs:getAnnualOperatingCosts(GameState.activeClubId),credit:structuredClone(ensureCredit()),limit:getCreditLimit(),
+        rate:getCreditRate(),embargo:isTransferEmbargo(),history:structuredClone(GameState.transferHistory||[])};
+}
+function stadiumProjection(){
+    const c=managedClub(),st=c.stadium,project=GameState.stadiumProject;
+    return {stadium:core.snapshot().stadium,facilities:structuredClone(st),forecast:calculateStadiumForecast(c),
+        upkeep:getStadiumUpkeep(c),limit:getStadiumMaxCapacity(c),project:project?{...structuredClone(project),...getStadiumProjectInfo(project)}:null,
+        offers:STADIUM_UPGRADES.map(u=>({id:u.id,desc:u.desc,...getUpgradeOffer(c,u)})),budget:c.budget};
+}
+function scoutProjection(){
+    const s=ensureScouting();
+    return {quality:scoutQuality(),max:scoutMaxJobs(),jobs:s.jobs.map(j=>({...j,label:j.type==='player'?j.name:describeScoutCrit(j.crit)})),
+        countries:[...new Set(Object.values(GameState.leagues).map(l=>l.country||'DE'))].sort().map(c=>[c,COUNTRY_LABELS[c]||c]),
+        positions:Object.keys(POS_ORDER).sort((a,b)=>POS_ORDER[a]-POS_ORDER[b]),
+        reports:Object.entries(s.reports).flatMap(([id,report])=>{const p=playerById(id);return p?[{...report,id,name:p.name}]:[];}).reverse(),
+        shortlist:getScoutShortlist().map(playerById).filter(Boolean).map(projectClubPlayer),
+        results:s.results.map(r=>({date:r.date,label:describeScoutCrit(r.crit),players:r.ids.map(playerById).filter(Boolean).map(projectClubPlayer)}))};
+}
+function academyProjection(){
+    const a=GameState.youthAcademy,n=ensureNlz(),league=a?.league;
+    return {facility:{...getNlzInfo(),level:n.level,build:structuredClone(n.build),next:n.level<5?getNlzInfo(n.level+1):null},
+        players:(a?.players||[]).map(y=>({id:y.id,name:y.name,pos:y.pos,age:y.age,rating:y.rating,potential:y.potential,
+            fee:y.fee,plan:y.plan,plans:Object.entries(YOUTH_PLAN_LABELS),apps:y.apps,minutes:y.minutes,goals:y.goals,history:y.history,blocked:getYouthPromotionBlock(y)})),
+        league:league?getYouthStandings(league):[],staff:structuredClone(GameState.staff||{})};
+}
+function staffProjection(){
+    const offers=GameState.staffOffers||[];
+    return Object.entries(STAFF_ROLES).map(([id,r])=>({id,label:r.title,description:r.desc,
+        employee:structuredClone(GameState.staff?.[id]),
+        offers:offers.filter(o=>o.role===id).map(o=>({...o,blocked:isNegoBlocked('staff:'+o.id)}))}));
+}
+function sponsorProjection(){
+    ensureSponsorOffersInitialized();ensureKitOffers();ensureNamingOffers();
+    const s=GameState.sponsors;
+    return {slots:Object.entries(clubSponsorSlots).map(([id,label])=>({id,label,deal:structuredClone(s[id]),
+        penalty:getSponsorTerminationPenalty(id),offers:structuredClone(s[sponsorPoolKey(id)]||[])})),share:getSponsorSeasonShare()};
+}
+function marketProjection(criteria){
+    const c=managedClub(),view=criteria||{};
+    const list=view.watch?getScoutShortlist().map(playerById).filter(Boolean):getMarketFilteredPlayers({
+        marketNameSearch:view.query,marketScope:view.scope,marketAgeMin:view.minAge,marketAgeMax:view.maxAge,
+        marketMinRating:view.minRating,marketMaxFee:view.maxFee,marketContractMax:view.contract,
+        marketExactPos:view.pos,marketPosFilter:'ALL',marketStatus:view.status,marketLeague:view.league,
+        marketNat:view.nation,marketSortBy:view.sort
+    }).rows.map(row=>row.p);
+    const page=Math.max(0,Number(view.page)||0);
+    return {total:list.length,players:list.slice(page*40,page*40+40).map(projectClubPlayer),window:getTransferWindow(),
+        filters:{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
+            nations:[...new Set(GameState.players.map(getPlayerNat).filter(Boolean))].sort().map(n=>[n,COUNTRY_LABELS[n]||n]),
+            years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)},
+        own:getClubPlayers().map(projectClubPlayer),pending:getPendingTransfers().map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
+        offers:(GameState.transferOffers||[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),
+        loans:[...getLoanedInPlayers(),...getLoanedOutPlayers()].map(projectClubPlayer)};
+}
+function clubPlayerProjection(id){
+    const p=playerById(id);
+    if(!p)return null;
+    const scout=ensureScouting(),knowledge=getScoutedPotential(p);
+    return {...projectClubPlayer(p),potential:knowledge,report:scout.reports[p.id],watch:getScoutShortlist().includes(p.id),
+        canScout:getScoutLevel(p)<2&&!scout.jobs.some(j=>j.pid===p.id),scoutCost:scoutPlayerCost(p),
+        blocked:p.clubId===GameState.activeClubId?contractExtensionBlockReason(p):null,transferBlocked:isTransferBlocked(p.id),
+        crest:GameState.clubs[p.clubId]?clubCrestSource(GameState.clubs[p.clubId]):null};
+}
+export const clubOps={
+    finance:financeProjection,stadium:stadiumProjection,sponsors:sponsorProjection,academy:academyProjection,
+    scouts:scoutProjection,market:marketProjection,player:clubPlayerProjection,staff:staffProjection,
+    action(action,id,values={}){
+        requireClubAction();
+        const c=managedClub(),p=playerById(id);
+        switch(action){
+          case 'stadium-build':{
+            const upgrade=STADIUM_UPGRADES.find(u=>u.id===id);
+            if(!upgrade||GameState.stadiumProject)throw Error('Es läuft bereits ein Stadion-Bauprojekt.');
+            const quote=getUpgradeOffer(c,upgrade);
+            if(quote.blocked)throw Error(quote.blocked);
+            if(c.budget<quote.cost)throw Error('Nicht genügend Budget für diesen Ausbau.');
+            const project=startStadiumProject(c,upgrade);
+            if(!project)return;
+            addInbox('🏗️',`Bauauftrag erteilt: ${quote.title}`,
+                `Baubeginn ${formatGameDate(project.startISO,true)}. Fertigstellung voraussichtlich ${formatGameDate(project.etaISO,true)}. Kosten: ${formatMoneyShort(quote.cost)}.`,'stadium');
+            break;
+          }
+          case 'ticket':{
+            const price=Number(id);
+            if(!Number.isInteger(price)||price<10||price>70)return;
+            c.stadium.ticketPrice=price;
+            break;
+          }
+          case 'credit':
+            if(Number.isSafeInteger(+values.amount)&&[1,2,3,4].includes(+values.years))takeCredit(+values.amount,+values.years);
+            return;
+          case 'repay':repayCreditEarly();return;
+          case 'nlz':startNlzUpgrade();return;
+          case 'youth-plan':{
+            const prospect=GameState.youthAcademy?.players.find(y=>y.id===id);
+            if(!prospect||!Object.hasOwn(YOUTH_PLAN_LABELS,values.plan))return;
+            prospect.plan=values.plan;
+            break;
+          }
+          case 'youth-scout':
+            if(c.budget<250000||GameState.youthAcademy.players.length>=YOUTH_TEAM_MAX)return;
+            if(bookMoney('youth',-250000)){
+                const added=ensureYouthPool(true);
+                setStatus(`${added.length} Jugendtalente gescoutet (−250k €).`);
+            }
+            break;
+          case 'scout':
+            if(p&&p.clubId!==c.id)startScoutPlayer(p.id);
+            return;
+          case 'search':{
+            const crit={pos:values.pos,maxAge:+values.age,maxFee:+values.fee,region:values.region};
+            if(!['ALL',...Object.keys(POS_ORDER)].includes(crit.pos)||![19,21,23,26,30,40].includes(crit.maxAge)||
+                ![0,500000,1000000,3000000,8000000,20000000].includes(crit.maxFee)||
+                !['ALL',...Object.values(GameState.leagues).map(l=>l.country||'DE')].includes(crit.region))return;
+            startScoutSearch(crit);
+            return;
+          }
+          case 'watch':if(p&&p.clubId!==c.id)toggleScoutShortlist(p.id);break;
+          case 'list':
+            if(!p||p.clubId!==c.id||p.loanFrom||getPendingFor(p.id)||![0.8,0.9,1,1.1,1.2,1.3].includes(+values.asking))return;
+            setTransferListed(p,!p.transferListed,+values.asking);
+            break;
+          case 'quick-sell':
+            if(p&&p.clubId===c.id&&!p.loanFrom&&!getPendingFor(p.id)&&getClubPlayers().length>MIN_SQUAD_SIZE&&confirm(`${p.name} für ${formatMoneyShort(getQuickSalePrice(p))} anbieten?`)){
+                const sale=quickSellPlayer(p);
+                if(!sale)throw Error('Der Verkauf konnte nicht abgeschlossen werden.');
+            }
+            break;
+          case 'reject':
+            if((GameState.transferOffers||[]).some(o=>o.id===id&&o.status==='open'))rejectTransferOffer(id);break;
+          case 'option':
+            if(p&&isLoanedIn(p))exerciseLoanOption(p);
+            break;
+          case 'lend':
+            if(p&&p.clubId===c.id&&[0.5,0.75,1].includes(+values.share)){
+                const res=loanOutPlayer(p,+values.share);
+                if(res&&!res.ok)throw Error(res.msg||'Die Leihe ist derzeit nicht möglich.');
+            }
+            break;
+          default:return;
+        }
+        saveClubChange();
+    }
+};
+
+const clubSubmit={
+    transfer:submitTransfer,transferFee:submitTransferFee,sale:submitSale,contract:submitContract,
+    loan:submitLoan,loanPlayer:submitLoanPlayer,youth:submitYouth,sponsor:submitSponsor,staff:submitStaff
+};
+function sponsorAction(action,slot,id){
+    const c=managedClub(),s=GameState.sponsors;
+    if(action==='refresh'){
+        if(Object.keys(clubSponsorSlots).every(key=>s[key]))return;
+        if(c.budget<100000)throw Error('Nicht genügend Budget für die Agentur-Gebühr (100.000 €).');
+        bookMoney('other',-100000);
+        activeNegotiation=null;
+        ensureSponsorOffersInitialized(true);
+        if(s.kit)s.offersKit=[];
+        s.offersNaming=s.naming?[]:generateNamingOffers();
+        saveClubChange();return;
+    }
+    if(!Object.hasOwn(clubSponsorSlots,slot))return;
+    const pool=sponsorPoolKey(slot),deal=s[slot];
+    if(action==='terminate'){
+        if(!deal)return;
+        const penalty=getSponsorTerminationPenalty(slot);
+        if(!confirm(`Vertrag mit ${deal.name} bis ${deal.untilYear} kündigen? Vertragsstrafe: ${formatMoneyShort(penalty)}.`))return;
+        bookMoney('sponsors',-penalty);
+        s[slot]=null;
+        if(slot==='naming'){changeFanMood(3,'Alter Stadionname ist zurück');s.offersNaming=[];ensureNamingOffers();}
+        else s[pool]=decorateSponsorOffers(generateSponsorOffersForSlot(slot));
+        addInbox('✂️',`Sponsorvertrag gekündigt: ${deal.name}`,
+            `Der Vertrag mit ${deal.name} wurde vorzeitig beendet. Vertragsstrafe: ${formatMoneyShort(penalty)}. Neue Angebote für den freien Platz liegen vor.`,'sponsor');
+        saveClubChange();return;
+    }
+    const offer=action==='renew'?createSponsorRenewalOffer(slot):(s[pool]||[]).find(o=>o.id===id);
+    if(!offer||(deal&&!offer.renewalOf))return;
+    const max=action==='renew'?Math.max(1,negoRandomReservation(1,1.15)+(getSponsorFormFactor()-1)*0.5):
+        negoRandomReservation(1.02,1.24)+(offer.style==='Erfolg'?0.04:0);
+    negoStart({kind:'sponsor',voice:'sponsor',key:'sponsor:'+offer.name,targetId:offer.id,
+        name:offer.name,reservation:1/max,maxReservation:1,extra:{slot}});
+}
+function dealForm(){
+    const n=activeNegotiation;
+    if(!n)return null;
+    const p=playerById(n.targetId), x=n.extra, end=getCurrentSeasonEndYear();
+    const choice=(key,label,options,initial)=>({key,label,options:options.map(v=>Array.isArray(v)?v:[v.value,v.label]),initial});
+    const number=(key,label,values,initial,formatter=value=>String(value))=>choice(key,label,values.map(v=>[v,formatter(v)]),initial);
+    const money=(key,label,values,initial)=>number(key,label,values,initial,formatMoneyShort);
+    const contract=p&&['contract','transfer'].includes(n.kind);
+    let form=[], details=[];
+    if(contract){
+        const years=n.kind==='contract'?[1,2,3,4]:[2,3,4];
+        form=[number('nego-years','Laufzeit',years,n.sel.years??(n.kind==='contract'?2:3),v=>`${v} J. · bis ${end+v}`),
+            choice('nego-salary','Gehalt pro Jahr',SALARY_STEPS.map(s=>[s.value,formatMoneyShort(salaryForStep(p,s.value))]),n.sel.salary??1),
+            money('nego-bonus','Handgeld',[0,250000,750000,1500000,3000000],n.sel.bonus??0)];
+        if(x.asking>0)details.push('Ablöserichtwert '+formatMoneyShort(x.asking));
+    }else if(n.kind==='transferFee'){
+        form=[choice('nego-fee','Ablöse',FEE_STEPS.map(s=>[s.value,formatMoneyShort(feeForStep(x.askingFee,s.value))]),n.sel.fee??1)];
+    }else if(n.kind==='sale'){
+        const o=(GameState.transferOffers||[]).find(o=>o.id===x.offerId);
+        if(o)form=[choice('nego-sale-demand','Ablöse',SALE_DEMAND_STEPS.map(s=>
+            [s.value,formatMoneyShort(Math.round(o.fee*s.value/50000)*50000)]),n.sel.demand??1)];
+    }else if(n.kind==='loan'){
+        form=[choice('nego-loan-fee','Leihgebühr',LOAN_FEE_STEPS.map(s=>[s.value,formatMoneyShort(loanFeeForStep(x.baseFee,s.value))]),n.sel.fee??1),
+            choice('nego-loan-share','Gehaltsanteil',LOAN_SHARE_STEPS,n.sel.share??1),
+            choice('nego-loan-option','Kaufoption',LOAN_OPTION_STEPS,n.sel.option??0)];
+    }else if(n.kind==='loanPlayer'){
+        form=[choice('nego-loanp-raise','Gehaltszulage',LOAN_RAISE_STEPS,n.sel.raise??0),
+            money('nego-loanp-bonus','Leihprämie',LOAN_BONUS_STEPS,n.sel.bonus??0)];
+    }else if(n.kind==='sponsor'){
+        const slot=x.slot;
+        const offer=(GameState.sponsors[sponsorPoolKey(slot)]||[]).find(o=>o.id===n.targetId);
+        form=[choice('nego-sp-demand','Forderung',SPONSOR_DEMAND_STEPS,n.sel.demand??1),
+            number('nego-sp-years','Laufzeit',slot==='naming'?[2,3,5]:[1,2,3],n.sel.years??2,v=>`${v} J.`)];
+        if(slot==='kit')form.push(choice('nego-sp-share','Fanartikel-Erlösanteil',KIT_SHARE_STEPS,n.sel.share??0.1));
+        if(offer)details=[clubSponsorSlots[slot],'Fix '+formatMoneyShort(offer.perMatch),'Antritt '+formatMoneyShort(offer.signOnBonus),
+            'Siegprämie '+formatMoneyShort(offer.winBonus),offer.stadiumName];
+    }else if(n.kind==='staff'){
+        const candidate=GameState.staffOffers.find(o=>o.id===n.targetId);
+        if(candidate){
+            form=[choice('nego-staff-salary','Gehalt pro Jahr',STAFF_SALARY_STEPS.map(s=>
+                [s.value,formatMoneyShort(Math.round(candidate.salary*s.value/10000)*10000)]),n.sel.salary??1),
+                number('nego-staff-years','Laufzeit',[1,2,3],n.sel.years??candidate.prefYears??2,v=>`${v} J.`)];
+            details=[STAFF_ROLES[candidate.role].title,`${candidate.quality} Sterne`];
+        }
+    }else if(n.kind==='youth'){
+        const y=GameState.youthAcademy.players.find(y=>y.id===x.yid);
+        if(y){
+            form=[choice('nego-ysalary','Gehalt pro Jahr',SALARY_STEPS.filter(s=>s.value<=1.3).map(s=>
+                [s.value,formatMoneyShort(Math.round(y.salary*s.value/10000)*10000)]),n.sel.salary??1),
+                number('nego-yyears','Laufzeit',[2,3,4,5],n.sel.years??3,v=>`${v} J.`)];
+            details=[`Ausbildungsgebühr ${formatMoneyShort(y.fee)}`];
+        }
+    }
+    const bid=/Bid$/.test(n.kind);
+    if(bid)details.push(formatMoneyShort(x.fee),...(x.rivals||[]).map(r=>r.name));
+    return {name:n.name,kind:n.kind,status:n.status,log:structuredClone(n.log),quote:n.opening,
+        result:n.extra.resultTxt,form,details:details.filter(Boolean),bid};
+}
+function contractStart(p){
+    if(!p||p.clubId!==GameState.activeClubId)return;
+    const why=contractExtensionBlockReason(p);
+    if(why)throw Error(why);
+    negoStart({kind:'contract',voice:'player',key:'player:'+p.id,targetId:p.id,name:p.name,reservation:computePlayerReservation(p,'contract')});
+}
+function dealBid(action){
+    const n=activeNegotiation,x=n?.extra;
+    if(!n||!['loanBid','transferBid'].includes(n.kind)||n.status!=='open')return;
+    const transfer=n.kind==='transferBid',c=managedClub(),p=playerById(n.targetId);
+    if(!p)return;
+    if(action==='withdraw'){
+        blockNego((transfer?'club:':'loan:')+n.targetId,3);
+        activeNegotiation=null;
+        setStatus(`Du hast dich aus dem Bieterkampf um ${n.name} zurückgezogen.`);
+    }else if(action==='raise'){
+        const fee=transfer?(x.asking>0?roundFee(x.asking*0.10):0):roundFee(x.baseFee*0.10);
+        if(c.budget<(transfer?getSigningTotalCost(x.fee+fee,x.bonus):x.fee+fee+x.bonus))throw Error('Nicht genügend Budget zum Nachbessern.');
+        x.fee+=fee;
+        if(transfer){
+            const salary=Math.round(x.marketSalary*0.10/10000)*10000;
+            x.salary+=salary;
+            if(x.asking<=0)x.bonus+=salary;
+        }else x.raise=Math.min(0.5,x.raise+0.10);
+        x.raises++;
+        escalateRivals(x.rivals,transfer?x.asking:x.baseFee,0.50);
+    }else if(action==='wait'){
+        if(c.budget<(transfer?getSigningTotalCost(x.fee,x.bonus):x.fee+x.bonus))throw Error('Dein Budget reicht nicht mehr aus.');
+        if(transfer)resolveTransferBid(p);else resolveLoanBid(p);
+    }
+    saveClubChange();
+}
+Object.assign(clubOps,{
+    negotiation:dealForm,
+    decide(action,id,value){
+        requireClubAction();
+        const p=playerById(id);
+        switch(action){
+          case 'contract':contractStart(p);break;
+          case 'buy':
+            if(p&&p.clubId!==GameState.activeClubId&&!p.pendingMove&&!p.loanFrom&&!getPendingFor(p.id)&&!isTransferBlocked(p.id)&&!checkTransferEmbargo(p)){
+                if(getClubPlayers().length>=MAX_SQUAD_USER)throw Error('Der Kader ist voll.');
+                if(confirmBoardBudgetForFee(calculateTransferFee(p),`Ablöse für ${p.name}`))startTransferNegotiation(p);
+            }
+            break;
+          case 'loan':
+            if(!p||p.clubId==='free'||p.clubId===GameState.activeClubId||p.loanFrom||p.pendingMove||getPendingFor(p.id))return;
+            if(checkTransferEmbargo(p))return;
+            if(getClubPlayers().length>=MAX_SQUAD_USER)throw Error('Der Kader ist voll.');
+            if(isNegoBlocked('loan:'+p.id)||isNegoBlocked('loanp:'+p.id)||isTransferBlocked(p.id))
+                throw Error('Der Spieler oder sein Verein ist vorerst nicht gesprächsbereit.');
+            if(!playerAcceptsLoanMove(p)){
+                blockNego('loan:'+p.id,3);
+                saveClubChange();
+                throw Error(`${p.name} hat kein Interesse daran, zu einem schwächeren Verein ausgeliehen zu werden.`);
+            }
+            startLoanNegotiation(p);
+            break;
+          case 'sale':startSaleNegotiation(id);break;
+          case 'youth':{
+            const y=GameState.youthAcademy?.players.find(y=>y.id===id);
+            if(y&&!getYouthPromotionBlock(y)&&!isNegoBlocked('youth:'+id))startYouthNegotiation(y);
+            break;
+          }
+          case 'staff':{
+            const candidate=GameState.staffOffers.find(o=>o.id===id);
+            if(candidate&&!GameState.staff[candidate.role]&&!isNegoBlocked('staff:'+id))negoStart({
+                kind:'staff',voice:'staff',key:'staff:'+id,targetId:id,name:candidate.name,
+                reservation:negoRandomReservation(0.90,1.08)+0.02*(candidate.quality-3)
+            });
+            break;
+          }
+          case 'staff-fire':{
+            const current=GameState.staff[id];
+            if(!current||!Object.hasOwn(STAFF_ROLES,id))return;
+            const cost=getStaffSeverance(current);
+            if(!confirm(`${current.name} entlassen? Abfindung: ${formatMoneyShort(cost)}.`))return;
+            bookMoney('staff',-cost);
+            GameState.staff[id]=null;
+            const fresh=refreshStaffApplicants(id);
+            addInbox(STAFF_ROLES[id].icon,`${STAFF_ROLES[id].title} entlassen`,
+                `${current.name} wurde freigestellt. Abfindung: ${formatMoneyShort(cost)}. ${fresh.length} Kandidaten haben sich gemeldet.`,'staff');
+            saveClubChange();break;
+          }
+          case 'intl-accept':
+            if(intlAcceptOffer(id))saveClubChange();break;
+          case 'intl-decline':
+            if(GameState.intl.offers.some(o=>o.nat===id)){intlDeclineOffer(id);saveClubChange();}break;
+          case 'sponsor':sponsorAction('open',id,value);break;
+          case 'sponsor-renew':sponsorAction('renew',id);break;
+          case 'sponsor-end':sponsorAction('terminate',id);break;
+          case 'sponsor-refresh':sponsorAction('refresh');break;
+          case 'cancel':activeNegotiation=null;break;
+          case 'raise':case 'wait':case 'withdraw':dealBid(action);break;
+        }
+    },
+    inboxAction(index){
+        if(!sessionSlot)return null;
+        const a=GameState.inbox[index]?.action;
+        if(a?.type==='transferOffer')return (GameState.transferOffers||[]).some(o=>o.id===a.offerId&&o.status==='open')?a:null;
+        if(a?.type==='intlOffer')return GameState.intl.offers.some(o=>o.nat===a.nat)?a:null;
+        if(a?.type==='player'&&playerById(a.pid))return a;
+        return null;
+    },
+    submit(values){
+        requireClubAction();
+        const n=activeNegotiation;
+        if(!n||n.status!=='open')return;
+        const form=dealForm().form;
+        if(!form.length||form.some(f=>!f.options.some(([value])=>String(value)===values[f.key])))return;
+        if(n.kind==='staff'){
+            const candidate=GameState.staffOffers.find(o=>o.id===n.targetId);
+            if(!candidate||GameState.staff[candidate.role])return;
+        }
+        if(n.kind==='sponsor'&&GameState.sponsors[n.extra.slot]&&
+            !(GameState.sponsors[sponsorPoolKey(n.extra.slot)]||[]).some(o=>o.id===n.targetId&&o.renewalOf))return;
+        clubSubmit[n.kind]?.(values);
+        queueMatchUpdate();
+    }
+});
+
+// transfers.js · bindTransferNegotiationPanel
+function submitTransfer(values){
+
+
+            const club = GameState.clubs[GameState.activeClubId];
+            const target = GameState.players.find(p => p.id === activeNegotiation.targetId);
+            if (!club || !target) return;
+if (getClubPlayers().length >= MAX_SQUAD_USER) {
+                alert(`Dein Kader ist voll (${MAX_SQUAD_USER} Spieler).`);
+                return;
+            }
+            const sel = ({years:Number(values["nego-years"]??2),salary:Number(values["nego-salary"]??1),bonus:Number(values["nego-bonus"]??0)});
+            activeNegotiation.sel = sel;
+            const fee = activeNegotiation.extra.agreedFee || 0;
+            const need = getSigningTotalCost(fee, sel.bonus);
+            if (club.budget < need) {
+                alert(`Nicht genügend Budget! Benötigt: ${formatMoneyShort(need)} (Ablöse${fee > 0 ? ' + Beraterhonorar' : ''} + Handgeld). (kein Versuch verbraucht)`);
+                return;
+            }
+            const salary = salaryForStep(target, sel.salary);
+            const offerLabel = `${formatMoneyShort(salary)}/J., ${sel.years} J.${sel.bonus > 0 ? ', ' + formatMoneyShort(sel.bonus) + ' HG' : ''}`;
+            const rivals = activeNegotiation.extra.rivals || [];
+            const res = negoSubmit(playerOfferScore(target, sel.salary, sel.years, sel.bonus), offerLabel, playerHintBuilder(target, sel));
+            if (res.status !== 'accepted') escalateRivals(rivals, activeNegotiation.extra.asking || fee, 0.40);
+            if (res.status === 'accepted' && activeNegotiation.extra.playerFirst) {
+                // Spieler sagt zu -> Zusage merken, weiter zur Ablöse-Verhandlung mit dem Verein
+                const terms = { salary, years: sel.years, bonus: sel.bonus };
+                setPlayerCommit(target.id, 'transfer', { ...terms, rivals });
+                startTransferFeeStep(target, activeNegotiation.extra.asking || calculateTransferFee(target), rivals, terms);
+                setStatus(`✍️ ${target.name} sagt zu – jetzt mit ${getAnyClubName(target.clubId)} über die Ablöse verhandeln.`);
+            } else if (res.status === 'accepted') {
+                if (rivals.length > 0) {
+                    // Konkurrenz im Spiel: Bieterkampf – Spieler und Verein entscheiden
+                    startTransferBid(target, { asking: activeNegotiation.extra.asking || fee, fee, salary, years: sel.years, bonus: sel.bonus, rivals });
+                } else {
+                    const state = finalizeUserSigning(target, fee, salary, sel.years, sel.bonus);
+                    res.extra.resultTxt = state === 'done'
+                        ? `Transfer perfekt! ${target.name} wechselt zu ${club.name}.`
+                        : `Vorvertrag unterschrieben! ${target.name} wechselt am ${formatGameDate(getTransferWindow().nextOpenISO, true)}.`;
+                }
+            }
+            saveGame();
+            renderHeader();
+
+
+}
+
+// transfers.js · bindTransferFeeNegotiation
+function submitTransferFee(values){
+
+
+            const n = activeNegotiation;
+            const target = GameState.players.find(p => p.id === n.targetId);
+            const club = GameState.clubs[GameState.activeClubId];
+            if (!target || !club) return;
+            const step = parseFloat(values["nego-fee"]) || 1.0;
+            n.sel = { fee: step };
+            const fee = feeForStep(n.extra.askingFee, step);
+            const terms = n.extra.playerTerms || { salary: 0, years: 3, bonus: 0 };
+            const need = getSigningTotalCost(fee, terms.bonus);
+            if (club.budget < need) {
+                alert(`Nicht genügend Budget! Benötigt: ${formatMoneyShort(need)} (Ablöse ${formatMoneyShort(fee)} + Beraterhonorar ${formatMoneyShort(getAgentFee(fee))}${terms.bonus ? ' + Handgeld ' + formatMoneyShort(terms.bonus) : ''}). (kein Versuch verbraucht)`);
+                return;
+            }
+            const res = negoSubmit(step, formatMoneyShort(fee), (r, mood) => {
+                const ok = FEE_STEPS.find(s => s.value >= r - 1e-9);
+                if (mood === 'angry') return ok ? '' : 'Der Verein betrachtet den Spieler als praktisch unverkäuflich.';
+                if (!ok) return 'Sportdirektor: „Für keine Summe, die Sie bieten können – er ist unverkäuflich.“';
+                return `Sportdirektor: „Für ${formatMoneyShort(feeForStep(n.extra.askingFee, ok.value))} wären wir dabei.“`;
+            });
+            if (res.status !== 'accepted') escalateRivals(n.extra.rivals, n.extra.askingFee, 0.45);
+            if (res.status === 'accepted') {
+                clearPlayerCommit(target.id);
+                const rivals = n.extra.rivals || [];
+                if (!n.extra.playerTerms) {
+                    // Sicherheitsnetz (alter Verhandlungsstand): Spielerverhandlung nachholen
+                    negoStart({
+                        kind: 'transfer', voice: 'player', key: 'player:' + target.id, targetId: target.id, name: target.name,
+                        reservation: computePlayerReservation(target, 'transfer'),
+                        extra: { agreedFee: fee, rivals, asking: n.extra.askingFee }
+                    });
+                } else if (rivals.length > 0) {
+                    startTransferBid(target, { asking: n.extra.askingFee, fee, salary: terms.salary, years: terms.years, bonus: terms.bonus, rivals });
+                } else {
+                    const state = finalizeUserSigning(target, fee, terms.salary, terms.years, terms.bonus);
+                    res.extra.resultTxt = state === 'done'
+                        ? `Transfer perfekt! ${target.name} wechselt zu ${club.name}.`
+                        : `Vorvertrag unterschrieben! ${target.name} wechselt am ${formatGameDate(getTransferWindow().nextOpenISO, true)}.`;
+                }
+                setStatus(`💼 Ablöse ${formatMoneyShort(fee)} mit ${getAnyClubName(n.extra.sellerId)} vereinbart.`);
+            } else if (res.status === 'aborted') {
+                const c = getPlayerCommit(target.id, 'transfer');
+                if (c) {
+                    blockNego('club:' + target.id, 1);      // Zusage des Spielers läuft noch: erneuter Versuch ab nächster Woche
+                    res.extra.commitKept = playerCommitLeftText(c);
+                }
+            }
+            saveGame();
+
+
+}
+
+// transfers.js · bindSaleNegotiation
+function submitSale(values){
+
+
+            const n = activeNegotiation;
+            const off = (GameState.transferOffers || []).find(o => o.id === n.extra.offerId);
+            const p = off ? GameState.players.find(x => x.id === off.playerId) : null;
+            if (!off || !p || off.status !== 'open') { activeNegotiation = null;  return; }
+            const demand = parseFloat(values["nego-sale-demand"]) || 1.0;
+            n.sel = { demand };
+            const fee = Math.round(off.fee * demand / 50000) * 50000;
+            const res = negoSubmit(SALE_SCORE(demand), `${formatMoneyShort(fee)}`, (r, mood) => {
+                if (mood === 'angry') return '';
+                const step = findMaxAcceptableStep(SALE_DEMAND_STEPS, v => SALE_SCORE(v), r);
+                return step ? `Der Sportdirektor deutet an: Bis ${formatMoneyShort(Math.round(off.fee * step.value / 50000) * 50000)} würden wir mitgehen.` : '';
+            });
+            const buyerClub = GameState.clubs[off.clubId];
+            if (res.status === 'accepted' && !canCompletePlayerSale(p, off.clubId, fee)) {
+                // Käufer kann die Summe nicht (mehr) aufbringen
+                res.status = 'aborted';
+                res.log[res.log.length - 1].hint = `${buyerClub?.name || "Der Käufer"} kann den Wechsel zu diesen Konditionen nicht abschließen.`;
+            }
+            if (res.status === 'accepted') {
+                const buyerName = getAnyClubName(off.clubId);
+                const state = finalizePlayerSale(p, off.clubId, fee);
+                if (state === 'failed') {
+                    off.status = 'withdrawn';
+                    activeNegotiation = null;
+                    setStatus('Der Transfer konnte nicht gebucht werden.');
+
+                    return;
+                }
+                off.status = 'accepted';
+                res.extra.resultTxt = state === 'done' ? `${p.name} ist verkauft!` : `${p.name} wechselt zum Fensterstart (${formatGameDate(getTransferWindow().nextOpenISO)}).`;
+                setStatus(state === 'done' ? `💰 ${p.name} für ${formatMoneyShort(fee)} an ${buyerName} verkauft!` : `📝 Verkauf von ${p.name} vereinbart – Wechsel zum Fensterstart.`);
+            } else if (res.status === 'aborted') {
+                off.status = 'withdrawn';
+            }
+            saveGame();
+            renderHeader();
+
+
+}
+
+// loans.js · bindLoanNegotiation
+function submitLoan(values){
+
+
+            const n = activeNegotiation;
+            const target = GameState.players.find(p => p.id === n.targetId);
+            const club = GameState.clubs[GameState.activeClubId];
+            if (!target || !club) return;
+            if (getClubPlayers().length >= MAX_SQUAD_USER) {
+                alert(`Dein Kader ist voll (${MAX_SQUAD_USER} Spieler).`);
+                return;
+            }
+            const sel = ({fee:Number(values["nego-loan-fee"]??1),share:Number(values["nego-loan-share"]??1),option:Number(values["nego-loan-option"]??0)});
+            n.sel = sel;
+            const fee = loanFeeForStep(n.extra.baseFee, sel.fee);
+            const terms = n.extra.playerTerms || { raise: 0, bonus: 0 };
+            if (club.budget < fee + (terms.bonus || 0)) {
+                alert(`Nicht genügend Budget! Benötigt: ${formatMoneyShort(fee + (terms.bonus || 0))} (Leihgebühr${terms.bonus ? ' + Leihprämie' : ''}). (kein Versuch verbraucht)`);
+                return;
+            }
+            const score = loanScore(sel.fee, sel.share, sel.option);
+            const label = `${formatMoneyShort(fee)}, ${Math.round(sel.share * 100)}% Gehalt${sel.option ? `, Option ${Math.round(sel.option * 100)}%` : ''}`;
+            const res = negoSubmit(score, label, (r, mood) => {
+                if (mood === 'angry') return '';
+                const ok = findSufficientStep(LOAN_FEE_STEPS, v => loanScore(v, sel.share, sel.option), r);
+                return ok
+                    ? `Sportdirektor: „Bei dieser Gehaltsübernahme${sel.option ? ' und Option' : ''} wären wir ab ${formatMoneyShort(loanFeeForStep(n.extra.baseFee, ok.value))} Leihgebühr dabei.“`
+                    : 'Sportdirektor: „Mit dieser Gehaltsübernahme wird das nichts – übernimm mehr vom Gehalt.“';
+            });
+            if (res.status !== 'accepted') escalateRivals(n.extra.rivals, n.extra.baseFee, 0.45);
+            if (res.status === 'accepted') {
+                clearPlayerCommit(target.id);
+                const rivals = n.extra.rivals || [];
+                if (!n.extra.playerTerms) {
+                    // Sicherheitsnetz (alter Verhandlungsstand): Spielerverhandlung nachholen
+                    negoStart({
+                        kind: 'loanPlayer', voice: 'player', key: 'loanp:' + target.id, targetId: target.id, name: target.name,
+                        reservation: computeLoanPlayerReservation(target, sel.option > 0),
+                        sel: { raise: 0, bonus: 0 },
+                        extra: { baseFee: n.extra.baseFee, sellerId: n.extra.sellerId, fee, share: sel.share, option: sel.option, rivals }
+                    });
+                } else if (rivals.length > 0) {
+                    startLoanBid(target, { baseFee: n.extra.baseFee, sellerId: n.extra.sellerId, fee, share: sel.share, option: sel.option, raise: terms.raise || 0, bonus: terms.bonus || 0, rivals });
+                } else {
+                    const state = finalizeLoanIn(target, fee, sel.share, sel.option, terms.raise || 0, terms.bonus || 0);
+                    res.extra.resultTxt = state === 'done'
+                        ? `Leihe perfekt! ${target.name} spielt bis Saisonende für ${club.name}.`
+                        : `Vorvertrag unterschrieben! ${target.name} kommt am ${formatGameDate(getTransferWindow().nextOpenISO, true)}.`;
+                }
+                setStatus(`🔁 Leihgebühr ${formatMoneyShort(fee)} mit ${getAnyClubName(n.extra.sellerId)} vereinbart.`);
+            } else if (res.status === 'aborted') {
+                const c = getPlayerCommit(target.id, 'loan');
+                if (c) {
+                    blockNego('loan:' + target.id, 1);
+                    res.extra.commitKept = playerCommitLeftText(c);
+                }
+            }
+            saveGame();
+            renderHeader();
+
+
+}
+
+// loans.js · bindLoanPlayerNegotiation
+function submitLoanPlayer(values){
+
+
+            const n = activeNegotiation;
+            const x = n.extra;
+            const target = GameState.players.find(p => p.id === n.targetId);
+            const club = GameState.clubs[GameState.activeClubId];
+            if (!target || !club) return;
+            if (getClubPlayers().length >= MAX_SQUAD_USER) {
+                alert(`Dein Kader ist voll (${MAX_SQUAD_USER} Spieler).`);
+                return;
+            }
+            const raise = parseFloat(values["nego-loanp-raise"]) || 0;
+            const bonus = parseInt(values["nego-loanp-bonus"], 10) || 0;
+            n.sel = { raise, bonus };
+            if (club.budget < (x.fee || 0) + bonus) {
+                alert(`Nicht genügend Budget! Benötigt: ${formatMoneyShort((x.fee || 0) + bonus)} (${x.playerFirst ? 'Leihprämie' : 'Leihgebühr + Leihprämie'}). (kein Versuch verbraucht)`);
+                return;
+            }
+            const ref = target.salary || 0;
+            const label = `${formatMoneyShort(Math.round(ref * (1 + raise) / 10000) * 10000)}/J.${raise ? ` (+${Math.round(raise * 100)}%)` : ''}${bonus ? ', ' + formatMoneyShort(bonus) + ' Prämie' : ''}`;
+            const res = negoSubmit(loanPlayerScore(target, raise, bonus), label, (r, mood) => {
+                if (mood === 'angry') return '';
+                const step = findSufficientStep(LOAN_RAISE_STEPS, v => loanPlayerScore(target, v, bonus), r);
+                return step
+                    ? `Berater-Tipp: Mit${bonus > 0 ? ' dieser Leihprämie und' : ''} ${step.value === 0 ? 'dem aktuellen Gehalt' : `+${Math.round(step.value * 100)}% Gehaltszulage`} wäre er einverstanden.`
+                    : 'Berater-Tipp: Selbst die höchste Zulage reicht nicht – biete zusätzlich eine Leihprämie an.';
+            });
+            if (res.status !== 'accepted') escalateRivals(x.rivals, x.baseFee, 0.40);
+            if (res.status === 'accepted' && x.playerFirst) {
+                const terms = { raise, bonus };
+                setPlayerCommit(target.id, 'loan', { ...terms, rivals: x.rivals || [] });
+                startLoanClubStep(target, x.baseFee, x.rivals || [], terms);
+                setStatus(`🔁 ${target.name} stimmt der Leihe zu – jetzt mit ${getAnyClubName(x.sellerId)} verhandeln.`);
+            } else if (res.status === 'accepted') {
+                if (x.rivals && x.rivals.length > 0) {
+                    startLoanBid(target, { baseFee: x.baseFee, sellerId: x.sellerId, fee: x.fee, share: x.share, option: x.option, raise, bonus, rivals: x.rivals });
+                } else {
+                    const state = finalizeLoanIn(target, x.fee, x.share, x.option, raise, bonus);
+                    res.extra.resultTxt = state === 'done'
+                        ? `Leihe perfekt! ${target.name} spielt bis Saisonende für ${club.name}.`
+                        : `Vorvertrag unterschrieben! ${target.name} kommt am ${formatGameDate(getTransferWindow().nextOpenISO, true)}.`;
+                    setStatus(`🔁 ${target.name}: Leihe vereinbart.`);
+                }
+            }
+            saveGame();
+            renderHeader();
+
+
+}
+
+// squad.js · renderContractsView
+function submitContract(values){
+const club=managedClub(),squad=getClubPlayers(),seasonEnd=getCurrentSeasonEndYear();
+
+                const player = squad.find(p => p.id === activeNegotiation.targetId);
+                if (!club || !player) return;
+                const why = contractExtensionBlockReason(player);
+                if (why) { alert(why); activeNegotiation = null;  return; }
+                const sel = ({years:Number(values["nego-years"]??2),salary:Number(values["nego-salary"]??1),bonus:Number(values["nego-bonus"]??0)});
+                activeNegotiation.sel = sel;
+                if (club.budget < sel.bonus) {
+                    alert("Nicht genügend Budget für dieses Handgeld!");
+                    return;
+                }
+                if (player.age >= 35 && sel.years > 2) {
+                    alert(`${player.name} (${player.age} J.): "In meinem Alter unterschreibe ich maximal für 1 oder 2 Jahre!" (kein Versuch verbraucht)`);
+                    return;
+                }
+                const newSalary = salaryForStep(player, sel.salary);
+                const offerLabel = `${formatMoneyShort(newSalary)}/J., +${sel.years} J.${sel.bonus > 0 ? ', ' + formatMoneyShort(sel.bonus) + ' HG' : ''}`;
+                const n = negoSubmit(playerOfferScore(player, sel.salary, sel.years, sel.bonus), offerLabel, playerHintBuilder(player, sel));
+                const mood = n.log[n.log.length - 1].mood;
+                if (n.status === 'accepted') {
+                    bookMoney('transfersOut', -sel.bonus);
+                    player.salary = newSalary;
+                    player.contractUntil = seasonEnd + sel.years;
+                    adjustPlayerMotivation(player, 6);
+                    setStatus(`✍️ ${player.name} verlängert bis ${player.contractUntil} (${formatMoneyShort(newSalary)}/J.)!`);
+                } else if (n.status === 'aborted') {
+                    adjustPlayerMotivation(player, -6);
+                    addInbox('🚪', `Vertragsgespräche mit ${player.name} gescheitert`, `${player.name} hat die Verhandlungen über eine Vertragsverlängerung abgebrochen und ist enttäuscht (-6% Motivation). Ein neuer Versuch ist frühestens in 3 Wochen/Spielen möglich.`, 'contract');
+                } else if (mood === 'angry') {
+                    adjustPlayerMotivation(player, -2);
+                }
+                saveGame();
+                renderHeader();
+
+
+}
+
+// squad.js · bindYouthNegotiation
+function submitYouth(values){
+
+
+            const n = activeNegotiation;
+            const y = (GameState.youthAcademy.players || []).find(x => x.id === n.extra.yid);
+            const club = GameState.clubs[GameState.activeClubId];
+            if (!y || !club) return;
+            if (getClubPlayers().length >= MAX_SQUAD_USER) { alert(`Dein Kader ist voll (${MAX_SQUAD_USER} Spieler).`); return; }
+            if (getYouthPromotionBlock(y)) { alert(getYouthPromotionBlock(y)); return; }
+            if (club.budget < y.fee) { alert(`Nicht genügend Budget für die Ausbildungsgebühr (${formatMoneyShort(y.fee)})! (kein Versuch verbraucht)`); return; }
+            const salary = parseFloat(values["nego-ysalary"]) || 1.0;
+            const years = parseInt(values["nego-yyears"], 10) || 3;
+            n.sel = { salary, years };
+            const sal = Math.round(y.salary * salary / 10000) * 10000;
+            const res = negoSubmit(salary * (YOUTH_YEAR_FACTOR[years] || 1), `${formatMoneyShort(sal)}/J., ${years} J.`, (r, mood) => {
+                if (mood === 'angry') return '';
+                const ok = findSufficientStep(SALARY_STEPS, v => v * (YOUTH_YEAR_FACTOR[years] || 1), r);
+                return ok ? `Berater-Tipp: Bei ${years} Jahren Laufzeit würde er ab ${formatMoneyShort(Math.round(y.salary * ok.value / 10000) * 10000)}/J. unterschreiben.` : 'Berater-Tipp: Biete eine längere Laufzeit an.';
+            });
+            if (res.status === 'accepted') {
+                const p = promoteYouthTalent(y.id, years, sal);
+                res.extra.resultTxt = p ? `${y.name} unterschreibt bis ${p.contractUntil} für ${formatMoneyShort(sal)}/J.!` : 'Der Profivertrag konnte nicht gebucht werden.';
+                UI.youthCardId = null;
+            }
+            saveGame();
+            renderHeader();
+
+
+}
+
+// staff.js · bindStaffTabEvents
+function submitStaff(values){
+const club=managedClub();
+
+                const cand = GameState.staffOffers.find(o => o.id === activeNegotiation.targetId);
+                if (!cand || !club) return;
+                const salMult = parseFloat(values["nego-staff-salary"]) || 1.0;
+                const years = parseInt(values["nego-staff-years"], 10) || 2;
+                activeNegotiation.sel = { salary: salMult, years };
+                const salary = Math.round(cand.salary * salMult / 10000) * 10000;
+                const n = negoSubmit(staffScore(salMult, years), `${formatMoneyShort(salary)}/J., ${years} J.`, (res, mood) => {
+                    if (mood === 'angry') return '';
+                    const step = findSufficientStep(STAFF_SALARY_STEPS, v => staffScore(v, years), res);
+                    return step ? `Bei ${years} J. Laufzeit wäre er mit ${formatMoneyShort(Math.round(cand.salary * step.value / 10000) * 10000)}/J. dabei.` : 'Er erwartet mehr, als du maximal bieten kannst – versuche eine längere Laufzeit.';
+                });
+                if (n.status === 'accepted') {
+                    GameState.staff[cand.role] = { ...cand, salary, untilYear: getCurrentSeasonEndYear() + years - 1 };
+                    GameState.staffOffers = GameState.staffOffers.filter(o => o.id !== cand.id);
+                    ensureStaffOffersInitialized();
+                    addInbox(STAFF_ROLES[cand.role].icon, `Neuer ${STAFF_ROLES[cand.role].title}`, `${cand.name} (${'★'.repeat(cand.quality)}) hat unterschrieben: ${formatMoneyShort(salary)}/J. bis ${getCurrentSeasonEndYear() + years - 1}.`, 'staff');
+                    setStatus(`🤝 ${cand.name} eingestellt!`);
+                } else if (n.status === 'aborted') {
+                    GameState.staffOffers = GameState.staffOffers.filter(o => o.id !== cand.id);
+                    ensureStaffOffersInitialized();                 // freie Stelle: Bewerberliste wird wieder aufgefüllt
+                }
+                saveGame();
+                renderHeader();
+
+
+}
+
+// sponsors.js · renderSponsorsView
+function submitSponsor(values){
+const club=managedClub(),seasonEnd=getCurrentSeasonEndYear();
+
+                if (!club) return;
+                const slot = activeNegotiation.extra.slot;
+                const poolKey = sponsorPoolKey(slot);
+                const offer = GameState.sponsors[poolKey].find(o => o.id === activeNegotiation.targetId);
+                if (!offer) return;
+                const demand = parseFloat(values["nego-sp-demand"]) || 1.0;
+                const years = parseInt(values["nego-sp-years"], 10) || 2;
+                const shareEl = slot==='kit';
+                const share = shareEl ? (parseFloat(values['nego-sp-share']) || 0.10) : null;
+                activeNegotiation.sel = { demand, years, share };
+                const shareFactor = share !== null ? (1 + (share - 0.10) * 2.5) : 1;
+                const n = negoSubmit(sponsorScore(demand * shareFactor, years), `${Math.round(demand * 100)}% • ${years} J.${share !== null ? ` • ${Math.round(share * 100)}% Fanartikel` : ''}`, (res, mood) => {
+                    if (mood === 'angry') return '';
+                    const step = findMaxAcceptableStep(SPONSOR_DEMAND_STEPS, v => sponsorScore(v * shareFactor, years), res);
+                    if (!step && share !== null && share > 0.10) return 'Bei dieser Fanartikel-Erlösanteil sind wir raus – bitte weniger Beteiligung fordern.';
+                    return step ? `Bei ${years} J. Laufzeit${share !== null ? ` und ${Math.round(share * 100)}% Beteiligung` : ''} ist höchstens „${step.label}“ drin.` : '';
+                });
+                if (n.status === 'accepted' && offer.renewalOf && GameState.sponsors[slot]) {
+                    // v1.30: Verlängerung – gilt ab nächster Saison (Antrittsprämie bei Inkrafttreten)
+                    const mult = demand * sponsorYearsMult(years);
+                    GameState.sponsors[slot].renewal = {
+                        years, untilYear: seasonEnd + years,
+                        perMatch: Math.round((offer.perMatch * mult) / 5000) * 5000,
+                        winBonus: Math.round((offer.winBonus * mult) / 5000) * 5000,
+                        signOnBonus: Math.round((offer.signOnBonus * mult) / 5000) * 5000,
+                        successBonus: offer.successBonus || 0, share: share !== null ? share : GameState.sponsors[slot].share
+                    };
+                    GameState.sponsors[poolKey] = GameState.sponsors[poolKey].filter(o => o.id !== offer.id);
+                    addInbox('💼', `Verlängerung: ${offer.name}`, `${offer.name} verlängert bis ${seasonEnd + years}. Ab nächster Saison: ${formatMoneyShort(GameState.sponsors[slot].renewal.perMatch)} je Spiel, Antrittsprämie ${formatMoneyShort(GameState.sponsors[slot].renewal.signOnBonus)}.`, 'sponsor');
+                    setStatus(`🔁 Vertrag mit ${offer.name} verlängert!`);
+                } else if (n.status === 'accepted') {
+                    if (GameState.sponsors[slot]) { alert('Dieser Werbeplatz ist bereits vergeben. Kündige zuerst den laufenden Vertrag.'); return; }
+                    const mult = demand * sponsorYearsMult(years);
+                    const finalSignOn = Math.round((offer.signOnBonus * mult * getSponsorSeasonShare()) / 5000) * 5000;
+                    bookMoney('sponsors', finalSignOn);
+                    GameState.sponsors[slot] = {
+                        name: offer.name,
+                        sector: offer.sector,
+                        years,
+                        untilYear: seasonEnd + (years - 1),
+                        stadiumName: offer.stadiumName || undefined,
+                        perMatch: Math.round((offer.perMatch * mult) / 5000) * 5000,
+                        winBonus: Math.round((offer.winBonus * mult) / 5000) * 5000,
+                        successBonus: offer.successBonus || 0,
+                        share: share !== null ? share : undefined
+                    };
+                    GameState.sponsors[poolKey] = GameState.sponsors[poolKey].filter(o => o.id !== offer.id);
+                    if (slot === 'naming') changeFanMood(-6, `Stadion wird umbenannt in „${offer.stadiumName}“`);
+                    addInbox('💼', `Sponsorvertrag: ${offer.name}`, `${offer.name} ist neuer ${slot === 'main' ? 'Trikotsponsor' : (slot === 'kit' ? 'Ausrüster' : (slot === 'naming' ? `Namenssponsor – das Stadion heißt ab sofort „${offer.stadiumName}“. Viele Fans sind wenig begeistert (−6 Fan-Stimmung)` : 'Bandenpartner'))} bis ${seasonEnd + years - 1}. Antrittsprämie: +${formatMoneyShort(finalSignOn)}.${share !== null ? ` Fanartikel-Erlösanteil: ${Math.round(share * 100)}%.` : ''}`, 'sponsor');
+                    setStatus(`💼 Vertrag mit ${offer.name} unterschrieben (+${formatMoneyShort(finalSignOn)} Antritt)!`);
+                } else if (n.status === 'aborted') {
+                    GameState.sponsors[poolKey] = GameState.sponsors[poolKey].filter(o => o.id !== offer.id);
+                }
+                saveGame();
+                renderHeader();
+
+
+}

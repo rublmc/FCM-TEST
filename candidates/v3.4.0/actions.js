@@ -1,4 +1,4 @@
-import {core} from './kernel.js';
+import {core,clubOps} from './kernel.js';
 import {btn,row,crest,escape as e} from './ui.js';
 
 export function connect({show,go,render}){
@@ -91,7 +91,15 @@ export function connect({show,go,render}){
     message(i){
       const m=core.snapshot()?.messages[i];if(!m)return;
       core.read(+i);render();
-      show(m.title,'<small>'+e(m.date)+'</small><p class="letter">'+e(m.text)+'</p>'+(m.action&&m.action!=='newspaper'?'<p>Weiterführende Aktion noch nicht integriert.</p>':''));
+      const a=clubOps.inboxAction(+i);
+      const button=(label,key,id)=>btn(label,'club:'+key+':'+encodeURIComponent(id));
+      let contact='';
+      if(a?.type==='transferOffer')contact=button('Verhandeln','sale',a.offerId)+button('Ablehnen','reject',a.offerId);
+      if(a?.type==='intlOffer')contact=button('Nationaltrainer werden','intl-accept',a.nat)+button('Ablehnen','intl-decline',a.nat);
+      if(a?.type==='player')contact=button('Spieler öffnen','player',a.pid);
+      show(m.title,'<small>'+e(m.date)+'</small><p class="letter">'+e(m.text)+'</p>'+
+        (contact?'<div class="toolbar">'+contact+'</div>':m.action&&!['newspaper','transferOffer','player','intlOffer'].includes(m.action)?
+          '<p>Weiterführende Aktion noch nicht integriert.</p>':''));
     },
     'mark-read'(){core.read(-1);render()},
     about(){show('FC Manager 27','<p>3.4.0 · Testversion · Integration Phase 4</p><p>Eigene Testspielstände. Designvorschauen ändern die Karriere nicht.</p>')},

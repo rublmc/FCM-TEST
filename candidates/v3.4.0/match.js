@@ -54,7 +54,7 @@ function tacticsLive(live){
   const bench=t.bench.flatMap((id,i)=>id?[[i,name(id)]]:[]);
   const players=new Map(t.squad.map(p=>[p.id,p]));
   const status=new Map(live.playerStatus.map(([id,p])=>[id,[
-    p.fitness==null?'':Math.round(p.fitness)+' %',p.yellow?'Gelb':'',p.red?'Platzverweis':'',
+    p.fitness==null?'':Math.round(p.fitness)+'\u00a0%',p.yellow?'Gelb':'',p.red?'Platzverweis':'',
     p.injured?'Verletzt':'',p.subbed?'Ausgewechselt':'',p.unavailable?'Nicht verfügbar':'',
     p.grade==null?'':'Note '+p.grade.toLocaleString('de-DE',{minimumFractionDigits:1})
   ].filter(Boolean).join(' · ')]));

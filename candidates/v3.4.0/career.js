@@ -42,7 +42,7 @@ function settings(){
     panel('Sound',toggle('Sound','sound',s.sound)+Object.entries(core.categories).map(([k,label])=>{
       const a=core.audio(k);
       return toggle(label,'enabled:'+k,a.enabled)+`<label class="field">Lautstärke · ${label}<input type="range" min="0" max="100" data-option="volume:${k}" value="${Math.round(100*a.volume)}"></label>`;
-    }).join('')+'<p>Spielaudio folgt mit dem Live-Spiel.</p>',{symbol:'play'}),
+    }).join('')+'<p>Lautstärke und Soundart können getrennt eingestellt werden.</p>',{symbol:'play'}),
     panel('Daten & Import',row('Daten importieren','Datenbank-, Grafik- und Soundpakete','import','arrows')+row('Spielstände','Laden, speichern und JSON-Backup','load','file')+row('App & Offline','Installationsstatus','offline','power'),{symbol:'file'}),
     panel('Über FC Manager 27',row('Testversion 3.4.0','Integration · Phase 4','about','shield'),{symbol:'shield'}));
 }
@@ -59,7 +59,7 @@ export function careerPage(route,tab,g,state){
   if(route==='office'){
     if(tab==='Aufgaben')return panel(tab,tasks(g),{symbol:'check'});
     if(tab==='Termine')return panel(tab,g.events.map(v=>row(e(v.text),e(v.date),'go:calendar','calendar')).join('')||'<p>Keine Termine in den nächsten 21 Tagen.</p>');
-    if(tab==='Berichte')return panel(tab,link('Spielauswertung · nicht integriert','report'));
+    if(tab==='Berichte')return panel(tab,link('Spielauswertung','report'));
     return panel('Nachrichten',messages(g,g.messages.length)+(g.unread?btn('Alle als gelesen','mark-read',{icon:'check'}):''),{symbol:'mail'});
   }
   const s=g.stadium;

@@ -1,0 +1,25 @@
+{
+  "engine": "chromium",
+  "checks": [
+    "Stadium project, single booking, completion and dashboard capacity",
+    "Scouting order and ledger",
+    "Original sponsor negotiation and contract",
+    "Contract action and shared player state",
+    "Incoming sale offer, one finalization, save and reload"
+  ],
+  "errors": [],
+  "screens": [
+    "market-390",
+    "finance-390",
+    "sponsor-390",
+    "stadium-390",
+    "academy-390",
+    "market-1440",
+    "finance-1440",
+    "sponsor-1440",
+    "stadium-1440",
+    "academy-1440",
+    "scouting",
+    "contract"
+  ]
+}

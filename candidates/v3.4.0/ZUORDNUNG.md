@@ -32,3 +32,12 @@ Geprüft wurden alle 17 separat beigefügten Dateien. Ein ZIP, Variante 01a und 
 - Live-Taktik nutzt die Aufstellungskomponente und die ursprünglichen Wechselbefehle.
 - Nationalteams zeigen Ergebnisse, Tabellen, Turnierbaum, Rangliste und Historie. Nicht geprüfte Spezialabläufe sind im technischen Bericht aufgeführt.
 - Der Kalender nutzt Kerndaten für Monats- und Wochensicht, Terminplanung und Pausenbuchungen.
+- Vereinsmodule verwenden `clubOps` für Abfragen und Änderungen. `club-callbacks.cjs` übernimmt ursprünglich DOM-gebundene Verhandlungsentscheidungen aus 2.3.3 und ersetzt Formulareingaben durch geprüfte Werte.
+- Vereins- und Datenverwaltung teilen das versionierte TEST-Profil. Der Spielkern nutzt vor und nach einem Spiel die bisherige sichere Speichergrenze.
+
+### Restumfang nach diesem Kandidaten
+
+- Nationalteam-Unterbereiche wie verwalteter Nationalkader, manuelle Nominierung, Vertrags- und Karrieredetails sowie seltener Turnier- und Pflichtdialoge müssen noch vollständig geprüft beziehungsweise angebunden werden.
+- Seltene Vereins-/Bürodialoge mit eigenständiger Nutzerführung, insbesondere persönliche Karriereberichte und Sonderereignisse, bleiben noch nicht vollständig integriert.
+- Weitere Einstellungs-, Design- und Paketverwaltungsoptionen der Referenzversion sind teils weiterhin nur im Bestand 2.3.3 vorhanden.
+- Eine persönliche iPhone-Prüfung mit vollständigem Originalsoundpaket steht aus.

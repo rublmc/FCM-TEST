@@ -1,0 +1,65 @@
+{
+  "engine": "webkit",
+  "events": [
+    {
+      "minute": 0,
+      "event": "card-yellow",
+      "userSide": "home",
+      "triggered": [
+        "fixture-home-card"
+      ],
+      "expected": "fixture-home-card",
+      "playback": "ended"
+    },
+    {
+      "minute": 0,
+      "event": "injury",
+      "userSide": "home",
+      "triggered": [
+        "fixture-injury"
+      ],
+      "expected": "fixture-injury",
+      "playback": "ended"
+    },
+    {
+      "minute": 0,
+      "event": "info",
+      "userSide": "home",
+      "triggered": [
+        "fixture-corner"
+      ],
+      "expected": "fixture-corner",
+      "playback": "ended"
+    },
+    {
+      "minute": 0,
+      "event": "opp-goal",
+      "userSide": "home",
+      "triggered": [
+        "fixture-away-goal"
+      ],
+      "expected": "fixture-away-goal",
+      "playback": "ended"
+    },
+    {
+      "minute": 0,
+      "event": "kickoff",
+      "userSide": "home",
+      "triggered": [
+        "fixture-kickoff"
+      ],
+      "expected": "fixture-kickoff",
+      "playback": "ended"
+    },
+    {
+      "minute": 0,
+      "event": "fulltime",
+      "userSide": "home",
+      "triggered": [
+        "fixture-fulltime"
+      ],
+      "expected": "fixture-fulltime",
+      "playback": "ended"
+    }
+  ]
+}

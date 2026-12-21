@@ -296,3 +296,6 @@ dialog>header{align-items:flex-start}
 .live-reserves .reserve-player{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .live-reserves .reserve-player small{display:block}
 .live-shirt-status{font-variant-numeric:tabular-nums}
+
+.club-venue{display:block;width:100%;max-height:300px;object-fit:cover}
+.live-reserves small{white-space:nowrap}
