@@ -13,6 +13,26 @@ export const edge = {
     const draft = core.prepare(0);
     await draft.create('Test 3602', ['DE'], 'DE', draft.leagues('DE')[0].clubs[0].id);
   },
+  prepareCosts() {
+    const year = getCurrentSeasonEndYear();
+    GameState.sponsors.main = {name:'Testsponsor', perMatch:100000, untilYear:year + 1};
+    GameState.staff.co = {name:'Testtrainer', quality:3, salary:400000, untilYear:year + 1};
+    return { sponsor: getSponsorTerminationPenalty('main'), staff: getStaffSeverance(GameState.staff.co) };
+  },
+  costState() {
+    return { budget:GameState.clubs[GameState.activeClubId].budget, sponsor:GameState.sponsors.main?.name,
+      staff:GameState.staff.co?.name, offers:GameState.staffOffers.filter(o=>o.role==='co').length };
+  },
+  rivals() {
+    const target = GameState.players.find(p => p.clubId !== GameState.activeClubId && GameState.clubs[p.clubId] && p.pos !== 'TW');
+    const asking = 500000;
+    const valid = Object.values(GameState.clubs).map(club => ({clubId:club.id, fee:25000, salary:100000}))
+      .find(bid => isEligibleTransferRival(target, bid, asking));
+    if (!valid) throw Error('Kein geeigneter Konkurrenzverein');
+    const insolvent = {...valid, fee:1000000000};
+    const seller = {...valid, clubId:target.clubId};
+    return getEligibleTransferRivals(target,[valid,insolvent,seller],asking).map(bid=>bid.fee);
+  },
   prepareTransfer() {
     const club = GameState.clubs[GameState.activeClubId];
     const player = GameState.players.find(p => p.clubId !== club.id && GameState.clubs[p.clubId] && p.pos !== 'TW');
@@ -57,7 +77,8 @@ export const edge = {
     if (!intlAcceptOffer('DE')) throw Error('Nationaltrainerangebot abgelehnt');
     const t = GameState.intl;
     t.tour = { comp:'EM', year:2028, short:'EM 2028', name:'Europameisterschaft 2028', hosts:[],
-      teams:['DE','FR'], groups:[], stages:['f'], stage:0, res:{}, ko:{f:[['DE','FR']]},
+      teams:['DE','FR'], groups:[], stages:['g1','f'], stage:1,
+      res:{g1:[{h:'DE',a:'FR',hg:2,ag:1}]}, ko:{f:[['DE','FR']]},
       squads:null, done:false, winner:null, elim:{}, scorers:{} };
     return this.finalState();
   },
@@ -99,6 +120,28 @@ export const edge = {
       (await import('./kernel.js')).edge[method](...args), {method, args});
     await call('start');
 
+    const action = id => page.locator(`[data-action="${id}"]`).first().click();
+    if (process.argv[3] === 'club-costs') {
+      const expected = await call('prepareCosts');
+      assert.ok(expected.sponsor > 0 && expected.staff > 0);
+      assert.deepEqual(await call('rivals'), [25000]);
+      const before = await call('costState');
+      await page.evaluate(() => location.hash = 'sponsor');
+      await action('club:sponsor-end:main');
+      assert.equal((await call('costState')).budget, before.budget - expected.sponsor);
+      assert.equal((await call('costState')).sponsor, undefined);
+      await page.evaluate(() => location.hash = 'market');
+      await action('tab:5');
+      await action('club:staff-fire:co');
+      const after = await call('costState');
+      assert.equal(after.budget, before.budget - expected.sponsor - expected.staff);
+      assert.equal(after.staff, undefined);
+      assert.ok(after.offers > 0);
+      assert.deepEqual(errors, []);
+      console.log(engine, JSON.stringify({expected, after}));
+      return;
+    }
+
     const transfer = await call('prepareTransfer');
     assert.equal(transfer.state, 'pending');
     assert.equal(transfer.due, '2027-07-01');
@@ -117,8 +160,8 @@ export const edge = {
 
     const before = await call('prepareFinal');
     await page.evaluate(() => location.hash = 'league');
-    const action = id => page.locator(`[data-action="${id}"]`).first().click();
     await action('tab:4');
+    await page.getByText('2:1', {exact: true}).first().waitFor();
     await action('match-tournament:play');
     assert.equal((await call('finalState')).context, 'tour');
     await action('tactic-action:auto');
@@ -129,7 +172,7 @@ export const edge = {
     assert.equal(final.club, before.club);
     assert.equal(final.captain, before.captain);
     assert.equal(final.context, undefined);
-    assert.equal(final.stage, 1);
+    assert.equal(final.stage, 2);
     assert.equal(final.final.length, 1);
     assert.equal(final.history.length, 1);
     assert.equal(final.history[0].winner, final.final[0][4]);

@@ -1,12 +1,12 @@
-# FC MANAGER 27 · 3.5.0 TEST
+# FC MANAGER 27 · 3.6.0 TEST
 
-Separater Kandidat für FCM-TEST mit dem Speicherbereich `fcm27-test-3500`. Entpacken und den Inhalt über einen statischen HTTP-Server bereitstellen. Installierbarkeit und Offlinebetrieb setzen HTTPS oder localhost voraus. Kompatible Spielstände als JSON-Kopie importieren.
+Kandidat für FCM-TEST mit dem Speicherbereich `fcm27-test-3600`. Den Inhalt über einen statischen HTTP-Server bereitstellen. Installierbarkeit und Offlinebetrieb setzen HTTPS oder localhost voraus. Bestehende Karrieren als JSON-Kopie importieren. Soundpakete werden separat importiert.
 
 ## Changelog
 
-- Eigene Formation im großen Editor benennen und per Finger, Maus oder Tastatur bearbeiten. Beim Ziehen zeigt die Position ihr aktuelles Kürzel.
-- Die Stadionverwaltung öffnet eine drehbare Gesamtansicht aus dem ursprünglichen Spielkern. Kapazität, Tribünen und Ausbau folgen dem Spielstand.
-- Die Nationalitätsanzeige verwendet gespeicherte Spielerdaten. Schmale Tabellen zeigen vollständig beschriftete Zeilendatensätze. Die Tabelle in der Managerzentrale bleibt kompakt.
-- Sound 242 wird beim Wiederholen überblendet. Soundpakete werden weiterhin separat importiert.
-- Nationaltrainerangebote, Nominierung, Nationaltaktik, Trainerverträge und ausgewählte Büroentscheidungen sind angebunden.
-- Vertrags- und Personalansichten vermeiden unnötige Transfermarktabfragen.
+- Perspektivisches Stadion mit manuell drehbarer Ansicht, zuschaltbarer Rotation und Darstellung von Ausbaustand, Dach, VIP-Bereich und Baustelle.
+- Kompakte Kader-, Spielerwerte- und sonstige Tabellen. Gespeicherte Nationalitäten werden als Flaggen dargestellt. Geldbeträge erscheinen kompakt und in Details exakt.
+- Die Zentrale zeigt Rang, Wappen, Spiele und Punkte. Der eigene Verein ist markiert.
+- Verträge zeigen die Restlaufzeit ab dem Spielkalender. Formation und Formationseditor bleiben direkt zugänglich. Die Oberfläche führt keine Taktikvorlagen mehr.
+- Nationaltrainer können Begegnungen aus ihrer Aufstellung starten. Turnierergebnisse sind mit Gruppenrunden und K.-o.-Runden sichtbar.
+- Presse, Termine, Vereinschronik und Datenverwaltung verwenden den aktiven Testspielstand. Die Datenverwaltung unterstützt den älteren Länderpaketimport.

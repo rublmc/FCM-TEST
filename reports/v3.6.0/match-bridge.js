@@ -217,7 +217,7 @@ function nationalCompetitions(nation,group) {
         tour:tour?{name:tour.name,canPlay:natTourCanPlay(),canPlayOwn:Boolean(t.user&&natTourAlive(tour,t.user.nat)),
             nextStage:NAT_STAGE_LABEL[tour.stages[tour.stage]],winner:tour.winner?natName(tour.winner):null,hosts:tour.hosts.map(natName),
             groups:tour.groups.map(g=>[g.n,standings(g,tour.comp==='EM'?'uefa':'fifa')]),
-            rounds:tour.stages.filter(s=>!s.startsWith('g')&&(tour.res[s]||tour.ko[s])).map(s=>[
+            rounds:tour.stages.filter(s=>tour.res[s]||tour.ko[s]).map(s=>[
                 NAT_STAGE_LABEL[s],natTourDate(tour,s),(tour.res[s]||tour.ko[s].map(([h,a])=>({h,a})))
                     .map(r=>[natName(r.h),r.hg===undefined?'–':`${r.hg}:${r.ag}${natKoSuffix(r)}`,natName(r.a)])
             ]),
