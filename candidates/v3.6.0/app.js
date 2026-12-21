@@ -1,3 +1,4 @@
+import {connectStatistics,statisticsPage} from './statistics.js';
 import {clubPage,clubRoutes,connectClub} from './club.js';
 import {matchOps} from './kernel.js';
 import {matchPage,matchRoutes,connectMatch} from './match.js';
@@ -17,7 +18,7 @@ const activeTabs={}, filters={};
 let route='home', timer, modalTrigger;
 const name=id=>routes[id]?.[0]||'Verein';
 const symbol=id=>routes[id]?.[1]||'shield';
-const primaryGroup={training:'squad',prep:'prep',live:'prep',report:'prep',league:'prep',calendar:'prep',academy:'club',finance:'club',sponsor:'club',office:'club',stadium:'club',settings:'club'};
+const primaryGroup={training:'squad',prep:'prep',live:'prep',report:'prep',league:'prep',statistics:'prep',calendar:'prep',academy:'club',finance:'club',sponsor:'club',office:'club',stadium:'club',settings:'club'};
 const navItem=([id,label],active)=>`<a href="#${id}" ${active?'aria-current="page"':''}>${icon(symbol(id))}<span>${label}</span></a>`;
 const menu=()=>groups.map(([label,ids])=>`<section class="menu-group"><h3>${label}</h3><div>${ids.map(id=>link(name(id),id,{icon:symbol(id)})).join('')}</div></section>`).join('');
 const brand=`<a class="brand" href="#start">FC MANAGER <em>27</em><small>TEST · 3.6.0</small></a>`;
@@ -29,6 +30,7 @@ function renderContent(snapshot) {
   const filter={...currentFilter(),watch:currentTab()==='Beobachtung'};
   document.querySelector('#content').innerHTML=integrated.includes(route)
     ?careerPage(route,currentTab(),snapshot??core.snapshot(),state)
+    :route==='statistics'?statisticsPage(currentTab())
     :matchRoutes.includes(route)?matchPage(route,currentTab())
     :teamRoutes.includes(route)?teamPage(route,currentTab())
     :clubRoutes.includes(route)?clubPage(route,currentTab())
@@ -180,6 +182,7 @@ const teamCommand=connectTeam({show,refresh:render,currentRoute:()=>route});
 const command=connect({show,go,render});
 const matchCommand=connectMatch({show,refresh:renderContent});
 const clubCommand=connectClub({show,refresh:renderContent});
+connectStatistics(renderContent);
 for(const event of ['touchend','click','keydown'])document.addEventListener(event,()=>matchOps.unlock(),{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{
   matchOps.visibility();

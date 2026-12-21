@@ -97,7 +97,7 @@ function stadium(tab){
   const project=s.project?panel('Laufender Ausbau',items([['Projekt',s.project.title],['Beginn',s.project.startISO],
     ['Fertigstellung',s.project.etaISO],['Restzeit',s.project.remainingDays+' Tage']])+
     `<progress value="${+s.project.pct}" max="100" aria-label="Baufortschritt"></progress>`,{symbol:'stadium'}):'';
-  const tickets=panel('Zuschauereinnahmen',items([['Ticketpreis',money(f.ticketPrice||24)],['Besucherprognose',num(s.forecast.totalVisitors)],
+  const tickets=panel('Einnahmen',items([['Ticketpreis',money(f.ticketPrice||24)],['Besucher erwartet',num(s.forecast.totalVisitors)],
     ['Auslastung',num(s.forecast.occupancyPct)+' %'],['Erlös je Heimspiel',money(s.forecast.totalMatchRevenue)]])+
     '<div class="toolbar">'+action('Preis senken','ticket',Math.max(10,(f.ticketPrice||24)-2))+
     action('Preis erhöhen','ticket',Math.min(70,(f.ticketPrice||24)+2))+'</div>',{symbol:'coins'});

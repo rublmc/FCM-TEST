@@ -19,3 +19,13 @@ F · `legacy-copy.cjs`: synthetische JSON-Kopien aus 2.3.3 und 3.1.0–3.5.0 in 
 F · `disconnect.cjs`: Chromium und WebKit öffneten nach Stoppen des lokalen HTTP-Servers einen neuen Tab im Testprofil und setzten die gespeicherte Karriere fort. Die Integritätsliste des Service Workers wurde nach den Änderungen neu erzeugt.
 
 F · Projektion per `reports/v3.5.0/perf.cjs` im gleichen Cloud-Arbeitsbereich (3.5.0 → 3.6.0, Chromium, ms): Karriereanlage 4.917 → 2.664, Vertrag 0,7 → 2,3, Marktsuche 11,0 → 5,4. Einzelmessung unter variabler Auslastung. Aus den Zahlen lässt sich keine generelle Beschleunigung ableiten.
+
+D · `edge-cases.cjs <Browser> tournaments`: vollständige Turniere aus kontrollierten, abgeschlossenen Qualifikationen über das reguläre Bedienfeld berechnet. EM mit 24 und WM mit 48 verschiedenen Teams. Je ein Archiveintrag und vollständige Gruppen- und K.-o.-Runden; alle K.-o.-Gleichstände in den Testläufen hatten ein Elfmeterschießergebnis. Keine horizontale Überbreite bei acht Zielgrößen.
+
+D · `edge-cases.cjs <Browser> calendar-youth`: Termin in der Vergangenheit und nach sechs Wochen gesperrt, Weihnachtsfeier außerhalb Dezember/Januar gesperrt und Doppelbelegung abgelehnt. Nach späterer Budgetunterschreitung wurde der Teamabend ohne Abbuchung abgesagt. NLZ Stufe 3 → 4, ein Bauauftrag über 9 Mio. €, Fertigstellung und 600.000 € erwartete laufende Kosten. Chromium und WebKit bestanden.
+
+E/F · `edge-cases.cjs <Browser> packages`: ungültiges ZIP abgelehnt, drei neutrale Referenzpakete über das reguläre Importformular installiert. Pakete und Vereinszuordnung nach Wiederaufnahme in beiden Browsern vorhanden. Die WebKit-Prüfung wartet auf die asynchrone Wiederaufnahme der Karriere. Der private Sound wurde durch den 3.5.0-Nachweis abgedeckt. Die Quelltexte von PackageAudio, SoundFX, Spieltick, Stärkeberechnung und Formupdate sowie die Formationseditor-Datei sind gegenüber 3.5.0 unverändert.
+
+D/F · `edge-cases.cjs <Browser> statistics`: kontrolliertes Archiv mit zwei Saisons, 24 Gesamtpunkte und 14 Punkte nach Jahresfilter, Pokalsieger im Saisonarchiv, Scouting-geschützter Spielervergleich aus dem eigenen Kader und vorhandene Formation in der Taktikbilanz. Alle sieben Reiter in allen acht Zielgrößen in Chromium und WebKit ohne horizontalen Seitenüberlauf.
+
+H · Finale Sicherung `FC_Manager_27_v3.6.0.zip`, SHA-256 `0ba16612189ff53e42396115c7b0ee6705a490030c072909ee3e9ecef3aeb563`. Alle Dateien im getrennt entpackten Verzeichnis bytegleich. Die aktuelle PWA beider Browser setzte aus dem entpackten ZIP nach Serverstopp dieselbe Testkarriere fort.

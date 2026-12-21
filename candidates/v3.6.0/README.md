@@ -10,3 +10,4 @@ Kandidat für FCM-TEST mit dem Speicherbereich `fcm27-test-3600`. Den Inhalt üb
 - Verträge zeigen die Restlaufzeit ab dem Spielkalender. Formation und Formationseditor bleiben direkt zugänglich. Die Oberfläche führt keine Taktikvorlagen mehr.
 - Nationaltrainer können Begegnungen aus ihrer Aufstellung starten. Turnierergebnisse sind mit Gruppenrunden und K.-o.-Runden sichtbar.
 - Presse, Termine, Vereinschronik und Datenverwaltung verwenden den aktiven Testspielstand. Die Datenverwaltung unterstützt den älteren Länderpaketimport.
+- Das Statistikzentrum zeigt gespeicherte Saison- und Rekorddaten, Spielervergleiche, Trainerstationen, internationale Statistiken und die Taktikbilanz.

@@ -111,6 +111,8 @@ table{width:100%;border-collapse:collapse;font-size:.96rem;text-align:left}
 .nat-placeholder{text-align:center;border:1px solid var(--line);line-height:10px}
 .data-table-compact :is(td,th):not(:nth-child(2)){width:clamp(23px,20%,44px);text-align:center;white-space:nowrap}
 .data-table-compact th:nth-child(2){text-align:center}
+.table-archive-standings :is(th,td):first-child{width:7%}
+.table-archive-standings :is(th,td):nth-child(2){width:32%}
 .standings-crest{display:flex;justify-content:center;align-items:center}
 .standings-crest .crest{width:26px;height:28px}
 .amount{white-space:nowrap}

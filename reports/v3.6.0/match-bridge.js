@@ -48,7 +48,7 @@ function fixtureProjection(m) {
 }
 function careerAdvanceLabel() {
     if(GameState.natCtx)return 'Länderspiel starten';
-    if(GameState.meta.phase==='preseason')return 'Vorbereitungswoche fortsetzen';
+    if(GameState.meta.phase==='preseason')return 'Vorbereitung fortsetzen';
     if(GameState.meta.phase==='winter')return 'Winterpause fortsetzen';
     return isSeasonComplete()?'Saison abschließen':'Fortsetzen';
 }
