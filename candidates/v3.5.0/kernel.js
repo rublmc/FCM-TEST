@@ -521,6 +521,36 @@ function getSetting(key) {
 function getDifficulty() {
     return DIFFICULTY_LEVELS[getSetting('difficulty')] || DIFFICULTY_LEVELS.normal;
 }
+const WakeLockMgr = { sentinel: null, status: 'off' };
+function isWakeLockSupported() {
+    return typeof navigator !== 'undefined' && 'wakeLock' in navigator && navigator.wakeLock && typeof navigator.wakeLock.request === 'function';
+}
+async function applyWakeLock() {
+    if (!getSetting('wakeLock')) {
+        if (WakeLockMgr.sentinel) {
+            try { await WakeLockMgr.sentinel.release(); } catch (e) { /* ignorieren */ }
+        }
+        WakeLockMgr.sentinel = null;
+        WakeLockMgr.status = 'off';
+        return;
+    }
+    if (!isWakeLockSupported()) {
+        WakeLockMgr.status = 'unsupported';
+        return;
+    }
+    if (WakeLockMgr.sentinel || document.visibilityState !== 'visible') return;
+    try {
+        WakeLockMgr.sentinel = await navigator.wakeLock.request('screen');
+        WakeLockMgr.status = 'on';
+        WakeLockMgr.sentinel.addEventListener('release', () => {
+            WakeLockMgr.sentinel = null;
+            WakeLockMgr.status = getSetting('wakeLock') ? 'pending' : 'off';
+        });
+    } catch (e) {
+        // z. B. Energiesparmodus oder noch keine Nutzer-Interaktion -> beim nächsten Tippen erneut versuchen
+        WakeLockMgr.status = 'pending';
+    }
+}
 
 // sound.js
 const audioRandom = (() => {
@@ -6686,6 +6716,28 @@ function boardMeetingMatches(){
     }
     return out;
 }
+function getBoardMeetingOptions(){
+    const identity=getClubIdentityProfile(),club=GameState.clubs[GameState.activeClubId];
+    const target=identity?.key==='ambition'?6:identity?.key==='survival'?3:4;
+    const floor=Math.min(club.budget||0,Math.max(0,Math.round((club.budget||0)*.75)));
+    return [{key:'sport',target,label:'Sportlicher Kurs: '+target+' Punkte aus 3 neuen Ligaspielen'},
+        {key:'finance',target:floor,label:'Finanzkurs: Kontostand nach 4 Runden mindestens '+formatMoneyShort(floor)},
+        {key:'youth',target:180,label:'Nachwuchs fördern: 180 zusätzliche Saisonminuten für U21 im aktuellen Kader'}];
+}
+function startBoardMeeting(choice){
+    if(GameState.natCtx||liveMatchState||GameState.meta.phase!=='season')return false;
+    const m=getBoardMeetingState(),tick=Number(GameState.meta.tick)||0;
+    if(m.active||m.lastTick!==null&&tick-m.lastTick<8)return false;
+    const opt=getBoardMeetingOptions().find(o=>o.key===choice);
+    if(!opt)return false;
+    const youth=getClubPlayers().filter(p=>(p.age||25)<=21);
+    if(choice==='youth'&&!youth.length)return false;
+    m.active={choice,target:opt.target,label:opt.label,clubId:GameState.activeClubId,season:GameState.meta.season,tick,
+        seen:boardMeetingMatches().map(x=>x.key),youth:youth.map(p=>({id:p.id,minutes:p.seasonMinutes||0}))};
+    m.lastTick=tick;
+    addInbox('🤝','Präsidium: Kurs vereinbart',opt.label+'. Nach vier Runden wird die Zusage überprüft; der sportliche Kurs benötigt drei neue Ligaspiele, spätestens nach acht Runden.','board');
+    saveGame();return true;
+}
 function reviewBoardMeeting(){
     if(GameState.natCtx||!GameState.clubs[GameState.activeClubId])return null;
     const m=getBoardMeetingState(),a=m.active,tick=Number(GameState.meta.tick)||0;
@@ -6828,6 +6880,18 @@ function getActiveCareerTeamDecision() {
     const ids=new Set(d.players);
     const players=getClubPlayers().filter(p=>ids.has(p.id));
     return players.length?{...d,players}:null;
+}
+function resolveCareerTeamDecision(choice) {
+    const d=getActiveCareerTeamDecision();
+    if(!d || !['talk','discipline'].includes(choice))return false;
+    GameState.career.worldDecision.resolved=choice;
+    d.players.forEach(p=>adjustPlayerMotivation(p,choice==='talk'?4:-1));
+    if(choice==='discipline'){
+        getClubPlayers().filter(p=>!d.players.some(q=>q.id===p.id) && hasTrait(p,'pro')).slice(0,3).forEach(p=>adjustPlayerMotivation(p,2));
+    }
+    addInbox('🤝','Kabinenentscheidung',choice==='talk'?'Du hast Einzelgespräche geführt. Die betroffenen Spieler gewinnen 4 Motivationspunkte.':'Du forderst Leistung ein. Betroffene verlieren einen Motivationspunkt; bis zu drei Musterprofis gewinnen zwei.','mood');
+    saveGame();
+    return true;
 }
 
 // transfers.js
@@ -10547,6 +10611,10 @@ const COACH_GOALS = {
     upper: { label: 'Obere Tabellenhälfte',       frac: 0.40, score: 0.03,  desc: 'Unter den besten 40 % der Liga.' },
     top:   { label: 'Spitzengruppe / Europapokal', frac: 0.20, score: 0.06,  desc: 'Unter den besten 20 % der Liga.' }
 };
+const COACH_SALARY_STEPS = [0.80, 0.90, 1.00, 1.10, 1.20, 1.30, 1.45, 1.60].map(v => ({
+    value: v,
+    label: v === 1 ? 'marktüblich' : `${v > 1 ? '+' : '-'}${Math.round(Math.abs(v - 1) * 100)}%`
+}));
 function getCoachMarketSalary() {
     const club = GameState.clubs[GameState.activeClubId];
     const lg = club ? GameState.leagues[club.leagueId] : null;
@@ -10572,6 +10640,37 @@ function ensureCoachInitialized() {
 }
 function getCoachSalary() {
     return GameState.coach ? (GameState.coach.salary || 0) : 0;
+}
+function coachOfferScore(step, years, goalKey) {
+    ensureBoardPress();
+    const mood = GameState.board.mood;
+    let yearsEff = 0;
+    if (mood >= 70) yearsEff = 0.02 * (years - 1);            // zufrieden: gern langfristig
+    else if (mood < 45) yearsEff = -0.03 * (years - 1);       // unzufrieden: lieber kurz
+    else yearsEff = 0.005 * (years - 1);
+    const goal = COACH_GOALS[goalKey] || COACH_GOALS.mid;
+    return (1 + yearsEff + goal.score) / step;
+}
+function rollCoachMaxMult() {
+    ensureBoardPress();
+    const mood = GameState.board.mood;
+    return Math.max(0.88, Math.min(1.35, 1.0 + (mood - 55) * 0.006 + (Math.random() * 0.10 - 0.04)));
+}
+function startCoachNegotiation() {
+    if (isNegoBlocked('coach')) {
+        alert('Das Präsidium ist nach den letzten Gesprächen nicht gesprächsbereit. Versuche es in ein paar Wochen/Spielen noch einmal.');
+        return false;
+    }
+    let maxMult = rollCoachMaxMult();
+    const cp = ensureCoachInitialized();
+    if ((cp.talkPrepUntil || -1) >= (GameState.meta.tick || 0)) maxMult += 0.04;     // v1.29: Termin mit dem Präsidium
+    negoStart({
+        kind: 'coach', voice: 'board', key: 'coach', targetId: 'coach', name: 'Präsidium',
+        reservation: 1 / maxMult, maxReservation: 1.18,
+        sel: { salary: 1.0, years: 2, goal: GameState.coach ? GameState.coach.goal || 'mid' : 'mid' },
+        extra: { market: getCoachMarketSalary() }
+    });
+    return true;
 }
 function evaluateCoachGoal(rank, size) {
     const c = GameState.coach;
@@ -12324,6 +12423,11 @@ function natPlayerById(id) {
     if (String(id).startsWith('v_')) { const code = String(id).split('_')[1]; return getVirtualNatPlayers(code).find(v => v.id === id) || null; }
     return natIndex().byId.get(id) || null;
 }
+function natPlayerClubLabel(p) {
+    if (!p) return '';
+    if (p.virtual) return p.starClub ? `${p.starClub} ⭐` : `Heimatliga (${natName(p.nat)})`;
+    return getAnyClubName(p.clubId) || '';
+}
 function natEffRating(p) {
     if (!p) return 5;
     if (p.virtual) return p.rating;
@@ -13211,6 +13315,16 @@ function intlCheckTournamentHoliday(p, iso) {
     return false;
 }
 let intlLastStageResults = null;
+function natSquadLimit() {
+    const t = GameState.intl;
+    return t.tour && !t.tour.done && t.user && t.tour.teams.includes(t.user.nat) && !t.tour.squads ? 26 : 23;
+}
+function natSyncOpenWindowSquad() {
+    const t = GameState.intl;
+    if (!t.user) return;
+    const w = t.windows.find(x => x.nominated && !x.done && x.called[t.user.nat]);
+    if (w) { w.called[t.user.nat] = natUserSquadValid(23).ids; natDutyCache.delete(w.id); }
+}
 
 // natlive.js
 const NAT_LEAGUE_KEY = '__NAT';
@@ -21830,11 +21944,13 @@ export const core={
     packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version})),
     install:(file,type)=>PackageStore.install(file,type),removePackage:key=>PackageStore.remove(key),
     download(key){const p=PackageStore.get(key);PackageStore.download(new Blob([p.archive],{type:'application/zip'}),p.archiveName)},
-    profile:getSettings, categories:PACKAGE_AUDIO_CATEGORIES, audio:PackageAudio.settings,
+    profile:getSettings, awake:applyWakeLock, categories:PACKAGE_AUDIO_CATEGORIES, audio:PackageAudio.settings,
     async preference(key,val){
         const settings=getSettings();settings[key]=val;
         checked(await storeSet(SETTINGS_KEY,JSON.stringify(settings)));
         if(key==='sound')SoundFX.onSettingChanged(val);
+        if(key==='wakeLock')await applyWakeLock();
+        if(key==='packageAudio'){PackageAudio.stopAll(true);SoundFX.stopAmbience();SoundFX.syncAmbience();}
     },
     snapshot:()=>sessionSlot?dashboard():null,
     read(index){if(!sessionSlot)return;GameState.inbox.forEach((m,i)=>{if(index===i||index===-1)m.read=true});saveGame()}
@@ -22661,7 +22777,7 @@ export const clubOps={
 
 const clubSubmit={
     transfer:submitTransfer,transferFee:submitTransferFee,sale:submitSale,contract:submitContract,
-    loan:submitLoan,loanPlayer:submitLoanPlayer,youth:submitYouth,sponsor:submitSponsor,staff:submitStaff
+    loan:submitLoan,loanPlayer:submitLoanPlayer,youth:submitYouth,sponsor:submitSponsor,staff:submitStaff,coach:submitCoach
 };
 function sponsorAction(action,slot,id){
     const c=managedClub(),s=GameState.sponsors;
@@ -22732,6 +22848,12 @@ function dealForm(){
         if(slot==='kit')form.push(choice('nego-sp-share','Fanartikel-Erlösanteil',KIT_SHARE_STEPS,n.sel.share??0.1));
         if(offer)details=[clubSponsorSlots[slot],'Fix '+formatMoneyShort(offer.perMatch),'Antritt '+formatMoneyShort(offer.signOnBonus),
             'Siegprämie '+formatMoneyShort(offer.winBonus),offer.stadiumName];
+    }else if(n.kind==='coach'){
+        const base=Math.max(ensureCoachInitialized().untilYear,end);
+        form=[choice('nego-coach-salary','Gehalt pro Jahr',COACH_SALARY_STEPS.map(s=>
+            [s.value,formatMoneyShort(Math.round(n.extra.market*s.value/10000)*10000)]),n.sel.salary??1),
+            number('nego-coach-years','Verlängerung',[1,2,3,4],n.sel.years??2,v=>`+${v} J. · bis ${base+v}`),
+            choice('nego-coach-goal','Saisonziel',Object.entries(COACH_GOALS).map(([k,v])=>[k,v.label]),n.sel.goal||'mid')];
     }else if(n.kind==='staff'){
         const candidate=GameState.staffOffers.find(o=>o.id===n.targetId);
         if(candidate){
@@ -22793,6 +22915,7 @@ Object.assign(clubOps,{
         const p=playerById(id);
         switch(action){
           case 'contract':contractStart(p);break;
+          case 'coach':startCoachNegotiation();break;
           case 'buy':
             if(p&&p.clubId!==GameState.activeClubId&&!p.pendingMove&&!p.loanFrom&&!getPendingFor(p.id)&&!isTransferBlocked(p.id)&&!checkTransferEmbargo(p)){
                 if(getClubPlayers().length>=MAX_SQUAD_USER)throw Error('Der Kader ist voll.');
@@ -22891,6 +23014,72 @@ export function openStadiumScene(canvas){
         finally{UI.st3dAngle=previous;}
     };
 }
+
+export const restOps={
+    national(code,group){
+        const t=GameState.intl;
+        if(!t)return null;
+        const u=t.user;
+        const current=u?.nat||(NAT_CODES.includes(code)&&!natIsBanned(code)?code:intlFollowNat());
+        const selected=new Set(t.userSquad||[]);
+        const open=t.windows.find(w=>w.nominated&&!w.done);
+        const candidates=u?natCandidates(current).concat((natIndex().byNat[current]||[]).filter(isPlayerInjured)):
+            ((open?.called?.[current])||t.lastCalled?.[current]||[]).map(natPlayerById).filter(Boolean);
+        const best=u?natBestXI(t.userSquad,natPreferredFormation(current)):null;
+        const eleven=new Set((best?.xi||[]).map(p=>p.id));
+        const pool=[...new Map(candidates.map(p=>[p.id,p])).values()];
+        const eligible=pool.filter(p=>!u||!group||group==='ALL'||(group==='SEL'?selected.has(p.id):natGroupOf(p.pos)===group));
+        eligible.sort((a,b)=>Number(selected.has(b.id))-Number(selected.has(a.id))||
+            ['TW','DEF','MID','FWD'].indexOf(natGroupOf(a.pos))-['TW','DEF','MID','FWD'].indexOf(natGroupOf(b.pos))||
+            natEffRating(b)-natEffRating(a));
+        return {code:current,name:natName(current),manager:u?GameState.meta.managerName:t.coaches[current],user:structuredClone(u),
+            next:open?.d[0],formation:best?.formation,tactic:t.userTactic||'bal',selected:selected.size,limit:natSquadLimit(),
+            players:eligible.slice(0,group==='ALL'?70:120).map(p=>({id:p.id,name:p.name,pos:p.pos,age:p.age,nat:p.nat,
+                rating:p.rating,club:natPlayerClubLabel(p),caps:p.virtual?null:p.caps||0,
+                injured:!p.virtual&&isPlayerInjured(p),selected:selected.has(p.id),eleven:eleven.has(p.id)})),
+            offers:(t.offers||[]).map(o=>({nat:o.nat,name:natName(o.nat),until:o.until}))};
+    },
+    nationalAction(action,value){
+        requireClubAction();
+        const t=GameState.intl;
+        if(action==='follow'){
+            if(!t.user&&NAT_CODES.includes(value)&&!natIsBanned(value))t.followNat=value;
+        }else if(!t.user)return;
+        else if(action==='tactic'&&['off','bal','def'].includes(value))t.userTactic=value;
+        else if(action==='auto'){
+            t.userSquad=autoNatSquad(t.user.nat,natSquadLimit(),0);
+            natSyncOpenWindowSquad();
+        }else if(action==='clear')t.userSquad=[];
+        else if(action==='resign')intlUserLeaves('resign');
+        else if(action==='pick'){
+            const id=t.userSquad.find(p=>String(p)===value);
+            if(id!==undefined)t.userSquad=t.userSquad.filter(p=>p!==id);
+            else{
+                if(t.userSquad.length>=natSquadLimit())throw Error('Der Nationalkader ist voll.');
+                const p=natCandidates(t.user.nat).find(p=>String(p.id)===value);
+                if(!p||isPlayerInjured(p))return;
+                t.userSquad.push(p.id);
+            }
+            natSyncOpenWindowSquad();
+        }
+        saveClubChange();
+    },
+    office(){
+        const c=ensureCareerInitialized(),m=getBoardMeetingState(),d=getActiveCareerTeamDecision();
+        const now=GameState.meta.tick||0;
+        return {manager:GameState.meta.managerName,club:managedClub().name,season:GameState.meta.season,
+            contract:structuredClone(ensureCoachInitialized()),profile:careerProfile(c),expectation:ensureCareerSeasonExpectation()?.rank,board:structuredClone(GameState.board),
+            identity:structuredClone(getClubIdentityProfile()),career:structuredClone(c),
+            meeting:structuredClone(m),options:m.active||(m.lastTick!==null&&now-m.lastTick<8)||GameState.meta.phase!=='season'?[]:getBoardMeetingOptions(),
+            decision:d?{players:d.players.map(p=>p.name)}:null};
+    },
+    officeAction(action,value){
+        requireClubAction();
+        if(action==='board')return startBoardMeeting(value);
+        if(action==='team')return resolveCareerTeamDecision(value);
+        return false;
+    }
+};
 
 // transfers.js · bindTransferNegotiationPanel
 function submitTransfer(values){
@@ -23217,6 +23406,50 @@ function submitYouth(values){
                 const p = promoteYouthTalent(y.id, years, sal);
                 res.extra.resultTxt = p ? `${y.name} unterschreibt bis ${p.contractUntil} für ${formatMoneyShort(sal)}/J.!` : 'Der Profivertrag konnte nicht gebucht werden.';
                 UI.youthCardId = null;
+            }
+            saveGame();
+            renderHeader();
+
+
+}
+
+// coach.js · bindCoachNegotiation
+function submitCoach(values){
+
+
+            const n = activeNegotiation;
+            const c = ensureCoachInitialized();
+            const seasonEnd = getCurrentSeasonEndYear();
+            const step = parseFloat(values["nego-coach-salary"]) || 1.0;
+            const years = parseInt(values["nego-coach-years"], 10) || 2;
+            const goal = values["nego-coach-goal"] || 'mid';
+            n.sel = { salary: step, years, goal };
+            const base = Math.max(c.untilYear, seasonEnd);
+            if (base + years > seasonEnd + 5) {
+                alert('Ein Trainervertrag darf höchstens 5 Jahre in die Zukunft reichen. Wähle eine kürzere Verlängerung. (kein Versuch verbraucht)');
+                return;
+            }
+            const salary = Math.round(n.extra.market * step / 10000) * 10000;
+            const label = `${formatMoneyShort(salary)}/J., +${years} J., ${COACH_GOALS[goal].label}`;
+            const res = negoSubmit(coachOfferScore(step, years, goal), label, (r, mood) => {
+                if (mood === 'angry') return '';
+                const ok = findMaxAcceptableStep(COACH_SALARY_STEPS, v => coachOfferScore(v, years, goal), r);
+                return ok
+                    ? `Das Präsidium wäre bei diesen Eckdaten bereit, bis ${formatMoneyShort(Math.round(n.extra.market * ok.value / 10000) * 10000)} pro Jahr zu zahlen.`
+                    : 'Das Präsidium hält schon das marktübliche Gehalt für zu hoch – versuche eine ehrgeizigere Zielvorgabe oder eine andere Laufzeit.';
+            });
+            if (res.status === 'accepted') {
+                c.salary = salary;
+                c.untilYear = base + years;
+                c.goal = goal;
+                c.reminded = false;
+                c.signedSeason = GameState.meta.season;
+                changeBoardMood(1.5, 'Vertragsverlängerung');
+                res.extra.resultTxt = `Vertrag bis ${c.untilYear} unterschrieben: ${formatMoneyShort(salary)}/J., Ziel „${COACH_GOALS[goal].label}“.`;
+                addInbox('🎓', 'Trainervertrag verlängert', `Das Präsidium und du habt euch geeinigt: Vertrag bis ${c.untilYear}, Gehalt ${formatMoneyShort(salary)}/J., Saisonziel „${COACH_GOALS[goal].label}“.`, 'board');
+                setStatus(`🎓 Trainervertrag bis ${c.untilYear} verlängert.`);
+            } else if (res.status === 'aborted') {
+                changeBoardMood(-3, 'Gescheiterte Vertragsverhandlungen');
             }
             saveGame();
             renderHeader();

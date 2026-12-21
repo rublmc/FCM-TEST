@@ -17,3 +17,11 @@ Die Canvas-Projektion aus 2.3.3 wird mit dem tatsächlichen Verein und Bauzustan
 ## C – Nationalitäten und Tabellen
 
 Nationalitätsanzeige liest das gespeicherte Länderfeld und nutzt die originalen Flaggen einschließlich der britischen Fußballverbände. Fehlende Codes erhalten einen neutralen Platzhalter. Allgemeine Datentabellen wechseln abhängig von der Kachelbreite in beschriftete Zeilendatensätze. Die Tabelle der Zentrale bleibt kompakt; Torverhältnis ist in der vollständigen Tabelle sichtbar. Tests: `phase-a-*.json` und `club-*.json`. Nächster Schritt: Originalsound 242 testen und Schleifeninstanzen wiederverwenden.
+
+## D – Sound 242
+
+Commit `a47125b`. Die Original-MP3 wurde unverändert lokal getestet. Chromium und WebKit haben jeweils zwei Überblendungen mit 2 wiederverwendeten Playern und 0 aktiven Playern nach Stopp gemessen. Siehe `SOUND.md`. Offener externer Prüfschritt: persönlicher Hörtest auf dem iPhone.
+
+## E – Restintegration
+
+Nationaltrainerangebote, Nominierung, Nationalkader, Nationaltaktik, Rücktritt, Trainervertragsgespräche, Präsidium und Kabinenentscheidungen verwenden Funktionen aus 2.3.3. Einstellungen ergänzen die ursprünglichen Planungs-, Ticker- und Anzeigeoptionen. Die ursprünglichen Saison- und Wertungsregeln bleiben in der Extraktion erhalten. Weitere seltene Sonderdialoge und Einzelprüfungen stehen in der Funktionsmatrix.

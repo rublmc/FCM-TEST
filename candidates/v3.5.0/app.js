@@ -3,7 +3,7 @@ import {matchOps} from './kernel.js';
 import {matchPage,matchRoutes,connectMatch} from './match.js';
 import {teamPage, teamRoutes, filterRoster, view as teamView} from './team.js';
 import {connectTeam} from './team-actions.js';
-import {core} from './kernel.js';
+import {core,restOps} from './kernel.js';
 import {careerPage,notification,clubbar} from './career.js';
 import {connect} from './actions.js';
 import {createPrototypeModel} from './model.js';
@@ -101,6 +101,11 @@ function act(action) {
   const split=action.indexOf(':');
   const key=split<0?action:action.slice(0,split), value=split<0?'':action.slice(split+1);
   if(matchCommand(action)||teamCommand(action)||clubCommand(action)||command(key,value))return;
+  if(key==='office'){
+    const [action,choice]=value.split(':');
+    try{if(restOps.officeAction(action,choice))render();}catch(err){show('Büro','<p>'+escape(err.message)+'</p>');}
+    return;
+  }
   if(key==='menu'){show('Menü',menu());return;}
   if(key==='go'){go(value);return;}
   if(key==='tab'){
@@ -175,7 +180,10 @@ const command=connect({show,go,render});
 const matchCommand=connectMatch({show,refresh:renderContent});
 const clubCommand=connectClub({show,refresh:renderContent});
 for(const event of ['touchend','click','keydown'])document.addEventListener(event,()=>matchOps.unlock(),{passive:true,capture:true});
-document.addEventListener('visibilitychange',()=>matchOps.visibility());
+document.addEventListener('visibilitychange',()=>{
+  matchOps.visibility();
+  if(!document.hidden)void core.awake();
+});
 const coreRoutes={liveticker:'live',weekplan:'prep',matchprep:'prep',intl:'league',trainer:'career-block'};
 let shownLivePhase;
 window.addEventListener('fcm-match',event=>{

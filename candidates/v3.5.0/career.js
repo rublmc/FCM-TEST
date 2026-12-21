@@ -1,3 +1,4 @@
+import {officeReports} from './office.js';
 import {matchOps} from './kernel.js';
 import {core} from './kernel.js';
 import {btn,link,grid,panel,tile,table,row,icon,crest,stadiumGraphic,escape as e} from './ui.js';
@@ -38,7 +39,10 @@ function settings(){
   return grid(panel('Spiel',row('Darstellung','Dichte und individuelle Anordnung','layout','pitch')+
     options('difficulty','Schwierigkeit',[['easy','Leicht'],['normal','Normal'],['hard','Schwer']],s.difficulty)+
     toggle('Interviews','interviews',s.interviews)+toggle('Vorbesprechung','preTalk',s.preTalk)+toggle('Transfernachrichten','transferNews',s.transferNews)+
-    '<p>Weitere Spieloptionen sind noch nicht integriert.</p>',{symbol:'gear'}),
+    toggle('Bildschirm eingeschaltet lassen','wakeLock',s.wakeLock)+toggle('Schlussphase langsamer','dramaSlow',s.dramaSlow)+
+    toggle('Co-Trainer stellt auf','coLineup',s.coLineup)+
+    options('weekPlan','Wochenplanung',[['always','Immer'],['needed','Bei Bedarf'],['co','Co-Trainer']],s.weekPlan)+
+    options('matchPrep','Spielvorbereitung',[['always','Immer'],['needed','Bei Bedarf'],['co','Co-Trainer']],s.matchPrep),{symbol:'gear'}),
     panel('Sound',toggle('Sound','sound',s.sound)+Object.entries(core.categories).map(([k,label])=>{
       const a=core.audio(k);
       return toggle(label,'enabled:'+k,a.enabled)+`<label class="field">Lautstärke · ${label}<input type="range" min="0" max="100" data-option="volume:${k}" value="${Math.round(100*a.volume)}"></label>`;
@@ -59,7 +63,7 @@ export function careerPage(route,tab,g,state){
   if(route==='office'){
     if(tab==='Aufgaben')return panel(tab,tasks(g),{symbol:'check'});
     if(tab==='Termine')return panel(tab,g.events.map(v=>row(e(v.text),e(v.date),'go:calendar','calendar')).join('')||'<p>Keine Termine in den nächsten 21 Tagen.</p>');
-    if(tab==='Berichte')return panel(tab,link('Spielauswertung','report'));
+    if(tab==='Berichte')return officeReports();
     return panel('Nachrichten',messages(g,g.messages.length)+(g.unread?btn('Alle als gelesen','mark-read',{icon:'check'}):''),{symbol:'mail'});
   }
   const s=g.stadium;

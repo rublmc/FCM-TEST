@@ -33,7 +33,7 @@ function visit(name){
 roots.forEach(visit);
 // The original scripts extend action and injury tables and replace interview callbacks at load time.
 for(const statement of initializers){used.add(statement);statement.deps.forEach(visit)}
-const bridges=['bridge.js','team-bridge.js','match-bridge.js','club-bridge.js'].map(file=>fs.readFileSync('reports/v3.5.0/'+file,'utf8'));
+const bridges=['bridge.js','team-bridge.js','match-bridge.js','club-bridge.js','rest-bridge.js'].map(file=>fs.readFileSync('reports/v3.5.0/'+file,'utf8'));
 bridges.push(require('./club-callbacks.cjs')(read,acorn));
 for(const code of bridges){
  const ast=acorn.parse(code,{ecmaVersion:2024,sourceType:'module',ranges:true});

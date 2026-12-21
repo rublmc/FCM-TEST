@@ -1,6 +1,6 @@
-import {core, team, matchOps} from './kernel.js';
+import {core, team, matchOps, restOps} from './kernel.js';
 import {pitch} from './team.js';
-import {btn, crest, escape as e, grid, icon, link, panel, row, table} from './ui.js';
+import {btn, crest, escape as e, flag, grid, icon, link, panel, row, table} from './ui.js';
 
 export const matchRoutes=['prep','live','report','league','calendar','interview','career-block'];
 const ui={competition:'',day:'',month:null,report:0,out:'',in:'',nation:'',nationalGroup:'',agendaType:''};
@@ -127,6 +127,26 @@ function reports(tab){
     panel('Spielstatistiken',selected.stats||'<p>Keine Spielwerte erfasst.</p>',{symbol:'chart'});
   return selection+score+data;
 }
+function nationalSquad(){
+  const n=restOps.national(ui.nation,ui.nationRosterGroup||'ALL');
+  if(!n)return '';
+  const pick=['ALL','SEL','TW','DEF','MID','FWD'].map((k,i)=>[k,['Alle','Nominiert','Tor','Abwehr','Mittelfeld','Angriff'][i]]);
+  const controls=n.user?choice('Kaderfilter','nationRosterGroup',pick,ui.nationRosterGroup||'ALL')+
+    choice('Taktik','national-tactic',[['off','Offensiv'],['bal','Ausgewogen'],['def','Defensiv']],n.tactic)+
+    '<div class="toolbar">'+btn('Co-Trainer-Vorschlag','match-national:auto')+btn('Kader leeren','match-national:clear')+
+    btn('Rücktritt','match-national:resign')+'</div>':'';
+  const players=n.players.map(p=>[e(p.pos),flag(p.nat)+e(p.name),e(p.club),e(p.rating.toFixed(1)),e(p.caps??'–'),
+    e([p.eleven?'Startelf':'',p.injured?'Verletzt':''].filter(Boolean).join(' · ')),
+    ...(n.user?[btn(p.selected?'Abwählen':'Nominieren','match-national:pick:'+encodeURIComponent(p.id),
+       {attrs:!p.selected&&p.injured?'disabled':''})]:[])]);
+  const offers=n.offers.map(o=>'<div class="list-row"><span>'+flag(o.nat)+e(o.name)+' · '+e(o.until)+'</span>'+
+    btn('Annehmen','club:intl-accept:'+encodeURIComponent(o.nat))+btn('Ablehnen','club:intl-decline:'+encodeURIComponent(o.nat))+'</div>').join('');
+  return panel('Nationalkader · '+e(n.name),'<p>'+e(n.manager||'Trainerstelle vakant')+
+    (n.user?' · Vertrag bis '+e(n.user.untilYear)+' · '+n.selected+'/'+n.limit+' Spieler':'')+
+    (n.formation?' · '+e(n.formation):'')+'</p>'+controls+
+    (players.length?table(['Pos.','Spieler','Verein','St.','Ländersp.','Status',...(n.user?['Nominierung']:[])],players):'<p>Kein Kader berufen.</p>'),
+    {symbol:'team'})+(offers?panel('Nationaltrainerangebote',offers,{symbol:'mail'}):'');
+}
 function national(){
   const n=matchOps.nationalCompetitions(ui.nation,ui.nationalGroup);
   if(!n)return panel('Nationalteams','<p>Für diese Karriere liegen noch keine Nationalmannschaftsdaten vor.</p>',{symbol:'cup'});
@@ -148,7 +168,7 @@ function national(){
     panel('Nächstes Turnier','<p>'+e(n.nextYear)+'</p>',{symbol:'cup'});
   return panel('Länderspiele',choice('Nationalmannschaft','nation',n.choices,n.code)+
     dataTable(['Datum','Heim','Ergebnis','Gast'],n.results),{symbol:'calendar'})+
-    grid(qualification,tournament,panel('Turnierhistorie',dataTable(['Turnier','Sieger','Zweiter'],n.history),{symbol:'cup'}),
+    nationalSquad()+grid(qualification,tournament,panel('Turnierhistorie',dataTable(['Turnier','Sieger','Zweiter'],n.history),{symbol:'cup'}),
       panel('Weltrangliste',dataTable(['#','Nation','Verband','Pkt.'],n.rankings),{symbol:'chart'}));
 }
 function league(tab){
@@ -259,7 +279,9 @@ export function connectMatch({show,refresh}){
       case 'agenda-target':return;
       case 'booking-category':show('Termin buchen',bookingDialog(bookingWeek,ctrl.value));return;
       case 'agendaType':ui.agendaType=ctrl.value;showDay(agendaDate);return;
-      case 'nation':ui.nation=ctrl.value;ui.nationalGroup='';break;
+      case 'nation':ui.nation=ctrl.value;ui.nationalGroup='';restOps.nationalAction('follow',ctrl.value);break;
+      case 'nationRosterGroup':ui.nationRosterGroup=ctrl.value;break;
+      case 'national-tactic':restOps.nationalAction('tactic',ctrl.value);break;
       case 'nationalGroup':ui.nationalGroup=ctrl.value;break;
       case 'prep-pressing':team.tactic('pressing',ctrl.value);break;
       case 'prep-mode':core.preference('matchPrep',ctrl.value).then(refresh);return;
@@ -281,6 +303,11 @@ export function connectMatch({show,refresh}){
           if(confirm('Den Trainervertrag annehmen?'))matchOps.acceptOffer(decodeURIComponent(arg)).catch(err=>show('Trainervertrag','<p>'+e(err.message)+'</p>'));
           break;
         case 'match-rotation':matchOps.rotation();break;
+        case 'match-national':
+          if(!['resign','clear'].includes(arg)||confirm(arg==='resign'?'Als Nationaltrainer zurücktreten?':'Nationalkader leeren?')){
+            restOps.nationalAction(arg,decodeURIComponent(val||''));refresh();
+          }
+          break;
         case 'match-tournament':matchOps.tournament(arg);break;
         case 'match-control':matchOps.control(arg,val);break;
         case 'match-pick':

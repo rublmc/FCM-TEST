@@ -22,7 +22,7 @@ function negotiation(){
   const n=clubOps.negotiation();
   if(!n)return '';
   const negotiationLabel={transfer:'Transfer',transferFee:'Ablöse',sale:'Verkauf',contract:'Vertrag',loan:'Leihvertrag',
-    loanPlayer:'Leihe',youth:'Profivertrag',staff:'Personalvertrag',sponsor:'Sponsorenvertrag',transferBid:'Bieterverfahren',loanBid:'Bieterverfahren'}[n.kind];
+    loanPlayer:'Leihe',youth:'Profivertrag',staff:'Personalvertrag',coach:'Trainervertrag',sponsor:'Sponsorenvertrag',transferBid:'Bieterverfahren',loanBid:'Bieterverfahren'}[n.kind];
   const content=(n.details.length?'<p>'+n.details.map(e).join(' · ')+'</p>':'')+
     (n.quote?'<p>'+e(n.quote)+'</p>':'')+
     n.log.map(l=>'<p><b>'+e(l.offer)+'</b><br>'+e(l.quote)+(l.hint?'<br><small>'+e(l.hint)+'</small>':'')+'</p>').join('')+
@@ -212,7 +212,7 @@ export function connectClub({show,refresh}){
     state.filtersOpen=Boolean(document.querySelector('[data-market-filter]')?.open);
     state.page=0;refresh();
   });
-  const commands=['contract','buy','loan','sale','youth','staff','staff-fire','intl-accept','intl-decline','sponsor','sponsor-renew','sponsor-end','sponsor-refresh','cancel','raise','wait','withdraw'];
+  const commands=['coach','contract','buy','loan','sale','youth','staff','staff-fire','intl-accept','intl-decline','sponsor','sponsor-renew','sponsor-end','sponsor-refresh','cancel','raise','wait','withdraw'];
   const modal=()=>document.querySelector('#dialog');
   const player=id=>{const p=clubOps.player(id);if(p)show(p.name,profile(p));};
   return command=>{
@@ -235,7 +235,7 @@ export function connectClub({show,refresh}){
       if(key==='submit'){clubOps.submit(values('negotiation'));if(modal().open)show('Verhandlung',negotiation());refresh();return true;}
       if(commands.includes(key)){
         clubOps.decide(key,id,decodeURIComponent(value));
-        if(clubOps.negotiation()&&modal().open){
+        if(clubOps.negotiation()&&(modal().open||key==='coach')){
           show('Verhandlung',negotiation());return true;
         }
         if(modal().open)modal().close();

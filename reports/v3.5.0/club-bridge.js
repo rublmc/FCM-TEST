@@ -163,7 +163,7 @@ export const clubOps={
 
 const clubSubmit={
     transfer:submitTransfer,transferFee:submitTransferFee,sale:submitSale,contract:submitContract,
-    loan:submitLoan,loanPlayer:submitLoanPlayer,youth:submitYouth,sponsor:submitSponsor,staff:submitStaff
+    loan:submitLoan,loanPlayer:submitLoanPlayer,youth:submitYouth,sponsor:submitSponsor,staff:submitStaff,coach:submitCoach
 };
 function sponsorAction(action,slot,id){
     const c=managedClub(),s=GameState.sponsors;
@@ -234,6 +234,12 @@ function dealForm(){
         if(slot==='kit')form.push(choice('nego-sp-share','Fanartikel-Erlösanteil',KIT_SHARE_STEPS,n.sel.share??0.1));
         if(offer)details=[clubSponsorSlots[slot],'Fix '+formatMoneyShort(offer.perMatch),'Antritt '+formatMoneyShort(offer.signOnBonus),
             'Siegprämie '+formatMoneyShort(offer.winBonus),offer.stadiumName];
+    }else if(n.kind==='coach'){
+        const base=Math.max(ensureCoachInitialized().untilYear,end);
+        form=[choice('nego-coach-salary','Gehalt pro Jahr',COACH_SALARY_STEPS.map(s=>
+            [s.value,formatMoneyShort(Math.round(n.extra.market*s.value/10000)*10000)]),n.sel.salary??1),
+            number('nego-coach-years','Verlängerung',[1,2,3,4],n.sel.years??2,v=>`+${v} J. · bis ${base+v}`),
+            choice('nego-coach-goal','Saisonziel',Object.entries(COACH_GOALS).map(([k,v])=>[k,v.label]),n.sel.goal||'mid')];
     }else if(n.kind==='staff'){
         const candidate=GameState.staffOffers.find(o=>o.id===n.targetId);
         if(candidate){
@@ -295,6 +301,7 @@ Object.assign(clubOps,{
         const p=playerById(id);
         switch(action){
           case 'contract':contractStart(p);break;
+          case 'coach':startCoachNegotiation();break;
           case 'buy':
             if(p&&p.clubId!==GameState.activeClubId&&!p.pendingMove&&!p.loanFrom&&!getPendingFor(p.id)&&!isTransferBlocked(p.id)&&!checkTransferEmbargo(p)){
                 if(getClubPlayers().length>=MAX_SQUAD_USER)throw Error('Der Kader ist voll.');

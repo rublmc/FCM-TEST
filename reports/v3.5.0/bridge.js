@@ -128,11 +128,13 @@ export const core={
     packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version})),
     install:(file,type)=>PackageStore.install(file,type),removePackage:key=>PackageStore.remove(key),
     download(key){const p=PackageStore.get(key);PackageStore.download(new Blob([p.archive],{type:'application/zip'}),p.archiveName)},
-    profile:getSettings, categories:PACKAGE_AUDIO_CATEGORIES, audio:PackageAudio.settings,
+    profile:getSettings, awake:applyWakeLock, categories:PACKAGE_AUDIO_CATEGORIES, audio:PackageAudio.settings,
     async preference(key,val){
         const settings=getSettings();settings[key]=val;
         checked(await storeSet(SETTINGS_KEY,JSON.stringify(settings)));
         if(key==='sound')SoundFX.onSettingChanged(val);
+        if(key==='wakeLock')await applyWakeLock();
+        if(key==='packageAudio'){PackageAudio.stopAll(true);SoundFX.stopAmbience();SoundFX.syncAmbience();}
     },
     snapshot:()=>sessionSlot?dashboard():null,
     read(index){if(!sessionSlot)return;GameState.inbox.forEach((m,i)=>{if(index===i||index===-1)m.read=true});saveGame()}

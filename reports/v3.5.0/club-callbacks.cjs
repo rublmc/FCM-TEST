@@ -8,6 +8,7 @@ function adaptClubCallbacks(read, acorn){
     ['submitLoanPlayer','loans.js','bindLoanPlayerNegotiation'],
     ['submitContract','squad.js','renderContractsView','const club=managedClub(),squad=getClubPlayers(),seasonEnd=getCurrentSeasonEndYear();'],
     ['submitYouth','squad.js','bindYouthNegotiation'],
+    ['submitCoach','coach.js','bindCoachNegotiation'],
     ['submitStaff','staff.js','bindStaffTabEvents','const club=managedClub();'],
     ['submitSponsor','sponsors.js','renderSponsorsView','const club=managedClub(),seasonEnd=getCurrentSeasonEndYear();']
   ];
