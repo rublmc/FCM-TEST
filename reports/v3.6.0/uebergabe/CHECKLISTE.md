@@ -6,8 +6,8 @@
 - [x] D · 025 Nationalteams, Presse, Büro, Archive, Datenverwaltung, Vereins-Sonderfälle
 - [x] E · Crossfade, Formation, Regeln und unveränderte Stärkeskala (028 zurückgezogen)
 - [x] F · 026 Design, Browser, Vergleiche, Spielstandkopien, Langzeitprofil, Offline, Update/Rückfall
-- [x] G · Ausgangsstand und getrennten Entwicklungszweig bestimmt
-- [ ] H · Vollständigkeit, ZIP/Rückprüfung, SHA, GitHub-Pages-Prüfung, Abnahme
+- [x] G · Ausgangsstand, Zwischencommits und aktualisierte Übergabe auf dev/v3.6.0
+- [x] H · Kandidat, ZIP/Rückprüfung, SHA und öffentlicher GitHub-Pages-Test geprüft
 
 - [x] D · Chromium und WebKit: Transferfenster mit und ohne Deckung, Kredit über Monatsgrenze und live gespieltes Nationalfinale
 - [x] D · Finanzierung und Auswahl von Konkurrenzgeboten, Sponsorkündigung und Personalabfindung in beiden Browsern

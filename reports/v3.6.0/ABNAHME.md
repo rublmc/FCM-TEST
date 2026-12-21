@@ -18,4 +18,4 @@ Die Profilwerte stammen aus der Cloud und messen JavaScript-Heap bzw. Renderaufr
 
 `backups/FC_Manager_27_v3.6.0.zip` ist mit `reports/v3.6.0/backup.py` aus dem Kandidaten erzeugt. ZIP-Integritätsprüfung, Vollständigkeit des Dateiverzeichnisses, Bytevergleich nach dem Entpacken und Prüfung mit `sha256sum --check` sind bestanden. Chromium und WebKit haben eine neue Karriere aus dem entpackten ZIP nach Abschalten des Servers wieder aufgenommen.
 
-Die Auslieferungsprüfung verwendet den festen Kandidaten-Commit und vergleicht den vorgesehenen FCM-TEST-Pfad über HTTPS mit allen Kandidatendateien. Das Ergebnis wird nach der Ausführung in der Übergabe eingetragen.
+Die Auslieferungsprüfung verwendet den festen Kandidaten-Commit und vergleicht den vorgesehenen FCM-TEST-Pfad über HTTPS mit allen Kandidatendateien. Der Workflow-Lauf 50900546795 und der unabhängige HTTPS-Vergleich bestanden. Chromium setzte eine auf dem öffentlichen Testpfad neu angelegte Testkarriere nach Umschalten auf Offlinebetrieb fort.
