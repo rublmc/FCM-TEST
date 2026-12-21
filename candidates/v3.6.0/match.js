@@ -166,7 +166,7 @@ function national(){
       t.rounds.map(([round,day,rows])=>'<h3>'+e(round)+' · '+e(day)+'</h3>'+dataTable(['Heim','Ergebnis','Gast'],rows)).join('')+
       (t.scorers.length?'<h3>Torschützen</h3>'+dataTable(['Spieler','Nation','Tore'],t.scorers):''),{symbol:'cup'}):
     panel('Nächstes Turnier','<p>'+e(n.nextYear)+'</p>',{symbol:'cup'});
-  return panel('Länderspiele',choice('Nationalmannschaft','nation',n.choices,n.code)+
+  return advance(matchOps.advanceLabel(),'normal')+panel('Länderspiele',choice('Nationalmannschaft','nation',n.choices,n.code)+
     dataTable(['Datum','Heim','Ergebnis','Gast'],n.results),{symbol:'calendar'})+
     nationalSquad()+grid(qualification,tournament,panel('Turnierhistorie',dataTable(['Turnier','Sieger','Zweiter'],n.history),{symbol:'cup'}),
       panel('Weltrangliste',dataTable(['#','Nation','Verband','Pkt.'],n.rankings),{symbol:'chart'}));
@@ -297,6 +297,7 @@ export function connectMatch({show,refresh}){
     if(!key.startsWith('match-'))return false;
     try {
       switch(key){
+        case 'match-nat-fixture':matchOps.nationalFixtureAction(arg);break;
         case 'match-go':matchOps.advance(arg).catch(err=>show('Spielbetrieb','<p>'+e(err.message)+'</p>'));break;
         case 'match-coach':matchOps.coachLineup();break;
         case 'match-offer':

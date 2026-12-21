@@ -56,6 +56,23 @@ export const restOps={
             meeting:structuredClone(m),options:m.active||(m.lastTick!==null&&now-m.lastTick<8)||GameState.meta.phase!=='season'?[]:getBoardMeetingOptions(),
             decision:d?{players:d.players.map(p=>p.name)}:null};
     },
+    press(){
+        requireCareer();
+        ensureBoardPress();
+        return {mood:getPressMoodInfo(GameState.press.mood).label,moodValue:GameState.press.mood,
+            entries:GameState.inbox.flatMap((m,index)=>m.action?.type==='newspaper'?
+                [{index,date:m.date,title:m.title,read:m.read,kicker:m.action.kicker}]:[]).slice(0,8)};
+    },
+    archive(){
+        requireCareer();
+        const c=ensureChronicle();
+        const players=Object.values(c.players);
+        return {since:c.since,seasons:structuredClone(c.seasons),records:structuredClone(c.records),
+            totals:careerArchiveTotals(c.seasons),best:{...c.best},streak:{...c.streak},matches:c.matches,
+            legends:getClubLegends(c),stories:structuredClone(c.stories),season:GameState.meta.season,
+            scorers:players.filter(p=>p.g>0).sort((a,b)=>b.g-a.g||a.a-b.a).slice(0,10),
+            appearances:players.filter(p=>p.a>0).sort((a,b)=>b.a-a.a).slice(0,10)};
+    },
     officeAction(action,value){
         requireClubAction();
         if(action==='board')return startBoardMeeting(value);

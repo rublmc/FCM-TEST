@@ -368,3 +368,7 @@ dialog>header{align-items:flex-start}
 .stadium-viewer canvas{display:block;width:min(100%,720px);height:auto;margin-inline:auto;border-radius:8px;
   touch-action:none;user-select:none;cursor:grab}
 .stadium-viewer .toolbar{justify-content:center;margin-block:8px}
+
+.press-article{overflow-wrap:break-word}
+.press-article header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding-block:6px;border-bottom:1px solid var(--line)}
+.press-article blockquote{margin:8px 0;padding-inline-start:8px;border-inline-start:2px solid var(--line)}

@@ -367,6 +367,20 @@ export const matchOps={
         if(!matchBusy()&&['preseason','winter'].includes(GameState.meta.phase))
             calendarFriendlyOffers=getFriendlyOptionsForClub(GameState.meta.phase==='winter');
     },
+    nationalFixture(){
+        const c=GameState.natCtx;
+        return c?{home:natName(c.h),away:natName(c.a),label:c.label,homeCode:c.h,awayCode:c.a,date:c.date,
+            neutral:c.neutral,isHome:c.h===c.me}:null;
+    },
+    nationalFixtureAction(action){
+        if(!GameState.natCtx||liveMatchState)return;
+        if(action==='simulate')natCtxSimulate();
+        if(action==='back'){
+            natCtxExit();
+            switchToView('intl');
+            setStatus('Das Länderspiel wartet weiter.');
+        }
+    },
     breakAction(action,id){
         requireCareer();
         if(matchBusy()||!breakCalendar())return;

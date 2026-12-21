@@ -365,6 +365,8 @@ Object.assign(clubOps,{
         const a=GameState.inbox[index]?.action;
         if(a?.type==='transferOffer')return (GameState.transferOffers||[]).some(o=>o.id===a.offerId&&o.status==='open')?a:null;
         if(a?.type==='intlOffer')return GameState.intl.offers.some(o=>o.nat===a.nat)?a:null;
+        if(a?.type==='newspaper')return structuredClone(a);
+        if(a?.type==='agendaGo'&&['bid','staff','coach','sponsors'].includes(a.kind))return structuredClone(a);
         if(a?.type==='player'&&playerById(a.pid))return a;
         return null;
     },
@@ -384,4 +386,3 @@ Object.assign(clubOps,{
         queueMatchUpdate();
     }
 });
-

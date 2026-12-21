@@ -71,13 +71,14 @@ function show(title,contents) {
   dialog.scrollTop=0;
 }
 dialog.addEventListener('close',()=>{if(modalTrigger?.isConnected)modalTrigger.focus()});
-function go(id){if(dialog.open)dialog.close(); if(route===id){render(true);return;}location.hash=id;}
+function go(id,tab){if(tab!==undefined)activeTabs[id]=tab;if(dialog.open)dialog.close(); if(route===id){render(true);return;}location.hash=id;}
 function routeFromHash() {
   const id=location.hash.substring(1);
   teamView.selected=null;teamView.editing=false;teamView.philosophy=null;
   const live=matchOps.live();
   if(!core.current&&id==='live'){location.replace('#start');return}
   if(live&&id!=='live'){location.replace('#live');return}
+  if(!live&&matchOps.nationalFixture()&&id!=='tactics'){location.replace('#tactics');return}
   if(matchOps.interview()&&id!=='interview'){location.replace('#interview');return}
   route=Object.hasOwn(routes,id)||id==='club'?id:'start';
   if(route!=='live')state.playing=false;
@@ -188,7 +189,7 @@ const coreRoutes={liveticker:'live',weekplan:'prep',matchprep:'prep',intl:'leagu
 let shownLivePhase;
 window.addEventListener('fcm-match',event=>{
   const target=event.detail.route;
-  if(target){go(coreRoutes[target]||target);return;}
+  if(target){go(coreRoutes[target]||target,target==='intl'?tabs.league.indexOf('Nationalteams'):target==='tactics'&&matchOps.nationalFixture()?0:undefined);return;}
   const live=route==='live'?matchOps.live():null;
   const phase=live?.phase;
   const samePhase=phase===shownLivePhase;

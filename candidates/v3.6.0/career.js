@@ -1,4 +1,4 @@
-import {officeReports} from './office.js';
+import {officeReports,pressReports,clubArchive} from './office.js';
 import {matchOps} from './kernel.js';
 import {core} from './kernel.js';
 import {btn,link,grid,panel,tile,table,row,icon,crest,stadiumGraphic,moneyCell,escape as e} from './ui.js';
@@ -64,6 +64,8 @@ export function careerPage(route,tab,g,state){
     if(tab==='Aufgaben')return panel(tab,tasks(g),{symbol:'check'});
     if(tab==='Termine')return panel(tab,g.events.map(v=>row(e(v.text),e(v.date),'go:calendar','calendar')).join('')||'<p>Keine Termine in den nächsten 21 Tagen.</p>');
     if(tab==='Berichte')return officeReports();
+    if(tab==='Presse')return pressReports();
+    if(tab==='Chronik')return clubArchive();
     return panel('Nachrichten',messages(g,g.messages.length)+(g.unread?btn('Alle als gelesen','mark-read',{icon:'check'}):''),{symbol:'mail'});
   }
   const s=g.stadium;

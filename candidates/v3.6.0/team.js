@@ -1,5 +1,5 @@
 import {contractTerm} from './contracts-display.js';
-import {core, team} from './kernel.js';
+import {core, matchOps, team} from './kernel.js';
 import {btn, crest, escape as e, flag, grid, icon, meter, moneyCell, panel, row, table} from './ui.js';
 
 export const regions = {
@@ -133,6 +133,20 @@ function tactics(tab) {
     (t.captain.vote?.ranking?.length?table(['Spieler','Stimmen'],t.captain.vote.ranking.slice(0,5).map(p=>[e(p.name),e(p.votes)])):'')+
     (t.captain.history?.length?table(['Ehemaliger Kapitän','Bis'],t.captain.history.map(p=>[e(p.name),e(p.until)])):'')+
     `<p>Kapitän ${e(name(t.captain.captainId))} · Vize ${e(name(t.captain.viceId))}</p>`,{symbol:'shield'});
+  const f=matchOps.nationalFixture();
+  if(f){
+    const fixture=panel('Länderspiel',`<p>${flag(f.homeCode)} ${e(f.home)} – ${e(f.away)} ${flag(f.awayCode)}</p>
+      <p>${e(f.label)} · ${e(f.date)} · ${f.neutral?'Neutraler Ort':f.isHome?'Heimspiel':'Auswärtsspiel'}</p>`+
+      '<div class="toolbar">'+btn('Anpfiff','match-go:normal',{primary:true})+
+      btn('Nur Ergebnis','match-nat-fixture:simulate')+btn('Zurück','match-nat-fixture:back')+'</div>',{symbol:'pitch'});
+    const lineup=panel('Startelf · '+t.status.onPitch+'/11',grid(formation,mentality)+
+      btn('Beste Elf','tactic-action:auto')+pitch(t,players),{symbol:'pitch'});
+    const bench=panel('Ersatzbank','<div class="reserves">'+t.bench.map((id,i)=>reserve('bench',String(i),players.get(id))).join('')+
+      '</div>',{symbol:'team'});
+    const stands=panel('Tribüne','<div class="reserves">'+t.stands.map(p=>reserve('stands',p.id,p)).join('')+
+      '</div>',{symbol:'team'});
+    return fixture+pickText+'<div class="workspace team-workspace">'+lineup+bench+stands+'</div>';
+  }
   const regionsOnPage = {
     lineup:panel('Startelf · '+t.status.onPitch+'/11',grid(formation,mentality)+
       '<div class="toolbar">'+btn('Beste Elf','tactic-action:auto')+btn('Eigene Formation','formation-edit')+'</div>'+

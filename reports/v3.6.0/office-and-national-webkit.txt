@@ -1,0 +1,5 @@
+chromium Länderpaket mit BR und Stärke 7,8 wieder geladen; Presse, Chronik und Nachrichtentermin geprüft
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit Länderpaket mit BR und Stärke 7,8 wieder geladen; Presse, Chronik und Nachrichtentermin geprüft
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit {"seed":3601,"national":"DE","firstFixture":"2026-09-05","results":[["2026-08-27","F",4,0],["2026-08-30","F",0,1]],"queue":0}

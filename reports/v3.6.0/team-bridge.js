@@ -60,7 +60,7 @@ function tacticView() {
     const lineup = ids(t.lineup), bench = ids(t.bench);
     const c = GameState.clubs[GameState.activeClubId];
     return {
-        squad, lineup, bench, stands: squad.filter(p=>p.selection==='Tribüne'),
+        national:Boolean(GameState.natCtx),squad, lineup, bench, stands: squad.filter(p=>p.selection==='Tribüne'),
         coords:structuredClone(getFormationCoords()), positions:getFormationSlots().slice(),
         kits:[kitPalette(c),kitPalette(c,{goalkeeper:true})], status:getLineupStatus(),
         formation:t.formation,customName:t.customName, formations:[...Object.keys(FORMATIONS), ...(hasCustomFormation()?['custom']:[])],
@@ -76,7 +76,7 @@ function tacticView() {
         })),
         duties:{...TACTICAL_DUTIES},
         standards:Object.entries(SET_PIECE_KINDS).map(([key,v])=>[key,v.label,t.setPieces?.[key],(t.setPieces?getSetPieceTaker(key):getAutoSetPieceTaker(key))?.name]),
-        captain: structuredClone(ensureCaptain()), chemistry:Math.round(getXIChemAvg()), cohesion:Math.round(ensureChemistry().cohesion),
+        captain: GameState.natCtx?{}:structuredClone(ensureCaptain()), chemistry:Math.round(getXIChemAvg()), cohesion:Math.round(ensureChemistry().cohesion),
         strength:calculateTeamStrength()
     };
 }

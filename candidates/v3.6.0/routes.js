@@ -21,7 +21,7 @@ export const tabs = {
   live:['Live-Ticker','Aufstellungen','Statistik','Spielverlauf'],
   report:['Spielanalyse','Spielverlauf','Spielerbewertungen'],
   league:['Wettbewerbe','Tabelle','Spielplan','Ergebnisse','Nationalteams'],
-  office:['Nachrichten','Aufgaben','Termine','Berichte'],
+  office:['Nachrichten','Aufgaben','Termine','Berichte','Presse','Chronik'],
   finance:['Übersicht','Einnahmen','Ausgaben','Gehälter','Transfers'],
   sponsor:['Übersicht','Angebote','Verhandlungen'],
   stadium:['Übersicht','Ausbau','Einnahmen','Wartung'],

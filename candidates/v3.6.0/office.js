@@ -1,5 +1,5 @@
 import {restOps} from './kernel.js';
-import {btn,escape as e,grid,link,panel,table} from './ui.js';
+import {btn,escape as e,exactEuro,grid,link,panel,row,table} from './ui.js';
 
 export function officeReports(){
   const o=restOps.office(), c=o.career, m=o.meeting;
@@ -20,4 +20,48 @@ export function officeReports(){
     (titles.length?table(['Saison','Titel'],titles.map(x=>[e(x.season),e(x.name)])):''),
     {symbol:'cup'});
   return info+grid(board,room)+archive;
+}
+
+const entities={'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&#039;':"'"};
+const pressText=value=>e(String(value??'').replace(/&(amp|lt|gt|quot|#0?39);/g,match=>entities[match]));
+export function pressArticle(article,date){
+  return `<article class="press-article"><header><b>${pressText(article.paper)}</b>
+    <small>${e(date)} · ${pressText(article.price)}</small></header>
+    <small>${pressText(article.kicker)}</small><h3>${pressText(article.headline)}</h3>
+    <p class="letter">${pressText(article.body)}</p>
+    ${article.quote?`<blockquote>${pressText(article.quote)}</blockquote>`:''}</article>`;
+}
+export function pressReports(){
+  const p=restOps.press();
+  return panel('Sportpresse',`<p>Medienstimmung · <strong>${e(p.mood)}</strong> (${e(p.moodValue)}/100)</p>`+
+    (p.entries.map(n=>row((n.read?'':'<span class="new-dot">● </span>')+e(n.title),e(n.date)+' · '+pressText(n.kicker),'message:'+n.index,'file')).join('')||
+      '<p>Noch keine Zeitungsberichte.</p>'),{symbol:'file'});
+}
+export function clubArchive(){
+  const a=restOps.archive();
+  const t=a.totals,r=a.records;
+  const stats=(head,rows)=>rows.length?table(head,rows.map(values=>values.map(e))):'<p>Keine Einträge vorhanden.</p>';
+  const result=r=>r?`${r.gf}:${r.ga} · ${r.opp} · ${r.date}`:'–';
+  const transfer=r=>r?`${r.name} · ${exactEuro(r.fee)} · ${r.season}`:'–';
+  const seasons=panel('Saisonarchiv',`<p>${t.seasons} Saisons · ${t.titles} Titel · ${t.promotions} Aufstiege ·
+    ${t.relegations} Abstiege · ${t.points} Punkte · ${t.goalsFor}:${t.goalsAgainst} Tore</p>`+
+    stats(['Saison','Liga','Pl.','Pkt.','Tore','Erfolge'],[...a.seasons].reverse().map(s=>[
+      s.season,s.league,s.rank,s.pts,`${s.gf}:${s.ga}`,[...(s.titles||[]),...(s.cups||[])].join(' · ')
+    ])),{symbol:'cup'});
+  const records=panel('Rekorde seit '+e(a.since),stats(['Rekord','Wert'],[
+    ['Höchster Sieg',result(r.win)],['Höchste Niederlage',result(r.loss)],['Torreichstes Spiel',result(r.goals)],
+    ['Zuschauerrekord',r.crowd?`${r.crowd.n.toLocaleString('de-DE')} · ${r.crowd.opp} · ${r.crowd.date}`:'–'],
+    ['Längste Siegesserie',a.best.w],['Längste Serie ohne Niederlage',a.best.u],
+    ['Rekordeinkauf',transfer(r.buy)],['Rekordverkauf',transfer(r.sell)],['Pflichtspiele',a.matches]
+  ]),{symbol:'chart'});
+  const players=panel('Spielerrekorde','<h3>Torschützen</h3>'+stats(['Spieler','Tore'],a.scorers.map(p=>[p.n,p.g]))+
+    '<h3>Meiste Einsätze</h3>'+stats(['Spieler','Spiele'],a.appearances.map(p=>[p.n,p.a]))+
+    '<h3>Vereinslegenden</h3>'+stats(['Spieler','Spiele','Tore'],a.legends.map(p=>[p.n,p.a,p.g])),{symbol:'team'});
+  const stories=panel('Geschichten',(a.stories.length?[
+    ['Alle',a.stories],['Große Momente',a.stories.filter(s=>s.big)],
+    ['Diese Saison',a.stories.filter(s=>s.season===a.season)]
+  ].map(([label,entries])=>`<details><summary>${label} (${entries.length})</summary>${entries.map(s=>
+    `<article><h3>${e(s.title)}</h3><small>${e(s.date||s.season)}</small><p class="letter">${e(s.text)}</p></article>`
+  ).join('')}</details>`).join(''):'<p>Noch keine Geschichten vorhanden.</p>'),{symbol:'file'});
+  return seasons+grid(records,players)+stories;
 }

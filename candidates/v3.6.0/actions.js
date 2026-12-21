@@ -1,9 +1,10 @@
 import {core,clubOps} from './kernel.js';
+import {pressArticle} from './office.js';
 import {btn,row,crest,escape as e} from './ui.js';
 
 export function connect({show,go,render}){
   let draft,manager='',allowed,country,choices,busy=false;
-  const pick=(title,type)=>`<label class="field">${title}<input type="file" data-import="${type}" accept="${type==='save'?'.json':'.zip'}"></label>`;
+  const pick=(title,type)=>`<label class="field">${title}<input type="file" data-import="${type}" accept="${['save','league'].includes(type)?'.json':'.zip'}"></label>`;
   function slots(note=''){
     const list=core.slots();
     show('Testspielstände',note+(core.current?btn('Aktuelle Karriere speichern','save',{primary:true}):'')+
@@ -12,7 +13,16 @@ export function connect({show,go,render}){
       pick('JSON-Backup als Kopie importieren','save')+(list.length>1?btn('Alle außer dem letzten löschen','prune'):''));
   }
   function packages(note=''){
+    const a=core.administration();
+    const metaDate=value=>value?new Date(value).toLocaleString('de-DE'):'–';
+    const stats='<p>'+e(a.storage)+' · '+e(a.used)+' KB'+
+      '<br>Karriere: '+e(a.leagues)+' Ligen · '+e(a.clubs)+' Vereine · '+e(a.players)+' Spieler'+
+      '<br>Lokale Länderpaket-Datenbank: '+e(a.legacy)+' Spieler'+
+      '<br>Letzter Autosave: '+e(metaDate(a.lastSave))+' · Letztes Backup: '+e(metaDate(a.backup))+'</p>';
     show('Datenverwaltung',note+pick('Datenbank · ZIP','database')+pick('Grafikpaket · ZIP','graphics')+pick('Soundpaket · ZIP','sound')+pick('Spielstand als Kopie · JSON','save')+
+      '<details><summary>Lokale Datenbank und Administration</summary>'+stats+
+      pick('Älteres Länderpaket mit Spielern und Vereinen · JSON','league')+
+      btn('Lokale TEST-Karrieren und alte Länderpakete löschen','reset-local')+'</details>'+
       core.packages().map((p,i)=>`<b>${e(p.name)} · ${e(p.version)}</b><div class="toolbar">${btn('Export','zip:'+i)}${btn('Entfernen','remove:'+i)}</div>`).join('')+btn('Neue Karriere','career'));
   }
   function world(){
@@ -40,6 +50,9 @@ export function connect({show,go,render}){
       if(kind==='save'){
         const id=await core.import(f.files[0]);
         render();slots(id?'<p>Kopie importiert. Zum Öffnen „Laden“ wählen.</p>':'<p>Import abgebrochen.</p>');
+      }else if(kind==='league'){
+        const count=await core.importLeague(f.files[0]);
+        packages('<p>'+e(count)+' Spieler in der lokalen Datenbank. Die Datenbank ist für neue Karrieren auswählbar.</p>');
       }else{
         const p=await core.install(f.files[0],kind);
         render();packages('<p>'+e(p.manifest.name)+' installiert.</p>');
@@ -74,6 +87,13 @@ export function connect({show,go,render}){
       await draft.create(manager,allowed.map(c=>c.id),country,id);draft=null;go('home');
     },
     load:()=>slots(),import:()=>packages(),
+    async 'reset-local'(){
+      if(confirm('Alle Spielstände und die alte Länderpaket-Datenbank dieser TEST-Version löschen?')) {
+        await core.resetLocalCareers();
+        go('start');
+      }
+    },
+    'open-staff'(){go('market',5)},
     async continue(){if(!core.current)await core.open(core.last());go('home')},
     async open(id){if(id!==core.current)await core.open(id);go('home')},
     async save(){await core.save();slots('<p>Gespeichert.</p>')},
@@ -93,9 +113,16 @@ export function connect({show,go,render}){
       core.read(+i);render();
       const a=clubOps.inboxAction(+i);
       const button=(label,key,id)=>btn(label,'club:'+key+':'+encodeURIComponent(id));
+      if(a?.type==='newspaper'){show(m.title,pressArticle(a,m.date));return;}
       let contact='';
       if(a?.type==='transferOffer')contact=button('Verhandeln','sale',a.offerId)+button('Ablehnen','reject',a.offerId);
       if(a?.type==='intlOffer')contact=button('Nationaltrainer werden','intl-accept',a.nat)+button('Ablehnen','intl-decline',a.nat);
+      if(a?.type==='agendaGo'){
+        if(a.kind==='bid'&&a.pid)contact=button('Verhandeln','buy',a.pid);
+        if(a.kind==='staff')contact=btn('Zum Trainerstab','open-staff');
+        if(a.kind==='coach')contact=btn('Trainervertrag','club:coach:');
+        if(a.kind==='sponsors')contact=btn('Zu den Sponsoren','go:sponsor');
+      }
       if(a?.type==='player')contact=button('Spieler öffnen','player',a.pid);
       show(m.title,'<small>'+e(m.date)+'</small><p class="letter">'+e(m.text)+'</p>'+
         (contact?'<div class="toolbar">'+contact+'</div>':m.action&&!['newspaper','transferOffer','player','intlOffer'].includes(m.action)?

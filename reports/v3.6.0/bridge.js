@@ -103,6 +103,14 @@ function nextMatch(club){
         date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:other?clubCrestSource(other):null};
 }
 function dashboard(){
+    if(GameState.natCtx){
+        const {clubs,meta,natCtx}=GameState;
+        const c=clubs[natCtx.realClubId];
+        return {name:natName(natCtx.me),league:natCtx.label,season:meta.season,
+            day:'–',total:'–',date:formatGameDate(natCtx.date,true),crest:null,
+            count:natCtx.squads[natCtx.me].length,budgetValue:c.budget,
+            unread:getUnreadInboxCount(),messages:[],events:[],tasks:[]};
+    }
     const g=GameState,c=g.clubs[g.activeClubId],cap=Number(c.stadium.capacity);
     const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
     const first=Math.max(0,Math.min(rank-2,standings.length-5));
@@ -125,6 +133,47 @@ export const core={
     async remove(id){if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');await flush();checked(await deleteSlot(id));if(id===sessionSlot){sessionSlot=null;GameState=JSON.parse(initialState)}},
     async export(id){if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');await flush();return exportSlotBackup(id)},
     async import(file){if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');await flush();return importSlotBackup(await file.text())},
+    administration(){
+        const db=loadDatabaseSnapshot();
+        return {storage:storeModeLabel(),used:storeUsageKB(),lastSave:GameState.meta.lastAutosave,
+            persisted:FCMStore.persisted,backup:GameState.meta.lastFileBackup,
+            clubs:Object.keys(GameState.clubs).length,players:GameState.players.length,
+            leagues:Object.keys(GameState.leagues).length,legacy:db?.players.length||0};
+    },
+    async importLeague(file){
+        if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');
+        await initialize();
+        if(file.size>40*1024*1024)throw Error('Das Länderpaket ist zu groß.');
+        const pkg=JSON.parse(await file.text(),(key,value)=>{
+            if(key==='__proto__')throw Error('Ungültiger Schlüssel im Länderpaket.');
+            return value;
+        });
+        if(pkg?.type!=='LEAGUE_PACK')throw Error('Datei ist kein ursprüngliches Länderpaket.');
+        const problems=validateDataPackage(pkg);
+        if(problems.length)throw Error(problems.slice(0,5).join(' '));
+        const legacy=loadDatabaseSnapshot()||{leagues:{},clubs:{},players:[],updates:[]};
+        const next=mergePackIntoDb(legacy,pkg);
+        for(const club of Object.values(next.clubs)){
+            if(!Object.hasOwn(next.leagues,club.leagueId))throw Error('Liga für '+club.name+' fehlt in der lokalen Datenbank.');
+        }
+        for(const player of next.players){
+            if(player.clubId!=='free'&&!Object.hasOwn(next.clubs,player.clubId))throw Error('Verein für '+player.name+' fehlt in der lokalen Datenbank.');
+        }
+        if(!next.players.length||!Object.keys(next.clubs).length)throw Error('Zuerst ein vollständiges Länderpaket importieren.');
+        checked(await saveDatabaseSnapshot(next));
+        return next.players.length;
+    },
+    async resetLocalCareers(){
+        if(!FCM_TEST_MODE||matchBusy()||activating)throw Error('Zurücksetzen ist momentan nicht verfügbar.');
+        await flush();
+        const keys=[...getSlotIndex().map(s=>slotKey(s.id)),SLOT_INDEX_KEY,ACTIVE_SLOT_KEY,DB_STORAGE_KEY];
+        checked(await storeSetMany(keys.map(key=>[key,null])));
+        PackageAudio.stopAll(true);
+        SoundFX.stopAmbience();
+        sessionSlot=null;
+        activeNegotiation=null;
+        GameState=JSON.parse(initialState);
+    },
     packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version})),
     install:(file,type)=>PackageStore.install(file,type),removePackage:key=>PackageStore.remove(key),
     download(key){const p=PackageStore.get(key);PackageStore.download(new Blob([p.archive],{type:'application/zip'}),p.archiveName)},

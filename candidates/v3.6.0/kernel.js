@@ -241,6 +241,15 @@ async function storeFlush() {
     FCMStore.failed = false;
     return ok;
 }
+function storeUsageKB() {
+    let total = 0;
+    const keys = [DB_KEY_NAME, SLOT_INDEX_KEY, ...getSlotIndex().map(s => slotKey(s.id))];
+    keys.forEach(k => { const v = storeGet(k); if (v) total += v.length; });
+    return Math.round(total / 1024);
+}
+function storeModeLabel() {
+    return FCMStore.mode === 'idb' ? 'IndexedDB (mehrere hundert MB verfügbar)' : 'localStorage (ca. 5 MB – Browser unterstützt kein IndexedDB)';
+}
 const SLOT_INDEX_KEY = 'fcm_slots';
 const ACTIVE_SLOT_KEY = 'fcm_active_slot';
 const LEGACY_SAVE_KEY = 'fcm_savegame_v1';
@@ -2732,6 +2741,15 @@ function loadDatabaseSnapshot() {
         return null;
     }
 }
+function saveDatabaseSnapshot(db) {
+    try {
+        const compact = { ...db, players: (db.players || []).map(p => SNAP_FIELDS.map(k => p[k])) };
+        return storeSet(DB_STORAGE_KEY, JSON.stringify(compact));
+    } catch (e) {
+        alert("Speicher voll: Die Original-Datenbank konnte nicht gesichert werden. Tipp: Weniger Länderpakete gleichzeitig laden.");
+        return false;
+    }
+}
 function validateDataPackage(pkg) {
     const errors = [];
     if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) return ['Das Paket hat kein gültiges Format.'];
@@ -2771,6 +2789,25 @@ function validateDataPackage(pkg) {
         }
     });
     return errors;
+}
+function mergePackIntoDb(db, pkg, playerIndex) {
+    if (pkg.leagues) Object.assign(db.leagues, deepCopy(pkg.leagues));
+    if (pkg.clubs) Object.assign(db.clubs, deepCopy(pkg.clubs));
+    if (Array.isArray(pkg.players)) {
+        const idx = playerIndex || new Map(db.players.map((p, i) => [p.id, i]));
+        pkg.players.forEach(np => {
+            const copy = deepCopy(np);
+            if (typeof copy.rating === 'number') copy.rating = Math.max(0, Math.min(10, parseFloat(copy.rating.toFixed(1))));
+            if (idx.has(copy.id)) db.players[idx.get(copy.id)] = { ...db.players[idx.get(copy.id)], ...copy };
+            else {
+                idx.set(copy.id, db.players.length);
+                db.players.push(copy);
+            }
+        });
+    }
+    db.updates = db.updates || [];
+    if (!db.updates.includes(pkg.updateId || 'update')) db.updates.push(pkg.updateId || 'update');
+    return db;
 }
 const TOP_COUNTRIES = ['DE', 'EN', 'ES', 'IT', 'FR'];
 function isPlayableCountry(country) {
@@ -9874,6 +9911,14 @@ function getBoardMoodInfo(m) {
     if (v >= 20) return { icon: '😟', label: 'Unzufrieden', cls: 'warn' };
     return { icon: '🔥', label: 'Ultimatum', cls: 'warn' };
 }
+function getPressMoodInfo(m) {
+    const v = typeof m === 'number' ? m : (ensureBoardPress(), GameState.press.mood);
+    if (v >= 80) return { icon: '⭐', label: 'Medienliebling', cls: '' };
+    if (v >= 60) return { icon: '📰', label: 'Wohlwollend', cls: '' };
+    if (v >= 40) return { icon: '😐', label: 'Neutral', cls: '' };
+    if (v >= 20) return { icon: '🗞️', label: 'Kritisch', cls: 'warn' };
+    return { icon: '💢', label: 'Verrissen', cls: 'warn' };
+}
 function getPressMerchMult() {
     ensureBoardPress();
     return 0.96 + GameState.press.mood * 0.0008;
@@ -13089,6 +13134,27 @@ function natCtxKickoff() {
         knockout: Boolean(c.knockout), final: Boolean(c.final), label: `🌍 ${c.label}`, short: c.short || 'LÄNDERSP.',
         others: (c.others || []).map(([x, y]) => ({ homeId: natPid(x), awayId: natPid(y), neutral: Boolean(c.neutral) }))
     });
+}
+function natCtxSimulate() {
+    const c = GameState.natCtx;
+    if (!c || liveMatchState) return;
+    if (!confirm('Das Spiel ohne Live-Ticker berechnen? Gespielt wird mit deiner Aufstellung.')) return;
+    natCtxExit();
+    if (c.kind === 'window') {
+        const entry = natLiveQueue().find(e => e.id === c.entryId);
+        if (entry) {
+            const r = natPlayMatch(entry.h, entry.a, { squads: entry.squads, homeAdv: true, effects: true, date:entry.d, resultId:`window:${entry.id.replace(/^nl_/, '')}`, k: entry.kf || 25 });
+            natApplyWindowResult(entry, r);
+            addInbox('🌍', `Länderspiel: ${natName(r.h)} ${r.hg}:${r.ag} ${natName(r.a)}`, natResultLine(r), 'league', entry.d);
+        }
+        UI.intlSubTab = 'games';
+    } else {
+        const res = natPlayTourStage(false);
+        res.label = NAT_STAGE_LABEL[c.stage];
+        intlLastStageResults = res;
+        UI.intlSubTab = 'tour';
+    }
+    natAfterMatchNavigation();
 }
 function natAfterMatchNavigation() {
     saveGame();
@@ -19560,6 +19626,11 @@ function chronicleSeasonEnd(o) {
     else if (o.promoted) addStory('⬆️', `Aufstieg ${GameState.meta.season}`, `Platz ${o.rank} – der Aufstieg ist geschafft!`, { big: true, inbox: false });
     else if (o.relegated) addStory('⬇️', `Abstieg ${GameState.meta.season}`, `Platz ${o.rank} – ein schwarzes Kapitel der Vereinsgeschichte.`, { inbox: false });
 }
+function getClubLegends(c) {
+    return Object.keys(c.players).map(id => ({ id, ...c.players[id] }))
+        .filter(e => e.a >= 150 || e.g >= 60 || (e.y && e.a >= 80))
+        .sort((a, b) => (b.a + b.g * 2) - (a.a + a.g * 2)).slice(0, 12);
+}
 function ensureChemistry() {
     if (!GameState.chemistry || typeof GameState.chemistry !== 'object') GameState.chemistry = { cohesion: 65, lastXI: [] };
     return GameState.chemistry;
@@ -19621,6 +19692,9 @@ function aiNewcomerPenalty(clubId) {
     const tick = GameState.meta.tick || 0;
     const n = lu.xi.filter(x => x.p && typeof x.p.joinedTick === 'number' && tick - x.p.joinedTick < 8 && x.p.joinedTick > 0).length;
     return Math.min(0.12, n * 0.02);
+}
+function careerArchiveTotals(seasons) {
+    return seasons.reduce((a,s)=>{a.seasons++;a.titles+=Array.isArray(s.titles)?s.titles.length:0;a.promotions+=s.up?1:0;a.relegations+=s.down?1:0;for(const [k,v] of [['points',s.pts],['goalsFor',s.gf],['goalsAgainst',s.ga]])if(Number.isFinite(v))a[k]+=v;return a;},{seasons:0,titles:0,promotions:0,relegations:0,points:0,goalsFor:0,goalsAgainst:0});
 }
 
 // academy.js
@@ -21534,6 +21608,14 @@ function nextMatch(club){
         date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:other?clubCrestSource(other):null};
 }
 function dashboard(){
+    if(GameState.natCtx){
+        const {clubs,meta,natCtx}=GameState;
+        const c=clubs[natCtx.realClubId];
+        return {name:natName(natCtx.me),league:natCtx.label,season:meta.season,
+            day:'–',total:'–',date:formatGameDate(natCtx.date,true),crest:null,
+            count:natCtx.squads[natCtx.me].length,budgetValue:c.budget,
+            unread:getUnreadInboxCount(),messages:[],events:[],tasks:[]};
+    }
     const g=GameState,c=g.clubs[g.activeClubId],cap=Number(c.stadium.capacity);
     const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
     const first=Math.max(0,Math.min(rank-2,standings.length-5));
@@ -21556,6 +21638,47 @@ export const core={
     async remove(id){if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');await flush();checked(await deleteSlot(id));if(id===sessionSlot){sessionSlot=null;GameState=JSON.parse(initialState)}},
     async export(id){if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');await flush();return exportSlotBackup(id)},
     async import(file){if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');await flush();return importSlotBackup(await file.text())},
+    administration(){
+        const db=loadDatabaseSnapshot();
+        return {storage:storeModeLabel(),used:storeUsageKB(),lastSave:GameState.meta.lastAutosave,
+            persisted:FCMStore.persisted,backup:GameState.meta.lastFileBackup,
+            clubs:Object.keys(GameState.clubs).length,players:GameState.players.length,
+            leagues:Object.keys(GameState.leagues).length,legacy:db?.players.length||0};
+    },
+    async importLeague(file){
+        if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');
+        await initialize();
+        if(file.size>40*1024*1024)throw Error('Das Länderpaket ist zu groß.');
+        const pkg=JSON.parse(await file.text(),(key,value)=>{
+            if(key==='__proto__')throw Error('Ungültiger Schlüssel im Länderpaket.');
+            return value;
+        });
+        if(pkg?.type!=='LEAGUE_PACK')throw Error('Datei ist kein ursprüngliches Länderpaket.');
+        const problems=validateDataPackage(pkg);
+        if(problems.length)throw Error(problems.slice(0,5).join(' '));
+        const legacy=loadDatabaseSnapshot()||{leagues:{},clubs:{},players:[],updates:[]};
+        const next=mergePackIntoDb(legacy,pkg);
+        for(const club of Object.values(next.clubs)){
+            if(!Object.hasOwn(next.leagues,club.leagueId))throw Error('Liga für '+club.name+' fehlt in der lokalen Datenbank.');
+        }
+        for(const player of next.players){
+            if(player.clubId!=='free'&&!Object.hasOwn(next.clubs,player.clubId))throw Error('Verein für '+player.name+' fehlt in der lokalen Datenbank.');
+        }
+        if(!next.players.length||!Object.keys(next.clubs).length)throw Error('Zuerst ein vollständiges Länderpaket importieren.');
+        checked(await saveDatabaseSnapshot(next));
+        return next.players.length;
+    },
+    async resetLocalCareers(){
+        if(!FCM_TEST_MODE||matchBusy()||activating)throw Error('Zurücksetzen ist momentan nicht verfügbar.');
+        await flush();
+        const keys=[...getSlotIndex().map(s=>slotKey(s.id)),SLOT_INDEX_KEY,ACTIVE_SLOT_KEY,DB_STORAGE_KEY];
+        checked(await storeSetMany(keys.map(key=>[key,null])));
+        PackageAudio.stopAll(true);
+        SoundFX.stopAmbience();
+        sessionSlot=null;
+        activeNegotiation=null;
+        GameState=JSON.parse(initialState);
+    },
     packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version})),
     install:(file,type)=>PackageStore.install(file,type),removePackage:key=>PackageStore.remove(key),
     download(key){const p=PackageStore.get(key);PackageStore.download(new Blob([p.archive],{type:'application/zip'}),p.archiveName)},
@@ -21633,7 +21756,7 @@ function tacticView() {
     const lineup = ids(t.lineup), bench = ids(t.bench);
     const c = GameState.clubs[GameState.activeClubId];
     return {
-        squad, lineup, bench, stands: squad.filter(p=>p.selection==='Tribüne'),
+        national:Boolean(GameState.natCtx),squad, lineup, bench, stands: squad.filter(p=>p.selection==='Tribüne'),
         coords:structuredClone(getFormationCoords()), positions:getFormationSlots().slice(),
         kits:[kitPalette(c),kitPalette(c,{goalkeeper:true})], status:getLineupStatus(),
         formation:t.formation,customName:t.customName, formations:[...Object.keys(FORMATIONS), ...(hasCustomFormation()?['custom']:[])],
@@ -21649,7 +21772,7 @@ function tacticView() {
         })),
         duties:{...TACTICAL_DUTIES},
         standards:Object.entries(SET_PIECE_KINDS).map(([key,v])=>[key,v.label,t.setPieces?.[key],(t.setPieces?getSetPieceTaker(key):getAutoSetPieceTaker(key))?.name]),
-        captain: structuredClone(ensureCaptain()), chemistry:Math.round(getXIChemAvg()), cohesion:Math.round(ensureChemistry().cohesion),
+        captain: GameState.natCtx?{}:structuredClone(ensureCaptain()), chemistry:Math.round(getXIChemAvg()), cohesion:Math.round(ensureChemistry().cohesion),
         strength:calculateTeamStrength()
     };
 }
@@ -22188,6 +22311,20 @@ export const matchOps={
         if(!matchBusy()&&['preseason','winter'].includes(GameState.meta.phase))
             calendarFriendlyOffers=getFriendlyOptionsForClub(GameState.meta.phase==='winter');
     },
+    nationalFixture(){
+        const c=GameState.natCtx;
+        return c?{home:natName(c.h),away:natName(c.a),label:c.label,homeCode:c.h,awayCode:c.a,date:c.date,
+            neutral:c.neutral,isHome:c.h===c.me}:null;
+    },
+    nationalFixtureAction(action){
+        if(!GameState.natCtx||liveMatchState)return;
+        if(action==='simulate')natCtxSimulate();
+        if(action==='back'){
+            natCtxExit();
+            switchToView('intl');
+            setStatus('Das Länderspiel wartet weiter.');
+        }
+    },
     breakAction(action,id){
         requireCareer();
         if(matchBusy()||!breakCalendar())return;
@@ -22595,6 +22732,8 @@ Object.assign(clubOps,{
         const a=GameState.inbox[index]?.action;
         if(a?.type==='transferOffer')return (GameState.transferOffers||[]).some(o=>o.id===a.offerId&&o.status==='open')?a:null;
         if(a?.type==='intlOffer')return GameState.intl.offers.some(o=>o.nat===a.nat)?a:null;
+        if(a?.type==='newspaper')return structuredClone(a);
+        if(a?.type==='agendaGo'&&['bid','staff','coach','sponsors'].includes(a.kind))return structuredClone(a);
         if(a?.type==='player'&&playerById(a.pid))return a;
         return null;
     },
@@ -22614,7 +22753,6 @@ Object.assign(clubOps,{
         queueMatchUpdate();
     }
 });
-
 
 export const restOps={
     national(code,group){
@@ -22673,6 +22811,23 @@ export const restOps={
             identity:structuredClone(getClubIdentityProfile()),career:structuredClone(c),
             meeting:structuredClone(m),options:m.active||(m.lastTick!==null&&now-m.lastTick<8)||GameState.meta.phase!=='season'?[]:getBoardMeetingOptions(),
             decision:d?{players:d.players.map(p=>p.name)}:null};
+    },
+    press(){
+        requireCareer();
+        ensureBoardPress();
+        return {mood:getPressMoodInfo(GameState.press.mood).label,moodValue:GameState.press.mood,
+            entries:GameState.inbox.flatMap((m,index)=>m.action?.type==='newspaper'?
+                [{index,date:m.date,title:m.title,read:m.read,kicker:m.action.kicker}]:[]).slice(0,8)};
+    },
+    archive(){
+        requireCareer();
+        const c=ensureChronicle();
+        const players=Object.values(c.players);
+        return {since:c.since,seasons:structuredClone(c.seasons),records:structuredClone(c.records),
+            totals:careerArchiveTotals(c.seasons),best:{...c.best},streak:{...c.streak},matches:c.matches,
+            legends:getClubLegends(c),stories:structuredClone(c.stories),season:GameState.meta.season,
+            scorers:players.filter(p=>p.g>0).sort((a,b)=>b.g-a.g||a.a-b.a).slice(0,10),
+            appearances:players.filter(p=>p.a>0).sort((a,b)=>b.a-a.a).slice(0,10)};
     },
     officeAction(action,value){
         requireClubAction();
