@@ -1,0 +1,4 @@
+chromium 11 Positionen, Wechsel der Positionszone, keine Seitenbewegung, Name, Abbruch, Neustart
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 11 Positionen, Wechsel der Positionszone, keine Seitenbewegung, Name, Abbruch, Neustart
+chromium 11 Positionen, Wechsel der Positionszone, keine Seitenbewegung, Name, Abbruch, Neustart

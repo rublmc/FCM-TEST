@@ -1,0 +1,53 @@
+const files={
+  "actions.js": "c47e8d080f395fd3c554b101b4a4350cb05dc65a5f0c3fcca5c77fa831feb281",
+  "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
+  "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
+  "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
+  "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
+  "app.js": "18bab0c413dc0d6d4a7d8429e71618b704880f20ed63a785fc671f4473f8bc5f",
+  "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
+  "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
+  "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
+  "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
+  "career.js": "333245948b05a741340357775691a7e586b34d4b043079f50a6884d76591cb83",
+  "club.js": "1444a8639f42de462d2acc83d04e0a860abb8214a8d762e6643520eae335f6c1",
+  "data.js": "3c4120b3fcd899a9208dd548ff0af8c2fa71bedd155bc33798e5c578b5481d7c",
+  "design.css": "faf42e4b560368f2855260a55a58035e05bf96ec943f295bfd0a53c91ea70dfc",
+  "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
+  "index.html": "bbeedf9831fdb449711fc9698e2e65c6f8064d448f704be6966aa0cdbec034ec",
+  "kernel.js": "32efd3e51a73ce61c34eba9de9b82ec7cd663886933c578667d7bf7188bc4dae",
+  "manifest.webmanifest": "abf466384fc5bf43d64070d33abf41170ddb7d9e9da67c2e6e68e6c4569b6855",
+  "match.js": "58428d845033e585a5790ce57f54454557db9f7bde865124c78b391e58a03cfc",
+  "model.js": "d40e44c558f9415281b2c8be2c5bab38fd26366941152daeb09c3f16f0fe7b30",
+  "routes.js": "521b20fa9a3145a6d181c967874ee83f297ef185cc958877e804a0650464ccc9",
+  "team-actions.js": "1cd6e832c03c76c400117170adf5a387e24539ab3696138e9bee23d885aa9252",
+  "team.js": "18e7acea9df32346239b3601da7602c6d0e06b3d89f1bba82a7a88d9353d1423",
+  "ui.js": "3936e2931e439fb7ea67ad695d1f426bdd4e2fc748b833491e21c338a4becbb7",
+  "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+  "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
+  "views.js": "eef50b53a2ec768fe379566e7e1311ef46587ef62cb19cf687ed9528871d9eaa"
+};
+
+const prefix='fcm-test-3500:'+self.registration.scope+':';
+const version=prefix+'eaf6f08208a99cce';
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(version);
+  await Promise.all(Object.entries(files).map(async ([path,digest])=>{
+    const url=new URL(path,self.registration.scope);
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok)throw Error(path);
+    const hash=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());
+    if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error('Integrität: '+path);
+    await cache.put(url,res);
+  }));
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+  const url=new URL(event.request.url);
+  if(event.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return;
+  const path=url.pathname.slice(new URL(self.registration.scope).pathname.length)||'index.html';
+  if(Object.hasOwn(files,path))event.respondWith(caches.open(version).then(cache=>cache.match(new URL(path,self.registration.scope))).then(r=>r||fetch(event.request)));
+});

@@ -1,0 +1,180 @@
+import {core, team} from './kernel.js';
+import {btn, crest, escape as e, grid, icon, meter, panel, row, table} from './ui.js';
+
+export const regions = {
+  tactics:{lineup:'Spielfeld',bench:'Ersatzbank',stands:'Tribüne',approach:'Taktik',roles:'Spielerrollen',presets:'Vorlagen',standards:'Standards',captain:'Kapitän',chemistry:'Eingespieltheit'},
+  training:{upcoming:'Wochenübersicht',mode:'Trainingssteuerung',team:'Mannschaftswerte',week:'Wochenplan',report:'Trainingsbericht'},
+  squad:{search:'Kadersuche',roster:'Spielerliste'}
+};
+export const view = {selected:null, editing:false, query:'', group:'ALL', sort:'pos', direction:1, preset:'0', philosophy:null, arrows:false};
+const number=(n,d=1)=>Number.isFinite(n)?Number(n.toFixed(d)).toLocaleString('de-DE'):'–';
+const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
+const pbutton=p=>btn(e(p.name),'member:'+encodeURIComponent(p.id),{className:'text-button'});
+function select(label,action,options,value) {
+  return `<label class="field">${e(label)}<select data-team="${e(action)}">${options.map(([id,text])=>`<option value="${e(id)}" ${String(id)===String(value)?'selected':''}>${e(text)}</option>`).join('')}</select></label>`;
+}
+const choices=(label,action,values,value)=>select(label,action,Object.entries(values),value);
+const check=(label,key,on)=>`<label class="toggle">${e(label)} <input type="checkbox" data-team="${e(key)}" ${on?'checked':''}></label>`;
+const facts=items=>`<dl class="facts">${items.map(([a,b])=>`<dt>${e(a)}</dt><dd>${e(b??'–')}</dd>`).join('')}</dl>`;
+const summary=items=>`<div class="summary">${items.map(([a,b])=>`<div><span>${e(a)}</span><b>${e(b)}</b></div>`).join('')}</div>`;
+const rosterSort={pos:'Position',rating:'Stärke',salary:'Gehalt',contract:'Vertrag',nation:'Nationalität'};
+const rosterGroups=[['ALL','Alle'],['TW','Tor'],['DEF','Abwehr'],['MID','Mittelfeld'],['FWD','Angriff']];
+export function filterRoster(root=document) {
+  const count=root.querySelector('[data-roster-count]');
+  const rows=[...root.querySelectorAll('[data-roster-name]')];
+  let visible=0;
+  for (const tr of rows) {
+    tr.hidden=!tr.dataset.rosterName.toLocaleLowerCase('de').includes(view.query.trim().toLocaleLowerCase('de')) ||
+      !team.positionMatches(tr.dataset.rosterPos,view.group);
+    visible+=Number(!tr.hidden);
+  }
+  if (count) count.textContent=`${visible} von ${rows.length} Spielern`;
+}
+function arranged(route, blocks) {
+  const order=normalizeOrder(route,core.profile().moduleOrder?.[route]);
+  return order.filter(key=>blocks[key]).map(key=>blocks[key]).join('');
+}
+export function normalizeOrder(route,order) {
+  const keys=Object.keys(regions[route]||{});
+  return [...new Set([...(Array.isArray(order)?order.filter(x=>keys.includes(x)):[]),...keys])];
+}
+function squad(tab) {
+  const roster=team.roster();
+  const avg=key=>roster.length?roster.reduce((sum,p)=>sum+p[key],0)/roster.length:0;
+  const stats=summary([['Spieler',roster.length],['Ø Alter',number(avg('age'))],['Ø Stärke',number(avg('rating'))],['Kondition',number(avg('fitness'),0)+' %'],['Teamwert',money(roster.reduce((s,p)=>s+p.value,0))]]);
+  const controls=`<div class="toolbar"><label class="search">${icon('search')}<input type="search" data-roster-query aria-label="Spieler suchen" value="${e(view.query)}" placeholder="Spieler suchen …"></label>${select('Position','group',rosterGroups,view.group)}${choices('Sortieren','sort',rosterSort,view.sort)}${btn(view.direction===1?'↑':'↓','sort-direction',{attrs:'aria-label="Sortierrichtung ändern"'})}</div><small data-roster-count></small>`;
+  const order=(a,b)=>{
+    const key=view.sort;
+    let cmp;
+    if (key==='pos') cmp=a.posOrder-b.posOrder;
+    else if (key==='nation') cmp=a.nation.localeCompare(b.nation,'de');
+    else cmp=(a[key]||0)-(b[key]||0);
+    return cmp*view.direction || b.rating-a.rating || a.name.localeCompare(b.name,'de');
+  };
+  const labels=tab==='Verträge'?['Vertrag','Gehalt','Marktwert']:tab==='Status'?['Fitness','Moral','Status']:['Stärke','Fitness','Nominierung'];
+  const rows=roster.sort(order).map(p=>{
+    const values=tab==='Verträge'?[p.contract,money(p.salary),money(p.value)]:tab==='Status'?[number(p.fitness,0)+' %',p.morale+' %',p.status]:[number(p.rating),number(p.fitness,0)+' %',p.selection+(p.captain?' · Kapitän':'')];
+    return `<tr data-roster-name="${e(p.name)}" data-roster-pos="${e(p.pos)}"><td>${e(p.number)}</td><td>${pbutton(p)}</td><td>${e(p.pos)}</td><td>${e(p.age)}</td>${values.map(v=>'<td>'+e(v)+'</td>').join('')}</tr>`;
+  });
+  const list=`<div class="table-scroll" tabindex="0" role="region" aria-label="Kader"><table><thead><tr>${['Nr.','Spieler','Pos','Alter',...labels].map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  return stats+arranged('squad',{search:panel('Kadersuche',controls,{symbol:'search'}),roster:panel(tab||'Kader',list,{symbol:'team'})});
+}
+export function playerDialog(id, notice='') {
+  const p=team.profile(id);
+  const title=p.name;
+  const overview=`<div class="profile-club">${crest(p.crest)}<span>${e(p.club)} · ${e(p.nation)} · Nr. ${e(p.number)}</span></div>`;
+  const state=facts([
+    ['Alter',p.age],['Geburtstag',p.birthday],['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',number(p.rating)],['Basis',number(p.base)],
+    ['Potenzial',number(p.potential)],['Talent',p.talent],['Fitness',number(p.fitness,0)+' %'],['Form',number(p.form,2)],
+    ['Moral',p.morale+' %'],['Status',[p.status,p.injuryReason,p.suspensionReason].filter(Boolean).join(' · ')],['Nominierung',p.selection+(p.captain?' · Kapitän':p.vice?' · Vize-Kapitän':'')],
+    ['Vertrag bis',p.contract],['Im Verein seit',p.clubSince],['Jahresgehalt',money(p.salary)],['Marktübliches Gehalt',money(p.expectedSalary)],['Marktwert',money(p.value)],['Eingewöhnung',number(p.chemistry,0)+' %']
+  ]);
+  const performance=facts([['Saisonspiele',p.apps],['Minuten',p.minutes],['Tore',p.goals],['Pokaltore',p.cupGoals],
+    ['Länderspiele',p.caps],['Länderspieltore',p.intlGoals],['Vereinsspiele',p.clubApps],['Vereinstore',p.clubGoals],
+    ['Gelbe Karten',p.yellows],['Zu-null-Spiele',p.cleanSheets],['Ø Note',p.grade]]);
+  const progress=p.progress.map(([pos,current,target])=>`<p>${e(pos)} · ${e(current)} / ${e(target)} Spiele</p>`).join('');
+  const talk=p.statusTalk;
+  const conversation=(notice?'<p role="status">'+e(notice)+'</p>':talk.last?'<p>'+e(talk.last.text)+'</p>':'')+
+    (talk.ok?p.choices.map(([key,label])=>btn(e(label),'talk-member:'+encodeURIComponent(id)+':'+key)).join(''):'<p>'+e(talk.reason)+'</p>');
+  return [title,overview+state+panel('Leistung',performance,{symbol:'chart'})+
+    panel('Entwicklung',facts(Object.entries(p.attributes).map(([k,v])=>[k,number(v)]))+progress+
+      p.skills.map(([name,desc])=>`<p><b>${e(name)}</b> · ${e(desc)}</p>`).join('')+`<p><b>${e(p.trait[0])}</b> · ${e(p.trait[1])}</p>`,{symbol:'training'})+
+    panel('Persönliches Gespräch',conversation,{symbol:'mail'})];
+}
+export function pitch(t,players,{selected=view.selected, editing=view.editing, arrows=view.arrows,
+  action='pick-slot', draggable=!editing, status=new Map()}={}) {
+  const parts=t.coords.map(({x,y},i)=>{
+    const p=players.get(t.lineup[i]);
+    const kit=t.kits[i===0?1:0];
+    const note=status.get(p?.id)||'';
+    const label=[p?.name||'Freier Platz',t.positions[i],note].filter(Boolean).join(' · ');
+    const sel=selected?.[0]==='pitch'&&selected[1]===String(i);
+    const role=arrows?t.roles.find(r=>r.slot===i):null;
+    return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${+x}%;--y:${+y}%;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b>${e(p?.number??t.positions[i])}</b><small>${e(p?.short??t.positions[i])}${p?.armband?' ©':''}</small>${note?`<small class="live-shirt-status">${e(note.split(' · ')[0])}</small>`:''}${role?.role?`<small>${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;
+  });
+  return `<div class="pitch team-pitch ${editing?'editing':''}"><div class="midline"></div><div class="circle"></div><div class="box upper"></div><div class="box lower"></div>${parts.join('')}</div>`;
+}
+function reserve(zone,key,p){
+  const value=encodeURIComponent(key);
+  const selected=view.selected?.[0]===zone&&view.selected[1]===value;
+  return btn(p?`<b>${e(p.number)}</b> ${e(p.short)}<small>${e(p.pos)}${p.unavailable?' · Ausfall':''}</small>`:'Freier Platz',
+    `pick-slot:${zone}:${value}`,{attrs:`draggable="${Boolean(p)}" aria-pressed="${selected}" aria-label="${e(p?.name||'Freier Platz')}"`,className:'reserve-player'});
+}
+function tactics(tab) {
+  const t=team.tactics();
+  const players=new Map(t.squad.map(p=>[p.id,p]));
+  const selected=view.selected;
+  let highlighted;
+  if (selected) highlighted=selected[0]==='stands'?players.get(decodeURIComponent(selected[1])):players.get(t[selected[0]==='pitch'?'lineup':'bench'][Number(selected[1])]);
+  const pickText=selected?`<div class="toolbar"><p>${e(highlighted?.name||'Freier Platz')} ausgewählt</p>${highlighted?pbutton(highlighted):''}${btn('Abbrechen','cancel-pick')}</div>`:'';
+  const formation=select('Formation','tactic:formation',t.formations.map(f=>[f,f==='custom'?(t.customName||'Eigene Formation'):f]),t.formation);
+  const mentality=choices('Mentalität','tactic:mentality',t.mentalities,t.mentality);
+  const roles=t.roles.map(r=>choices(r.position+' · '+r.name,'role:'+r.slot,{'':'Standard',...r.options},r.role)+
+    (r.role?choices('Anweisung','duty:'+r.slot,t.duties,r.duty):'')).join('');
+  const defaults=choices('Spielphilosophie','philosophy',t.philosophies,view.philosophy||t.philosophy)+btn('Voreinstellung übernehmen','apply-philosophy');
+  const approach=panel('Taktik',grid(mentality,choices('Einsatz','tactic:aggression',t.aggressionLevels,t.aggression),choices('Pressing','tactic:pressing',t.pressingLevels,t.pressing),defaults)+
+    '<details><summary>Experteneinstellungen</summary>'+grid(...Object.entries(t.fields).map(([key,[label,opts,help]])=>
+      '<div>'+choices(label,'field:'+key,opts,t.plan[key])+'<small>'+e(help)+'</small></div>'))+
+    '</details><details><summary>Co-Trainer-Empfehlungen</summary>'+(t.advice.length?t.advice.map(n=>'<p>'+e(n)+'</p>').join(''):'<p>Kein unmittelbarer Konflikt.</p>')+'</details>',{symbol:'pitch'});
+  const rolePanel=panel('Spielerrollen und Anweisungen',btn('Co-Trainer vergibt Rollen','tactic-action:autoRoles')+
+    check('Rollen vor Pflichtspielen delegieren','preference:coRoles',t.delegateRoles)+check('Richtungen auf dem Spielfeld anzeigen','arrows',view.arrows)+grid(roles),{symbol:'team'});
+  const presetPanel=panel('Taktikvorlagen',select('Vorlage','preset',t.presets.map((label,i)=>[i,label+(t.storedPresets.includes(String(i))?'':' · leer')]),view.preset)+
+    '<div class="toolbar">'+btn('Speichern','preset-save')+btn('Laden','preset-load',{attrs:t.storedPresets.includes(view.preset)?'':'disabled'})+'</div>',{symbol:'file'});
+  const name=id=>t.squad.find(p=>p.id===String(id))?.name||'–';
+  const eligible=t.squad.map(p=>[p.id,p.name]);
+  const standards=panel('Standards',t.standards.map(([key,label,id,auto])=>select(label,'standard:'+key,[['','Automatisch'+(auto?' · '+auto:'')],...eligible],id||'')).join(''),{symbol:'pitch'});
+  const cap=panel('Kapitän',select('Kapitän','captain',eligible,t.captain.captainId)+
+    select('Vize-Kapitän','vice',eligible,t.captain.viceId)+
+    btn('Mannschaft wählen lassen','captain-vote')+
+    (t.captain.vote?.ranking?.length?table(['Spieler','Stimmen'],t.captain.vote.ranking.slice(0,5).map(p=>[e(p.name),e(p.votes)])):'')+
+    (t.captain.history?.length?table(['Ehemaliger Kapitän','Bis'],t.captain.history.map(p=>[e(p.name),e(p.until)])):'')+
+    `<p>Kapitän ${e(name(t.captain.captainId))} · Vize ${e(name(t.captain.viceId))}</p>`,{symbol:'shield'});
+  const regionsOnPage = {
+    lineup:panel('Startelf · '+t.status.onPitch+'/11',grid(formation,mentality)+
+      '<div class="toolbar">'+btn('Beste Elf','tactic-action:auto')+btn('Eigene Formation','formation-edit')+
+       (t.formation==='custom'?btn('Standardformation','tactic-action:reset'):'')+'</div>'+
+      check('Co-Trainer stellt vor Pflichtspielen auf','preference:coLineup',t.delegateLineup)+
+      (view.editing?'<p>Feldposition mit Finger oder Maus verschieben. Der Torwart bleibt fest.</p>':'')+
+      (!t.status.ok?'<p>'+e(t.status.reason||'Startelf unvollständig')+'</p>':'')+pitch(t,players),{symbol:'pitch'}),
+    bench:panel('Ersatzbank · '+t.bench.filter(Boolean).length+'/'+t.bench.length,'<div class="reserves">'+t.bench.map((id,i)=>reserve('bench',String(i),players.get(id))).join('')+'</div>',{symbol:'team'}),
+    stands:panel('Tribüne · '+t.stands.length,'<div class="reserves">'+t.stands.map(p=>reserve('stands',p.id,p)).join('')+
+      (selected&&selected[0]!=='stands'?btn('Auf die Tribüne','pick-slot:stands:'):'')+'</div>',{symbol:'team'}),
+    approach,roles:rolePanel,presets:presetPanel,standards,captain:cap,
+    chemistry:panel('Eingespieltheit',meter('Startelf',t.chemistry)+meter('Mannschaft',t.cohesion),{symbol:'team'})
+  };
+  const show=tab==='Standards'?{standards}:tab==='Kapitän'?{captain:cap}:tab==='Taktik'?{approach,roles:rolePanel,presets:presetPanel,chemistry:regionsOnPage.chemistry}:regionsOnPage;
+  return pickText+(tab==='Aufstellung'?'<div class="workspace team-workspace">'+arranged('tactics',show)+'</div>':arranged('tactics',show));
+}
+function training(tab) {
+  const t=team.training();
+  const units=Object.fromEntries(t.units.map(([k,label])=>[k,label]));
+  const weekly=[1,2,3,4,5,6,0].map(day=>
+    `<div class="training-day"><b>${e(t.weekdays[day])}</b>${choices('Vormittag','unit:'+day+'-am',units,t.plan[day]?.am||'frei')}${choices('Nachmittag','unit:'+day+'-pm',units,t.plan[day]?.pm||'frei')}</div>`).join('');
+  if (tab==='Einheiten') return panel('Trainingseinheiten',t.units.map(([,label,desc,drain])=>`<p><b>${e(label)}</b> · ${e(desc)} · Belastung ${e(drain)}</p>`).join(''),{symbol:'training'});
+  if (tab==='Spielerwerte') {
+    const sorters={pos:'Position',bonus:'Stärkebonus',...Object.fromEntries(t.attributes)};
+    const sort=sorters[view.trainSort]?view.trainSort:'pos';
+    const players=t.players.sort((a,b)=>sort==='pos'?a.posOrder-b.posOrder:sort==='bonus'?b.bonus-a.bonus:b.values[sort]-a.values[sort]);
+    return panel('Spielerwerte',choices('Sortieren','train-sort',sorters,sort)+
+      table(['Spieler','Pos',...t.attributes.map(([,label])=>e(label)),'Bonus'],players.map(p=>[pbutton(p),e(p.pos),...t.attributes.map(([key])=>number(p.values[key])),number(p.bonus,2)])),{symbol:'team'});
+  }
+  const plan=panel('Wochenplan',t.mode==='manual'?weekly+btn('Standardplan','train-action:default')+btn('Vorschlag Co-Trainer','train-action:copy'):'<p>Der Co-Trainer plant abhängig vom Spielplan und der Frische.</p>',{symbol:'calendar'});
+  const upcoming=panel('Nächste Einheiten',t.upcoming.length?table(['Tag','Vormittag','Nachmittag'],t.upcoming.map(d=>[e(d.date),e(units[d.am]),e(units[d.pm])])):'<p>Vor der nächsten Begegnung ist kein Trainingstag angesetzt.</p>',{symbol:'calendar'});
+  const mode=panel('Trainingssteuerung',choices('Planung','train:mode',{co:'Co-Trainer',manual:'Selbst planen'},t.mode)+
+    '<p>Trainingswirkung '+number(t.efficiency*100,0)+' %</p>',{symbol:'training'});
+  const report=t.report;
+  const reportPanel=panel('Trainingsbericht',report?`<p>${e(report.from)} – ${e(report.to)} · Frische ${e(report.fitBefore)} → ${e(report.fitAfter)} %</p>`+
+    (report.vacation?'<p>Sommerpause</p>':facts(Object.entries(report.units||{}).map(([k,count])=>[units[k]||k,count])))+
+    facts([['Taktik',report.team?.tactics?.join(' → ')],['Pressing',report.team?.pressing?.join(' → ')],['Standards',report.team?.standards?.join(' → ')]])+
+    (report.skills||[]).map(x=>'<p>'+e(x)+'</p>').join(''):'<p>Für diese Karriere ist noch kein Trainingsbericht gespeichert.</p>',{symbol:'file'});
+  const teamValues=panel('Mannschaftswerte',meter('Taktik',Math.round(t.team.tactics))+meter('Pressing',Math.round(t.team.pressing))+
+    meter('Standards',Math.round(t.team.standards))+meter('Frische',Math.round(t.fitness)),{symbol:'chart'});
+  return arranged('training',{upcoming,mode,team:teamValues,week:plan,report:reportPanel});
+}
+export const teamRoutes=['squad','tactics','training'];
+export function teamPage(route,tab) {
+  if (!core.current) return panel('Keine Karriere geöffnet',row('Neue Karriere','Verein auswählen','career','play')+row('Spielstand laden','Lokale Testspielstände','load'));
+  if (route==='squad') return squad(tab);
+  if (route==='tactics') return tactics(tab);
+  return training(tab);
+}

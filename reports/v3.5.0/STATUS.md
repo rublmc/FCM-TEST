@@ -1,0 +1,11 @@
+# Fortschritt 3.5.0 TEST
+
+Ausgangspunkt ist FCM-TEST `dev/v3.4.0`, Commit `e470875a29f5db9fbb30891c1607bda6fd3b03e3`. Vorgänger-IDs stehen in der Versionshistorie. Der neue Kandidat nutzt `fcm27-test-3500`.
+
+## A – Formationseditor
+
+Der bisherige verschachtelte Editor ließ die native Pointer-Standardaktion zu, las beim Loslassen das möglicherweise verschobene Spielfeld erneut und aktualisierte weder Symbol noch Rolle während des Ziehens. Der große Dialog bindet die Geste an das ausgewählte Element, hält die Spielfeldgeometrie stabil und zeigt die bestehende Rolle aus 2.3.3 unmittelbar. Der Entwurf bleibt lokal, bis er bestätigt wird. Der vorhandene Torwart und die ursprünglichen Feldgrenzen bleiben erhalten. Die ursprüngliche Implementierung speichert eine eigene Formation und besitzt keinen separaten Löschvorgang.
+
+Dateien: `formation-editor.js`, `team-actions.js`, `team.js`, `design.css`, `team-bridge.js`. Testergebnisse unter `editor.txt`.
+
+Nächster Schritt: Die ursprüngliche Stadionprojektion im neuen Dialog anbinden. Physisches iPhone steht für die persönliche Prüfung aus.
