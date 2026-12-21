@@ -1,0 +1,170 @@
+import {core, team, matchOps} from './kernel.js';
+import {btn, crest, escape as e, grid, icon, link, panel, row, table} from './ui.js';
+
+export const matchRoutes=['prep','live','report','league','calendar','interview','career-block'];
+const ui={competition:'',day:'',month:null,report:0,out:'',in:''};
+const choice=(label,key,items,value,attrs='')=>`<label class="field">${e(label)}<select data-match-change="${key}" ${attrs}>${items.map(([id,text])=>`<option value="${e(id)}" ${String(id)===String(value)?'selected':''}>${e(text)}</option>`).join('')}</select></label>`;
+const options=(label,key,items,value,attrs)=>choice(label,key,Object.entries(items),value,attrs);
+const advance=(label,kind='normal')=>btn(e(label),'match-go:'+kind,{primary:true,className:'wide',icon:'play'});
+function result(m,status=''){
+  if(!m)return status?'<p>'+e(status)+'</p>':'';
+  const team=(name,image)=>`<div>${crest(image)}<b>${e(name)}</b></div>`;
+  return `<div class="match"><div class="duel">${team(m.homeName,m.homeCrest)}<strong>${m.homeGoals==null?'VS':e(m.homeGoals)+' : '+e(m.awayGoals)}</strong>${team(m.awayName,m.awayCrest)}</div>
+    ${status?'<p class="match-meta">'+e(status)+'</p>':''}</div>`;
+}
+function prep(){
+  const p=matchOps.prep(),club=core.snapshot(),t=team.tactics();
+  const next=p.fixture;
+  let fixture=next?{homeName:club.name,awayName:next.opp,homeCrest:club.crest,awayCrest:next.crest}:null;
+  if(fixture&&next.isHome===false) fixture={homeName:next.opp,awayName:club.name,homeCrest:next.crest,awayCrest:club.crest};
+  const form=items=>items.map(r=>e(r.res)+' '+e(r.txt)).join(' · ')||'–';
+  return panel(p.week?'Wochenplanung':'Nächstes Spiel',result(fixture,next?[next.label,next.date,next.time].filter(Boolean).join(' · '):'Kein Gegner angesetzt'),{symbol:'calendar'})+
+    grid(panel('Taktische Hinweise',(p.warnings.length?p.warnings.map(w=>'<p>'+e(w)+'</p>').join(''):'<p>Keine Hinweise zur Aufstellung.</p>')+
+      '<p>Formation '+e(t.formation)+' · Stärke '+e(t.strength)+' · '+t.status.onPitch+'/'+t.status.required+'</p>'+
+      link('Aufstellung und Taktik','tactics',{icon:'pitch'}),{symbol:'pitch'}),
+      panel('Formvergleich',`<p>${e(club.name)} · Platz ${e(p.rank||'–')}<br>${form(p.form)}</p>`+
+      (p.opponent?`<p>${e(p.opponent.name)} · Platz ${e(p.opponent.rank||'–')}<br>${form(p.opponent.form)}</p><p>${e(p.opponent.style||'')} · ${e(next?.isHome?p.venue:p.opponent.stadium)}</p>`:''),{symbol:'chart'}))+
+    (p.week?btn('Rotation des Co-Trainers übernehmen','match-rotation'):'')+advance(p.national?'Länderspiel starten':p.week?'Zur Spielvorbereitung':next&&p.phase==='season'?'Zur Begegnung':p.nextAction,'prep');
+}
+function eventList(events){
+  return `<ol class="timeline real-ticker">${events.map(l=>`<li><time>${e(l.minLabel||l.minute)}</time><span>${icon(l.type==='goal'||l.type==='opp-goal'?'pitch':l.type==='sub'?'arrows':'file')}</span><span>${l.club?'<small>'+e(l.club)+'</small>':''}${e(l.text)}</span></li>`).join('')}</ol>`;
+}
+function talks(live){
+  if(!live.talk.length)return '';
+  const key=live.phase==='HALFTIME'?'half':live.phase==='PREMATCH'?'pre':'ex';
+  return panel(key==='half'?'Kabinenansprache':key==='pre'?'Ansprache vor dem Spiel':'Verlängerung',
+    live.talk.map(t=>btn(`<span><b>${e(t.icon+' '+t.title)}</b><small>${e(t.desc)}</small></span>`,'match-control:'+key+':'+t.id,
+        {className:'list-row',attrs:`aria-pressed="${live.selected===t.id}" ${live.halfWaiting?'disabled':''}`})).join('')+
+    (live.halfWaiting?btn('Wiedergabe beenden','match-control:stop-audio'):''),
+    {symbol:'mail'});
+}
+function tacticsLive(live){
+  if(!live.match||live.phase==='FULLTIME')return '';
+  const t=team.tactics();
+  const name=id=>t.squad.find(p=>p.id===id)?.name||'Freier Platz';
+  const out=t.lineup.map((id,i)=>[i,t.positions[i]+' · '+name(id)]);
+  const bench=t.bench.flatMap((id,i)=>id?[[i,name(id)]]:[]);
+  return grid(panel('Live-Taktik',
+    options('Formation','tactic:formation',Object.fromEntries(t.formations.map(f=>[f,f])),t.formation)+
+    options('Mentalität','tactic:mentality',t.mentalities,t.mentality)+
+    options('Pressing','tactic:pressing',t.pressingLevels,t.pressing)+
+    options('Einsatz','tactic:aggression',t.aggressionLevels,t.aggression)+
+    options('Spieltempo','tactic:tempo',t.fields.tempo[1],t.plan.tempo)+
+    choice('Vorlage','tactic:preset',[['','Auswählen'],...t.storedPresets.map(key=>[key,t.presets[key]])],''),
+    {symbol:'pitch'}),
+    panel('Auswechslungen',`<p>${e(live.subUsed)} / ${e(live.maxSubs)} Wechsel</p>`+
+     choice('Vom Platz','out',[['','Auswählen'],...out],ui.out)+
+     choice('Von der Ersatzbank','in',[['','Auswählen'],...bench],ui.in)+
+     btn('Wechsel ausführen','match-sub',{icon:'arrows',attrs:!bench.length||(live.subUsed>=live.maxSubs&&live.phase!=='PREMATCH')?'disabled':''}),
+     {symbol:'arrows'}));
+}
+function livePage(tab){
+  const live=matchOps.live();
+  if(!live)return panel('Kein Spiel aktiv',link('Zur Spielvorbereitung','prep',{icon:'calendar'})+link('Spielauswertung','report',{icon:'chart'}),{symbol:'pitch'});
+  const label=live.phase==='FULLTIME'?'Ergebnis übernehmen':live.phase==='HALFTIME'?'Zweite Halbzeit starten':live.phase==='PREMATCH'?'Anpfiff':
+    live.pause?'Fortsetzen':'Pause';
+  const disabled=live.halfWaiting||live.phase==='HALFTIME'&&!live.kickHeading;
+  const running=['FIRST_HALF','SECOND_HALF'].includes(live.phase);
+  const control=panel('Spielsteuerung',`<div class="toolbar">${btn(label,'match-control:toggle',{primary:true,attrs:disabled?'disabled':''})}${running?btn('Bis zur Pause','match-control:skip'):''}</div>`+
+    (running?`<div class="toolbar">${[1,2,4].map(n=>btn(n+'×','match-control:speed:'+n,{attrs:`aria-pressed="${live.speed===n}"`})).join('')}${btn('Auto-Pause','match-control:auto-pause',{attrs:`aria-pressed="${live.autoPause}"`})}</div>`:''),
+    {symbol:'play'});
+  const score=panel(live.label||'Live',`<div data-live-score>${result(live.match,live.minute)}${live.scorers}${live.decision}</div>`,{symbol:'pitch',classes:'scoreboard'});
+  const kickoff=live.penalty?panel('Elfmeterschützen',[0,1,2,3,4].map(i=>choice((i+1)+'. Schütze','penalty:'+i,
+    [['','Co-Trainer'],...live.penalty.map(p=>[p.id,p.name])],live.penaltyPick[i]||'')).join(''),{symbol:'pitch'}):'';
+  const pauseInfo=live.pause&&live.reason?'<p>'+e(live.reason)+'</p>':'';
+  const stats=panel('Spielstatistiken',live.stats||'<p>Vor dem Anpfiff liegen keine Spielwerte vor.</p>',{symbol:'chart'});
+  let body;
+  if(tab==='Aufstellungen')body=tacticsLive(live)+panel('Konferenz',table(['Heim','Gast','Tore Heim','Tore Gast'],live.conference.map(r=>r.map(e))),{symbol:'team'});
+  else if(tab==='Statistik')body=stats;
+  else body=panel(tab==='Spielverlauf'?'Spielverlauf':'Live-Ticker',eventList(live.events),{symbol:'mail'});
+  return score+control+pauseInfo+talks(live)+kickoff+body;
+}
+function reports(tab){
+  const all=matchOps.reports();
+  if(!all.length)return panel('Spielberichte','<p>Für diese Karriere ist noch kein Spielbericht gespeichert.</p>',{symbol:'file'});
+  const selected=all[ui.report]||all[0];
+  const selection=choice('Spielbericht','report',all.map((r,i)=>[i,[r.date,r.match?.homeName,r.match?.awayName].filter(Boolean).join(' · ')||r.label]),ui.report);
+  const score=panel(selected.label,result(selected.match,selected.date)+selected.scorers+selected.decision+(selected.cancelled?'<p>'+e(selected.cancelled)+'</p>':''),{symbol:'pitch',classes:'scoreboard'});
+  const data=tab==='Spielverlauf'?panel('Ereignisse',eventList(selected.events),{symbol:'mail'}):
+    tab==='Spielerbewertungen'?panel(tab,table(['Spieler','Minuten','Note'],selected.grades.map(p=>[e(p.name),e(p.mins),e(p.grade)])),{symbol:'chart'}):
+    panel('Spielstatistiken',selected.stats||'<p>Keine Spielwerte erfasst.</p>',{symbol:'chart'});
+  return selection+score+data;
+}
+function league(tab){
+  const c=matchOps.competitions(ui.competition);
+  if(!c)return '';
+  const selected=Number(ui.day)||0;
+  const day=c.days[selected];
+  const menu=choice('Wettbewerb','competition',c.choices,c.id);
+  const standings=table(['#','Verein','Sp','Tore','Pkt'],c.table.map((v,i)=>[i+1,`<span class="standings-club">${crest(v.crest)}<span>${e(v.name)}</span></span>`,e(v.played),e(v.gf+':'+v.ga),e(v.points)]));
+  const schedule=c.days.length?choice('Spieltag oder Runde','day',c.days.map((d,i)=>[i,d.label+(d.date?' · '+d.date:'')]),selected)+
+    (day?table(['Heim','Ergebnis','Gast'],day.matches.filter(m=>tab!=='Ergebnisse'||m.homeGoals!=null).map(m=>[e(m.homeName),m.homeGoals==null?'–':e(m.homeGoals+':'+m.awayGoals),e(m.awayName)])):''):'<p>Keine Begegnungen angesetzt.</p>';
+  const goals=c.scorers?.length?panel('Torschützen',table(['Spieler','Verein','Tore'],c.scorers.map(r=>r.map(e))),{symbol:'pitch'}):'';
+  return panel('Wettbewerb',menu,{symbol:'cup'})+(tab==='Tabelle'||tab==='Wettbewerbe'?panel('Tabelle',c.table.length?standings:'<p>Für diese Runde gibt es keine Tabelle.</p>',{symbol:'cup',classes:'standings'})+goals:'')+
+    (tab!=='Tabelle'?panel(tab==='Ergebnisse'?'Ergebnisse':'Spielplan',schedule,{symbol:'calendar'}):'');
+}
+function calendar(){
+  const m=matchOps.calendar(ui.month?.year,ui.month?.month);
+  const title=new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'}).format(new Date(m.year,m.month,1));
+  const gridDays=['Mo','Di','Mi','Do','Fr','Sa','So'].map(day=>'<small>'+day+'</small>').join('')+
+    '<span></span>'.repeat(m.offset)+m.days.map(d=>btn(d.day+(d.items.length?' ·':''),'match-day:'+d.date,{attrs:d.today?'aria-current="date"':''})).join('');
+  return grid(panel(title,`<div class="month-grid">${gridDays}</div>`,{symbol:'calendar',side:btn('‹','match-month:-1',{attrs:'aria-label="Voriger Monat"'})+btn('›','match-month:1',{attrs:'aria-label="Nächster Monat"'})}),
+    panel('Termine',m.days.filter(d=>d.items.length).map(d=>row(e(d.date),d.items.map(e).join(' · '),'match-day:'+d.date,'calendar')).join('')||'<p>Keine Termine eingetragen.</p>',{symbol:'clock'}));
+}
+function interview(){
+  const i=matchOps.interview();
+  if(!i)return '';
+  const body=i.done?btn('Interview abschließen','match-interview'):
+    i.picked!==null?'<p>'+e(i.reaction)+'</p>'+btn('Weiter','match-interview'):
+      (i.choices||[]).map((text,n)=>row(e(text),'','match-interview:'+n,'mail')).join('');
+  return panel('Pressekonferenz','<p>'+e(i.reporter)+'</p><h3>'+e(i.question)+'</h3>'+body,{symbol:'mail'});
+}
+export function matchPage(route,tab){
+  if(!core.current)return panel('Keine Karriere geöffnet',row('Neue Karriere','Verein auswählen','career','play')+row('Spielstand laden','Lokale Testspielstände','load'));
+  if(route==='prep')return prep();
+  if(route==='live')return livePage(tab);
+  if(route==='report')return reports(tab);
+  if(route==='league')return league(tab);
+  if(route==='calendar')return calendar();
+  if(route==='interview')return interview();
+  return panel('Trainervertrag','<p>Der Spielkern verlangt die Wahl eines neuen Vereins. Die Trainerbörse ist in diesem Kandidaten noch offen.</p>'+link('Zur Zentrale','home'));
+}
+export function connectMatch({show,refresh}){
+  document.addEventListener('change',ev=>{
+    const ctrl=ev.target;
+    if(!ctrl.dataset.matchChange)return;
+    const [key,field]=ctrl.dataset.matchChange.split(':');
+    switch(key){
+      case 'out':case 'in':ui[key]=ctrl.value;return;
+      case 'tactic':matchOps.tactic(field,ctrl.value);return;
+      case 'penalty':matchOps.pickPenalty(field,ctrl.value);return;
+      case 'competition':ui.competition=ctrl.value;ui.day='';break;
+      case 'day':case 'report':ui[key]=ctrl.value;break;
+    }
+    refresh();
+  });
+  return action=>{
+    const [key,arg,val]=action.split(':');
+    if(!key.startsWith('match-'))return false;
+    try {
+      switch(key){
+        case 'match-go':matchOps.advance(arg).catch(err=>show('Spielbetrieb','<p>'+e(err.message)+'</p>'));break;
+        case 'match-rotation':matchOps.rotation();break;
+        case 'match-control':matchOps.control(arg,val);break;
+        case 'match-sub':matchOps.sub(ui.out,ui.in);ui.in='';break;
+        case 'match-interview':matchOps.interviewAction(arg);break;
+        case 'match-month': {
+          const m=matchOps.calendar(ui.month?.year,ui.month?.month),d=new Date(m.year,m.month+Number(arg),1);
+          ui.month={year:d.getFullYear(),month:d.getMonth()};refresh();break;
+        }
+        case 'match-day': {
+          const date=matchOps.calendar(ui.month?.year,ui.month?.month).days.find(d=>d.date===arg);
+          show('Termine · '+arg,date?.items.length?date.items.map(item=>'<p>'+e(item)+'</p>').join(''):'<p>Keine Termine.</p>');
+          break;
+        }
+        case 'match-celebrate':matchOps.dismissCelebration();break;
+      }
+    } catch(err){show('Spielbetrieb','<p>'+e(err.message)+'</p>')}
+    return true;
+  };
+}
