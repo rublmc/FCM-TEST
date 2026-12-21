@@ -1,6 +1,6 @@
 import {showStadiumViewer} from './stadium-viewer.js';
 import {core,clubOps} from './kernel.js';
-import {btn,crest,escape as e,flag,grid,link,panel,row,select,stadiumGraphic,table} from './ui.js';
+import {btn,crest,escape as e,flag,grid,link,moneyCell,panel,row,select,stadiumGraphic,table} from './ui.js';
 
 export const clubRoutes=['market','finance','sponsor','stadium','academy'];
 const currency=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
@@ -8,13 +8,13 @@ const money=n=>typeof n==='number'?currency.format(n):'–';
 const num=n=>typeof n==='number'?n.toLocaleString('de-DE',{maximumFractionDigits:1}):'–';
 const action=(label,key,id='',options={})=>btn(e(label),'club:'+key+':'+encodeURIComponent(id),options);
 const choose=(label,key,items,val)=>select(label,'club-'+key,items,val);
-const actionPlayer=p=>btn(flag(p.nat)+e(p.name),'club:player:'+encodeURIComponent(p.id),{className:'text-button'});
+const actionPlayer=p=>btn(flag(p.nat)+'<span>'+e(p.name)+'</span>','club:player:'+encodeURIComponent(p.id),{className:'text-button player-name'});
 const cellRows=(columns,rows)=>rows.length?table(columns,rows.map(r=>r.map(e))):'<p>Keine Einträge vorhanden.</p>';
 const items=(values)=>'<dl class="facts">'+values.map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(v)+'</dd>').join('')+'</dl>';
 const values=(key)=>Object.fromEntries([...document.querySelectorAll(`[data-club-form="${key}"] select`)].map(el=>[el.dataset.setting.slice(5),el.value]));
 const form=(name,body)=>`<div data-club-form="${name}">${body}</div>`;
 const playerRows=(players,own=false)=>players.length?table(['Pos.','Spieler','Verein','Alter','St.',own?'Gehalt':'Marktwert','Vertr.'],
-  players.map(p=>[e(p.pos),actionPlayer(p),e(p.club),e(p.age),e(num(p.rating)),e(money(own?p.salary:p.value)),e(p.until||'–')])):
+  players.map(p=>[e(p.pos),actionPlayer(p),e(p.club),e(p.age),e(num(p.rating)),moneyCell(own?p.salary:p.value),e(p.until||'–')]),-1,{layout:'market'}):
   '<p>Keine passenden Spieler.</p>';
 const state={query:'',pos:'ALL',sort:'rating',scope:'market',maxAge:'',minAge:'',minRating:'',maxFee:'',contract:'',status:'ALL',league:'ALL',nation:'ALL',page:0,scout:{pos:'ALL',age:21,fee:0,region:'ALL'}};
 
@@ -150,8 +150,8 @@ function academy(tab){
   if(tab==='Scouting')return scouting();
   const a=clubOps.academy(),f=a.facility;
   const youthTable=a.players.length?table(['Pos.','Name','Alter','St.','Potenzial','Sp.','Min.',''],
-      a.players.map(y=>[e(y.pos),btn(flag(y.nat)+e(y.name),'club:youth-profile:'+encodeURIComponent(y.id),{className:'text-button'}),e(y.age),e(num(y.rating)),
-        e(y.potential),e(y.apps??0),e(y.minutes??0),y.blocked?e(y.blocked):action('Vertrag','youth',y.id)])):'<p>Keine Nachwuchsspieler vorhanden.</p>';
+      a.players.map(y=>[e(y.pos),btn(flag(y.nat)+'<span>'+e(y.name)+'</span>','club:youth-profile:'+encodeURIComponent(y.id),{className:'text-button player-name'}),e(y.age),e(num(y.rating)),
+        e(y.potential),e(y.apps??0),e(y.minutes??0),y.blocked?e(y.blocked):action('Vertrag','youth',y.id)]),-1,{layout:'youth'}):'<p>Keine Nachwuchsspieler vorhanden.</p>';
   const facility=panel('Nachwuchsleistungszentrum',items([['Stufe',f.level],['Anlage',f.label],['Kosten pro Monat',money(f.monthly)],
     ...(f.build?[['Ausbau bis',f.build.doneISO]]:[]),...(f.next?[['Nächster Ausbau',money(f.next.cost)],['Bauzeit',f.next.days+' Tage']]:[])])+
     (f.next&&!f.build?action('Ausbau prüfen','nlz'):'')+' '+link('Personalverwaltung','market'),{symbol:'stadium'});

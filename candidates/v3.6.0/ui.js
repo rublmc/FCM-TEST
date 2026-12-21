@@ -40,12 +40,12 @@ function fallbackCrest(away) {
   const color=away?'#16a6f5':'#63ef00';
   return `<svg viewBox="0 0 56 65" aria-hidden="true"><path d="M3 11Q28-2 53 11l-4 24Q45 53 28 62 10 53 7 35z" fill="#061525" stroke="#fff" stroke-width="2"/><path d="M12 10l7-2v44l-7-9zm12-3h8v49l-4 3-4-3zm13 1 7 2v33l-7 9z" fill="${color}" opacity=".79"/><circle cx="28" cy="31" r="13" fill="#fff"/><path d="m23 24 10 0 5 9-10 7-10-7z" fill="#061525"/><path d="M28 18v6m-12 4 5 2m18-2-5 2M21 42l2-7m12 7-2-7" stroke="#061525" stroke-width="2"/></svg>`;
 }
-export function crest(source = null) {
+export function crest(source = null, name = "") {
   const away = source === true;
   const image = typeof source === 'string' && source
     ? `<img alt="" data-crest-image src="${escape(source)}">`
     : '';
-  return `<span class="crest" aria-hidden="true">${image}${fallbackCrest(away)}</span>`;
+  return `<span class="crest" ${name ? `role="img" aria-label="${escape(name)}" title="${escape(name)}"` : 'aria-hidden="true"'}>${image}${fallbackCrest(away)}</span>`;
 }
 
 document.addEventListener('error', event => {
@@ -62,15 +62,28 @@ export function flag(code) {
   const {name,flag:graphic}=nationality(code);
   return graphic||`<span class="nat-placeholder" role="img" aria-label="${escape(name)}" title="${escape(name)}">–</span>`;
 }
+const euro=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+export const exactEuro=value=>Number.isFinite(value)?euro.format(value):'–';
+export function compactEuro(value){
+  if(!Number.isFinite(value)||Math.abs(value)<1000)return exactEuro(value);
+  const magnitude=Math.abs(value);
+  const [scale,unit,precision]=magnitude>=999995000?[1e9,'Mrd.',2]:
+    magnitude>=999500?[1e6,'Mio.',2]:[1000,'Tsd.',0];
+  const digits=precision&&Math.round(magnitude/scale*100)%100!==0?precision:0;
+  return (value/scale).toLocaleString('de-DE',{minimumFractionDigits:digits,maximumFractionDigits:precision})+' '+unit+' €';
+}
+export const moneyCell=value=>`<span class="amount" title="${escape(exactEuro(value))}" aria-label="${escape(exactEuro(value))}">${escape(compactEuro(value))}</span>`;
 export function table(headers,rows,emphasis=-1,options={}) {
+  const title=h=>Array.isArray(h)?h[1]:h;
+  const heading=h=>Array.isArray(h)?`<abbr title="${escape(h[1])}">${escape(h[0])}</abbr>`:h;
   const renderRow=(entry,i)=>{
     const {cells=entry,attrs=''}=entry;
     return `<tr role="row" ${attrs} ${i===emphasis?'class="highlight"':''}>${cells.map((c,index)=>
-      `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(headers[index])}</span><div class="cell-value">${c}</div></td>`
+      `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(title(headers[index]))}</span><div class="cell-value">${c}</div></td>`
     ).join('')}</tr>`;
   };
-  return `<div class="data-table ${options.compact?'data-table-compact':''}"><table role="table"><thead role="rowgroup">
-    <tr role="row">${headers.map(h=>`<th role="columnheader" scope="col">${h}</th>`).join('')}</tr></thead>
+  return `<div class="data-table ${options.compact?'data-table-compact':''} ${options.layout?'table-'+escape(options.layout):''}"><table role="table"><thead role="rowgroup">
+    <tr role="row">${headers.map(h=>`<th role="columnheader" scope="col">${heading(h)}</th>`).join('')}</tr></thead>
     <tbody role="rowgroup">${rows.map(renderRow).join('')}</tbody></table></div>`;
 }
 export const select=(label,key,items,value)=>`<label class="field">${label}<select data-setting="${key}">${items.map(x=>`<option value="${escape(Array.isArray(x)?x[0]:x)}" ${String(Array.isArray(x)?x[0]:x)===String(value)?'selected':''}>${escape(Array.isArray(x)?x[1]:x)}</option>`).join('')}</select></label>`;

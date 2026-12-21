@@ -2718,7 +2718,7 @@ const DB_STORAGE_KEY = 'fcm_database_v1';
 function deepCopy(obj) {
     return JSON.parse(JSON.stringify(obj));
 }
-const SNAP_FIELDS = ['id', 'clubId', 'pos', 'name', 'age', 'rating', 'salary', 'contractUntil'];
+const SNAP_FIELDS = ['id', 'clubId', 'pos', 'name', 'age', 'rating', 'salary', 'contractUntil', 'nat'];
 function loadDatabaseSnapshot() {
     try {
         const raw = storeGet(DB_STORAGE_KEY);
@@ -21540,7 +21540,7 @@ function dashboard(){
     return {
         name:c.name,manager:g.meta.managerName,league:g.leagues[c.leagueId].name,season:g.meta.season,
         day:g.meta.matchday,total:getLeagueTotalMatchdays(c.leagueId),date:formatGameDate(g.meta.currentDate,true),
-        crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),
+        crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
         stadium:{name:getStadiumDisplayName(c),capacity:cap,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
         next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+5).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
@@ -21736,9 +21736,9 @@ function trainingView() {
         upcoming:getUpcomingTrainingDays(10).map(d=>({...d,date:formatGameDate(d.iso)})),
         units:TRAINING_UNIT_ORDER.map(k=>[k,TRAINING_UNITS[k].label,TRAINING_UNITS[k].desc,TRAINING_UNITS[k].drain]),
         weekdays:WEEKDAY_LONG.slice(), efficiency:getTrainingEfficiency(), fitness:getTeamFreshness(),
-        attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label]),
+        attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label,TRAIN_ATTRS[k].short]),
         players:getClubPlayers().map(p=>({
-            id:String(p.id), name:p.name, pos:p.pos, posOrder:POS_ORDER[p.pos] || 99, fitness:getFitness(p),
+            id:String(p.id), name:p.name, nationCode:p.nat, pos:p.pos, posOrder:POS_ORDER[p.pos] || 99, fitness:getFitness(p),
             bonus:getTrainingAttrBonus(p), values:Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[k,getPlayerAttr(p,k)]))
         }))
     };
@@ -21771,6 +21771,7 @@ function trainingCommand(command,key,value) {
     saveGame();
 }
 export const team = {
+    date() { requireCareer(); return GameState.meta.currentDate; },
     roster, profile:playerProfile, tactics:tacticView, training:trainingView, positionMatches:matchesPosGroup,
     tactic:tacticCommand, train:trainingCommand,
     swap(from,to) {

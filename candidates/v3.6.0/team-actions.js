@@ -37,8 +37,6 @@ export function connectTeam({show,refresh,currentRoute}) {
     'formation-edit':()=>openFormationEditor(show,update),
     'tactic-action':key=>{team.tactic(key);view.selected=null;view.editing=false;update()},
     'apply-philosophy':()=>{team.tactic('philosophy',view.philosophy||team.tactics().philosophy);update()},
-    'preset-save':()=>{if(!team.tactics().storedPresets.includes(view.preset)||confirm('Diese Taktikvorlage überschreiben?')){team.tactic('presetSave',view.preset);update()}},
-    'preset-load':()=>{team.tactic('presetLoad',view.preset);view.selected=null;view.philosophy=null;update()},
     'captain-vote':()=>{if(confirm('Die Mannschaft wählt ihren Kapitän. Abstimmung starten?')){team.tactic('vote');update()}},
     'train-action':key=>{team.train(key);update()},
     'team-layout':layout,
@@ -67,7 +65,6 @@ export function connectTeam({show,refresh,currentRoute}) {
         case 'group':view.group=value;filterRoster();return;
         case 'sort':view.sort=value;view.direction=['pos','contract','nation'].includes(value)?1:-1;break;
         case 'philosophy':view.philosophy=value;return;
-        case 'preset':view.preset=value;break;
         case 'train-sort':view.trainSort=value;break;
         case 'arrows':view.arrows=control.checked;break;
         case 'preference':await core.preference(key,control.checked);return;

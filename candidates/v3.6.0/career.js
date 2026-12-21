@@ -1,7 +1,7 @@
 import {officeReports} from './office.js';
 import {matchOps} from './kernel.js';
 import {core} from './kernel.js';
-import {btn,link,grid,panel,tile,table,row,icon,crest,stadiumGraphic,escape as e} from './ui.js';
+import {btn,link,grid,panel,tile,table,row,icon,crest,stadiumGraphic,moneyCell,escape as e} from './ui.js';
 
 export function notification(count){
   return `<a class="icon-button notification" href="#office" aria-label="${count} ungelesene Nachrichten">${icon('mail')}${count?`<sup aria-hidden="true">${count>99?'99+':count}</sup>`:''}</a>`;
@@ -71,11 +71,11 @@ export function careerPage(route,tab,g,state){
   const recap=recent?`<p class="live-recap"><a href="#report">Letztes Spiel · ${e(recent.homeName)} ${e(recent.homeGoals)}:${e(recent.awayGoals)} ${e(recent.awayName)}</a></p>`:'';
   const blocks={
     next:panel('Nächstes Spiel',next(g)+recap+btn(e(matchOps.advanceLabel()),'match-go:normal',{icon:'play',primary:true,className:'wide'}),{symbol:'calendar'}),
-    table:panel('Ligatabelle',table(['#','Verein','Sp.','Pkt.'],g.table.map(([pos,name,played,,points,source])=>[e(pos),`<span class="standings-club">${crest(source)}<span>${e(name)}</span></span>`,e(played),e(points)]),g.rank,{compact:true}),{symbol:'cup',side:link('›','league'),classes:'standings'}),
+    table:panel('Ligatabelle',table(['#','Verein','Sp.','Pkt.'],g.table.map(([pos,name,played,,points,source])=>[e(pos),`<span class="standings-crest">${crest(source,name)}</span>`,e(played),e(points)]),g.rank,{compact:true}),{symbol:'cup',side:link('›','league'),classes:'standings'}),
     news:panel('Aktuelle Nachrichten',messages(g,3),{symbol:'mail'}),
     tasks:panel('Aufgaben ('+g.tasks.length+')',tasks(g),{symbol:'check'})
   };
-  const metrics=tile('Kader',g.count+' Spieler','team','squad')+tile('Finanzen',e(g.budget),'coins','finance')+tile('Stadion',s.capacity.toLocaleString('de-DE')+' Plätze','stadium','stadium')+tile('Spielzeit',e(g.date),'calendar','calendar');
+  const metrics=tile('Kader',g.count+' Spieler','team','squad')+tile('Finanzen',moneyCell(g.budgetValue),'coins','finance')+tile('Stadion',s.capacity.toLocaleString('de-DE')+' Plätze','stadium','stadium')+tile('Spielzeit',e(g.date),'calendar','calendar');
   return `<section class="club-hero">${stadium(s)}<small class="venue-name">${e(s.name)} · ${e(g.manager)}</small><div class="shortcuts metrics">${metrics}</div></section>`+
     grid(...state.dashboardOrder.map(key=>blocks[key]))+panel('Schnellaktionen','<div class="shortcuts">'+[['Kader','squad','team'],['Taktik','tactics','pitch'],['Training','training','training'],['Transfers','market','arrows'],['Scouting','academy','search'],['Stadion','stadium','stadium']].map(([label,id,ic])=>link(label,id,{icon:ic})).join('')+'</div>',{symbol:'bolt'});
 }

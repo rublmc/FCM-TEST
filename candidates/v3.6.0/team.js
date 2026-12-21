@@ -1,23 +1,24 @@
+import {contractTerm} from './contracts-display.js';
 import {core, team} from './kernel.js';
-import {btn, crest, escape as e, flag, grid, icon, meter, panel, row, table} from './ui.js';
+import {btn, crest, escape as e, flag, grid, icon, meter, moneyCell, panel, row, table} from './ui.js';
 
 export const regions = {
-  tactics:{lineup:'Spielfeld',bench:'Ersatzbank',stands:'Tribüne',approach:'Taktik',roles:'Spielerrollen',presets:'Vorlagen',standards:'Standards',captain:'Kapitän',chemistry:'Eingespieltheit'},
+  tactics:{lineup:'Spielfeld',bench:'Ersatzbank',stands:'Tribüne',approach:'Taktik',roles:'Spielerrollen',standards:'Standards',captain:'Kapitän',chemistry:'Eingespieltheit'},
   training:{upcoming:'Wochenübersicht',mode:'Trainingssteuerung',team:'Mannschaftswerte',week:'Wochenplan',report:'Trainingsbericht'},
   squad:{search:'Kadersuche',roster:'Spielerliste'}
 };
-export const view = {selected:null, editing:false, query:'', group:'ALL', sort:'pos', direction:1, preset:'0', philosophy:null, arrows:false};
+export const view = {selected:null, editing:false, query:'', group:'ALL', sort:'pos', direction:1,  philosophy:null, arrows:false};
 const number=(n,d=1)=>Number.isFinite(n)?Number(n.toFixed(d)).toLocaleString('de-DE'):'–';
 const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
-const pbutton=p=>btn(flag(p.nationCode)+e(p.name),'member:'+encodeURIComponent(p.id),{className:'text-button'});
+const pbutton=p=>btn(flag(p.nationCode)+'<span>'+e(p.name)+'</span>','member:'+encodeURIComponent(p.id),{className:'text-button player-name'});
 function select(label,action,options,value) {
   return `<label class="field">${e(label)}<select data-team="${e(action)}">${options.map(([id,text])=>`<option value="${e(id)}" ${String(id)===String(value)?'selected':''}>${e(text)}</option>`).join('')}</select></label>`;
 }
 const choices=(label,action,values,value)=>select(label,action,Object.entries(values),value);
 const check=(label,key,on)=>`<label class="toggle">${e(label)} <input type="checkbox" data-team="${e(key)}" ${on?'checked':''}></label>`;
 const facts=items=>`<dl class="facts">${items.map(([a,b])=>`<dt>${e(a)}</dt><dd>${e(b??'–')}</dd>`).join('')}</dl>`;
-const summary=items=>`<div class="summary">${items.map(([a,b])=>`<div><span>${e(a)}</span><b>${e(b)}</b></div>`).join('')}</div>`;
-const rosterSort={pos:'Position',rating:'Stärke',salary:'Gehalt',contract:'Vertrag',nation:'Nationalität'};
+const summary=items=>`<div class="summary">${items.map(([a,b,html])=>`<div${html?' class="summary-amount"':''}><span>${e(a)}</span><b>${html?b:e(b)}</b></div>`).join('')}</div>`;
+const rosterSort={pos:'Position',rating:'Stärke',salary:'Gehalt',contract:'Vertragsrestlaufzeit',nation:'Nationalität'};
 const rosterGroups=[['ALL','Alle'],['TW','Tor'],['DEF','Abwehr'],['MID','Mittelfeld'],['FWD','Angriff']];
 export function filterRoster(root=document) {
   const count=root.querySelector('[data-roster-count]');
@@ -40,24 +41,28 @@ export function normalizeOrder(route,order) {
 }
 function squad(tab) {
   const roster=team.roster();
+  const today=team.date();
   const avg=key=>roster.length?roster.reduce((sum,p)=>sum+p[key],0)/roster.length:0;
-  const stats=summary([['Spieler',roster.length],['Ø Alter',number(avg('age'))],['Ø Stärke',number(avg('rating'))],['Kondition',number(avg('fitness'),0)+' %'],['Teamwert',money(roster.reduce((s,p)=>s+p.value,0))]]);
+  const stats=summary([['Spieler',roster.length],['Ø Alter',number(avg('age'))],['Ø Stärke',number(avg('rating'))],['Kondition',number(avg('fitness'),0)+' %'],['Teamwert',moneyCell(roster.reduce((s,p)=>s+p.value,0)),true]]);
   const controls=`<div class="toolbar"><label class="search">${icon('search')}<input type="search" data-roster-query aria-label="Spieler suchen" value="${e(view.query)}" placeholder="Spieler suchen …"></label>${select('Position','group',rosterGroups,view.group)}${choices('Sortieren','sort',rosterSort,view.sort)}${btn(view.direction===1?'↑':'↓','sort-direction',{attrs:'aria-label="Sortierrichtung ändern"'})}</div><small data-roster-count></small>`;
   const order=(a,b)=>{
     const key=view.sort;
     let cmp;
     if (key==='pos') cmp=a.posOrder-b.posOrder;
     else if (key==='nation') cmp=a.nation.localeCompare(b.nation,'de');
+    else if (key==='contract') cmp=Number(!a.contract)-Number(!b.contract)||(a.contract||0)-(b.contract||0);
     else cmp=(a[key]||0)-(b[key]||0);
     return cmp*view.direction || b.rating-a.rating || a.name.localeCompare(b.name,'de');
   };
-  const labels=tab==='Verträge'?['Vertrag','Gehalt','Marktwert']:tab==='Status'?['Fitness','Moral','Status']:['Stärke','Fitness','Nominierung'];
+  const labels=tab==='Verträge'?[['Rest','Vertragsrestlaufzeit'],'Gehalt','Wert']:tab==='Status'?[['Fit.','Fitness'],['Mor.','Moral'],'Status']:[['St.','Stärke'],['Fit.','Fitness'],['Kader','Nominierung']];
   const rows=roster.sort(order).map(p=>{
-    const values=tab==='Verträge'?[p.contract,money(p.salary),money(p.value)]:tab==='Status'?[number(p.fitness,0)+' %',p.morale+' %',p.status]:[number(p.rating),number(p.fitness,0)+' %',p.selection+(p.captain?' · Kapitän':'')];
+    const term=contractTerm(p.contract,today);
+    const remain=`<span class="contract-term ${term.tone}" ${term.end?`title="Vertragsende ${e(term.end)}"`:''}>${e(term.text)}</span>`;
+    const values=tab==='Verträge'?[remain,moneyCell(p.salary),moneyCell(p.value)]:tab==='Status'?[number(p.fitness,0)+' %',p.morale+' %',p.status]:[number(p.rating),number(p.fitness,0)+' %',p.selection+(p.captain?' · Kapitän':'')];
     return {attrs:`data-roster-name="${e(p.name)}" data-roster-pos="${e(p.pos)}"`,
-      cells:[e(p.number),pbutton(p),e(p.pos),e(p.age),...values.map(e)]};
+      cells:[e(p.number),pbutton(p),e(p.pos),e(p.age),...(tab==='Verträge'?values:values.map(e))]};
   });
-  const list=table(['Nr.','Spieler','Pos.','Alter',...labels],rows);
+  const list=table(['Nr.','Spieler','Pos.',['Alt.','Alter'],...labels],rows,-1,{layout:tab==='Verträge'?'contracts':'roster'});
   return stats+arranged('squad',{search:panel('Kadersuche',controls,{symbol:'search'}),roster:panel(tab||'Kader',list,{symbol:'team'})});
 }
 export function playerDialog(id, notice='') {
@@ -68,7 +73,7 @@ export function playerDialog(id, notice='') {
     ['Alter',p.age],['Geburtstag',p.birthday],['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',number(p.rating)],['Basis',number(p.base)],
     ['Potenzial',number(p.potential)],['Talent',p.talent],['Fitness',number(p.fitness,0)+' %'],['Form',number(p.form,2)],
     ['Moral',p.morale+' %'],['Status',[p.status,p.injuryReason,p.suspensionReason].filter(Boolean).join(' · ')],['Nominierung',p.selection+(p.captain?' · Kapitän':p.vice?' · Vize-Kapitän':'')],
-    ['Vertrag bis',p.contract],['Im Verein seit',p.clubSince],['Jahresgehalt',money(p.salary)],['Marktübliches Gehalt',money(p.expectedSalary)],['Marktwert',money(p.value)],['Eingewöhnung',number(p.chemistry,0)+' %']
+    ['Vertrag bis',contractTerm(p.contract,team.date()).end],['Im Verein seit',p.clubSince],['Jahresgehalt',money(p.salary)],['Marktübliches Gehalt',money(p.expectedSalary)],['Marktwert',money(p.value)],['Eingewöhnung',number(p.chemistry,0)+' %']
   ]);
   const performance=facts([['Saisonspiele',p.apps],['Minuten',p.minutes],['Tore',p.goals],['Pokaltore',p.cupGoals],
     ['Länderspiele',p.caps],['Länderspieltore',p.intlGoals],['Vereinsspiele',p.clubApps],['Vereinstore',p.clubGoals],
@@ -119,8 +124,6 @@ function tactics(tab) {
     '</details><details><summary>Co-Trainer-Empfehlungen</summary>'+(t.advice.length?t.advice.map(n=>'<p>'+e(n)+'</p>').join(''):'<p>Kein unmittelbarer Konflikt.</p>')+'</details>',{symbol:'pitch'});
   const rolePanel=panel('Spielerrollen und Anweisungen',btn('Co-Trainer vergibt Rollen','tactic-action:autoRoles')+
     check('Rollen vor Pflichtspielen delegieren','preference:coRoles',t.delegateRoles)+check('Richtungen auf dem Spielfeld anzeigen','arrows',view.arrows)+grid(roles),{symbol:'team'});
-  const presetPanel=panel('Taktikvorlagen',select('Vorlage','preset',t.presets.map((label,i)=>[i,label+(t.storedPresets.includes(String(i))?'':' · leer')]),view.preset)+
-    '<div class="toolbar">'+btn('Speichern','preset-save')+btn('Laden','preset-load',{attrs:t.storedPresets.includes(view.preset)?'':'disabled'})+'</div>',{symbol:'file'});
   const name=id=>t.squad.find(p=>p.id===String(id))?.name||'–';
   const eligible=t.squad.map(p=>[p.id,p.name]);
   const standards=panel('Standards',t.standards.map(([key,label,id,auto])=>select(label,'standard:'+key,[['','Automatisch'+(auto?' · '+auto:'')],...eligible],id||'')).join(''),{symbol:'pitch'});
@@ -132,18 +135,17 @@ function tactics(tab) {
     `<p>Kapitän ${e(name(t.captain.captainId))} · Vize ${e(name(t.captain.viceId))}</p>`,{symbol:'shield'});
   const regionsOnPage = {
     lineup:panel('Startelf · '+t.status.onPitch+'/11',grid(formation,mentality)+
-      '<div class="toolbar">'+btn('Beste Elf','tactic-action:auto')+btn('Eigene Formation','formation-edit')+
-       (t.formation==='custom'?btn('Standardformation','tactic-action:reset'):'')+'</div>'+
+      '<div class="toolbar">'+btn('Beste Elf','tactic-action:auto')+btn('Eigene Formation','formation-edit')+'</div>'+
       check('Co-Trainer stellt vor Pflichtspielen auf','preference:coLineup',t.delegateLineup)+
       (view.editing?'<p>Feldposition mit Finger oder Maus verschieben. Der Torwart bleibt fest.</p>':'')+
       (!t.status.ok?'<p>'+e(t.status.reason||'Startelf unvollständig')+'</p>':'')+pitch(t,players),{symbol:'pitch'}),
     bench:panel('Ersatzbank · '+t.bench.filter(Boolean).length+'/'+t.bench.length,'<div class="reserves">'+t.bench.map((id,i)=>reserve('bench',String(i),players.get(id))).join('')+'</div>',{symbol:'team'}),
     stands:panel('Tribüne · '+t.stands.length,'<div class="reserves">'+t.stands.map(p=>reserve('stands',p.id,p)).join('')+
       (selected&&selected[0]!=='stands'?btn('Auf die Tribüne','pick-slot:stands:'):'')+'</div>',{symbol:'team'}),
-    approach,roles:rolePanel,presets:presetPanel,standards,captain:cap,
+    approach,roles:rolePanel,standards,captain:cap,
     chemistry:panel('Eingespieltheit',meter('Startelf',t.chemistry)+meter('Mannschaft',t.cohesion),{symbol:'team'})
   };
-  const show=tab==='Standards'?{standards}:tab==='Kapitän'?{captain:cap}:tab==='Taktik'?{approach,roles:rolePanel,presets:presetPanel,chemistry:regionsOnPage.chemistry}:regionsOnPage;
+  const show=tab==='Standards'?{standards}:tab==='Kapitän'?{captain:cap}:tab==='Taktik'?{approach,roles:rolePanel,chemistry:regionsOnPage.chemistry}:regionsOnPage;
   return pickText+(tab==='Aufstellung'?'<div class="workspace team-workspace">'+arranged('tactics',show)+'</div>':arranged('tactics',show));
 }
 function training(tab) {
@@ -157,7 +159,11 @@ function training(tab) {
     const sort=sorters[view.trainSort]?view.trainSort:'pos';
     const players=t.players.sort((a,b)=>sort==='pos'?a.posOrder-b.posOrder:sort==='bonus'?b.bonus-a.bonus:b.values[sort]-a.values[sort]);
     return panel('Spielerwerte',choices('Sortieren','train-sort',sorters,sort)+
-      table(['Spieler','Pos',...t.attributes.map(([,label])=>e(label)),'Bonus'],players.map(p=>[pbutton(p),e(p.pos),...t.attributes.map(([key])=>number(p.values[key])),number(p.bonus,2)])),{symbol:'team'});
+      table(['Spieler',...t.attributes.map(([,label,short])=>[short,label]),'Bonus'],players.map(p=>[
+        `<div class="training-player">${pbutton(p)}<small>${e(p.pos)}</small></div>`,
+        ...t.attributes.map(([key])=>number(p.values[key])),number(p.bonus,2)
+      ]),-1,{layout:'training'})+
+      '<p class="attribute-key">'+t.attributes.map(([,label,short])=>e(short)+' '+e(label)).join(' · ')+'</p>',{symbol:'team'});
   }
   const plan=panel('Wochenplan',t.mode==='manual'?weekly+btn('Standardplan','train-action:default')+btn('Vorschlag Co-Trainer','train-action:copy'):'<p>Der Co-Trainer plant abhängig vom Spielplan und der Frische.</p>',{symbol:'calendar'});
   const upcoming=panel('Nächste Einheiten',t.upcoming.length?table(['Tag','Vormittag','Nachmittag'],t.upcoming.map(d=>[e(d.date),e(units[d.am]),e(units[d.pm])])):'<p>Vor der nächsten Begegnung ist kein Trainingstag angesetzt.</p>',{symbol:'calendar'});

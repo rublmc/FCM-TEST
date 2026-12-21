@@ -163,9 +163,9 @@ function trainingView() {
         upcoming:getUpcomingTrainingDays(10).map(d=>({...d,date:formatGameDate(d.iso)})),
         units:TRAINING_UNIT_ORDER.map(k=>[k,TRAINING_UNITS[k].label,TRAINING_UNITS[k].desc,TRAINING_UNITS[k].drain]),
         weekdays:WEEKDAY_LONG.slice(), efficiency:getTrainingEfficiency(), fitness:getTeamFreshness(),
-        attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label]),
+        attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label,TRAIN_ATTRS[k].short]),
         players:getClubPlayers().map(p=>({
-            id:String(p.id), name:p.name, pos:p.pos, posOrder:POS_ORDER[p.pos] || 99, fitness:getFitness(p),
+            id:String(p.id), name:p.name, nationCode:p.nat, pos:p.pos, posOrder:POS_ORDER[p.pos] || 99, fitness:getFitness(p),
             bonus:getTrainingAttrBonus(p), values:Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[k,getPlayerAttr(p,k)]))
         }))
     };
@@ -198,6 +198,7 @@ function trainingCommand(command,key,value) {
     saveGame();
 }
 export const team = {
+    date() { requireCareer(); return GameState.meta.currentDate; },
     roster, profile:playerProfile, tactics:tacticView, training:trainingView, positionMatches:matchesPosGroup,
     tactic:tacticCommand, train:trainingCommand,
     swap(from,to) {
