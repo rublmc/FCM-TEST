@@ -1,0 +1,3 @@
+{"engine":"chromium","duration":19.68,"plays":[2,1],"instances":2,"overlapSamples":25,"volumeMin":0.799999974668026,"volumeMax":0.8000000268220901,"activeAfterStop":0}
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"engine":"webkit","duration":19.68,"plays":[2,1],"instances":2,"overlapSamples":24,"volumeMin":0.7999999709427357,"volumeMax":0.8000000268220901,"activeAfterStop":0}

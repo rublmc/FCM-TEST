@@ -3313,10 +3313,14 @@ const PackageAudio = (() => {
         let front=audio, incoming=null, fadeTimer=null, monitor=null, gain=volume;
         let fraction=0, fading=false;
         const localFade=Number(getSetting('stadiumCrossfade'));
-        const fadeMs=options.loop?Math.min(800,Math.max(0,Number.isFinite(localFade)&&localFade>0?localFade:(choice.sound.loopCrossfadeMs||0))):0;
+        const sourceNodes=new Map();
+        let cleanupLoop=()=>{};
+        const fadeMs=options.loop?Math.min(800,Math.max(0,Number.isFinite(localFade)&&localFade>0?localFade:(choice.sound.loopCrossfadeMs??(sound242(choice.sound)?650:0)))):0;
         function setMediaGain(media,value) {
             if (!media) return;
-            media.volume=Math.min(1,Math.max(0,value));
+            const level=Math.min(1,Math.max(0,value));
+            const linked=sourceNodes.get(media);
+            if(linked)linked.node.gain.value=level;else media.volume=level;
         }
         function setLevel(value) {
             gain=value;
@@ -3335,6 +3339,7 @@ const PackageAudio = (() => {
             clearInterval(fadeTimer);
             front.pause();
             incoming?.pause();
+            cleanupLoop();
             if (channel==='ambience' && reason==='error') audition=ambienceKey;
             duck();
             options.onDone?.(reason);
@@ -3353,37 +3358,76 @@ const PackageAudio = (() => {
         }
         audio.addEventListener('error',()=>finish('error'),{once:true});
         if (options.loop && fadeMs) {
-            const recycle=element=>element.addEventListener('ended',()=>{
-                if (done || fading || front!==element) return;
+            let standby;
+            const output=SoundFX.ctx;
+            if(output?.state==='running'){
+                try {
+                    const source=output.createMediaElementSource(audio);
+                    const node=output.createGain();
+                    source.connect(node).connect(output.destination);
+                    sourceNodes.set(audio,{source,node});
+                    setLevel(volume);
+                }catch(_){}
+            }
+            const watchEnd=element=>element.addEventListener('ended',()=>{
+                if(done||fading||front!==element)return;
                 element.currentTime=0;
                 Promise.resolve(element.play()).catch(()=>finish('error'));
             });
-            recycle(audio);
+            watchEnd(audio);
+            try{
+                standby=new Audio(source);
+                standby.preload='auto';
+                if(sourceNodes.has(audio)){
+                    const input=output.createMediaElementSource(standby);
+                    const node=output.createGain();
+                    input.connect(node).connect(output.destination);
+                    sourceNodes.set(standby,{source:input,node});
+                }
+                watchEnd(standby);
+            }catch(_){}
+            cleanupLoop=()=>{
+                for(const element of new Set([audio,standby,front,incoming])){
+                    if(!element)continue;
+                    const entry=sourceNodes.get(element);
+                    if(entry){entry.source.disconnect();entry.node.disconnect();sourceNodes.delete(element);}
+                    if(!element.paused)element.pause();
+                    element.removeAttribute('src');
+                }
+            };
             monitor=setInterval(()=>{
-                if (done || fading || front.paused || !Number.isFinite(front.duration) || front.duration<fadeMs/500 ||
-                    (front.duration-front.currentTime)*1000>fadeMs+45) return;
+                if(done||fading||front.paused||!Number.isFinite(front.duration))return;
+                const fade=Math.min(fadeMs,front.duration*100);
+                const remaining=(front.duration-front.currentTime)*1000;
+                if(remaining>fade+35)return;
+                if(!standby)return;
                 fading=true;
-                try { incoming=new Audio(source); } catch (_) { fading=false; return; }
-                const newAudio=incoming;
-                setMediaGain(newAudio,0);
-                Promise.resolve(newAudio.play()).then(()=>{
-                    if (done) { newAudio.pause(); return; }
+                incoming=standby;
+                const next=incoming;
+                next.currentTime=0;
+                setMediaGain(next,0);
+                Promise.resolve(next.play()).then(()=>{
+                    if(done){next.pause();return;}
                     const started=performance.now();
+                    const length=Math.max(40,Math.min(fade,(front.duration-front.currentTime)*1000));
                     fadeTimer=setInterval(()=>{
-                        fraction=Math.min(1,(performance.now()-started)/fadeMs);
+                        fraction=Math.min(1,(performance.now()-started)/length);
                         setLevel(gain);
-                        if (fraction<1) return;
+                        if(fraction<1)return;
                         clearInterval(fadeTimer);
-                        front.pause();
-                        front=newAudio;
+                        const old=front;
+                        old.pause();
+                        front=next;
+                        standby=old;
                         incoming=null;
                         fraction=0;
                         fading=false;
-                        recycle(front);
                         setLevel(gain);
-                    },30);
-                }).catch(()=>{ incoming=null; fading=false; fraction=0; setLevel(gain); });
-            },45);
+                    },16);
+                }).catch(()=>{
+                    incoming=null;fading=false;fraction=0;setLevel(gain);
+                });
+            },24);
         }
         duck();
         const start=()=>{
@@ -3700,7 +3744,7 @@ const PackageStore = (() => {
             'Manifest fehlt oder ist ungültig.');
         const type = manifest.packageType;
         requireValue(!expected || expected === type, 'Dieser Pakettyp passt hier nicht.');
-        requireValue(compatible(manifest.compatibleGameVersions) || compatible(manifest.compatibleGameVersions,'3.2.0') || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2') || compatible(manifest.compatibleGameVersions,'2.3.1') || compatible(manifest.compatibleGameVersions,'2.3.0') || compatible(manifest.compatibleGameVersions,'2.2.1') || compatible(manifest.compatibleGameVersions,'2.2.0') || compatible(manifest.compatibleGameVersions,'2.1.0'), 'Paket ist mit dieser Spielversion nicht kompatibel.');
+        requireValue(compatible(manifest.compatibleGameVersions) || compatible(manifest.compatibleGameVersions,'3.4.0') || compatible(manifest.compatibleGameVersions,'3.3.0') || compatible(manifest.compatibleGameVersions,'3.2.0') || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2') || compatible(manifest.compatibleGameVersions,'2.3.1') || compatible(manifest.compatibleGameVersions,'2.3.0') || compatible(manifest.compatibleGameVersions,'2.2.1') || compatible(manifest.compatibleGameVersions,'2.2.0') || compatible(manifest.compatibleGameVersions,'2.1.0'), 'Paket ist mit dieser Spielversion nicht kompatibel.');
         requireValue(manifest.entryPoint === entries[type], 'Unbekannter Einstiegspunkt für dieses Paket.');
         const data = readJson(manifest.entryPoint, type === 'database' ? 40*1024*1024 : 4*1024*1024);
         const files = Object.create(null), warnings = [];

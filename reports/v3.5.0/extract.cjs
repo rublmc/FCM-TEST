@@ -56,6 +56,7 @@ for(const d of decls.filter(d=>used.has(d))){
    .replace("        if (!event || !['home','away'].includes(side)) return false;",
      "        if (side==='user') side=context(null).side;\n        if (!event || !['home','away'].includes(side)) return false;")
    .replace("current.priority>=choice.priority) return false;", "current.priority>=choice.priority) return category==='events';");
+ if(d.names.includes('PackageAudio'))d.text=require('./audio-loop.cjs')(d.text);
  if(d.names.includes('startLiveSessionInner'))d.text=d.text.replace(
    "if (userMatchRef) SoundFX.playWhistle('kickoff');",
    "if (userMatchRef && liveMatchState.phase!=='PREMATCH') SoundFX.playWhistle('kickoff');");
@@ -65,7 +66,7 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('saveGame'))d.text=d.text.replace('saveDirty = true;', 'if (activating || liveMatchState || GameState.natCtx) return;\n    saveDirty = true;');
  if(d.f==='texts.js')d.text=d.text.replace("if (typeof renderInterviewView === 'function' && document.getElementById('main-viewport')) renderView('interview');","renderView('interview');");
  if(last!==d.f)out+='\n// '+(last=d.f)+'\n';
- out+=d.text.replace('const GAME_VERSION = "2.3.3"','const GAME_VERSION = "3.5.0"').replace("|| compatible(manifest.compatibleGameVersions,'2.3.2')","|| compatible(manifest.compatibleGameVersions,'3.2.0') || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2')")+'\n';
+ out+=d.text.replace('const GAME_VERSION = "2.3.3"','const GAME_VERSION = "3.5.0"').replace("|| compatible(manifest.compatibleGameVersions,'2.3.2')","|| compatible(manifest.compatibleGameVersions,'3.4.0') || compatible(manifest.compatibleGameVersions,'3.3.0') || compatible(manifest.compatibleGameVersions,'3.2.0') || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2')")+'\n';
 }
 console.log(used.size,out.length,[...external].filter(x=>!(x in globalThis)).join(' '));
 fs.writeFileSync(target+'kernel.js',out+'\n'+bridges.join('\n'));
