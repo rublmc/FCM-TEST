@@ -13,3 +13,7 @@ Nächster Schritt: Die ursprüngliche Stadionprojektion im neuen Dialog anbinden
 ## B – Stadionansicht
 
 Die Canvas-Projektion aus 2.3.3 wird mit dem tatsächlichen Verein und Bauzustand aufgebaut. Drehung per Pointer, Tasten und zuschaltbarer Automatik, Dachvorschau und Stopp beim Schließen sind verfügbar. Die Zentrale bleibt bei ihrer vorhandenen Darstellung. Browsernachweise unter `stadion.txt` und `screens/`. Nächster Schritt: Tabellen und Nationalitätsanzeige.
+
+## C – Nationalitäten und Tabellen
+
+Nationalitätsanzeige liest das gespeicherte Länderfeld und nutzt die originalen Flaggen einschließlich der britischen Fußballverbände. Fehlende Codes erhalten einen neutralen Platzhalter. Allgemeine Datentabellen wechseln abhängig von der Kachelbreite in beschriftete Zeilendatensätze. Die Tabelle der Zentrale bleibt kompakt; Torverhältnis ist in der vollständigen Tabelle sichtbar. Tests: `phase-a-*.json` und `club-*.json`. Nächster Schritt: Originalsound 242 testen und Schleifeninstanzen wiederverwenden.

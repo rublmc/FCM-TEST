@@ -1,3 +1,4 @@
+import {nationality} from './kernel.js';
 const paths = {
   home:'M2 11l10-9 10 9M5 10v11h5v-6h4v6h5V10',
   team:'M16 21v-3a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v3m20 0v-3a4 4 0 0 0-3-4M14 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0m3-4a4 4 0 0 1 0 8',
@@ -57,7 +58,21 @@ export const panel=(name,body,{symbol='file',side='',classes=''}={})=>`<section 
 export const grid=(...children)=>`<div class="grid">${children.join('')}</div>`;
 export const tile=(label,value,symbol,route)=>`<a class="tile" href="#${route}">${icon(symbol)}<span>${label}<strong>${value}</strong></span></a>`;
 export const row=(title,desc,action,symbol='file',detail='')=>btn(`<span><b>${title}</b><small>${desc}</small></span><i>${detail||'›'}</i>`,action,{icon:symbol,className:'list-row'});
-export const table=(headers,rows,emphasis=-1)=>`<div class="table-scroll" tabindex="0" role="region" aria-label="Datentabelle"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr ${i===emphasis?'class="highlight"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+export function flag(code) {
+  const {name,flag:graphic}=nationality(code);
+  return graphic||`<span class="nat-placeholder" role="img" aria-label="${escape(name)}" title="${escape(name)}">–</span>`;
+}
+export function table(headers,rows,emphasis=-1,options={}) {
+  const renderRow=(entry,i)=>{
+    const {cells=entry,attrs=''}=entry;
+    return `<tr role="row" ${attrs} ${i===emphasis?'class="highlight"':''}>${cells.map((c,index)=>
+      `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(headers[index])}</span><div class="cell-value">${c}</div></td>`
+    ).join('')}</tr>`;
+  };
+  return `<div class="data-table ${options.compact?'data-table-compact':''}"><table role="table"><thead role="rowgroup">
+    <tr role="row">${headers.map(h=>`<th role="columnheader" scope="col">${h}</th>`).join('')}</tr></thead>
+    <tbody role="rowgroup">${rows.map(renderRow).join('')}</tbody></table></div>`;
+}
 export const select=(label,key,items,value)=>`<label class="field">${label}<select data-setting="${key}">${items.map(x=>`<option value="${escape(Array.isArray(x)?x[0]:x)}" ${String(Array.isArray(x)?x[0]:x)===String(value)?'selected':''}>${escape(Array.isArray(x)?x[1]:x)}</option>`).join('')}</select></label>`;
 export const meter=(label,value,extra='%',max=100)=>`<div class="meter"><span>${label}</span><b>${value}${extra}</b><progress value="${value}" max="${max}">${value}</progress></div>`;
 export function stadiumGraphic(stage, hero=false) {

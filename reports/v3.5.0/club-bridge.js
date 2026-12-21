@@ -37,7 +37,7 @@ function scoutProjection(){
 function academyProjection(){
     const a=GameState.youthAcademy,n=ensureNlz(),league=a?.league;
     return {facility:{...getNlzInfo(),level:n.level,build:structuredClone(n.build),next:n.level<5?getNlzInfo(n.level+1):null},
-        players:(a?.players||[]).map(y=>({id:y.id,name:y.name,pos:y.pos,age:y.age,rating:y.rating,potential:y.potential,
+        players:(a?.players||[]).map(y=>({id:y.id,name:y.name,nat:y.nat,pos:y.pos,age:y.age,rating:y.rating,potential:y.potential,
             fee:y.fee,plan:y.plan,plans:Object.entries(YOUTH_PLAN_LABELS),apps:y.apps,minutes:y.minutes,goals:y.goals,history:y.history,blocked:getYouthPromotionBlock(y)})),
         league:league?getYouthStandings(league):[],staff:structuredClone(GameState.staff||{})};
 }

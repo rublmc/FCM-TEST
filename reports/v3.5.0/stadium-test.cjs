@@ -26,7 +26,7 @@ const engine=process.argv[2]||'chromium';
     const b=await canvas.boundingBox();
     await page.mouse.move(b.x+100,b.y+80);await page.mouse.down();
     await page.mouse.move(b.x+190,b.y+80,{steps:10});await page.mouse.up();
-    assert.notEqual(await image(),turned);
+    await page.waitForFunction(img=>document.querySelector('.stadium-viewer canvas').toDataURL()!==img,turned);
     await page.locator('[data-rotate]').click();
     const start=await image();
     await page.waitForFunction(img=>document.querySelector('.stadium-viewer canvas').toDataURL()!==img,start);

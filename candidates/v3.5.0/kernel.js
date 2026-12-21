@@ -11947,6 +11947,84 @@ const NAT_TOURNAMENT_HOSTS = {
     'WM2034': { hosts: ['SA'], guaranteed: ['SA'] }
 };
 const WM_QUOTAS = { CONMEBOL: 6, CONCACAF: 6, CAF: 9, AFC: 8, OFC: 1 };
+const UK_CANTON = [['r', 0, 0, 15, 10, '#012169'], ['l', 0, 0, 15, 10, '#fff', 2], ['l', 0, 10, 15, 0, '#fff', 2], ['l', 0, 0, 15, 10, '#c8102e', 0.8], ['l', 0, 10, 15, 0, '#c8102e', 0.8], ['r', 6, 0, 3, 10, '#fff'], ['r', 0, 3.5, 15, 3, '#fff'], ['r', 6.8, 0, 1.4, 10, '#c8102e'], ['r', 0, 4.3, 15, 1.4, '#c8102e']];
+const NAT_FLAGS = {
+    DE: { h: ['#000000', '#dd0000', '#ffce00'] }, FR: { v: ['#002395', '#ffffff', '#ed2939'] },
+    ES: { x: [['r', 0, 0, 30, 20, '#aa151b'], ['r', 0, 5, 30, 10, '#f1bf00']] },
+    EN: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['r', 12.5, 0, 5, 20, '#ce1124'], ['r', 0, 7.5, 30, 5, '#ce1124']] },
+    IT: { v: ['#009246', '#ffffff', '#ce2b37'] },
+    PT: { x: [['r', 0, 0, 12, 20, '#006600'], ['r', 12, 0, 18, 20, '#ff0000'], ['c', 12, 10, 4, '#ffcc00'], ['c', 12, 10, 2.4, '#ff0000']] },
+    NL: { h: ['#ae1c28', '#ffffff', '#21468b'] }, BE: { v: ['#000000', '#fdda24', '#ef3340'] },
+    HR: { h: ['#ff0000', '#ffffff', '#171796'], x: [['r', 12, 4.5, 6, 8, '#ffffff'], ['r', 12, 4.5, 2, 2, '#ff0000'], ['r', 16, 4.5, 2, 2, '#ff0000'], ['r', 14, 6.5, 2, 2, '#ff0000'], ['r', 12, 8.5, 2, 2, '#ff0000'], ['r', 16, 8.5, 2, 2, '#ff0000'], ['r', 14, 10.5, 2, 2, '#ff0000']] },
+    CH: { x: [['r', 0, 0, 30, 20, '#da291c'], ['r', 13, 4, 4, 12, '#ffffff'], ['r', 9, 8, 12, 4, '#ffffff']] },
+    AT: { h: ['#ed2939', '#ffffff', '#ed2939'] }, DK: { n: ['#c60c30', '#ffffff'] },
+    TR: { x: [['r', 0, 0, 30, 20, '#e30a17'], ['c', 11.5, 10, 5, '#ffffff'], ['c', 12.8, 10, 4, '#e30a17'], ['p', '17,10 20.5,8.8 18.3,11.8 18.3,8.2 20.5,11.2', '#ffffff']] },
+    RS: { h: ['#c6363c', '#0c4076', '#ffffff'], x: [['r', 7, 4, 5, 8, '#c6363c'], ['r', 8, 5, 3, 5, '#ffffff']] },
+    PL: { h: ['#ffffff', '#dc143c'] }, UA: { h: ['#0057b7', '#ffd700'] },
+    SC: { x: [['r', 0, 0, 30, 20, '#005eb8'], ['l', 0, 0, 30, 20, '#ffffff', 3.5], ['l', 0, 20, 30, 0, '#ffffff', 3.5]] },
+    CZ: { h: ['#ffffff', '#d7141a'], x: [['p', '0,0 15,10 0,20', '#11457e']] },
+    NO: { n: ['#ba0c2f', '#ffffff', '#00205b'] }, SE: { n: ['#006aa7', '#fecc00'] }, FI: { n: ['#ffffff', '#002f6c'] },
+    IS: { n: ['#02529c', '#ffffff', '#dc1e35'] },
+    HU: { h: ['#ce2939', '#ffffff', '#477050'] },
+    SK: { h: ['#ffffff', '#0b4ea2', '#ee1c25'], x: [['r', 7, 4.5, 7, 9, '#ffffff'], ['r', 7.6, 5, 5.8, 8, '#ee1c25'], ['r', 10, 6, 1, 5, '#ffffff'], ['r', 8.8, 7, 3.4, 1, '#ffffff']] },
+    SI: { h: ['#ffffff', '#005da4', '#ed1c24'], x: [['r', 6, 3, 6, 7, '#ed1c24'], ['r', 6.6, 3.5, 4.8, 6, '#005da4']] },
+    RO: { v: ['#002b7f', '#fcd116', '#ce1126'] },
+    GR: { h: ['#0d5eaf', '#ffffff', '#0d5eaf', '#ffffff', '#0d5eaf', '#ffffff', '#0d5eaf', '#ffffff', '#0d5eaf'], x: [['r', 0, 0, 11.1, 11.1, '#0d5eaf'], ['r', 4.4, 0, 2.2, 11.1, '#ffffff'], ['r', 0, 4.4, 11.1, 2.2, '#ffffff']] },
+    WA: { h: ['#ffffff', '#00b140'], x: [['p', '8,13 11,7 15,6 19,7 22,6 21,9 18,10 20,14 16,12 12,14', '#d30731']] },
+    IE: { v: ['#169b62', '#ffffff', '#ff883e'] },
+    NI: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['r', 12.5, 0, 5, 20, '#cf142b'], ['r', 0, 7.5, 30, 5, '#cf142b'], ['c', 15, 10, 2.6, '#ffffff'], ['c', 15, 10, 1.5, '#cf142b']] },
+    AL: { x: [['r', 0, 0, 30, 20, '#e41e20'], ['p', '15,5 18,8 21,6 19,11 16,15 15,13 14,15 11,11 9,6 12,8', '#000000']] },
+    GE: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['r', 13, 0, 4, 20, '#ff0000'], ['r', 0, 8, 30, 4, '#ff0000'], ['r', 5.5, 2.5, 2, 3, '#ff0000'], ['r', 22.5, 2.5, 2, 3, '#ff0000'], ['r', 5.5, 14.5, 2, 3, '#ff0000'], ['r', 22.5, 14.5, 2, 3, '#ff0000']] },
+    BA: { x: [['r', 0, 0, 30, 20, '#002395'], ['p', '8,0 22,0 22,14', '#fecb00'], ['c', 7, 2, 0.8, '#fff'], ['c', 9.5, 5, 0.8, '#fff'], ['c', 12, 8, 0.8, '#fff'], ['c', 14.5, 11, 0.8, '#fff'], ['c', 17, 14, 0.8, '#fff'], ['c', 19.5, 17, 0.8, '#fff']] },
+    ME: { x: [['r', 0, 0, 30, 20, '#d3ae3b'], ['r', 1, 1, 28, 18, '#c40308'], ['c', 15, 10, 3.5, '#d3ae3b']] },
+    MK: { x: [['r', 0, 0, 30, 20, '#ce2028'], ['l', 15, 10, 0, 0, '#f9d616', 2.5], ['l', 15, 10, 30, 0, '#f9d616', 2.5], ['l', 15, 10, 0, 20, '#f9d616', 2.5], ['l', 15, 10, 30, 20, '#f9d616', 2.5], ['r', 0, 8.5, 30, 3, '#f9d616'], ['r', 13.5, 0, 3, 20, '#f9d616'], ['c', 15, 10, 3.5, '#ce2028'], ['c', 15, 10, 2.8, '#f9d616']] },
+    BG: { h: ['#ffffff', '#00966e', '#d62612'] },
+    IL: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['r', 0, 2, 30, 2.5, '#0038b8'], ['r', 0, 15.5, 30, 2.5, '#0038b8'], ['po', '15,6 18.5,12 11.5,12', '#0038b8'], ['po', '15,14 18.5,8 11.5,8', '#0038b8']] },
+    XK: { x: [['r', 0, 0, 30, 20, '#244aa5'], ['p', '10,8 14,6 18,7 21,10 19,14 15,15 11,13', '#d0a650'], ['c', 9, 4, 0.8, '#fff'], ['c', 12, 3.3, 0.8, '#fff'], ['c', 15, 3, 0.8, '#fff'], ['c', 18, 3.3, 0.8, '#fff'], ['c', 21, 4, 0.8, '#fff']] },
+    LU: { h: ['#ed2939', '#ffffff', '#00a1de'] },
+    CY: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['p', '8,9 12,6 18,6 22,8 20,11 15,11 11,12', '#d57800'], ['l', 11, 15, 19, 15, '#4e5b31', 1.2]] },
+    RU: { h: ['#ffffff', '#0039a6', '#d52b1e'] },
+    BR: { x: [['r', 0, 0, 30, 20, '#009c3b'], ['p', '15,2 28,10 15,18 2,10', '#ffdf00'], ['c', 15, 10, 4.6, '#002776'], ['l', 10.6, 9, 19.4, 11, '#ffffff', 0.9]] },
+    AR: { h: ['#74acdf', '#ffffff', '#74acdf'], x: [['c', 15, 10, 2, '#f6b40e']] },
+    UY: { h: ['#ffffff', '#0038a8', '#ffffff', '#0038a8', '#ffffff', '#0038a8', '#ffffff', '#0038a8', '#ffffff'], x: [['r', 0, 0, 11, 11, '#ffffff'], ['c', 5.5, 5.5, 3, '#fcd116']] },
+    CO: { x: [['r', 0, 0, 30, 10, '#fcd116'], ['r', 0, 10, 30, 5, '#003893'], ['r', 0, 15, 30, 5, '#ce1126']] },
+    EC: { x: [['r', 0, 0, 30, 10, '#ffdd00'], ['r', 0, 10, 30, 5, '#034ea2'], ['r', 0, 15, 30, 5, '#ed1c24'], ['c', 15, 10, 2.8, '#6b4c22']] },
+    PY: { h: ['#d52b1e', '#ffffff', '#0038a8'], x: [['c', 15, 10, 1.8, '#ffffff'], ['c', 15, 10, 1.4, '#ffd700']] },
+    CL: { x: [['r', 0, 0, 30, 10, '#ffffff'], ['r', 0, 10, 30, 10, '#d52b1e'], ['r', 0, 0, 10, 10, '#0039a6'], ['p', '5,2.3 5.9,4.6 8.3,4.6 6.4,6.1 7.1,8.4 5,7 2.9,8.4 3.6,6.1 1.7,4.6 4.1,4.6', '#ffffff']] },
+    PE: { v: ['#d91023', '#ffffff', '#d91023'] },
+    VE: { h: ['#ffcc00', '#00247d', '#cf142b'], x: [['c', 11, 9, 0.6, '#fff'], ['c', 13, 8, 0.6, '#fff'], ['c', 15, 7.7, 0.6, '#fff'], ['c', 17, 8, 0.6, '#fff'], ['c', 19, 9, 0.6, '#fff']] },
+    US: { h: ['#b22234', '#ffffff', '#b22234', '#ffffff', '#b22234', '#ffffff', '#b22234', '#ffffff', '#b22234', '#ffffff', '#b22234', '#ffffff', '#b22234'], x: [['r', 0, 0, 12, 10.8, '#3c3b6e'], ['c', 2, 2, 0.5, '#fff'], ['c', 5, 2, 0.5, '#fff'], ['c', 8, 2, 0.5, '#fff'], ['c', 3.5, 4.5, 0.5, '#fff'], ['c', 6.5, 4.5, 0.5, '#fff'], ['c', 9.5, 4.5, 0.5, '#fff'], ['c', 2, 7, 0.5, '#fff'], ['c', 5, 7, 0.5, '#fff'], ['c', 8, 7, 0.5, '#fff'], ['c', 3.5, 9.3, 0.5, '#fff'], ['c', 6.5, 9.3, 0.5, '#fff']] },
+    MX: { v: ['#006847', '#ffffff', '#ce1126'], x: [['c', 15, 10, 2.3, '#8c5a2b'], ['c', 15, 10, 1.2, '#006847']] },
+    CA: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['r', 0, 0, 7.5, 20, '#d52b1e'], ['r', 22.5, 0, 7.5, 20, '#d52b1e'], ['p', '15,4 16,6.5 18.5,5.5 17.5,9 19.5,9.5 15.5,13 15.5,16 14.5,16 14.5,13 10.5,9.5 12.5,9 11.5,5.5 14,6.5', '#d52b1e']] },
+    PA: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['r', 15, 0, 15, 10, '#d21034'], ['r', 0, 10, 15, 10, '#005293'], ['c', 7.5, 5, 2, '#005293'], ['c', 22.5, 15, 2, '#d21034']] },
+    CR: { x: [['r', 0, 0, 30, 20, '#002b7f'], ['r', 0, 3.3, 30, 13.4, '#ffffff'], ['r', 0, 6.7, 30, 6.6, '#ce1126']] },
+    JM: { x: [['r', 0, 0, 30, 20, '#009b3a'], ['p', '0,0 13,10 0,20', '#000000'], ['p', '30,0 17,10 30,20', '#000000'], ['l', 0, 0, 30, 20, '#fed100', 3], ['l', 0, 20, 30, 0, '#fed100', 3]] },
+    MA: { x: [['r', 0, 0, 30, 20, '#c1272d'], ['po', '15,5 16.8,10.6 12.1,7.2 17.9,7.2 13.2,10.6', '#006233']] },
+    SN: { v: ['#00853f', '#fdef42', '#e31b23'], x: [['p', '15,7.5 15.8,9.4 17.8,9.4 16.2,10.6 16.8,12.5 15,11.3 13.2,12.5 13.8,10.6 12.2,9.4 14.2,9.4', '#00853f']] },
+    NG: { v: ['#008751', '#ffffff', '#008751'] }, CI: { v: ['#f77f00', '#ffffff', '#009e60'] },
+    EG: { h: ['#ce1126', '#ffffff', '#000000'], x: [['c', 15, 10, 1.8, '#c09300']] },
+    GH: { h: ['#ce1126', '#fcd116', '#006b3f'], x: [['p', '15,7.5 15.8,9.4 17.8,9.4 16.2,10.6 16.8,12.5 15,11.3 13.2,12.5 13.8,10.6 12.2,9.4 14.2,9.4', '#000000']] },
+    CM: { v: ['#007a5e', '#ce1126', '#fcd116'], x: [['p', '15,7.5 15.8,9.4 17.8,9.4 16.2,10.6 16.8,12.5 15,11.3 13.2,12.5 13.8,10.6 12.2,9.4 14.2,9.4', '#fcd116']] },
+    DZ: { x: [['r', 0, 0, 15, 20, '#006233'], ['r', 15, 0, 15, 20, '#ffffff'], ['c', 15, 10, 5, '#d21034'], ['c', 16.3, 10, 4, '#ffffff'], ['r', 11.3, 6, 3.7, 8, '#006233'], ['c', 15, 10, 5, 'none']] },
+    TN: { x: [['r', 0, 0, 30, 20, '#e70013'], ['c', 15, 10, 5.5, '#ffffff'], ['c', 15, 10, 3.8, '#e70013'], ['c', 16.2, 10, 3.2, '#ffffff']] },
+    ZA: { x: [['r', 0, 0, 30, 10, '#e03c31'], ['r', 0, 10, 30, 10, '#001489'], ['r', 0, 7.5, 30, 5, '#ffffff'], ['r', 0, 8.5, 30, 3, '#007749'], ['p', '0,0 13,10 0,20', '#ffb612'], ['p', '0,1.5 11,10 0,18.5', '#007749'], ['p', '0,4 8,10 0,16', '#000000']] },
+    ML: { v: ['#14b53a', '#fcd116', '#ce1126'] }, GN: { v: ['#ce1126', '#fcd116', '#009460'] },
+    CD: { x: [['r', 0, 0, 30, 20, '#007fff'], ['l', 0, 20, 30, 0, '#f7d618', 6], ['l', 0, 20, 30, 0, '#ce1021', 4], ['p', '4,1.5 4.8,3.6 7,3.6 5.2,4.9 5.9,7 4,5.7 2.1,7 2.8,4.9 1,3.6 3.2,3.6', '#f7d618']] },
+    BF: { h: ['#ef2b2d', '#009e49'], x: [['p', '15,7.5 15.8,9.4 17.8,9.4 16.2,10.6 16.8,12.5 15,11.3 13.2,12.5 13.8,10.6 12.2,9.4 14.2,9.4', '#fcd116']] },
+    CV: { x: [['r', 0, 0, 30, 20, '#003893'], ['r', 0, 10, 30, 1.3, '#ffffff'], ['r', 0, 11.3, 30, 1.3, '#cf2027'], ['r', 0, 12.6, 30, 1.3, '#ffffff'], ['c', 11, 11.6, 4, 'none']] },
+    GA: { h: ['#009e60', '#fcd116', '#3a75c4'] },
+    GM: { x: [['r', 0, 0, 30, 6.5, '#ce1126'], ['r', 0, 6.5, 30, 7, '#ffffff'], ['r', 0, 7.5, 30, 5, '#0c1c8c'], ['r', 0, 13.5, 30, 6.5, '#3a7728']] },
+    JP: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['c', 15, 10, 6, '#bc002d']] },
+    KR: { x: [['r', 0, 0, 30, 20, '#ffffff'], ['c', 15, 10, 5, '#0047a0'], ['p', '10,10 20,10 19.3,7.5 17.5,5.7 15,5 12.5,5.7 10.7,7.5', '#cd2e3a'], ['c', 12.5, 10, 2.5, '#cd2e3a'], ['c', 17.5, 10, 2.5, '#0047a0'], ['l', 4, 3, 7, 6, '#000', 1.2], ['l', 23, 6, 26, 3, '#000', 1.2], ['l', 4, 17, 7, 14, '#000', 1.2], ['l', 23, 14, 26, 17, '#000', 1.2]] },
+    AU: { x: [['r', 0, 0, 30, 20, '#012169'], ...UK_CANTON, ['c', 7.5, 15, 2, '#ffffff'], ['c', 22.5, 4, 1, '#ffffff'], ['c', 20, 9, 1, '#ffffff'], ['c', 25.5, 8, 1, '#ffffff'], ['c', 22.5, 16, 1, '#ffffff']] },
+    NZ: { x: [['r', 0, 0, 30, 20, '#012169'], ...UK_CANTON, ['c', 22.5, 4, 1.1, '#cc142b'], ['c', 20, 9, 1.1, '#cc142b'], ['c', 25.5, 8, 1.1, '#cc142b'], ['c', 22.5, 16, 1.1, '#cc142b']] },
+    IR: { h: ['#239f40', '#ffffff', '#da0000'], x: [['c', 15, 10, 1.8, '#da0000']] },
+    SA: { x: [['r', 0, 0, 30, 20, '#006c35'], ['r', 7, 6, 16, 1.6, '#ffffff'], ['r', 9, 8.5, 12, 1.2, '#ffffff'], ['r', 7, 13, 16, 1, '#ffffff']] },
+    QA: { x: [['r', 0, 0, 30, 20, '#8a1538'], ['p', '0,0 9,0 11,1.1 9,2.2 11,3.3 9,4.4 11,5.5 9,6.6 11,7.7 9,8.8 11,10 9,11.1 11,12.2 9,13.3 11,14.4 9,15.5 11,16.6 9,17.7 11,18.8 9,20 0,20', '#ffffff']] },
+    UZ: { h: ['#0099b5', '#ffffff', '#1eb53a'], x: [['r', 0, 6.4, 30, 0.6, '#ce1126'], ['r', 0, 13, 30, 0.6, '#ce1126'], ['c', 4.5, 3.3, 2, '#ffffff'], ['c', 5.3, 3.3, 1.7, '#0099b5']] },
+    JO: { h: ['#000000', '#ffffff', '#007a3d'], x: [['p', '0,0 14,10 0,20', '#ce1126'], ['c', 4.5, 10, 1, '#ffffff']] },
+    IQ: { h: ['#ce1126', '#ffffff', '#000000'], x: [['r', 10, 9, 10, 2, '#007a3d']] }
+};
 const NAT_NAME_POOLS = {
     BR: [['Lucas', 'Gabriel', 'Matheus', 'Pedro', 'João', 'Rafael', 'Thiago', 'Felipe', 'Bruno', 'Vitor'], ['Silva', 'Santos', 'Oliveira', 'Souza', 'Pereira', 'Costa', 'Rodrigues', 'Almeida', 'Nascimento', 'Ferreira']],
     LAT: [['Juan', 'Santiago', 'Matías', 'Nicolás', 'Sebastián', 'Diego', 'Facundo', 'Luis', 'Carlos', 'Andrés'], ['González', 'Rodríguez', 'Gómez', 'Fernández', 'López', 'Martínez', 'Pérez', 'Sánchez', 'Romero', 'Díaz']],
@@ -11995,6 +12073,34 @@ function natColors(c) { return NATIONS[c] ? [NATIONS[c][3], NATIONS[c][4]] : ['#
 function natReq(c) { return Math.round(Math.max(5, Math.min(88, (natBase(c) - 5.5) * 25))); }
 function natIsBanned(c) { return NAT_BANNED.includes(c); }
 function natClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+const natFlagCache = {};
+function natFlagSvg(code, h = 11) {
+    const key = code + ':' + h;
+    if (natFlagCache[key]) return natFlagCache[key];
+    const f = NAT_FLAGS[code];
+    const w = Math.round(h * 1.5);
+    let inner = '';
+    if (!f) {
+        inner = `<rect width="30" height="20" fill="#d0d4d8"/><text x="15" y="14" font-size="10" text-anchor="middle" font-family="Arial" font-weight="bold" fill="#333">${code || '?'}</text>`;
+    } else {
+        if (f.h) { const n = f.h.length; f.h.forEach((c, i) => { inner += `<rect x="0" y="${(20 / n * i).toFixed(2)}" width="30" height="${(20 / n + 0.05).toFixed(2)}" fill="${c}"/>`; }); }
+        if (f.v) { const n = f.v.length; f.v.forEach((c, i) => { inner += `<rect x="${(30 / n * i).toFixed(2)}" y="0" width="${(30 / n + 0.05).toFixed(2)}" height="20" fill="${c}"/>`; }); }
+        if (f.n) {
+            inner += `<rect width="30" height="20" fill="${f.n[0]}"/><rect x="8" y="0" width="5" height="20" fill="${f.n[1]}"/><rect x="0" y="7.5" width="30" height="5" fill="${f.n[1]}"/>`;
+            if (f.n[2]) inner += `<rect x="9.5" y="0" width="2" height="20" fill="${f.n[2]}"/><rect x="0" y="9" width="30" height="2" fill="${f.n[2]}"/>`;
+        }
+        (f.x || []).forEach(s => {
+            if (s[0] === 'r') inner += `<rect x="${s[1]}" y="${s[2]}" width="${s[3]}" height="${s[4]}" fill="${s[5]}"/>`;
+            else if (s[0] === 'c' && s[4] !== 'none') inner += `<circle cx="${s[1]}" cy="${s[2]}" r="${s[3]}" fill="${s[4]}"/>`;
+            else if (s[0] === 'p') inner += `<polygon points="${s[1]}" fill="${s[2]}"/>`;
+            else if (s[0] === 'po') inner += `<polygon points="${s[1]}" fill="none" stroke="${s[2]}" stroke-width="0.9"/>`;
+            else if (s[0] === 'l') inner += `<line x1="${s[1]}" y1="${s[2]}" x2="${s[3]}" y2="${s[4]}" stroke="${s[5]}" stroke-width="${s[6]}"/>`;
+        });
+    }
+    const svg = `<svg class="nat-flag" width="${w}" height="${h}" viewBox="0 0 30 20" preserveAspectRatio="none" role="img" aria-label="${escAttr(natName(code))}"><title>${natName(code)}</title>${inner}<rect x="0.25" y="0.25" width="29.5" height="19.5" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="0.5"/></svg>`;
+    natFlagCache[key] = svg;
+    return svg;
+}
 function natNormName(n) {
     return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/gi, 'o').replace(/æ/gi, 'ae').replace(/ß/g, 'ss').replace(/[łŁ]/g, 'l').replace(/[đĐ]/g, 'd').replace(/[ıİ]/g, 'i').replace(/[þÞ]/g, 'th')
         .toLowerCase().replace(/[^a-z' -]/g, '').replace(/\s+/g, ' ').trim();
@@ -21696,7 +21802,7 @@ function teamPlayer(p, numbers) {
     const unavailable = isPlayerUnavailable(p);
     return {
         id: String(p.id), number: numbers.get(p.id), name: p.name, short: getShortName(p.name),
-        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.age, nation: natName(getPlayerNat({...p})),
+        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.age, nation: nationality(p.nat).name, nationCode:p.nat,
         rating: p.rating, base: getBaseRating(p), potential: getPotential({...p}), talent:p.talent,
         value: calculateMarketValue(p), contract: p.contractUntil, salary: p.salary,
         fitness: getFitness(p), form: p.form || 0, morale: p.motivation ?? 78,
@@ -21931,6 +22037,11 @@ export const formationEditor = {
         saveGame();
     }
 };
+
+export function nationality(code) {
+    const known=typeof code==='string'&&Object.hasOwn(NATIONS,code);
+    return {name:known?natName(code):'Nationalität unbekannt',flag:known?natFlagSvg(code,14):''};
+}
 
 // Display callbacks used by the original core. The rendering module subscribes to their events.
 function renderHeader() { queueMatchUpdate(); }
@@ -22380,7 +22491,7 @@ function scoutProjection(){
 function academyProjection(){
     const a=GameState.youthAcademy,n=ensureNlz(),league=a?.league;
     return {facility:{...getNlzInfo(),level:n.level,build:structuredClone(n.build),next:n.level<5?getNlzInfo(n.level+1):null},
-        players:(a?.players||[]).map(y=>({id:y.id,name:y.name,pos:y.pos,age:y.age,rating:y.rating,potential:y.potential,
+        players:(a?.players||[]).map(y=>({id:y.id,name:y.name,nat:y.nat,pos:y.pos,age:y.age,rating:y.rating,potential:y.potential,
             fee:y.fee,plan:y.plan,plans:Object.entries(YOUTH_PLAN_LABELS),apps:y.apps,minutes:y.minutes,goals:y.goals,history:y.history,blocked:getYouthPromotionBlock(y)})),
         league:league?getYouthStandings(league):[],staff:structuredClone(GameState.staff||{})};
 }

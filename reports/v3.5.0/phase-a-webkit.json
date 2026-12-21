@@ -1,0 +1,21 @@
+{
+  "engine": "webkit",
+  "checks": [
+    "Roster, status and contracts show nationalities without document or table overflow at eight widths",
+    "Live pitch with eleven slots and ten reserves, confirmed substitution at same minute, explicit resume; ticker has no pitch"
+  ],
+  "errors": [],
+  "screens": [
+    "squad-0-320",
+    "squad-1-320",
+    "squad-2-320",
+    "squad-0-1440",
+    "squad-1-1440",
+    "squad-2-1440",
+    "calendar-week",
+    "national",
+    "news",
+    "live-pitch",
+    "ticker"
+  ]
+}

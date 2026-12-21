@@ -99,14 +99,27 @@ button:disabled{opacity:.55;cursor:default}
 .list-row .icon{color:#d5f3f5;width:17px}
 .list-row i{font-style:normal;font-size:.81rem;color:var(--muted)}
 .list-row time{border:1px solid var(--line);border-radius:6px;padding:3px 7px;text-align:center;color:var(--lime)}
-.table-scroll{overflow:auto;max-width:100%;border:1px solid #18495d;border-radius:6px}
+.data-table{container-type:inline-size;border:1px solid #18495d;border-radius:6px;max-inline-size:100%}
 table{width:100%;border-collapse:collapse;font-size:.96rem;text-align:left}
-.table-scroll{inline-size:100%;min-inline-size:0}
-.table-scroll table{inline-size:max-content;min-inline-size:100%}
-.table-scroll :is(th,td){white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.data-table table{table-layout:fixed}
+.data-table :is(th,td){overflow-wrap:break-word}
+.cell-label{display:none}
+.cell-value{overflow-wrap:anywhere}
+.data-table .text-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.data-table .nat-flag,.nat-placeholder{display:inline-block;flex:none;width:21px;height:14px;vertical-align:middle}
+.nat-placeholder{text-align:center;border:1px solid var(--line);line-height:12px}
+.data-table-compact :is(td,th):not(:nth-child(2)){width:clamp(25px,12%,44px);text-align:center;white-space:nowrap}
+.data-table-compact .standings-club>span:last-child{overflow-wrap:anywhere}
+@container (max-width: 650px){
+  .data-table:not(.data-table-compact) :is(table,tbody){display:block}
+  .data-table:not(.data-table-compact) thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .data-table:not(.data-table-compact) tbody tr:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));border-bottom:1px solid var(--line);padding:4px}
+  .data-table:not(.data-table-compact) :is(td,td:first-child,td:last-child){display:block;white-space:normal;border:0;padding:4px}
+  .data-table:not(.data-table-compact) .cell-label:not(:empty){display:block;color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}
+  .data-table:not(.data-table-compact) .cell-value:has(>.text-button){min-height:44px}
+}
 th,td{padding:4px;border-bottom:1px solid #25546a;vertical-align:middle}
 th{background:#0d3446;color:var(--muted);font-weight:normal}
-td:first-child,td:last-child{white-space:nowrap}
 tr:nth-child(even){background:#12354a65}
 tr.highlight{background:#214a18;color:#edffb7}
 .text-button{padding:2px;color:inherit;background:none;border-color:transparent;text-align:left;justify-content:start}

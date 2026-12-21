@@ -67,7 +67,7 @@ export function careerPage(route,tab,g,state){
   const recap=recent?`<p class="live-recap"><a href="#report">Letztes Spiel · ${e(recent.homeName)} ${e(recent.homeGoals)}:${e(recent.awayGoals)} ${e(recent.awayName)}</a></p>`:'';
   const blocks={
     next:panel('Nächstes Spiel',next(g)+recap+btn(e(matchOps.advanceLabel()),'match-go:normal',{icon:'play',primary:true,className:'wide'}),{symbol:'calendar'}),
-    table:panel('Ligatabelle',table(['#','Verein','Sp','Tore','Pkt'],g.table.map(([pos,name,played,goals,points,source])=>[e(pos),`<span class="standings-club">${crest(source)}<span>${e(name)}</span></span>`,e(played),e(goals),e(points)]),g.rank),{symbol:'cup',side:link('›','league'),classes:'standings'}),
+    table:panel('Ligatabelle',table(['#','Verein','Sp.','Pkt.'],g.table.map(([pos,name,played,,points,source])=>[e(pos),`<span class="standings-club">${crest(source)}<span>${e(name)}</span></span>`,e(played),e(points)]),g.rank,{compact:true}),{symbol:'cup',side:link('›','league'),classes:'standings'}),
     news:panel('Aktuelle Nachrichten',messages(g,3),{symbol:'mail'}),
     tasks:panel('Aufgaben ('+g.tasks.length+')',tasks(g),{symbol:'check'})
   };

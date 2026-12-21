@@ -4,7 +4,7 @@ function teamPlayer(p, numbers) {
     const unavailable = isPlayerUnavailable(p);
     return {
         id: String(p.id), number: numbers.get(p.id), name: p.name, short: getShortName(p.name),
-        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.age, nation: natName(getPlayerNat({...p})),
+        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.age, nation: nationality(p.nat).name, nationCode:p.nat,
         rating: p.rating, base: getBaseRating(p), potential: getPotential({...p}), talent:p.talent,
         value: calculateMarketValue(p), contract: p.contractUntil, salary: p.salary,
         fitness: getFitness(p), form: p.form || 0, morale: p.motivation ?? 78,
@@ -239,3 +239,8 @@ export const formationEditor = {
         saveGame();
     }
 };
+
+export function nationality(code) {
+    const known=typeof code==='string'&&Object.hasOwn(NATIONS,code);
+    return {name:known?natName(code):'Nationalität unbekannt',flag:known?natFlagSvg(code,14):''};
+}

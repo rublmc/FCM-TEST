@@ -83,13 +83,14 @@ export const probe={
       for(const tab of [0,1,2]){
         await action('tab:'+tab);
         await noOverflow();
-        const wrapping=await page.locator('.table-scroll th,.table-scroll td').evaluateAll(cells=>cells.map(c=>getComputedStyle(c).whiteSpace));
-        assert.ok(wrapping.length);
-        assert.ok(wrapping.every(s=>s==='nowrap'));
+        const tables=await page.locator('.data-table, .data-table table, .data-table td').evaluateAll(nodes=>
+          nodes.map(n=>[n.scrollWidth,n.clientWidth]).filter(([content,width])=>content-width>1));
+        assert.deepEqual(tables,[]);
+        assert.ok(await page.locator('.data-table .nat-flag,.data-table .nat-placeholder').count());
         if(width===320||width===1440)await shot('squad-'+tab+'-'+width);
       }
     }
-    result.checks.push('Roster, status and contracts have local scrolling and unbroken cells at eight widths');
+    result.checks.push('Roster, status and contracts show nationalities without document or table overflow at eight widths');
     await page.setViewportSize({width:390,height:844});
     await go('calendar');
     const date=await call(({probe})=>probe.date);

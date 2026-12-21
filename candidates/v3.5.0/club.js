@@ -1,6 +1,6 @@
 import {showStadiumViewer} from './stadium-viewer.js';
 import {core,clubOps} from './kernel.js';
-import {btn,crest,escape as e,grid,link,panel,row,select,stadiumGraphic,table} from './ui.js';
+import {btn,crest,escape as e,flag,grid,link,panel,row,select,stadiumGraphic,table} from './ui.js';
 
 export const clubRoutes=['market','finance','sponsor','stadium','academy'];
 const currency=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
@@ -8,7 +8,7 @@ const money=n=>typeof n==='number'?currency.format(n):'–';
 const num=n=>typeof n==='number'?n.toLocaleString('de-DE',{maximumFractionDigits:1}):'–';
 const action=(label,key,id='',options={})=>btn(e(label),'club:'+key+':'+encodeURIComponent(id),options);
 const choose=(label,key,items,val)=>select(label,'club-'+key,items,val);
-const actionPlayer=(p)=>action(p.name,'player',p.id,{className:'text-button'});
+const actionPlayer=p=>btn(flag(p.nat)+e(p.name),'club:player:'+encodeURIComponent(p.id),{className:'text-button'});
 const cellRows=(columns,rows)=>rows.length?table(columns,rows.map(r=>r.map(e))):'<p>Keine Einträge vorhanden.</p>';
 const items=(values)=>'<dl class="facts">'+values.map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(v)+'</dd>').join('')+'</dl>';
 const values=(key)=>Object.fromEntries([...document.querySelectorAll(`[data-club-form="${key}"] select`)].map(el=>[el.dataset.setting.slice(5),el.value]));
@@ -150,7 +150,7 @@ function academy(tab){
   if(tab==='Scouting')return scouting();
   const a=clubOps.academy(),f=a.facility;
   const youthTable=a.players.length?table(['Pos.','Name','Alter','St.','Potenzial','Sp.','Min.',''],
-      a.players.map(y=>[e(y.pos),action(y.name,'youth-profile',y.id,{className:'text-button'}),e(y.age),e(num(y.rating)),
+      a.players.map(y=>[e(y.pos),btn(flag(y.nat)+e(y.name),'club:youth-profile:'+encodeURIComponent(y.id),{className:'text-button'}),e(y.age),e(num(y.rating)),
         e(y.potential),e(y.apps??0),e(y.minutes??0),y.blocked?e(y.blocked):action('Vertrag','youth',y.id)])):'<p>Keine Nachwuchsspieler vorhanden.</p>';
   const facility=panel('Nachwuchsleistungszentrum',items([['Stufe',f.level],['Anlage',f.label],['Kosten pro Monat',money(f.monthly)],
     ...(f.build?[['Ausbau bis',f.build.doneISO]]:[]),...(f.next?[['Nächster Ausbau',money(f.next.cost)],['Bauzeit',f.next.days+' Tage']]:[])])+
@@ -178,7 +178,7 @@ function profile(p){
       (p.canTransfer&&!p.transferBlocked?action('Transfer verhandeln','buy',p.id,{primary:true}):'')+
       (!p.loanFrom&&!p.free?action('Leihe verhandeln','loan',p.id):'');
   }
-  return `<div class="profile-club">${crest(p.crest)} <b>${e(p.club)}</b></div>`+info+
+  return `<div class="profile-club">${crest(p.crest)} ${flag(p.nat)} <b>${e(p.club)}</b></div>`+info+
     (p.report?p.report.lines.map(l=>'<p>'+e(l)+'</p>').join(''):'')+actions;
 }
 export function clubPage(route,tab){
@@ -224,7 +224,7 @@ export function connectClub({show,refresh}){
       if(key==='player'){player(id);return true;}
       if(key==='youth-profile'){
         const y=clubOps.academy().players.find(y=>y.id===id);
-        if(y)show(y.name,items([['Pos.',y.pos],['Alter',y.age],['Stärke',num(y.rating)],['Potenzial',y.potential],['Spiele',y.apps],
+        if(y)show(y.name,flag(y.nat)+items([['Pos.',y.pos],['Alter',y.age],['Stärke',num(y.rating)],['Potenzial',y.potential],['Spiele',y.apps],
           ['Minuten',y.minutes],['Ausbildungsgebühr',money(y.fee)]])+
           form('youth-plan',choose('Förderplan','plan',y.plans,y.plan)+action('Förderplan speichern','youth-plan',y.id))+
           (y.history?.length?cellRows(['Saison','Stärke','Spiele','Minuten'],y.history.map(h=>[h.season,num(h.rating),h.apps,h.minutes])):'')+

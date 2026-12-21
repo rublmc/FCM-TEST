@@ -1,5 +1,5 @@
 import {core, team} from './kernel.js';
-import {btn, crest, escape as e, grid, icon, meter, panel, row, table} from './ui.js';
+import {btn, crest, escape as e, flag, grid, icon, meter, panel, row, table} from './ui.js';
 
 export const regions = {
   tactics:{lineup:'Spielfeld',bench:'Ersatzbank',stands:'Tribüne',approach:'Taktik',roles:'Spielerrollen',presets:'Vorlagen',standards:'Standards',captain:'Kapitän',chemistry:'Eingespieltheit'},
@@ -9,7 +9,7 @@ export const regions = {
 export const view = {selected:null, editing:false, query:'', group:'ALL', sort:'pos', direction:1, preset:'0', philosophy:null, arrows:false};
 const number=(n,d=1)=>Number.isFinite(n)?Number(n.toFixed(d)).toLocaleString('de-DE'):'–';
 const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
-const pbutton=p=>btn(e(p.name),'member:'+encodeURIComponent(p.id),{className:'text-button'});
+const pbutton=p=>btn(flag(p.nationCode)+e(p.name),'member:'+encodeURIComponent(p.id),{className:'text-button'});
 function select(label,action,options,value) {
   return `<label class="field">${e(label)}<select data-team="${e(action)}">${options.map(([id,text])=>`<option value="${e(id)}" ${String(id)===String(value)?'selected':''}>${e(text)}</option>`).join('')}</select></label>`;
 }
@@ -54,15 +54,16 @@ function squad(tab) {
   const labels=tab==='Verträge'?['Vertrag','Gehalt','Marktwert']:tab==='Status'?['Fitness','Moral','Status']:['Stärke','Fitness','Nominierung'];
   const rows=roster.sort(order).map(p=>{
     const values=tab==='Verträge'?[p.contract,money(p.salary),money(p.value)]:tab==='Status'?[number(p.fitness,0)+' %',p.morale+' %',p.status]:[number(p.rating),number(p.fitness,0)+' %',p.selection+(p.captain?' · Kapitän':'')];
-    return `<tr data-roster-name="${e(p.name)}" data-roster-pos="${e(p.pos)}"><td>${e(p.number)}</td><td>${pbutton(p)}</td><td>${e(p.pos)}</td><td>${e(p.age)}</td>${values.map(v=>'<td>'+e(v)+'</td>').join('')}</tr>`;
+    return {attrs:`data-roster-name="${e(p.name)}" data-roster-pos="${e(p.pos)}"`,
+      cells:[e(p.number),pbutton(p),e(p.pos),e(p.age),...values.map(e)]};
   });
-  const list=`<div class="table-scroll" tabindex="0" role="region" aria-label="Kader"><table><thead><tr>${['Nr.','Spieler','Pos','Alter',...labels].map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  const list=table(['Nr.','Spieler','Pos.','Alter',...labels],rows);
   return stats+arranged('squad',{search:panel('Kadersuche',controls,{symbol:'search'}),roster:panel(tab||'Kader',list,{symbol:'team'})});
 }
 export function playerDialog(id, notice='') {
   const p=team.profile(id);
   const title=p.name;
-  const overview=`<div class="profile-club">${crest(p.crest)}<span>${e(p.club)} · ${e(p.nation)} · Nr. ${e(p.number)}</span></div>`;
+  const overview=`<div class="profile-club">${crest(p.crest)}<span>${e(p.club)} · ${flag(p.nationCode)} ${e(p.nation)} · Nr. ${e(p.number)}</span></div>`;
   const state=facts([
     ['Alter',p.age],['Geburtstag',p.birthday],['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',number(p.rating)],['Basis',number(p.base)],
     ['Potenzial',number(p.potential)],['Talent',p.talent],['Fitness',number(p.fitness,0)+' %'],['Form',number(p.form,2)],
