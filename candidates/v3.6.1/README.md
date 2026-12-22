@@ -2,7 +2,11 @@
 
 Kandidat für FCM-TEST mit dem Speicherbereich `fcm27-test-3601`. Den Inhalt über einen statischen HTTP-Server bereitstellen. Installierbarkeit und Offlinebetrieb setzen HTTPS oder localhost voraus. Bestehende Karrieren als JSON-Kopie importieren. Soundpakete werden separat importiert.
 
-## Changelog
+## Korrekturen 3.6.1
+
+Positionsstärke und Live-Team, Tonsteuerung, Ansprache-Sperren, flexible Tabellen, Training, Wettbewerbe, Postfach und Stadion. Eigene PWA unter test-v3601. Das Entfernen von Websitedaten kann alle Apps derselben Domain betreffen. Vorher JSON-Kopien exportieren.
+
+## Übernommener Stand 3.6.0
 
 - Perspektivisches Stadion mit manuell drehbarer Ansicht, zuschaltbarer Rotation und Darstellung von Ausbaustand, Dach, VIP-Bereich und Baustelle.
 - Kompakte Kader-, Spielerwerte- und sonstige Tabellen. Gespeicherte Nationalitäten werden als Flaggen dargestellt. Geldbeträge erscheinen kompakt und in Details exakt.

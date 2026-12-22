@@ -55,6 +55,15 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='D'){
+   for(const cap of [3200,9000,24000,40500,75000,105000]){
+     await run('Object.assign(GameState.clubs[GameState.activeClubId].stadium,{capacity:'+cap+',standing:'+cap*.2+',seated:'+cap*.8+',roof:'+(cap>=75000)+'});true');
+     await go('home');await go('stadium');
+     await shot('P16-'+cap+'-plan','.stadium-art');
+     await action('club:stadium-view:');
+     await shot('P16-'+cap,'.stadium-viewer canvas');await page.locator('#dialog header button').click();
+   }
+ }
  if(stage==='C'){
    await go('home');await shot('P03-04','.frame');
    if(!before){

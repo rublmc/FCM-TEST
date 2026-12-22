@@ -118,7 +118,7 @@ function dashboard(){
         name:c.name,manager:g.meta.managerName,league:g.leagues[c.leagueId].name,season:g.meta.season,
         day:g.meta.matchday,total:getLeagueTotalMatchdays(c.leagueId),date:formatGameDate(g.meta.currentDate,true),
         crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
-        stadium:{name:getStadiumDisplayName(c),capacity:cap,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
+        stadium:{name:getStadiumDisplayName(c),capacity:cap,roof:Boolean(c.stadium.roof),standing:c.stadium.standing,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
         next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
         tasks:buildActionItems().map(t=>({text:t.text.replace(/<\/?strong>/g,''),target:t.goto||t.act})),

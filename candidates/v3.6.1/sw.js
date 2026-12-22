@@ -16,25 +16,25 @@ const files={
   "design.css": "de2534fc5ab9e0c32b39ebcc3291b7c012392818e5d84924d187975283923e68",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "b2d00da00145086c63f93b7672c7332bc12fc75352fd3c9d427f09d38b88ab19",
-  "kernel.js": "6dfbfbe11a375b466f45f579fc636039e960a281efbcc6c3b84cbfaa0a7de92b",
+  "kernel.js": "1893bcc1d647836b6edded021cbb7b9e3ae5401e70ec939b6ec51c8026a8fc5e",
   "manifest.webmanifest": "e30d84779f5189f4d3b4026d3ccf2cb0a7100d602c46b7f4cfe4c0278a4ff38a",
   "match.js": "b61c71185ee30bbeff0b5417cb60ccf952e1b1837c7b57a91dfe6a0f51e8b6e1",
   "model.js": "d40e44c558f9415281b2c8be2c5bab38fd26366941152daeb09c3f16f0fe7b30",
   "office.js": "5165df67954b4d3e2a011eae2e97179e9135fb2fc2274da9db3993fdbde52cfb",
   "routes.js": "7c744dae2937f2879a07dd54834bd8a6185d6632c5fdf8a26d7858721b3ee2a1",
-  "stadium-scene.js": "9279c4f864193ed8194d0b9af9110c0d4b625f2bbe65bb4c19efc6bb4fa514f6",
+  "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
   "stadium-viewer.js": "574191fe230a7b9c6bc52d614a3d0f3587fb09a7b1dd7df7ca7eaa8a026bad89",
   "statistics.js": "c3e0253f3dac9ca446fc4f4bfc75efc7091b209e5766d54ba723a159bcee4dbf",
   "team-actions.js": "99ea778f8fa28eed4116f8db71e3fd2bca74503b6d722070da11f4a51d2ad1e9",
   "team.js": "259c76b4c654445805697f5a8496a2c895d8e40de0ee57c5bddea39e5979fd39",
-  "ui.js": "35f1cae0203a1b7b2a8bf8bf3ffbe2409457b61ff38304b70c5548eac58cb6e4",
+  "ui.js": "cf3bad23d00cd00f875d1346c8fce9955d4d7c8a6fbaee089426d64599e29529",
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
   "views.js": "eef50b53a2ec768fe379566e7e1311ef46587ef62cb19cf687ed9528871d9eaa"
 };
 
 const prefix='fcm-test-3601:'+self.registration.scope+':';
-const version=prefix+'6090cd103c4cafae';
+const version=prefix+'4c564ef47a2200c0';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

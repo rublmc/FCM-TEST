@@ -89,14 +89,26 @@ export function table(headers,rows,emphasis=-1,options={}) {
 export const select=(label,key,items,value)=>`<label class="field">${label}<select data-setting="${key}">${items.map(x=>`<option value="${escape(Array.isArray(x)?x[0]:x)}" ${String(Array.isArray(x)?x[0]:x)===String(value)?'selected':''}>${escape(Array.isArray(x)?x[1]:x)}</option>`).join('')}</select></label>`;
 export const meter=(label,value,extra='%',max=100)=>`<div class="meter"><span>${label}</span><b>${value}${extra}</b><progress value="${value}" max="${max}">${value}</progress></div>`;
 export function stadiumGraphic(stage, hero=false) {
-  const stands=Array.from({length:stage.rings},(_,i)=>`<rect x="${111-i*24}" y="${53-i*12}" width="${498+i*48}" height="${166+i*24}" rx="${stage.capacity>=30000?40:4}" fill="none" stroke="${i%2?'#4b7f9b':'#23465c'}" stroke-width="11"/><path d="M115 ${55-i*12}h490" stroke="#bcf2ff" stroke-width="2" stroke-dasharray="3 5"/>`).join('');
+  const scale=Math.min(1.2,Math.sqrt(stage.capacity/75000));
+  const depth=14+46*scale;
+  const colors=['#23465c','#4b7f9b'];
+  const stands=Array.from({length:stage.rings},(_,i)=>{
+    const step=depth/stage.rings,d=step*(i+.5);
+    const fill=colors[i%2];
+    return stage.sides===4?
+      `<rect x="${250-d}" y="${62-d}" width="${220+2*d}" height="${150+2*d}" rx="${d+6}" stroke="${fill}" stroke-width="${step-1}" fill="none"/>`:
+      `<path d="M250 ${62-d}h220 ${stage.sides===2?'M250 '+(212+d)+'h220':''}" stroke="${fill}" stroke-width="${step-1}"/>`;
+  }).join('');
+  const roof=!stage.roof?'':stage.sides===4?
+    `<rect x="${250-depth/2}" y="${62-depth/2}" width="${220+depth}" height="${150+depth}" rx="${depth/2+6}" fill="none" stroke="#adc4cd" stroke-width="${depth*.82}" stroke-dasharray="15 1"/>`:
+    `<path d="M250 ${62-depth/2}h220 ${stage.sides===2?'M250 '+(212+depth/2)+'h220':''}" stroke="#adc4cd" stroke-width="${depth*.82}" stroke-dasharray="15 1"/>`;
   return `<figure class="stadium-art ${hero?'panorama':''}">${hero && stage.capacity>=30000?'<div class="arena-sky"></div>':''}
     <svg viewBox="0 0 720 274" role="img" aria-label="${stage.name}, ${stage.capacity} Plätze">
     <g transform="translate(0 26) scale(1 .82)">
-    <rect x="76" y="35" width="568" height="213" rx="24" fill="#0c2530" stroke="#387485"/>
-    ${stage.sides===4?stands:`<path d="M118 61h484v-22H118z ${stage.sides===2?'M118 220h484v22H118z':''}" fill="#38758b" stroke="#83bed1"/>`}
-    <rect x="134" y="72" width="452" height="132" rx="4" fill="#2b771e"/>
-    ${Array.from({length:5},(_,i)=>`<rect x="${134+i*90.4}" y="72" width="45.2" height="132" fill="#3c9127"/>`).join('')}
-    <path d="M143 79h434v118H143zM360 79v118M143 107h61v60h-61m434-60h-61v60h61" fill="none" stroke="#dcffc2" stroke-width="2"/><circle cx="360" cy="138" r="25" fill="none" stroke="#dcffc2" stroke-width="2"/>
+    <rect x="${239-depth}" y="${51-depth}" width="${242+2*depth}" height="${172+2*depth}" rx="${depth}" fill="#0c2530" stroke="#387485"/>
+    ${stands}${roof}
+    <rect x="255" y="69" width="210" height="136" fill="#2b771e"/>
+    ${Array.from({length:5},(_,i)=>`<rect x="${255+i*42}" y="69" width="21" height="136" fill="#3c9127"/>`).join('')}
+    <path d="M256 70h208v134H256zM360 70v134M256 97h33v80h-33m208-80h-33v80h33" fill="none" stroke="#dcffc2" stroke-width="2"/><circle cx="360" cy="137" r="18" fill="none" stroke="#dcffc2" stroke-width="2"/>
     </g></svg></figure>`;
 }

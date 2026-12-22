@@ -33,22 +33,12 @@ export const probe={
     const oldUrl=PackageStore.url.bind(PackageStore);
     const names=new Map(template.map(s=>[s.file,s.id]));
     PackageStore.url=(type,file)=>{
-      if(type==='sound'&&file!=='audio/neutral.wav')window.audioTrace.push(names.get(file));
-      return oldUrl(type,file.startsWith('audio/fixture-')?'audio/neutral.wav':file);
+      if(type==='sound'&&file!==base.file)window.audioTrace.push(names.get(file));
+      return oldUrl(type,file.startsWith('audio/fixture-')?base.file:file);
     };
   },
   sync(paused,phase){Object.assign(liveMatchState,{isPaused:paused,phase});SoundFX.syncAmbience()},
   goal(){PackageAudio.ticker("opp-goal","away","Tor")},
-  async emit(kind,side,type,text,explicit){
-    PackageAudio.stopAll();
-    window.audioTrace.length=0;
-    window.audioEnds=0;
-    const st=liveMatchState;
-    const userSide=PackageAudio.context(null).side;
-    if(kind==='whistle')SoundFX.playWhistle(type);
-    else addLiveTickerEntry(st.minute+"'",side,type,text,explicit);
-    return {minute:st.minute,event:type,userSide,triggered:window.audioTrace.slice()};
-  }
 };
 `;
 (async()=>{
@@ -57,12 +47,14 @@ export const probe={
     const ctx=await browser.newContext({serviceWorkers:'block'});
     await ctx.route('**/test-v3601/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:fs.readFileSync(root+'/kernel.js','utf8')+runner}));
     const page=await ctx.newPage();
-    page.on('dialog',d=>d.accept());page.setDefaultTimeout(7500);
+    page.on('dialog',d=>d.accept());page.setDefaultTimeout(15000);page.on('console',m=>console.log(m.text()));
     await page.goto(base+'test-v3601/');
     await page.waitForSelector('[data-action=career]');
     await page.evaluate(async()=>{const {probe}=await import('./kernel.js');await probe.career()});
-    const file=fs.readFileSync(path.join(__dirname,'../../fixtures/v2.3.0/neutral-sound.zip'));
-    await page.evaluate(async bytes=>{
+    const file=fs.readFileSync(process.env.AUDIO_FIXTURE||path.join(__dirname,'../../fixtures/v2.3.0/neutral-sound.zip'));
+    await ctx.route('**/neutral.zip',r=>r.fulfill({body:file,contentType:'application/zip'}));
+    await page.evaluate(async ()=>{
+      const bytes=await (await fetch('./neutral.zip')).arrayBuffer();
       window.beds=[];window.audioTrace=[];window.audioEnds=0;
       const Original=window.Audio;
       window.Audio=function(...args){
@@ -75,25 +67,26 @@ export const probe={
       await core.install(new File([new Uint8Array(bytes)],'neutral.zip'),'sound');
       await core.preference('sound',true);
       probe.prepare();
-    },Array.from(file));
+    });
     const sync=(pause=false,phase='FIRST_HALF')=>page.evaluate(async a=>(await import('./kernel.js')).probe.sync(...a),[pause,phase]);
     await sync();
     console.log(engine,await page.evaluate(()=>[audioTrace,beds.map(b=>[b.error?.message,b.paused,b.currentTime,b.readyState,b.canPlayType("audio/wav")])]));
     const playing=()=>page.evaluate(()=>beds.filter(b=>b.loop&&!b.paused).length);
     await page.waitForFunction(()=>beds.some(b=>b.loop&&b.currentTime>0));
+    console.log('media',await page.evaluate(()=>beds.map(b=>[b.duration,b.currentTime,b.readyState])));
     await page.evaluate(async()=>{(await import('./kernel.js')).probe.goal()});
     await page.waitForFunction(()=>beds.some(b=>!b.loop&&!b.paused));
     assert.ok(await playing());
-    const samples=await page.evaluate(async()=>{
+    const samples=await page.evaluate(async countSamples=>{
       let peak=0,gaps=0;
-      for(let i=0;i<220;i++){
+      for(let i=0;i<countSamples;i++){
         const count=beds.filter(b=>b.loop&&!b.paused).length;
         if(!count)gaps++;
         peak=Math.max(peak,count);
         await new Promise(r=>setTimeout(r,20));
       }
-      return {peak,gaps};
-    });
+      return {peak,gaps,media:beds.filter(b=>b.loop).map(b=>[b.currentTime,b.duration,b.paused])};
+    },process.env.AUDIO_FIXTURE?1120:220);
     console.log(engine,samples);
     assert.equal(samples.gaps,0);assert.equal(samples.peak,2);
     await page.evaluate(()=>beds.forEach(b=>b.pause()));
