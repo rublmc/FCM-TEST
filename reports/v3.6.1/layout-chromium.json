@@ -1,0 +1,57 @@
+{
+  "engine": "chromium",
+  "sizes": [
+    [
+      320,
+      568
+    ],
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      480,
+      960
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "routes": [
+    "home",
+    "start",
+    "squad",
+    "tactics",
+    "training",
+    "prep",
+    "league",
+    "calendar",
+    "office",
+    "market",
+    "finance",
+    "sponsor",
+    "stadium",
+    "academy",
+    "settings"
+  ],
+  "failures": [],
+  "errors": [],
+  "screens": []
+}

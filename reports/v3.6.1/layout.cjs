@@ -33,18 +33,10 @@ const result={engine,sizes,routes,failures:[],errors:[],screens:[]};
         await page.waitForSelector(`[data-route="${route}"] #content>*`);
         await check(route,width,'default');
         if(width===320||width===390||width===1440){
-          if(width!==390||['home','market','stadium','league'].includes(route)){
-            await page.screenshot({path:__dirname+'/screens/'+engine+'-'+route+'-'+width+'.png'});
-            result.screens.push([route,width]);
-          }
-          if(width===320||width===390)for(const button of await page.locator('.tabs button').all()){
+          if(width===320||width===390)for(const button of await page.locator(".tabs button").all()){
             const index=await button.getAttribute('data-action');
             await button.click();
             await check(route,width,index);
-            if(width===390&&["squad","training","league"].includes(route)){
-              await page.screenshot({path:__dirname+"/screens/"+engine+"-"+route+"-"+index.replace(":","-")+"-390.png"});
-              result.screens.push([route,width,index]);
-            }
           }
         }
       }

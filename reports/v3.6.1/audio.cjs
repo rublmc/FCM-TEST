@@ -65,36 +65,70 @@ export const probe={
       };
       const {core,probe}=await import('./kernel.js');
       await core.install(new File([new Uint8Array(bytes)],'neutral.zip'),'sound');
-      await core.preference('sound',true);
       probe.prepare();
     });
     const sync=(pause=false,phase='FIRST_HALF')=>page.evaluate(async a=>(await import('./kernel.js')).probe.sync(...a),[pause,phase]);
+    await page.evaluate(()=>{
+      window.loops=[];
+      const proto=AudioBufferSourceNode.prototype,original=proto.start;
+      proto.start=function(...args){
+        if(this.loop&&this.loopStart>0){
+          const meter=this.context.createAnalyser();
+          this.connect(meter);
+          const rec={meter,source:this,start:this.context.currentTime,ended:false};
+          const stop=this.stop.bind(this),disconnect=this.disconnect.bind(this);
+          this.stop=(...args)=>{stop(...args);rec.stopped=true};
+          this.disconnect=(...args)=>{disconnect(...args);rec.disconnected=true};
+          loops.push(rec);
+          this.addEventListener('ended',()=>rec.ended=true);
+        }
+        return original.apply(this,args);
+      };
+    });
+    await page.evaluate(async()=>{await (await import('./kernel.js')).core.preference('sound',true)});
     await sync();
-    console.log(engine,await page.evaluate(()=>[audioTrace,beds.map(b=>[b.error?.message,b.paused,b.currentTime,b.readyState,b.canPlayType("audio/wav")])]));
-    const playing=()=>page.evaluate(()=>beds.filter(b=>b.loop&&!b.paused).length);
-    await page.waitForFunction(()=>beds.some(b=>b.loop&&b.currentTime>0));
-    console.log('media',await page.evaluate(()=>beds.map(b=>[b.duration,b.currentTime,b.readyState])));
+    await page.waitForFunction(()=>loops.length>0&&loops[0].source.context.currentTime>loops[0].start+.15);
+    const playing=()=>page.evaluate(()=>loops.filter(l=>!l.ended&&!l.stopped).length);
     await page.evaluate(async()=>{(await import('./kernel.js')).probe.goal()});
     await page.waitForFunction(()=>beds.some(b=>!b.loop&&!b.paused));
-    assert.ok(await playing());
-    const samples=await page.evaluate(async countSamples=>{
-      let peak=0,gaps=0;
-      for(let i=0;i<countSamples;i++){
-        const count=beds.filter(b=>b.loop&&!b.paused).length;
-        if(!count)gaps++;
-        peak=Math.max(peak,count);
-        await new Promise(r=>setTimeout(r,20));
+    assert.equal(await playing(),1);
+    const samples=await page.evaluate(async()=>{
+      const {meter,source,start}=loops[0], data=new Float32Array(meter.fftSize);
+      let count=0,gaps=0,peak=0;
+      const duration=source.buffer.duration;
+      const until=start+duration+1;
+      const stop=performance.now()+45000;
+      while(source.context.currentTime<until&&performance.now()<stop){
+        meter.getFloatTimeDomainData(data);
+        const amplitude=data.reduce((a,b)=>Math.max(a,Math.abs(b)),0);
+        peak=Math.max(peak,amplitude);
+        if(amplitude<.0001)gaps++;
+        count++;
+        await new Promise(r=>setTimeout(r,25));
       }
-      return {peak,gaps,media:beds.filter(b=>b.loop).map(b=>[b.currentTime,b.duration,b.paused])};
-    },process.env.AUDIO_FIXTURE?1120:220);
+      return {duration,fade:source.loopStart,elapsed:source.context.currentTime-start,count,gaps,peak};
+    });
     console.log(engine,samples);
-    assert.equal(samples.gaps,0);assert.equal(samples.peak,2);
-    await page.evaluate(()=>beds.forEach(b=>b.pause()));
-    await page.waitForFunction(()=>beds.some(b=>b.loop&&!b.paused),null,{timeout:2500});
-    await sync(true);assert.equal(await playing(),0);
-    await sync();assert.ok(await playing());
-    await sync(false,'HALFTIME');assert.equal(await playing(),0);
-    await sync(false,'SECOND_HALF');assert.ok(await playing());
-    console.log('242 event, crossfade, interruption, pause, halftime and restart OK');
+    assert.ok(samples.elapsed>samples.duration&&samples.count>10);
+    assert.ok(Math.abs(samples.fade-Math.min(.65,samples.duration*.1))<.001);
+    assert.equal(samples.gaps,0);
+    console.log("pre-pause",await page.evaluate(()=>loops.map(l=>[l.ended,l.stopped,l.source.loopStart])));
+    await sync(true);await page.waitForFunction(()=>loops[0].stopped&&loops[0].disconnected);assert.equal(await playing(),0);
+    await sync();console.log('resume',await page.evaluate(()=>[loops.map(l=>[l.ended,l.source.loopStart,l.source.context.state]),beds.length]));await page.waitForFunction(()=>loops.length===2);assert.equal(await playing(),1);
+    await sync(false,'HALFTIME');await page.waitForFunction(()=>loops[1].stopped&&loops[1].disconnected);assert.equal(await playing(),0);
+    await sync(false,'SECOND_HALF');await page.waitForFunction(()=>loops.length===3);assert.equal(await playing(),1);
+    console.log('242 event, crossfade, pause, halftime and restart OK');
+    const interrupted=await page.evaluate(async()=>{
+      const ctx=loops[2].source.context;
+      return Promise.race([ctx.suspend().then(()=>true),new Promise(resolve=>setTimeout(()=>resolve(false),3000))]);
+    });
+    if(!interrupted)throw Error('Host did not acknowledge artificial AudioContext suspension');
+    await page.waitForTimeout(1000);
+    if(await page.evaluate(()=>loops[2].source.context.state!=='running')){
+      console.log('Resume with user gesture');
+      await page.mouse.click(1,1);
+    }
+    await page.waitForFunction(()=>loops[2].source.context.state==='running');
+    console.log('AudioContext restart OK');
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

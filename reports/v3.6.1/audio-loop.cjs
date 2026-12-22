@@ -3,7 +3,59 @@ module.exports=function updateAudioLoop(source){
     const from=source.indexOf('        if (options.loop && fadeMs) {');
     const to=source.indexOf('\n        duck();',from);
     if(from<0||to<0)throw Error('Missing original crossfade branch');
-    const looping=`        if (options.loop && fadeMs) {
+    const looping=`        // Decode the short stadium clip once. Blend the start into the end
+        // before playback so the audio clock controls every transition.
+        if(bufferContext){
+                const output=bufferContext;
+                const node=output.createGain();
+                let player;
+                node.connect(output.destination);
+                sourceNodes.set(audio,{node});
+                cleanupLoop=()=>{
+                    if(player){player.onended=null;try{player.stop()}catch(_){}player.disconnect();}
+                    node.disconnect();
+                };
+                duck();
+                const fallback=()=>{
+                    if(done)return;
+                    finish('cancel');
+                    play(category,events,ctx,{...options,mediaOnly:true});
+                };
+                timer=setTimeout(fallback,2500);
+                if(cachedLoop?.source!==source||cachedLoop.fade!==fadeMs||cachedLoop.output!==output){
+                    const copy=new Uint8Array(bytes).slice().buffer;
+                    const decoded=output.decodeAudioData(copy).then(buffer=>{
+                        const samples=Math.min(Math.floor(buffer.length/10),Math.round(fadeMs*buffer.sampleRate/1000));
+                        for(let c=0;c<buffer.numberOfChannels;c++){
+                            const data=buffer.getChannelData(c);
+                            for(let i=0;i<samples;i++){
+                                const j=data.length-samples+i;
+                                data[j]+=(data[i]-data[j])*i/samples;
+                            }
+                        }
+                        return {buffer,start:samples/buffer.sampleRate};
+                    });
+                    cachedLoop={source,output,fade:fadeMs,decoded};
+                }
+                cachedLoop.decoded.then(({buffer,start})=>{
+                    if(done)return;
+                    clearTimeout(timer);
+                    player=output.createBufferSource();
+                    player.buffer=buffer;
+                    player.loop=true;
+                    player.loopStart=start;
+                    player.loopEnd=buffer.duration;
+                    player.connect(node);
+                    player.start();
+                    player.onended=()=>{if(!done)finish('error')};
+                    monitor=setInterval(()=>{
+                        if(output.state==='closed')finish('error');
+                        else if(output.state!=='running')output.resume().catch(()=>{});
+                    },500);
+                }).catch(fallback);
+                return true;
+        }
+        if (options.loop && fadeMs) {
             // Native looping bridges delayed timers or rejected standby playback.
             audio.loop=true;
             let standby, resuming=false, lastTry=0;
@@ -90,6 +142,12 @@ module.exports=function updateAudioLoop(source){
             },24);
         }`;
     return (source.slice(0,from)+looping+source.slice(to))
+        .replace("try { audio=new Audio(source); }",`const bytes=options.loop&&sound242(choice.sound)&&!options.mediaOnly?
+            PackageStore.get('sound')?.files?.[choice.sound.file]?.bytes:null;
+        const bufferContext=bytes&&bytes.byteLength<=4000000?SoundFX.ensure():null;
+        try { audio=bufferContext?new Audio():new Audio(source); }`)
+        .replace("let audition=null;", "let audition=null,cachedLoop=null;")
+        .replace("function resetPackage() {","function resetPackage() { cachedLoop=null;")
         .replace("const fadeMs=options.loop?", "const sourceNodes=new Map();\n        let cleanupLoop=()=>{};\n        const fadeMs=options.loop?")
         .replace("(choice.sound.loopCrossfadeMs||0)","(choice.sound.loopCrossfadeMs??(sound242(choice.sound)?650:0))")
         .replace("media.volume=Math.min(1,Math.max(0,value));",

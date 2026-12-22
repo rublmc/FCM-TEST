@@ -1,0 +1,19 @@
+{
+  first: [
+    'fcm-test-3600:http://127.0.0.1:44053/test-v3600/:34444aa74f2abdcb',
+    'fcm-test-3601:http://127.0.0.1:44053/test-v3601/:previous-4fa5fb21022de5bc'
+  ],
+  last: [
+    'fcm-test-3600:http://127.0.0.1:44053/test-v3600/:34444aa74f2abdcb',
+    'fcm-test-3601:http://127.0.0.1:44053/test-v3601/:4fa5fb21022de5bc'
+  ]
+}
+Isolated slots, offline reopening and worker update OK [
+  'fcm27-test-3600',
+  'fcm27-test-3600-packages',
+  'fcm27-test-3601',
+  'fcm27-test-3601-packages'
+] [
+  'fcm-test-3600:http://127.0.0.1:44053/test-v3600/:34444aa74f2abdcb',
+  'fcm-test-3601:http://127.0.0.1:44053/test-v3601/:4fa5fb21022de5bc'
+]

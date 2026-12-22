@@ -1,0 +1,11 @@
+Service Worker registration blocked by Playwright
+chromium {
+  duration: 19.67997732426304,
+  fade: 0.65,
+  elapsed: 20.68027210884354,
+  count: 787,
+  gaps: 0,
+  peak: 0.11876150965690613
+}
+resume [ [ [ true, 0.65, 'running' ], [ false, 0.65, 'running' ] ], 3 ]
+242 event, crossfade, interruption, pause, halftime and restart OK

@@ -1,0 +1,9 @@
+none [ 'none', 2, 0, 0 ]
+mid [ 'mid', 2, 3, -6.4 ]
+upper [ 'upper', 2, 3, -8 ]
+top [ 'top', 2, 3, -8 ]
+renew 80 [ 1, 1800000, 'top', false ]
+renew 35 [ 1, 850000, 'top', false ]
+renew 15 [ 1, 700000, 'upper', false ]
+renew 10 [ 1, 700000, 'upper', true ]
+chromium test-v3601/ E OK

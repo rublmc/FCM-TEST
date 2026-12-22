@@ -3232,7 +3232,7 @@ const PackageAudio = (() => {
     const bags=new Map();
     let chantTimer=null;
     let ambienceKey='';
-    let audition=null;
+    let audition=null,cachedLoop=null;
     const normalize=soundToken;
     const randomBytes=new Uint32Array(1);
     function random() { return crypto.getRandomValues(randomBytes)[0] / 4294967296; }
@@ -3361,7 +3361,7 @@ const PackageAudio = (() => {
         ambienceKey='';
         audition=null;
     }
-    function resetPackage() {
+    function resetPackage() { cachedLoop=null;
         stopAll(true);
         bags.clear(); previous.clear(); cooldowns.clear();
     }
@@ -3375,7 +3375,10 @@ const PackageAudio = (() => {
         const source=PackageStore.url('sound',choice.sound.file);
         if (!source) return false;
         let audio;
-        try { audio=new Audio(source); } catch (_) { return false; }
+        const bytes=options.loop&&sound242(choice.sound)&&!options.mediaOnly?
+            PackageStore.get('sound')?.files?.[choice.sound.file]?.bytes:null;
+        const bufferContext=bytes&&bytes.byteLength<=4000000?SoundFX.ensure():null;
+        try { audio=bufferContext?new Audio():new Audio(source); } catch (_) { return false; }
         const volume=Math.min(1,settings(category).volume*(choice.sound.volume??1));
         let front=audio, incoming=null, fadeTimer=null, monitor=null, gain=volume;
         let fraction=0, fading=false;
@@ -3433,6 +3436,58 @@ const PackageAudio = (() => {
             audio.addEventListener('ended',()=>finish('ended'),{once:true});
         }
         audio.addEventListener('error',()=>finish('error'),{once:true});
+        // Decode the short stadium clip once. Blend the start into the end
+        // before playback so the audio clock controls every transition.
+        if(bufferContext){
+                const output=bufferContext;
+                const node=output.createGain();
+                let player;
+                node.connect(output.destination);
+                sourceNodes.set(audio,{node});
+                cleanupLoop=()=>{
+                    if(player){player.onended=null;try{player.stop()}catch(_){}player.disconnect();}
+                    node.disconnect();
+                };
+                duck();
+                const fallback=()=>{
+                    if(done)return;
+                    finish('cancel');
+                    play(category,events,ctx,{...options,mediaOnly:true});
+                };
+                timer=setTimeout(fallback,2500);
+                if(cachedLoop?.source!==source||cachedLoop.fade!==fadeMs||cachedLoop.output!==output){
+                    const copy=new Uint8Array(bytes).slice().buffer;
+                    const decoded=output.decodeAudioData(copy).then(buffer=>{
+                        const samples=Math.min(Math.floor(buffer.length/10),Math.round(fadeMs*buffer.sampleRate/1000));
+                        for(let c=0;c<buffer.numberOfChannels;c++){
+                            const data=buffer.getChannelData(c);
+                            for(let i=0;i<samples;i++){
+                                const j=data.length-samples+i;
+                                data[j]+=(data[i]-data[j])*i/samples;
+                            }
+                        }
+                        return {buffer,start:samples/buffer.sampleRate};
+                    });
+                    cachedLoop={source,output,fade:fadeMs,decoded};
+                }
+                cachedLoop.decoded.then(({buffer,start})=>{
+                    if(done)return;
+                    clearTimeout(timer);
+                    player=output.createBufferSource();
+                    player.buffer=buffer;
+                    player.loop=true;
+                    player.loopStart=start;
+                    player.loopEnd=buffer.duration;
+                    player.connect(node);
+                    player.start();
+                    player.onended=()=>{if(!done)finish('error')};
+                    monitor=setInterval(()=>{
+                        if(output.state==='closed')finish('error');
+                        else if(output.state!=='running')output.resume().catch(()=>{});
+                    },500);
+                }).catch(fallback);
+                return true;
+        }
         if (options.loop && fadeMs) {
             // Native looping bridges delayed timers or rejected standby playback.
             audio.loop=true;

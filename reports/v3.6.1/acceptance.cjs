@@ -55,6 +55,44 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='E'){
+   for(const goal of ['none','mid','upper','top']){
+     const result=await run(`(()=>{
+       const coach=ensureCoachInitialized(),end=getCurrentSeasonEndYear();
+       coach.untilYear=end;ensureBoardPress();GameState.board.mood=85;
+       activeNegotiation=null;startCoachNegotiation();
+       clubOps.submit({'nego-coach-salary':'0.8','nego-coach-years':'2','nego-coach-goal':'${goal}'});
+       return [coach.goal,coach.untilYear-end,evaluateCoachGoal(1,18).delta,evaluateCoachGoal(18,18).delta]
+     })()`);
+     console.log(goal,result);
+     assert.equal(result[0],goal);assert.equal(result[1],2);
+     assert.equal(result[2],goal==='none'?0:3);
+     assert.ok(goal==='none'?result[3]===0:result[3]<0);
+   }
+   for(const [mood,expected] of [[80,1000000],[35,850000],[15,700000],[10,700000]]){
+     const result=await run(`(()=>{
+       const coach=ensureCoachInitialized(),end=getCurrentSeasonEndYear();
+       Object.assign(coach,{untilYear:end,salary:1000000});
+       GameState.board.mood=${mood};processCoachContractAtSeasonEnd(end);
+       return [coach.untilYear-end,coach.salary,coach.goal,!!GameState.career.dismissal]
+     })()`);
+     console.log('renew',mood,result);
+     assert.equal(result[0],1);if(mood<50)assert.equal(result[1],expected);
+     if(mood<25)assert.equal(result[2],'upper');assert.equal(result[3],mood<12);
+   }
+ }
+ if(stage==='rare'){
+   await run('probe.start()');await go('live');await action('match-control:toggle');
+   const result=await run(`(()=>{
+     const st=liveMatchState,t=GameState.tactics,old=t.lineup[0];
+     st.sentOffIds.push(old);t.lineup[0]=null;
+     const change=handleEmergencyGoalkeeperRedCard(0);
+     st.subsUsed=st.maxSubs;
+     return [change?.keeperIn.pos,t.lineup.filter(Boolean).length,st.lockedRedSlots.length,handleEmergencyGoalkeeperRedCard(0),
+       Array.from({length:100},()=>simulatePenalties(7,7)).every(r=>r.a!==r.h)]
+   })()`);
+   assert.deepEqual(result,['TW',10,1,null,true]);console.log('Keeper dismissal, exhausted substitutions, 100 penalty decisions',result);
+ }
  if(stage==='D'){
    for(const cap of [3200,9000,24000,40500,75000,105000]){
      await run('Object.assign(GameState.clubs[GameState.activeClubId].stadium,{capacity:'+cap+',standing:'+cap*.2+',seated:'+cap*.8+',roof:'+(cap>=75000)+'});true');

@@ -1,0 +1,14 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Service Worker registration blocked by Playwright
+webkit {
+  duration: 19.72795918367347,
+  fade: 0.65,
+  elapsed: 20.735419501133787,
+  count: 791,
+  gaps: 0,
+  peak: 0.11877095699310303
+}
+pre-pause [ [ false, undefined, 0.65 ] ]
+resume [ [ [ false, 0.65, 'running' ], [ false, 0.65, 'running' ] ], 3 ]
+242 event, crossfade, pause, halftime and restart OK
+AudioContext restart OK
