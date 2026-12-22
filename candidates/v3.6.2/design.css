@@ -422,3 +422,8 @@ dialog>header{align-items:flex-start}
   .player-list.table-flow .player-name>span:last-child{overflow-wrap:anywhere}
   .player-list.table-flow .player-name{flex-wrap:wrap}
 }
+.sponsor-actions>button{flex:1 0 max-content;white-space:nowrap;hyphens:none}
+.sponsor-grid .panel-heading h2{hyphens:none;overflow-wrap:normal}
+@media(max-width:600px){
+  .sponsor-grid{grid-template-columns:minmax(0,1fr)}
+}

@@ -55,6 +55,20 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='C'){
+   await run(`GameState.sponsors.naming={name:'Testpartner',stadiumName:'Testarena',sector:'test',untilYear:2028,perMatch:100000,winBonus:10000}`);
+   await go('sponsor');
+   await page.setViewportSize({width:320,height:780});
+   await shot('P26');
+   const renewal=page.locator('[data-action="club:sponsor-renew:naming"]');
+   if(!before){
+     assert.equal(await renewal.evaluate(el=>getComputedStyle(el).whiteSpace),'nowrap');
+     assert.ok(await renewal.evaluate(el=>el.clientWidth>=el.scrollWidth));
+   }
+   await renewal.click();
+   assert.equal(await run('activeNegotiation.kind'),'sponsor');
+   assert.equal(await run('activeNegotiation.extra.slot'),'naming');
+ }
  if(stage==='B'){
    const data=await run(`(()=>{
      const own=getClubPlayers(), rival=GameState.players.find(p=>p.clubId!==GameState.activeClubId);

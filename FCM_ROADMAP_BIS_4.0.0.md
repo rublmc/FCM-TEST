@@ -346,3 +346,9 @@ Nächster Schritt P22–P25 auf vorhandene Markt- und Vertragsprojektionen anwen
 club.js, club-bridge.js, ui.js und design.css verwenden vorhandene flexible Tabellen mit Wappen und vollständigen zugänglichen Vereinsnamen. Vertragsrestlaufzeit samt Datum und Alarmstufe wiederverwendet. Leihgeber und Leihnehmer aus tatsächlicher Leihbeziehung. Chromium und WebKit prüften freien Spieler, beide Leihrichtungen und Verleihaktionen. Vorher und Nachher in screens.
 
 Nächster Schritt Sponsorenkacheln und Verlängerung prüfen.
+
+#### C · P26 Sponsoren · nach 940e3a1
+
+Sponsor-Kacheln bis 600 CSS-Pixel untereinander. Verlängern und Stadionnamensrechte bleiben als ganze Wörter lesbar. Browserprüfung bei 320 Pixeln öffnete in beiden Engines die reguläre Verlängerungsverhandlung für Stadionnamensrechte. Vergleichsbilder abgelegt. Vertragsmechanik unverändert.
+
+Nächster Schritt Externe Vereins-IDs im vorhandenen Grafikpaket und allen betroffenen Projektionen durchgängig auflösen.

@@ -125,12 +125,12 @@ function sponsor(tab){
   const deal=(slot,d)=>d?items([['Sponsor',d.name],['Bis',d.untilYear],['Zahlung je Spiel',money(d.perMatch)],
       ['Siegprämie',money(d.winBonus)],['Erfolgsprämie',money(d.successBonus)],...(d.share!=null?[['Fanartikel',num(d.share*100)+' %']]:[]),
       ...(d.renewal?[['Verlängerung bis',d.renewal.untilYear]]:[])])+
-      '<div class="toolbar">'+action('Verlängern','sponsor-renew',slot)+action('Kündigen','sponsor-end',slot)+'</div>':'<p>Werbeplatz frei.</p>';
+      '<div class="toolbar sponsor-actions">'+action('Verlängern','sponsor-renew',slot)+action('Kündigen','sponsor-end',slot)+'</div>':'<p>Werbeplatz frei.</p>';
   const content=s.slots.map(slot=>panel(e(slot.label),(tab==='Angebote'?'':deal(slot.id,slot.deal))+
     (tab==='Übersicht'?'':slot.offers.map(o=>'<div class="list-row"><span><b>'+e(o.name)+'</b><small>'+e(money(o.perMatch))+' je Spiel · '+e(money(o.signOnBonus))+
       ' Antritt</small></span>'+btn('Verhandeln','club:sponsor:'+encodeURIComponent(slot.id)+':'+encodeURIComponent(o.id))+'</div>').join('')||
       '<p>Keine Angebote vorliegend.</p>'),{symbol:'hand'}));
-  return grid(...content)+((tab==='Angebote'||tab==='Verhandlungen')?panel('Sponsorenmarkt',
+  return '<div class="grid sponsor-grid">'+content.join('')+'</div>'+((tab==='Angebote'||tab==='Verhandlungen')?panel('Sponsorenmarkt',
     action('Angebote einholen · 100.000 €','sponsor-refresh')+' '+link('Termin planen','calendar'),{symbol:'calendar'}):'');
 }
 function staff(){
