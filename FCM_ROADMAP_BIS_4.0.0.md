@@ -251,3 +251,7 @@ Michi verlangt ausdrücklich die dynamische Anzeige der effektiven Stärke auf d
 ## Abstimmung Arbeitspaket B
 
 Michi bestätigt Paket B: gemeinsame konsistente Tabellenlösung für Wettbewerbe, Nationalmannschaften, Jugendspieler, teure Transfers/Vereinsrekorde und Trainerarchiv. Wappen und Flaggen erhalten, Namen möglichst einzeilig, kompakte Zahlenspalten, keine Umbrüche innerhalb von Zahlen, Datums- und Saisonangaben; umfangreiche Tabellen auf iPhone untereinander statt nebeneinander; kompakte Ablösesummen; bestehendes Design und Schriftart erhalten. Alle betroffenen Tabellen auf iPhone-Bildschirmgröße prüfen. Fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt Paket C; P01/P02 bereits fachlich besprochen, übrige Punkte noch abzustimmen.
+
+## Abstimmung Arbeitspaket C
+
+Michi bestätigt Paket C mit P01–P07, P10, P11 und P15 gemäß bisherigen Festlegungen. Trainingsübersicht für Informationen und Auswertungen, Trainingsplan für Planung und Bearbeitung der Einheiten. Ursprüngliche Lösch- und Sortierfunktionen im Posteingang wiederherstellen, keine Neuentwicklung. Bestehende Funktionen erhalten. Fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt: Paket D Stadiondarstellung.
