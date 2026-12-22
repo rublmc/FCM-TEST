@@ -364,3 +364,9 @@ Nächster Schritt Gezielte Regression, Breitenmatrix, Speichertrennung und ZIP p
 P21–P27 in Chromium und WebKit mit fünf mobilen Breiten und PC geprüft. Reiter, Rollenwert, echte Leihe und Sponsorverlängerung, Paketwappen und Fallbacks bestanden. Live, Positionen, Wettbewerbe, Stadion, Training, Postfach und Nationalpfad gezielt regressionsgeprüft. Audioroutinen bytegleich, 242 mit neutraler MP3 technisch geprüft. Getrennte Datenbanken, Offline-Grafik, Worker-Update und JSON-Kopie 3.6.1 bestanden. Berichte und Screenshots unter reports/v3.6.2.
 
 Nächster Schritt Versionsstand samt vollständiger Übergabe und Roadmap sichern, entpackt prüfen und ausschließlich als FCM-TEST-Preview bereitstellen.
+
+#### 3.6.2 TEST · öffentliche Prüfung bestanden · nach 91dbaa4
+
+Ausgelieferter Kandidat 91dbaa496462a32a120851d2996999185e8cda14, FCM-TEST Pages Workflow 7aae955, Lauf 51166886155. Testlink https://rublmc.github.io/FCM-TEST/test-v3602/. HTTP 200 und 37 Dateien bytegleich. 3.6.1 weiterhin verfügbar und 35 Dateien bytegleich. Installierbarkeit in regulärem Chromium-Profil ohne Fehler, Offline-Wiederaufnahme der öffentlichen PWA in Chromium und WebKit, eigener Scope sowie Karriere- und Paketdatenbanken bestätigt. ZIP c312768972c38235e03713d3a2f406684ce4d27ca0a78f45ac5d4a863375d6ce, 37 Dateien und Offline-Start nach Wiederherstellung geprüft. Vollständige KI-Übergabe und Roadmap im versionierten Quellstand und seinem ZIP. Nachweise, Wappenlücken und Vorher-Nachher-Bilder unter reports/v3.6.2. Live-Zugriffe und Veröffentlichungsfreigabe waren nicht Teil des Deployments.
+
+Nächster Schritt Persönliche Abnahme durch Michi abwarten. Die ursprünglichen offenen Funktionsbereiche der Roadmap bleiben einer späteren gemeinsamen Entscheidung vorbehalten.

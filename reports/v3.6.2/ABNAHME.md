@@ -37,3 +37,13 @@ Die persönliche iPhone-Abnahme durch Michi steht aus. Die Bildvergleiche stamme
 ## Archiv und Wiederherstellung
 
 Die 37 Dateien im ZIP wurden entpackt und byteweise mit dem Kandidaten verglichen. Chromium und WebKit legten aus dem entpackten Stand eine Karriere an und öffneten denselben Verein nach Serverstopp erneut. Das Archiv enthält die vollständige zentrale KI-Übergabe und die Roadmap zum Zeitpunkt der Sicherung. SHA-256 und ZIP liegen in backups. Frühere Archive blieben bytegleich.
+
+## Öffentliche Auslieferung
+
+Die [Test-PWA](https://rublmc.github.io/FCM-TEST/test-v3602/) lieferte HTTP 200. Der byteweise Vergleich erfasste Startseite und alle 37 Kandidatendateien. Der gesonderte Vergleich des vorherigen Testpfads bestätigte Startseite und 35 Dateien von 3.6.1. Der [Pages-Lauf](https://github.com/rublmc/FCM-TEST/actions/runs/51166886155) prüfte die Versionen ebenfalls.
+
+Die Installierbarkeitsprüfung in einem regulären Chromium-Testprofil meldete keine Fehler. Je eine im Browser neu angelegte Testkarriere ließ sich über die öffentliche Adresse offline erneut öffnen. In WebKit wurde der Zugang zu der HTTPS-Adresse dazu auf Verbindungsebene unterbrochen. Der Worker lieferte die Antwort aus dem Cache. Beide Browser meldeten dieselbe Scope-Adresse und ausschließlich die 3602-Karriere- und Paketdatenbanken in ihren frischen Profilen. Die persönliche iPhone-Installation und Geräteprüfung stehen noch aus.
+
+Die Spielstandkopie aus 3.6.1 wurde bei der ersten Ausführung über einen falsch abgeleiteten historischen URL-Suffix aufgerufen. Der Prüfer nutzt nun für 3.6.1 den tatsächlichen Pfad. Der Wiederholungstest konnte exportieren, importieren und die Vergleichsdaten bestätigen.
+
+[Prüfprotokolle](tests) · [Übergabe](UEBERGABE.md)
