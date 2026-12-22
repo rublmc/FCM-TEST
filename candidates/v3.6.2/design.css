@@ -410,7 +410,6 @@ dialog>header{align-items:flex-start}
 .player-roles{grid-template-columns:minmax(0,1fr)}
 .player-roles label{min-width:0;overflow-wrap:anywhere}
 .player-roles strong,.meter b{white-space:nowrap}
-.team-pitch .shirt-player small:not(.slot-strength){white-space:nowrap}
 .player-list .crest{width:24px;height:27px}
 .player-list .fixed-value,.player-list .amount{white-space:nowrap}
 .player-list .free-club{word-break:normal;overflow-wrap:normal}

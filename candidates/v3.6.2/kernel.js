@@ -486,7 +486,7 @@ function readCrests() {
     return legacyCrestMap || {};
 }
 function clubCrestSource(club) {
-    if (!club) return 'logo.png';
+    if (!club) return null;
     const imported=PackageStore.image('clubs',club.id);
     if (imported) return imported;
     const custom = readCrests();
@@ -494,10 +494,27 @@ function clubCrestSource(club) {
         const src = custom[club.id];
         if (typeof src === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src)) return src;
     }
-    const label = String(club.name || 'FC').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9 ]/g,'').trim().split(/ +/).map(x=>x[0]).join('').slice(0,3).toUpperCase() || 'FC';
-    const hue = Array.from(String(club.id || club.name)).reduce((a,c)=>(a*31+c.charCodeAt(0))%360,0);
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72"><path d="M5 5H59V38Q59 57 32 68Q5 57 5 38Z" fill="hsl('+hue+',45%,28%)" stroke="#e8bd62" stroke-width="3"/><text x="32" y="39" text-anchor="middle" fill="white" font-family="sans-serif" font-size="17" font-weight="bold">'+label+'</text><path d="M19 48H45" stroke="#e8bd62" stroke-width="3"/></svg>';
-    return 'data:image/svg+xml,'+encodeURIComponent(svg);
+    return null;
+}
+
+function clubCrestById(id,name) {
+    if(id==='free')return null;
+    const club=GameState.clubs[id]||getExtClub(id);
+    const exact=clubCrestSource(club||{id});
+    if(exact)return exact;
+    // Explicit aliases for the same Scottish club. No fuzzy name matching.
+    const names=['celtic','celtic_fc','celtic_glasgow'];
+    const label=slugify(String(club?.name||name||'').trim());
+    if(!names.includes(label))return null;
+    const country=club?.country||(club?.leagueId?getLeagueCountry(club.leagueId):null);
+    const friendly=id==='fr_'+label||(!id&&label==='celtic_glasgow');
+    if(country!=='SC'&&!friendly)return null;
+    const conflict=[GameState.clubs,GameState.cups?.extClubs,GameState.friendlyExt].some(group=>
+        Object.values(group||{}).some(entry=>entry.id!==id&&names.includes(slugify(String(entry.name||'').trim()))));
+    if(conflict)return null;
+    const keys=names.flatMap(key=>[key,'x_'+key,'fr_'+key]).filter(key=>key!==id);
+    const matches=new Set(keys.map(key=>clubCrestSource({id:key})).filter(Boolean));
+    return matches.size===1?[...matches][0]:null;
 }
 const SETTINGS_KEY = 'fcm_settings';
 const SETTINGS_DEFAULTS = {
@@ -21717,7 +21734,7 @@ function nextMatch(club){
         for(const w of br.data.weeks){
             const b=w.booking;
             if(!w.completed&&b?.category==='friendly'&&!b.played)
-                fixtures.push({date:getBreakFriendlyDateISO(br,w.week,b),opp:b.oppName,oppId:b.oppClubId,label:'Testspiel',isHome:true});
+                fixtures.push({date:getBreakFriendlyDateISO(br,w.week,b),opp:b.oppName,oppId:b.oppClubId||b.oppExtId,label:'Testspiel',isHome:true});
         }
     }
     const f=fixtures.sort((a,b)=>a.date.localeCompare(b.date))[0];
@@ -21726,9 +21743,9 @@ function nextMatch(club){
     const match=league?g.schedule[club.leagueId].matchdays.find(m=>m.matchday===+league[1])?.matches.find(m=>m.homeId===id||m.awayId===id):
         f.label.startsWith('Nachholspiel')?g.catchUps.find(x=>x.date===f.date&&(x.homeId===id||x.awayId===id)):
         getUserCupCalendarEntries().find(x=>x.date===f.date&&x.opp===f.opp)?.match;
-    const other=g.clubs[f.oppId??(match?.homeId===id?match.awayId:match?.homeId)];
+    const other=f.oppId??(match?.homeId===id?match.awayId:match?.homeId);
     return {...f,label:league?g.leagues[club.leagueId].name+' · '+league[1]+'. Spieltag':f.label,
-        date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:other?clubCrestSource(other):null};
+        date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:clubCrestById(other,f.opp)};
 }
 function dashboard(){
     if(GameState.natCtx){
@@ -21748,7 +21765,7 @@ function dashboard(){
         crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
         stadium:{name:getStadiumDisplayName(c),capacity:cap,roof:Boolean(c.stadium.roof),standing:c.stadium.standing,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
-        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
+        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestById(r.clubId,r.name)]),
         tasks:buildActionItems().map(t=>({text:t.text.replace(/<\/?strong>/g,''),target:t.goto||t.act})),
         unread:getUnreadInboxCount(),groups:INBOX_GROUPS,messages:g.inbox.map((m,index)=>({index,group:inboxGroupOf(m),title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type})),
         events:getUpcomingOverview().map(e=>({date:formatGameDate(e.iso,true),text:e.text}))
@@ -21858,7 +21875,7 @@ function playerProfile(id) {
     const trait = PLAYER_TRAITS[getPlayerTrait(p)];
     return {
         ...teamPlayer(p, squadShirtNumbers(getClubPlayers())),
-        crest: clubCrestSource(GameState.clubs[p.clubId]),
+        crest: clubCrestById(p.clubId),
         club: GameState.clubs[p.clubId].name, trait: [trait.label, trait.desc],
         attributes: Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[TRAIN_ATTRS[k].label,getPlayerAttr(p,k)])),
         skills: getPlayerSkills(p).filter(k=>Object.hasOwn(PLAYER_SKILLS,k)).map(k=>[PLAYER_SKILLS[k].label,PLAYER_SKILLS[k].desc]),
@@ -22069,7 +22086,7 @@ export const formationEditor = {
 
 export function nationality(code) {
     const known=typeof code==='string'&&Object.hasOwn(NATIONS,code);
-    return {name:known?natName(code):'Nationalität unbekannt',flag:known?natFlagSvg(code,14):''};
+    return {name:known?natName(code):'Nationalität unbekannt',flag:known&&Object.hasOwn(NAT_FLAGS,code)?natFlagSvg(code,14):''};
 }
 
 // Display callbacks used by the original core. The rendering module subscribes to their events.
@@ -22112,10 +22129,9 @@ async function advanceCareer(mode) {
 }
 function fixtureProjection(m) {
     if(!m)return null;
-    const home=GameState.clubs[m.homeId],away=GameState.clubs[m.awayId];
     return {
         homeId:m.homeId,awayId:m.awayId,homeName:m.homeName||getAnyClubName(m.homeId),awayName:m.awayName||getAnyClubName(m.awayId),
-        homeCrest:home?clubCrestSource(home):null,awayCrest:away?clubCrestSource(away):null,
+        homeCrest:clubCrestById(m.homeId,m.homeName),awayCrest:clubCrestById(m.awayId,m.awayName),
         homeGoals:m.homeGoals,awayGoals:m.awayGoals,pens:m.pens,et:m.et,neutral:m.neutral,
         kickoffTime:m.kickoffTime
     };
@@ -22277,11 +22293,11 @@ function competitions(id,own=false) {
     if(id.startsWith('cup:')){
         const comp=g.cups?.comps?.[id.slice(4)];
         if(!comp)return null;
-        return {id,choices,scorers:cupScorers(comp),table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})):[],
+        return {id,choices,scorers:cupScorers(comp),table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestById(row.clubId,row.name)})):[],
             days:comp.rounds.map(r=>({label:r.name,date:r.date,matches:r.matches.map(fixtureProjection)}))};
     }
     return {
-        id,choices,scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})),
+        id,choices,scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestById(row.clubId,row.name)})),
         days:(g.schedule[id]?.matchdays||[]).map(r=>({label:r.matchday+'. Spieltag',date:r.date,matches:r.matches.map(fixtureProjection)}))
     };
 }
@@ -22523,8 +22539,8 @@ function requireClubAction(){
     if(matchBusy())throw Error('Diese Vereinsaktion ist erst nach der Begegnung möglich.');
 }
 function clubIdentity(clubId){
-    const club=GameState.clubs[clubId]||getExtClub(clubId);
-    return {club:clubId==='free'?'Vereinslos':getAnyClubName(clubId),crest:club?clubCrestSource(club):null};
+    const name=clubId==='free'?'Vereinslos':getAnyClubName(clubId);
+    return {club:name,crest:clubCrestById(clubId,name)};
 }
 function projectClubPlayer(p){
     return {id:p.id,name:p.name,pos:p.pos,age:p.age,rating:p.rating,...clubIdentity(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,
@@ -22990,8 +23006,9 @@ export const restOps={
     }
 };
 
+const statisticsClub=id=>({club:getAnyClubName(id),crest:clubCrestById(id)});
 const statisticsClubTables = rows => rows.map((r, i) =>
-    [i + 1, r.name, r.played, r.won, r.drawn, r.lost, `${r.gf}:${r.ga}`, r.points]);
+    [i + 1, statisticsClub(r.clubId), r.played, r.won, r.drawn, r.lost, `${r.gf}:${r.ga}`, r.points]);
 
 export const statisticsOps = {
     leagues(filters) {
@@ -23005,7 +23022,7 @@ export const statisticsOps = {
         const season = seasons.includes(filters.season) ? filters.season : seasons.at(-1);
         const snapshot = archive[season], record = league && snapshot?.leagues?.[league.id];
         const historical = record?.rows.map(([id, won, drawn, lost, gf, ga, points]) =>
-            ({name: getAnyClubName(id), played: won + drawn + lost, won, drawn, lost, gf, ga, points})) || [];
+            ({clubId:id,name: getAnyClubName(id), played: won + drawn + lost, won, drawn, lost, gf, ga, points})) || [];
         return {
             countries: countries.map(c => [c, COUNTRY_LABELS[c] || c]),
             leagues: available.map(l => [l.id, l.name]), selected: league?.id, seasons, season,
@@ -23016,7 +23033,7 @@ export const statisticsOps = {
                 (GameState.leagues[to]?.tier || 1) < (league.tier || 1) ? 'Aufstieg' : 'Abstieg']),
             scorers: (record?.scorers || []).map(([,name,goals,apps,id]) => [name, getAnyClubName(id), goals, apps]),
             appearances: (record?.appearances || []).map(([,name,,apps,id]) => [name, getAnyClubName(id), apps]),
-            trophies: (snapshot?.trophies || []).map(([id,name]) => [name,getAnyClubName(id)]),
+            trophies: (snapshot?.trophies || []).map(([id,name]) => [name,statisticsClub(id)]),
             partial: snapshot?.partial
         };
     },
@@ -23052,7 +23069,7 @@ export const statisticsOps = {
                 ['Rekordtore',record.scorer?.join(' · ')],['Rekordeinsätze',record.appearances?.join(' · ')]],
             recordsTransfers: [['Teuerster Zugang',record.buy?.[0],record.buy?.[1]],['Teuerster Abgang',record.sale?.[0],record.sale?.[1]]],
             development: [...development.values()].sort((a,b) => b[0].localeCompare(a[0])), titles,
-            transfers: (stats.transfers || []).map(([name,fee,from,to,season]) => [season,name,getAnyClubName(from),getAnyClubName(to),fee])
+            transfers: (stats.transfers || []).map(([name,fee,from,to,season]) => [season,name,statisticsClub(from),statisticsClub(to),fee])
         };
     },
     players(filters) {

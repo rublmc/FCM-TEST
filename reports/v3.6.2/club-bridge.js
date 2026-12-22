@@ -7,8 +7,8 @@ function requireClubAction(){
     if(matchBusy())throw Error('Diese Vereinsaktion ist erst nach der Begegnung möglich.');
 }
 function clubIdentity(clubId){
-    const club=GameState.clubs[clubId]||getExtClub(clubId);
-    return {club:clubId==='free'?'Vereinslos':getAnyClubName(clubId),crest:club?clubCrestSource(club):null};
+    const name=clubId==='free'?'Vereinslos':getAnyClubName(clubId);
+    return {club:name,crest:clubCrestById(clubId,name)};
 }
 function projectClubPlayer(p){
     return {id:p.id,name:p.name,pos:p.pos,age:p.age,rating:p.rating,...clubIdentity(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,

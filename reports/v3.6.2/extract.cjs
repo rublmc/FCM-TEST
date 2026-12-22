@@ -53,6 +53,7 @@ for(const d of decls.filter(d=>used.has(d))){
    '    const categoryToken=',
    "    if (PackageAudio.sound242(sound)) return {category:'ambience',event:'stadium.loop',hint:'',size:null,side:null};\n    const categoryToken=");
  if(d.names.includes('applyHalfTimeTeamTalk'))d.text=d.text.replace("|| liveMatchState.halfAudioWaiting","|| liveMatchState.teamTalkApplied || liveMatchState.halfAudioWaiting");
+ if(d.names.includes('clubCrestSource'))d.text=require('./crests.cjs')(d.text);
  if(d.names.includes('PackageAudio'))d.text=d.text
    .replace("        if (!event || !['home','away'].includes(side)) return false;",
      "        if (side==='user') side=context(null).side;\n        if (!event || !['home','away'].includes(side)) return false;")

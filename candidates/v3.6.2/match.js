@@ -1,6 +1,6 @@
 import {core, team, matchOps, restOps} from './kernel.js';
 import {pitch} from './team.js';
-import {btn, crest, escape as e, flag, grid, icon, link, panel, row, table} from './ui.js';
+import {btn, clubLabel, crest, escape as e, flag, grid, icon, link, panel, row, table} from './ui.js';
 
 export const matchRoutes=['prep','live','report','league','calendar','interview','career-block'];
 const ui={competition:'',day:'',month:null,report:0,out:'',in:'',nation:'',nationalGroup:'',agendaType:''};
@@ -179,7 +179,7 @@ function league(tab){
   const menu=choice('Wettbewerb','competition',c.choices,c.id);
   const standings=table(['#','Verein','Sp','Tore','Pkt'],c.table.map((v,i)=>[i+1,`<span class="standings-club">${crest(v.crest)}<span>${e(v.name)}</span></span>`,e(v.played),e(v.gf+':'+v.ga),e(v.points)]),-1,{layout:'flow'});
   const schedule=c.days.length?choice('Spieltag oder Runde','day',c.days.map((d,i)=>[i,d.label+(d.date?' · '+d.date:'')]),selected)+
-    (day?table(['Heim','Ergebnis','Gast'],day.matches.filter(m=>tab!=='Ergebnisse'||m.homeGoals!=null).map(m=>[e(m.homeName),m.homeGoals==null?'–':e(m.homeGoals+':'+m.awayGoals),e(m.awayName)]),-1,{layout:'flow'}):''):'<p>Keine Begegnungen angesetzt.</p>';
+    (day?table(['Heim','Ergebnis','Gast'],day.matches.filter(m=>tab!=='Ergebnisse'||m.homeGoals!=null).map(m=>[clubLabel(m.homeName,m.homeCrest),m.homeGoals==null?'–':e(m.homeGoals+':'+m.awayGoals),clubLabel(m.awayName,m.awayCrest)]),-1,{layout:'flow'}):''):'<p>Keine Begegnungen angesetzt.</p>';
   const goals=panel('Torschützen',c.scorers.length?table(['Spieler','Verein','Tore'],c.scorers.map(r=>r.map(e)),-1,{layout:'flow'}):'<p>Noch keine Torschützen erfasst.</p>',{symbol:'pitch'});
   const showTable=c.table.length&&(tab==='Tabelle'||tab==='Wettbewerbe');
   const fixtures=panel(tab==='Ergebnisse'?'Ergebnisse':'Spielplan',schedule,{symbol:'calendar'});

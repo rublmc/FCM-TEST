@@ -89,7 +89,7 @@ function nextMatch(club){
         for(const w of br.data.weeks){
             const b=w.booking;
             if(!w.completed&&b?.category==='friendly'&&!b.played)
-                fixtures.push({date:getBreakFriendlyDateISO(br,w.week,b),opp:b.oppName,oppId:b.oppClubId,label:'Testspiel',isHome:true});
+                fixtures.push({date:getBreakFriendlyDateISO(br,w.week,b),opp:b.oppName,oppId:b.oppClubId||b.oppExtId,label:'Testspiel',isHome:true});
         }
     }
     const f=fixtures.sort((a,b)=>a.date.localeCompare(b.date))[0];
@@ -98,9 +98,9 @@ function nextMatch(club){
     const match=league?g.schedule[club.leagueId].matchdays.find(m=>m.matchday===+league[1])?.matches.find(m=>m.homeId===id||m.awayId===id):
         f.label.startsWith('Nachholspiel')?g.catchUps.find(x=>x.date===f.date&&(x.homeId===id||x.awayId===id)):
         getUserCupCalendarEntries().find(x=>x.date===f.date&&x.opp===f.opp)?.match;
-    const other=g.clubs[f.oppId??(match?.homeId===id?match.awayId:match?.homeId)];
+    const other=f.oppId??(match?.homeId===id?match.awayId:match?.homeId);
     return {...f,label:league?g.leagues[club.leagueId].name+' · '+league[1]+'. Spieltag':f.label,
-        date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:other?clubCrestSource(other):null};
+        date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:clubCrestById(other,f.opp)};
 }
 function dashboard(){
     if(GameState.natCtx){
@@ -120,7 +120,7 @@ function dashboard(){
         crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
         stadium:{name:getStadiumDisplayName(c),capacity:cap,roof:Boolean(c.stadium.roof),standing:c.stadium.standing,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
-        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
+        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestById(r.clubId,r.name)]),
         tasks:buildActionItems().map(t=>({text:t.text.replace(/<\/?strong>/g,''),target:t.goto||t.act})),
         unread:getUnreadInboxCount(),groups:INBOX_GROUPS,messages:g.inbox.map((m,index)=>({index,group:inboxGroupOf(m),title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type})),
         events:getUpcomingOverview().map(e=>({date:formatGameDate(e.iso,true),text:e.text}))

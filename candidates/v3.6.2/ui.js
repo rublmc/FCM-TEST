@@ -52,6 +52,8 @@ document.addEventListener('error', event => {
   if (event.target.matches?.('[data-crest-image]')) event.target.remove();
 }, true);
 
+export const clubLabel=(name,source)=>`<span class="standings-club">${crest(source)}<span>${escape(name??'–')}</span></span>`;
+
 export const btn=(label,action,options={})=>`<button type="button" class="${options.primary?'primary':''} ${options.className||''}" data-action="${action}" ${options.attrs||''}>${options.icon?icon(options.icon):''}${label}</button>`;
 export const link=(label,route,options={})=>`<a class="button ${options.primary?'primary':''}" href="#${route}">${options.icon?icon(options.icon):''}${label}</a>`;
 export const panel=(name,body,{symbol='file',side='',classes=''}={})=>`<section class="panel ${classes}"><header class="panel-heading">${icon(symbol)}<h2>${name}</h2>${side}</header><div class="panel-body">${body}</div></section>`;

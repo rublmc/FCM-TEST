@@ -352,3 +352,9 @@ Nächster Schritt Sponsorenkacheln und Verlängerung prüfen.
 Sponsor-Kacheln bis 600 CSS-Pixel untereinander. Verlängern und Stadionnamensrechte bleiben als ganze Wörter lesbar. Browserprüfung bei 320 Pixeln öffnete in beiden Engines die reguläre Verlängerungsverhandlung für Stadionnamensrechte. Vergleichsbilder abgelegt. Vertragsmechanik unverändert.
 
 Nächster Schritt Externe Vereins-IDs im vorhandenen Grafikpaket und allen betroffenen Projektionen durchgängig auflösen.
+
+#### D · P27 Wappen und Flaggen · nach 7d49f9f
+
+Ursache ist die Beschränkung der Projektion auf GameState.clubs. Externe IDs werden nun offline über dieselben Grafikpakete aufgelöst. Celtic-Aliase sind an Identität und Eindeutigkeit gebunden. Wappen in Match-, Markt-, Tabellen- und Archivprojektionen angebunden. Chromium und WebKit bestanden mit neutralen Paketgrafiken für Celtic und Bodø sowie mit Fallback und vier britischen Flaggen. Originalwappen im geprüften Bestand fehlen, siehe WAPPEN.md.
+
+Nächster Schritt Gezielte Regression, Breitenmatrix, Speichertrennung und ZIP prüfen.

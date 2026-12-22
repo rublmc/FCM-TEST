@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.2 · candidates/v3.6.2 · Build 3602. Ausgangsbranch
 
 Eigenständige statische PWA, Service Worker und versionsgebundene IndexedDB. kernel.js wird aus 2.3.3 und den Bridges unter reports/v3.6.2 mit acorn und eslint-scope erzeugt. cache.py aktualisiert die Integritätsliste. Playwright prüft Chromium und WebKit. Michi bestätigte 242 für 3.6.1. Die laufende Entwicklung folgt ausschließlich P21–P27. Dauerregel zur KI-Übergabe gilt unbefristet. Persönliche Abnahme und Live-Freigabe offen.
 
-Aktuell C · P26 Sponsoren. Sponsor-Kacheln bis 600 CSS-Pixel untereinander. Verlängern und Stadionnamensrechte bleiben als ganze Wörter lesbar. Browserprüfung bei 320 Pixeln öffnete in beiden Engines die reguläre Verlängerungsverhandlung für Stadionnamensrechte. Vergleichsbilder abgelegt. Vertragsmechanik unverändert.
+Aktuell D · P27 Wappen und Flaggen. Ursache ist die Beschränkung der Projektion auf GameState.clubs. Externe IDs werden nun offline über dieselben Grafikpakete aufgelöst. Celtic-Aliase sind an Identität und Eindeutigkeit gebunden. Wappen in Match-, Markt-, Tabellen- und Archivprojektionen angebunden. Chromium und WebKit bestanden mit neutralen Paketgrafiken für Celtic und Bodø sowie mit Fallback und vier britischen Flaggen. Originalwappen im geprüften Bestand fehlen, siehe WAPPEN.md.
 
-Nächster Schritt Externe Vereins-IDs im vorhandenen Grafikpaket und allen betroffenen Projektionen durchgängig auflösen.
+Nächster Schritt Gezielte Regression, Breitenmatrix, Speichertrennung und ZIP prüfen.
 
 ### Entwicklungsverlauf 3.6.2
 
@@ -27,6 +27,10 @@ club.js, club-bridge.js, ui.js und design.css verwenden vorhandene flexible Tabe
 #### C · P26 Sponsoren · nach 940e3a1
 
 Sponsor-Kacheln bis 600 CSS-Pixel untereinander. Verlängern und Stadionnamensrechte bleiben als ganze Wörter lesbar. Browserprüfung bei 320 Pixeln öffnete in beiden Engines die reguläre Verlängerungsverhandlung für Stadionnamensrechte. Vergleichsbilder abgelegt. Vertragsmechanik unverändert.
+
+#### D · P27 Wappen und Flaggen · nach 7d49f9f
+
+Ursache ist die Beschränkung der Projektion auf GameState.clubs. Externe IDs werden nun offline über dieselben Grafikpakete aufgelöst. Celtic-Aliase sind an Identität und Eindeutigkeit gebunden. Wappen in Match-, Markt-, Tabellen- und Archivprojektionen angebunden. Chromium und WebKit bestanden mit neutralen Paketgrafiken für Celtic und Bodø sowie mit Fallback und vier britischen Flaggen. Originalwappen im geprüften Bestand fehlen, siehe WAPPEN.md.
 
 ## Aktueller Einstieg – 22.12.2026, Version 3.6.1 TEST
 

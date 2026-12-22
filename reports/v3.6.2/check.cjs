@@ -55,6 +55,49 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='D'){
+   const fixture=fs.readFileSync(process.env.GRAPHICS_FIXTURE||'/tmp/fcm362-graphics.zip');
+   await page.evaluate(async bytes=>{
+     await (await import('./kernel.js')).core.install(new File([new Uint8Array(bytes)],'graphics.zip'),'graphics');
+   },Array.from(fixture));
+   const data=await run(`(()=>{
+     GameState.cups.extClubs={};
+     const id=createExtClub('Celtic Glasgow','SC',7,1);
+     const other=createExtClub('Bodø Glimt','NO',7,1);
+     const uid=GameState.activeClubId;
+     const m={homeId:uid,awayId:id,homeGoals:1,awayGoals:0,played:true,events:[]};
+     GameState.cups.comps.sample={id:'sample',name:'Test Europapokal',type:'euro',teams:[uid,id,other],
+       rounds:[{name:'Ligaphase',date:'2026-09-11',matches:[m]}],alive:{[uid]:true}};
+     return {id,other,scotland:Object.values(GameState.leagues).filter(l=>l.country==='SC').length,
+       away:fixtureProjection(m).awayCrest||null};
+   })()`);
+   assert.equal(data.scotland,0);
+   await go('league',1);
+   await page.locator('[data-match-change=competition]').selectOption('cup:sample');
+   await action('tab:2');
+   await shot('P27');
+   if(!before){
+     assert.ok(data.away.startsWith('blob:'));
+     assert.equal(await page.locator('tbody img[data-crest-image]').count(),2);
+     const checks=await run(`(()=>{
+       const external=getExtClub('${data.id}');
+       const variants=['Celtic Glasgow','Celtic FC','Celtic'].map(name=>{
+         external.name=name;return clubCrestById(external.id)===PackageStore.image('clubs','celtic_fc')
+       });
+       const other=clubCrestById('${data.other}');
+       const duplicate=createExtClub('Celtic','SC',7,1);
+       const ambiguous=clubCrestById(external.id);
+       delete GameState.cups.extClubs[duplicate];
+       const foreign=createExtClub('Celtic','NO',7,1);
+       return [variants,Boolean(other),ambiguous,clubCrestById(foreign),clubCrestById('unknown'),
+         ['EN','SC','WA','NI'].map(c=>nationality(c)),nationality('ZZ')]
+     })()`);
+     assert.deepEqual(checks.slice(0,5),[[true,true,true],true,null,null,null]);
+     const flags=checks[5].map(x=>x.flag);
+     assert.equal(new Set(flags).size,4);assert.ok(flags.every(Boolean));
+     assert.equal(checks[6].flag,'');
+   }
+ }
  if(stage==='C'){
    await run(`GameState.sponsors.naming={name:'Testpartner',stadiumName:'Testarena',sector:'test',untilYear:2028,perMatch:100000,winBonus:10000}`);
    await go('sponsor');

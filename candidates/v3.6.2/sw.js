@@ -13,28 +13,28 @@ const files={
   "club.js": "a98ab86d601d202faf76463b9b622fa06249399cfa97c8018bd64eccb9e8b57c",
   "contracts-display.js": "4153ff9a30b8d549b3927d8960857a349b29091cb8326b28b1fd62c43d5c9574",
   "data.js": "3c4120b3fcd899a9208dd548ff0af8c2fa71bedd155bc33798e5c578b5481d7c",
-  "design.css": "eb162713ebeba8ab75573d6dbeddb16ffd52a2eb4270d1dc59d5b140e6c88157",
+  "design.css": "9630285c220a7d3280d7c4176accfce5a946d5f1400644fd776ab414d7612246",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "b274ded8224d2b0a811e05d0580166e21dcdf42a0b6b10a982b05c322b3ce805",
-  "kernel.js": "9b1954ca9ddda46105f0aaf4db8aa176235381222e2b419a302637fb20720a82",
+  "kernel.js": "f81ef6098f7a865b813f8fe6f9c0f7d4a32a972fd5bb105b96370e4adb34e07b",
   "manifest.webmanifest": "d51b58853befa86eb5b860cfd4a76862aabaa989766572992f126b87ccd2a005",
-  "match.js": "8b28a81278362c7bf7488b9be4a51d99990afdf08d38fb76fa3277ccbbbf00f7",
+  "match.js": "f6b7664cd17b7441eb5f4996876eebc24842968c76bb6ef6df6de3c23cbffd2c",
   "model.js": "d40e44c558f9415281b2c8be2c5bab38fd26366941152daeb09c3f16f0fe7b30",
   "office.js": "5165df67954b4d3e2a011eae2e97179e9135fb2fc2274da9db3993fdbde52cfb",
   "routes.js": "7c744dae2937f2879a07dd54834bd8a6185d6632c5fdf8a26d7858721b3ee2a1",
   "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
   "stadium-viewer.js": "574191fe230a7b9c6bc52d614a3d0f3587fb09a7b1dd7df7ca7eaa8a026bad89",
-  "statistics.js": "c3e0253f3dac9ca446fc4f4bfc75efc7091b209e5766d54ba723a159bcee4dbf",
+  "statistics.js": "56d614aaa4784703c6e5c2c6ecc606b96a422f7d15b5ff2e19b8afbcd0ffa322",
   "team-actions.js": "99ea778f8fa28eed4116f8db71e3fd2bca74503b6d722070da11f4a51d2ad1e9",
   "team.js": "287f0b295e8e1795b791e55660c1c03132d9d47c3a6e7bc0e9ca9e71c7d369fd",
-  "ui.js": "27aceab76352f315b1d2d62cbf28a5f0df241cf7b6963d315fc7f42cc0017ff7",
+  "ui.js": "ce1555b4a237212fc4d50cc85cddf09a960e5efd260fc758b213ab423cedb658",
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
   "views.js": "eef50b53a2ec768fe379566e7e1311ef46587ef62cb19cf687ed9528871d9eaa"
 };
 
 const prefix='fcm-test-3602:'+self.registration.scope+':';
-const version=prefix+'d660e4a407b607b1';
+const version=prefix+'0ffa44dc950ab0c3';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

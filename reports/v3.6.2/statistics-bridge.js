@@ -1,5 +1,6 @@
+const statisticsClub=id=>({club:getAnyClubName(id),crest:clubCrestById(id)});
 const statisticsClubTables = rows => rows.map((r, i) =>
-    [i + 1, r.name, r.played, r.won, r.drawn, r.lost, `${r.gf}:${r.ga}`, r.points]);
+    [i + 1, statisticsClub(r.clubId), r.played, r.won, r.drawn, r.lost, `${r.gf}:${r.ga}`, r.points]);
 
 export const statisticsOps = {
     leagues(filters) {
@@ -13,7 +14,7 @@ export const statisticsOps = {
         const season = seasons.includes(filters.season) ? filters.season : seasons.at(-1);
         const snapshot = archive[season], record = league && snapshot?.leagues?.[league.id];
         const historical = record?.rows.map(([id, won, drawn, lost, gf, ga, points]) =>
-            ({name: getAnyClubName(id), played: won + drawn + lost, won, drawn, lost, gf, ga, points})) || [];
+            ({clubId:id,name: getAnyClubName(id), played: won + drawn + lost, won, drawn, lost, gf, ga, points})) || [];
         return {
             countries: countries.map(c => [c, COUNTRY_LABELS[c] || c]),
             leagues: available.map(l => [l.id, l.name]), selected: league?.id, seasons, season,
@@ -24,7 +25,7 @@ export const statisticsOps = {
                 (GameState.leagues[to]?.tier || 1) < (league.tier || 1) ? 'Aufstieg' : 'Abstieg']),
             scorers: (record?.scorers || []).map(([,name,goals,apps,id]) => [name, getAnyClubName(id), goals, apps]),
             appearances: (record?.appearances || []).map(([,name,,apps,id]) => [name, getAnyClubName(id), apps]),
-            trophies: (snapshot?.trophies || []).map(([id,name]) => [name,getAnyClubName(id)]),
+            trophies: (snapshot?.trophies || []).map(([id,name]) => [name,statisticsClub(id)]),
             partial: snapshot?.partial
         };
     },
@@ -60,7 +61,7 @@ export const statisticsOps = {
                 ['Rekordtore',record.scorer?.join(' · ')],['Rekordeinsätze',record.appearances?.join(' · ')]],
             recordsTransfers: [['Teuerster Zugang',record.buy?.[0],record.buy?.[1]],['Teuerster Abgang',record.sale?.[0],record.sale?.[1]]],
             development: [...development.values()].sort((a,b) => b[0].localeCompare(a[0])), titles,
-            transfers: (stats.transfers || []).map(([name,fee,from,to,season]) => [season,name,getAnyClubName(from),getAnyClubName(to),fee])
+            transfers: (stats.transfers || []).map(([name,fee,from,to,season]) => [season,name,statisticsClub(from),statisticsClub(to),fee])
         };
     },
     players(filters) {

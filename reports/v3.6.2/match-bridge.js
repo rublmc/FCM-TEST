@@ -38,10 +38,9 @@ async function advanceCareer(mode) {
 }
 function fixtureProjection(m) {
     if(!m)return null;
-    const home=GameState.clubs[m.homeId],away=GameState.clubs[m.awayId];
     return {
         homeId:m.homeId,awayId:m.awayId,homeName:m.homeName||getAnyClubName(m.homeId),awayName:m.awayName||getAnyClubName(m.awayId),
-        homeCrest:home?clubCrestSource(home):null,awayCrest:away?clubCrestSource(away):null,
+        homeCrest:clubCrestById(m.homeId,m.homeName),awayCrest:clubCrestById(m.awayId,m.awayName),
         homeGoals:m.homeGoals,awayGoals:m.awayGoals,pens:m.pens,et:m.et,neutral:m.neutral,
         kickoffTime:m.kickoffTime
     };
@@ -203,11 +202,11 @@ function competitions(id,own=false) {
     if(id.startsWith('cup:')){
         const comp=g.cups?.comps?.[id.slice(4)];
         if(!comp)return null;
-        return {id,choices,scorers:cupScorers(comp),table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})):[],
+        return {id,choices,scorers:cupScorers(comp),table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestById(row.clubId,row.name)})):[],
             days:comp.rounds.map(r=>({label:r.name,date:r.date,matches:r.matches.map(fixtureProjection)}))};
     }
     return {
-        id,choices,scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})),
+        id,choices,scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestById(row.clubId,row.name)})),
         days:(g.schedule[id]?.matchdays||[]).map(r=>({label:r.matchday+'. Spieltag',date:r.date,matches:r.matches.map(fixtureProjection)}))
     };
 }

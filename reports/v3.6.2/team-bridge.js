@@ -34,7 +34,7 @@ function playerProfile(id) {
     const trait = PLAYER_TRAITS[getPlayerTrait(p)];
     return {
         ...teamPlayer(p, squadShirtNumbers(getClubPlayers())),
-        crest: clubCrestSource(GameState.clubs[p.clubId]),
+        crest: clubCrestById(p.clubId),
         club: GameState.clubs[p.clubId].name, trait: [trait.label, trait.desc],
         attributes: Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[TRAIN_ATTRS[k].label,getPlayerAttr(p,k)])),
         skills: getPlayerSkills(p).filter(k=>Object.hasOwn(PLAYER_SKILLS,k)).map(k=>[PLAYER_SKILLS[k].label,PLAYER_SKILLS[k].desc]),
@@ -245,5 +245,5 @@ export const formationEditor = {
 
 export function nationality(code) {
     const known=typeof code==='string'&&Object.hasOwn(NATIONS,code);
-    return {name:known?natName(code):'Nationalität unbekannt',flag:known?natFlagSvg(code,14):''};
+    return {name:known?natName(code):'Nationalität unbekannt',flag:known&&Object.hasOwn(NAT_FLAGS,code)?natFlagSvg(code,14):''};
 }
