@@ -11,7 +11,7 @@ const source=process.argv[3]||'3.2.0';
     const context=await browser.newContext({acceptDownloads:true});
     const old=await context.newPage();
     const legacy = source === '2.3.3';
-    await old.goto(base + (legacy ? 'test-v2303/start.html' : 'test-v' + source.replaceAll('.', '') + '0/'));
+    await old.goto(base + (legacy ? 'test-v2303/start.html' : source === '3.6.1' ? 'test-v3601/' : 'test-v' + source.replaceAll('.', '') + '0/'));
     let file;
     if (legacy) {
       await old.waitForSelector('#btn-new-game');

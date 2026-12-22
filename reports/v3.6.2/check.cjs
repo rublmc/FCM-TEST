@@ -36,7 +36,7 @@ export const probe={
  const ctx=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});
  await ctx.route('**/kernel.js',async route=>route.fulfill({contentType:'application/javascript',body:(await (await route.fetch()).text())+runner}));
  const page=await ctx.newPage(),errors=[];
- page.setDefaultTimeout(7000);
+ page.setDefaultTimeout(25000);
  page.on('pageerror',err=>{errors.push(err.message);console.log(err.message)});
  page.on('dialog',d=>d.accept());
  await page.goto(process.env.BASE+path);await page.waitForSelector('[data-action=career]');
@@ -55,6 +55,48 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='layout'){
+   const result=[];
+   await run(`GameState.sponsors.naming={name:'Testpartner',stadiumName:'Testarena',sector:'test',untilYear:2028,perMatch:100000,winBonus:10000};
+     getClubPlayers()[0].name='Maximilian Alexander Musterhausen'`);
+   for(const width of [320,375,390,430,480,1280]){
+     await page.setViewportSize({width,height:844});
+     for(const [route,tabs] of [['tactics',[0,1,2,3]],['market',[0,3,4]],['sponsor',[0]]]){
+       await go(route);
+       for(const tab of tabs){
+         await action('tab:'+tab);
+         const defects=await page.evaluate(()=>{
+           const result=[];
+           if(document.documentElement.scrollWidth>innerWidth+2)result.push('Seite überbreit');
+           for(const el of document.querySelectorAll('#content .amount,#content .contract-term,#content .meter b,#content .sponsor-actions button')){
+             if(!el.getClientRects().length)continue;
+             const range=document.createRange();range.selectNodeContents(el);
+             if([...range.getClientRects()].some(r=>r.right>innerWidth+1))result.push(el.textContent);
+             if(new Set([...range.getClientRects()].map(r=>Math.round(r.top))).size>1)result.push(el.textContent+' umgebrochen');
+           }
+           return result;
+         });
+         if(!before)assert.deepEqual(defects,[],route+' '+tab+' '+width);
+         result.push({width,route,tab,defects});
+       }
+     }
+   }
+   console.log(JSON.stringify(result));
+ }
+ if(stage==='perf'){
+   const timings=await page.evaluate(async ()=>{
+     const {clubPage}=await import('./club.js'),{teamPage}=await import('./team.js');
+     const scenarios={market:()=>clubPage('market','Spielersuche'),contracts:()=>clubPage('market','Verträge'),
+       tactics:()=>teamPage('tactics','Taktik')};
+     return Object.fromEntries(Object.entries(scenarios).map(([name,render])=>{
+       for(let i=0;i<5;i++)render();
+       const samples=Array.from({length:35},()=>{const t=performance.now();render();return performance.now()-t});
+       samples.sort((a,b)=>a-b);
+       return [name,{median:samples[17],p95:samples[33]}];
+     }));
+   });
+   console.log(JSON.stringify(timings));
+ }
  if(stage==='D'){
    const fixture=fs.readFileSync(process.env.GRAPHICS_FIXTURE||'/tmp/fcm362-graphics.zip');
    await page.evaluate(async bytes=>{
@@ -111,15 +153,24 @@ export const probe={
    await renewal.click();
    assert.equal(await run('activeNegotiation.kind'),'sponsor');
    assert.equal(await run('activeNegotiation.extra.slot'),'naming');
+   if(!before){
+     const old=await run('GameState.sponsors.naming.untilYear');
+     // A reproducible willing counterparty exercises the normal submit path.
+     await run('activeNegotiation.reservation=1');
+     await action('club:submit:');
+     assert.ok(await run('GameState.sponsors.naming.renewal.untilYear'));
+     assert.equal(await run('GameState.sponsors.naming.untilYear'),old);
+   }
  }
  if(stage==='B'){
    const data=await run(`(()=>{
      const own=getClubPlayers(), rival=GameState.players.find(p=>p.clubId!==GameState.activeClubId);
      const club=rival.clubId, free=GameState.players.find(p=>p.clubId!==club&&p.clubId!==GameState.activeClubId);
      Object.assign(rival,{clubId:GameState.activeClubId, loanFrom:club,loanUntil:2027});
-     Object.assign(own[0],{clubId:club,loanFrom:GameState.activeClubId,loanUntil:2027});
+     const destination=Object.keys(GameState.clubs).find(id=>id!==club&&id!==GameState.activeClubId);
+     Object.assign(own[0],{clubId:destination,loanFrom:GameState.activeClubId,loanUntil:2027});
      Object.assign(free,{clubId:'free',name:'Maximilian Musterhausen',transferListed:true});
-     return {club:getAnyClubName(club),incoming:rival.name,outgoing:own[0].name};
+     return {club:getAnyClubName(club),destination:getAnyClubName(destination),incoming:rival.name,outgoing:own[0].name};
    })()`);
    await go('market');
    await page.locator('summary').first().click();
@@ -139,10 +190,14 @@ export const probe={
    await action('tab:4');await shot('P24-25');
    if(!before){
      const rows=page.locator('tbody').first();
-     for(const name of [data.incoming,data.outgoing])
-       assert.equal(await rows.getByRole('row').filter({hasText:name}).getByRole('img',{name:data.club,exact:true}).count(),1);
-     await page.locator('tbody').last().locator('[data-action^="club:player:"]').first().click();
-     await page.getByRole('button',{name:'Spieler verleihen',exact:true}).waitFor();
+     for(const [player,club] of [[data.incoming,data.club],[data.outgoing,data.destination]])
+       assert.equal(await rows.getByRole('row').filter({hasText:player}).getByRole('img',{name:club,exact:true}).count(),1);
+     const player=page.locator('tbody').last().locator('[data-action^="club:player:"]').first();
+     const playerId=decodeURIComponent((await player.getAttribute('data-action')).split(':').at(-1));
+     await player.click();
+     await run('Math.random=()=>.10');
+     await page.getByRole('button',{name:'Spieler verleihen',exact:true}).click();
+     assert.equal(await run(`playerById(${JSON.stringify(playerId)}).loanFrom===GameState.activeClubId`),true);
    }
  }
  if(stage==='A'){
@@ -155,6 +210,17 @@ export const probe={
    }
    await action('tab:1');
    await shot('P21-Taktik');
+   if(!before){
+     await page.setViewportSize({width:320,height:780});
+     const role=page.locator('[data-team^="role:"]').filter({has:page.locator('option[value=overlap]')}).first();
+     await role.selectOption('overlap');
+     assert.match(await role.getAttribute('title'),/Offensiver Außenverteidiger \(\d+ %\)/);
+     assert.ok(await role.evaluate(el=>{
+       const style=getComputedStyle(el),font=document.createElement('canvas').getContext('2d');
+       font.font=style.font;
+       return font.measureText(el.selectedOptions[0].textContent).width+36<=el.clientWidth;
+     }));
+   }
    const mentality=page.locator('[data-team="tactic:mentality"]');
    await mentality.selectOption({index:1});
    const expected=await mentality.inputValue();

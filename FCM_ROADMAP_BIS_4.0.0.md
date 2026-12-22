@@ -358,3 +358,9 @@ Nächster Schritt Externe Vereins-IDs im vorhandenen Grafikpaket und allen betro
 Ursache ist die Beschränkung der Projektion auf GameState.clubs. Externe IDs werden nun offline über dieselben Grafikpakete aufgelöst. Celtic-Aliase sind an Identität und Eindeutigkeit gebunden. Wappen in Match-, Markt-, Tabellen- und Archivprojektionen angebunden. Chromium und WebKit bestanden mit neutralen Paketgrafiken für Celtic und Bodø sowie mit Fallback und vier britischen Flaggen. Originalwappen im geprüften Bestand fehlen, siehe WAPPEN.md.
 
 Nächster Schritt Gezielte Regression, Breitenmatrix, Speichertrennung und ZIP prüfen.
+
+#### E · Technische Abnahme · nach df91658
+
+P21–P27 in Chromium und WebKit mit fünf mobilen Breiten und PC geprüft. Reiter, Rollenwert, echte Leihe und Sponsorverlängerung, Paketwappen und Fallbacks bestanden. Live, Positionen, Wettbewerbe, Stadion, Training, Postfach und Nationalpfad gezielt regressionsgeprüft. Audioroutinen bytegleich, 242 mit neutraler MP3 technisch geprüft. Getrennte Datenbanken, Offline-Grafik, Worker-Update und JSON-Kopie 3.6.1 bestanden. Berichte und Screenshots unter reports/v3.6.2.
+
+Nächster Schritt Versionsstand samt vollständiger Übergabe und Roadmap sichern, entpackt prüfen und ausschließlich als FCM-TEST-Preview bereitstellen.

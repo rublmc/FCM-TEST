@@ -30,6 +30,12 @@ const server=http.createServer((req,res)=>{
    assert.ok(id);
   };
   await start(legacy,3601);await start(test,3602);
+  const bytes=fs.readFileSync(process.env.GRAPHICS_FIXTURE||'/tmp/fcm362-graphics.zip');
+  await test.evaluate(async bytes=>{
+    const {core}=await import('./kernel.js');
+    await core.install(new File([new Uint8Array(bytes)],'graphics.zip'),'graphics');
+    if(!core.snapshot().crest?.startsWith('blob:'))throw Error('Missing installed crest');
+  },Array.from(bytes));
   const check=async(page,v)=>{
    const actual=await page.evaluate(async()=>{
     const {core}=await import('./kernel.js');
@@ -60,6 +66,7 @@ const server=http.createServer((req,res)=>{
    const page=await context.newPage();
    await page.goto(root+'test-v'+v+'/index.html');await page.click('[data-action=continue]');
    await page.waitForSelector('.club-hero');await check(page,v);
+   if(v===3602)assert.ok(await page.locator('.clubbar img[data-crest-image]').evaluate(img=>img.complete&&img.naturalWidth>0));
   }
   console.log('Isolated slots, offline reopening and worker update OK',db,last);
  }finally{server.close();await browser.close()}

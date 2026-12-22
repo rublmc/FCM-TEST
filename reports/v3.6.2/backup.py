@@ -14,7 +14,7 @@ with ZipFile(backup, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
 with ZipFile(backup) as archive:
     assert archive.testzip() is None
     assert set(archive.namelist()) == {p.relative_to(root).as_posix() for p in files}
-    restore = Path(tempfile.mkdtemp(prefix="fcm361-restore-"))
+    restore = Path(tempfile.mkdtemp(prefix="fcm362-restore-"))
     archive.extractall(restore)
     assert all((restore / p.relative_to(root)).read_bytes() == p.read_bytes() for p in files)
 

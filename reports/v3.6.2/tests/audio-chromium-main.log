@@ -1,0 +1,13 @@
+Service Worker registration blocked by Playwright
+chromium {
+  duration: 19.67997732426304,
+  fade: 0.65,
+  elapsed: 20.688979591836738,
+  count: 763,
+  gaps: 0,
+  peak: 0.11876150965690613
+}
+pre-pause [ [ false, undefined, 0.65 ] ]
+resume [ [ [ true, 0.65, 'running' ], [ false, 0.65, 'running' ] ], 3 ]
+242 event, crossfade, pause, halftime and restart OK
+AudioContext restart OK

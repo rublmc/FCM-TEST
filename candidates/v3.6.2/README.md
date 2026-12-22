@@ -4,7 +4,11 @@ Kandidat für FCM-TEST mit dem Speicherbereich `fcm27-test-3602`. Den Inhalt üb
 
 ## Korrekturen 3.6.2
 
-Positionsstärke und Live-Team, Tonsteuerung, Ansprache-Sperren, flexible Tabellen, Training, Wettbewerbe, Postfach und Stadion. Eigene PWA unter test-v3602. Das Entfernen von Websitedaten kann alle Apps derselben Domain betreffen. Vorher JSON-Kopien exportieren.
+Taktikmodule, Spielertabellen, Sponsorenansicht und ligaunabhängige Wappenzuordnung. Eigene PWA unter test-v3602. Das Entfernen von Websitedaten kann alle Apps derselben Domain betreffen. Vorher JSON-Kopien exportieren.
+
+## Übernommener Stand 3.6.1
+
+Positionsstärke und Live-Team, Tonsteuerung, Ansprache-Sperren, flexible Tabellen, Training, Wettbewerbe, Postfach und Stadion.
 
 ## Übernommener Stand 3.6.0
 

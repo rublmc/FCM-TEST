@@ -1,0 +1,7 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit 1
+Averburg
+8,1
+3,2 · 85%
+
+webkit test-v3602/ A OK
