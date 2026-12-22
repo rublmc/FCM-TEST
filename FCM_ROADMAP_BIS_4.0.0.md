@@ -255,3 +255,7 @@ Michi bestätigt Paket B: gemeinsame konsistente Tabellenlösung für Wettbewerb
 ## Abstimmung Arbeitspaket C
 
 Michi bestätigt Paket C mit P01–P07, P10, P11 und P15 gemäß bisherigen Festlegungen. Trainingsübersicht für Informationen und Auswertungen, Trainingsplan für Planung und Bearbeitung der Einheiten. Ursprüngliche Lösch- und Sortierfunktionen im Posteingang wiederherstellen, keine Neuentwicklung. Bestehende Funktionen erhalten. Fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt: Paket D Stadiondarstellung.
+
+## Abstimmung Arbeitspaket D
+
+Michi bestätigt P16: realistische, sichtbar unterschiedliche Stadiondarstellung abhängig von tatsächlicher Kapazität und Ausbaustufe, insbesondere glaubwürdiges voll ausgebautes Stadion mit 75.000 Plätzen und entsprechender Überdachung. Bestehenden grafischen Stil erhalten; keine Änderung an Ausbaukosten, Bauzeiten oder Stadionmechanik, keine Performanceverschlechterung. Gezeigte Kapazitätsstufen und Referenzbilder nur beispielhaft, keine neuen verbindlichen Ausbaustufen. Fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt Paket E Tests und Abnahme.
