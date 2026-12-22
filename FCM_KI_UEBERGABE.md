@@ -1,4 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
+
+## Aktueller Einstieg – 22.12.2026, Version 3.6.1 TEST
+
+Maßgeblicher Stand: dev/v3.6.1, zuletzt vor dieser Dokumentationsänderung 00368f92aa2a7a2a34696e2f58f8265b8184995b. Ausgelieferter Kandidat e2fa2107490c3b3ac06296a6273a28ef082b5aa3, candidates/v3.6.1, Build 3601. [Test-PWA](https://rublmc.github.io/FCM-TEST/test-v3601/). Pakete A–E umgesetzt und technisch geprüft laut Codex-Berichten; persönliche Abnahme einschließlich Originalsound 242, iOS-Unterbrechungen und realer Geräteleistung offen. Keine Live-Freigabe, keine Folgeversion beauftragt. Nächster Schritt: Michis persönliche Prüfung und konkrete Rückmeldung abwarten. Die nachfolgenden historischen Abschnitte zu 3.6.0 sind keine aktuellen Arbeitsaufträge; die neueren Entscheidungen und Berichte am Ende sind maßgeblich. Dauerregel zur KI-Übergabe gilt unbefristet. Diese Aktualisierung ist ausschließlich Dokumentation im Versionsbranch; keine neuen Tests, kein Spielcode, kein Pages-Deployment und keine Änderung des bereits geprüften ZIP. Die Live-Unverändertheit ist in den Entwicklungsberichten dokumentiert, nicht hier unabhängig erneut getestet.
+
 Stand 21.12.2026. Auftraggeber Michi. Projektpartner Dizzy Dot. Diese Datei ist Dokumentation, keine Freigabe zur Programmierung oder Veröffentlichung.
 
 ## Ausgangslage und nächster Schritt
@@ -231,3 +236,211 @@ H · GitHub Actions `50900546795` erfolgreich. HTTPS-Vergleich durch Workflow un
 
 ## Dauerregel ab 21.12.2026 – versionsbezogene KI-Übergabe
 Auf ausdrücklichen Wunsch von Michi dauerhaft, auch nach 12.01.2027 und über 4.0.0 hinaus: Jede Version erhält eine vollständige aktualisierte FCM_KI_UEBERGABE.md im jeweiligen Entwicklungsbranch und im versionierten Quellstand. Bei relevanten Zwischencommits ebenfalls aktualisieren, insbesondere vor Accountwechsel oder Unterbrechung. Inhalt: Version, Branch, Referenzcommit, Architektur, Abhängigkeiten, vollständige Roadmap, Entscheidungen, Anforderungen, erledigte und offene Aufgaben, Fehler, Tests und Nachweise, Backup/Spielstände, nächster konkreter Schritt, TEST/LIVE-Freigabestatus. Vor Versionsabschluss Aktualität prüfen und in künftige versionierte ZIP-Backups aufnehmen, ohne bestehende geprüfte Archive nachträglich zu verändern. Keine Geheimnisse. Jeder zukünftige Codex-Auftrag muss diese Regel enthalten. Die Übergabedatei ist keine Live-Freigabe.
+
+
+# Aktuelle Entscheidungen und Entwicklungsverlauf 3.6.1 (aus Roadmap)
+
+## Planungsfortschritt – Auswertung Bildschirmaufnahme und Vorschlag nächste Version
+
+Verbindliche Arbeitsregel von Michi: bei jedem relevanten Planungs-/Entwicklungsfortschritt die Übergabedatei im jeweiligen Versionsbranch aktualisieren, einschließlich Entscheidungen, offenen Aufgaben, Nachweisen, Commits, Testlinks, Backups und Freigaben. Bei Wechsel von Chat/Account dort fortsetzen.
+
+Bildschirmaufnahme ScreenRecording_12-21-2026 23-11-51_1.mp4 (11,1 s) lokal ausgewertet: Celtic Glasgow 0:2 Bayern, laufender Ticker ca. 63.–75. Minute, 1x, Halbzeitansprache bereits gewählt. Audioanalyse mit FFmpeg silencedetect bei -45 dB, Mindestdauer 0,15 s: 0–3,667 s und 9,132–11,052 s unter Schwelle. Erste Stille bei laufendem Spiel; am Ende wird iOS-Kontrollzentrum geöffnet, daher letzte Stille nicht vollständig dem Spiel zurechenbar. Ton zwischen den Intervallen vorhanden; Identität des Sounds 242 und technische Ursache nicht aus Aufnahme nachweisbar. P17 bleibt offen; gezielt kontinuierliche Audio-Wiedergabe während ereignisfreier Spielzeit, Ereignissounds, Halbzeitpause, Wiederaufnahme und Crossfade prüfen. Keine zusätzlichen Fehler aus Aufnahme als gesichert ableiten. Aufnahme nicht hochgeladen.
+
+Vorschlag (noch nicht freigegeben): 3.6.1 gezielte Korrekturen P01–P20 in Paketen A Live/Sound/Ansprachen (P17–P20), B Tabellen (P08,P09,P12–P14), C Bedienung (P01–P07,P10,P11,P15), D Stadion (P16), E konkrete Akzeptanz-/Regressionstests. Gemeinsame Layoutursachen untersuchen; nicht nur horizontalen Überlauf messen, sondern tatsächliche Wortumbrüche und Lesbarkeit. Live-Bank gemäß früherer Übergabe: zehn kompakte Zeilen mit Name, Position, Stärke, Fitness und Wechselaktion, direkt unter Spielfeld der Live-Team-Ansicht. 3.7.0 optional für offene ursprüngliche Integration, 3.8.0 optional für abschließende Korrekturen, 4.0.0 erst nach persönlicher Abnahme und separater Freigabe. Astra 3 Mittel als Vorschlag für komplexe Korrekturen, Sol Mittel für einfache Aufgaben; Modellwahl vor Auftrag bestätigen. Keine Programmierung, kein neuer Branch und keine Veröffentlichung beauftragt.
+
+## Abstimmung Arbeitspaket A
+
+Michi bestätigt die vorgeschlagene Reihenfolge: Spielfeld, direkt darunter Ersatzbank (zehn Spieler, Position, Name, Stärke, Fitness, Wechselaktion), anschließend Live-Taktik. Layoutskizze dient ausschließlich der Reihenfolge, nicht als neues Design. Bestehendes Design, Trikots und Spielfeld erhalten. Auf dem Spielfeld Name, Rückennummer, Stärke, aktuelle Note und Fitness anzeigen. Sound 242 kontinuierlich während aktiven Spiels, Ereignissounds zusätzlich, bestehende Crossfade-Regeln erhalten. Je eine Ansprache vor Spiel und zur Halbzeit; Spielsimulation unverändert. Paket A fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt: Paket B Tabellen besprechen.
+
+## Detailfreigabe Spieleranzeige auf dem Spielfeld
+
+Michi bestätigt für normale Aufstellung und Live-Team: Rückennummer im bestehenden Trikot, ausschließlich Nachname darunter, anschließend Spielerstärke in Grün (bestehende Skala), danach in normaler Aufstellung Haupt- und Alternativpositionen, im Live-Spiel aktuelle Note und Fitness. Keine Überlappungen bei engen Formationen. Keine Änderung des bestehenden Designs. Fachlich abgestimmt, keine Programmierfreigabe. Paket B insgesamt noch nicht ausdrücklich bestätigt.
+
+## Ergänzung P01 – dynamische positionsabhängige Spielerstärke
+
+Michi verlangt ausdrücklich die dynamische Anzeige der effektiven Stärke auf der tatsächlich zugewiesenen Position, nicht einer statischen Grundstärke. Normale Aufstellung und Live-Team: sofortige Aktualisierung bei Positionswechsel, Formationsänderung und Auswechslung. Vorhandene positionsabhängige Berechnung wiederverwenden; keine neue Spielmechanik oder willkürlichen Abschläge einführen. Falls vorhandene Berechnung nicht eindeutig verfügbar ist, vor Umsetzung klären. Abnahmetest: denselben Spieler auf unterschiedliche Positionen setzen und Anzeige mit vorhandener effektiver Stärkeberechnung vergleichen. Keine Programmierfreigabe.
+
+## Abstimmung Arbeitspaket B
+
+Michi bestätigt Paket B: gemeinsame konsistente Tabellenlösung für Wettbewerbe, Nationalmannschaften, Jugendspieler, teure Transfers/Vereinsrekorde und Trainerarchiv. Wappen und Flaggen erhalten, Namen möglichst einzeilig, kompakte Zahlenspalten, keine Umbrüche innerhalb von Zahlen, Datums- und Saisonangaben; umfangreiche Tabellen auf iPhone untereinander statt nebeneinander; kompakte Ablösesummen; bestehendes Design und Schriftart erhalten. Alle betroffenen Tabellen auf iPhone-Bildschirmgröße prüfen. Fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt Paket C; P01/P02 bereits fachlich besprochen, übrige Punkte noch abzustimmen.
+
+## Abstimmung Arbeitspaket C
+
+Michi bestätigt Paket C mit P01–P07, P10, P11 und P15 gemäß bisherigen Festlegungen. Trainingsübersicht für Informationen und Auswertungen, Trainingsplan für Planung und Bearbeitung der Einheiten. Ursprüngliche Lösch- und Sortierfunktionen im Posteingang wiederherstellen, keine Neuentwicklung. Bestehende Funktionen erhalten. Fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt: Paket D Stadiondarstellung.
+
+## Abstimmung Arbeitspaket D
+
+Michi bestätigt P16: realistische, sichtbar unterschiedliche Stadiondarstellung abhängig von tatsächlicher Kapazität und Ausbaustufe, insbesondere glaubwürdiges voll ausgebautes Stadion mit 75.000 Plätzen und entsprechender Überdachung. Bestehenden grafischen Stil erhalten; keine Änderung an Ausbaukosten, Bauzeiten oder Stadionmechanik, keine Performanceverschlechterung. Gezeigte Kapazitätsstufen und Referenzbilder nur beispielhaft, keine neuen verbindlichen Ausbaustufen. Fachlich abgestimmt, keine Programmierfreigabe. Nächster Schritt Paket E Tests und Abnahme.
+
+## Abstimmung Arbeitspaket E und Planungsabschluss 3.6.1
+
+Michi bestätigt Paket E: P01–P20 einzeln mit nachvollziehbaren Ergebnissen prüfen; Design 3.0.0, bestehende Funktionen, Spielstände und iPhone-Performance schützen. Positionsstärke, Tabellen, Live-Wechsel, Noten, Fitness, Ansprachen, kontinuierlichen Sound und Stadionausbaustufen gezielt testen. Vorher-Nachher-Screenshots sichtbarer Änderungen. Tatsächliche Tests von nicht ausgeführten Tests unterscheiden. Alle fünf Pakete A–E fachlich abgestimmt. Nächster Schritt: vollständigen Codex-Arbeitsauftrag vorbereiten. Erst nach ausdrücklicher Programmierfreigabe separaten Entwicklungszweig 3.6.1 erstellen, umsetzen, einzeln testen und dokumentieren; separate spielbare iPhone-PWA-Testversion mit getrennten Spielständen bereitstellen. Persönliche Abnahme durch Michi und separate ausdrückliche Live-Freigabe erforderlich. Keine Programmierfreigabe erteilt, keine Live-Veröffentlichung.
+
+## Codex-Arbeitsauftrag 3.6.1 – vorbereitet
+
+Michi beauftragt die Erstellung des kopierfertigen Arbeitsauftrags, nicht die Programmierung. Arbeitsauftrag im Chat erstellt: vollständige Roadmap lesen, Ausgangsstand prüfen, nach ausdrücklicher Freigabe dev/v3.6.1 anlegen, Pakete A–E mit P01–P20 gemäß sämtlichen obigen Einzelentscheidungen umsetzen und einzeln testen; bestehende Mechanik, Design und Spielstände schützen. Fortschritte je Paket im jeweiligen Branch dokumentieren, Ausgangscommit und Wiederherstellungsmöglichkeit sichern. Abschlussbericht mit Einzelstatus, tatsächlichen Tests, Vorher-Nachher-Screenshots, Einschränkungen, Commit und geprüftem separatem iPhone-PWA-Testlink. Speicherbereiche, Service Worker und Cache sicher trennen; bei fehlender Trennung nicht veröffentlichen. Keine automatische Folgeversion, persönliche Abnahme und separate Live-Freigabe erforderlich. Empfohlene Einstellung Astra 3 Mittel, sofern verfügbar. Programmierfreigabe weiterhin ausstehend.
+
+## 3.6.1 · Entwicklungsauftrag von Michi
+Der anschließende ausdrückliche Auftrag autorisiert A–E ausschließlich auf dev/v3.6.1 in FCM-TEST. Ausgangsstand dev/v3.6.0 bei daa1f71c1178b9a8a02508132fca9f31bacbfcbb bleibt über diesen Commit und candidates/v3.6.0 wiederherstellbar. Eigener Kandidat candidates/v3.6.1 mit Build 3601, eigene Prüf- und Erzeugungsskripte reports/v3.6.1. Kein automatischer Zugriff auf ältere Spielstände. Befund vor A: Voransprache bereits geschützt, Halbzeit erlaubt erneute Anwendung. calculateSlotEffectiveRating ist die von calculateTeamStrength verwendete Formel. Keine Folgeversion oder Live-Freigabe. Persönliche Abnahme offen.
+
+### A · P17–P20 · nach 7d871b6
+- reports/v3.6.1/audio-loop.cjs und extract.cjs erzeugen den Kernel mit nativer Schleife als Absicherung des Crossfades, Wiederanlauf nach Medienpause und erneuter Auswahl nach Wiedergabefehler. Bisher konnte ein Fehler die Auswahl bis zur nächsten Pause sperren, beim Ausfall des zweiten Players konnte das Ende verloren gehen. Kein Kausalnachweis für die Aufnahme.
+- match.js, team.js, design.css und zugehörige Bridges verwenden dasselbe Feld. Die Kollisionskorrektur betrifft nur die Anzeige. Note ab 15 Minuten nach bestehender Formel, vor vorhandener Zufallswertung vorläufig mit neutralem Rauschanteil, ohne den Simulationszufall anzutasten. Voransprache behält die Sperre, Halbzeit erhält eine zusätzliche Kernsperre. Verlängerung unverändert.
+- acceptance.cjs chromium A Vergleich mit 3.6.0 bei 390 × 844: zehn Bankzeilen, echter Wechsel, Stärke mit Kern verglichen, Note und Fitness, zweiter Aufruf ohne Bonusänderung. Bilder in reports/v3.6.1/screens. audio.cjs chromium mit neutraler 242: 220 Stichproben ohne inaktive Schleife, Überblendung, Tor, erzwungene Medienpause, Spielpause und Halbzeit geprüft. WebKit erreichte im ersten Versuch keinen Wiedergabefortschritt. Private 242, Hörtest und iPhone bleiben offen. Weiter mit B.
+
+### B · nach 156fe40
+ui.js, design.css, match.js und statistics.js nutzen gemeinsame flexible Namensspalten, kompakte feste Werte und beschriftete Zeilen bei umfangreichen Datensätzen. Geldzellen behalten den genauen Wert im Titel und im zugänglichen Namen. acceptance.cjs B in Chromium und WebKit, 390 × 844: P08 mit 20 nominierten Spielern, EM-Qualifikation und Turnier, P09 mit 18 Vereinen, P12 Jugend, P13 Testablöse 85,5 Mio. €, P14 Trainerstation. Keine überbreiten sichtbaren Zellen im Prüfsatz. Vorher/Nachher in reports/v3.6.1/screens. Physisches iPhone offen. Nächster Schritt C mit bestehender Stärkeberechnung und historischem Postfach.
+
+### C · nach 1a53b9f
+- P01/P02 gemeinsames Feld aus A in der normalen Aufstellung geprüft. acceptance.cjs C, Chromium und WebKit, 390 × 844: derselbe Spieler von Platz 1 nach 10, alle 13 Formationen mit calculateSlotEffectiveRating verglichen (Anzeige auf zwei Dezimalstellen gerundet), keine überlappenden Schaltflächen. Tatsächliche Werte und Positionsabzüge unverändert.
+- P03/P04 bridge.js und career.js liefern sieben Teams und das Simulationsdatum. P05/P06 team.js und team-bridge.js trennen Auswertung/Planung, der markierte Wochentag wechselt nach Datumsfortschritt. Manuelle Einheit geändert. P07 club-bridge.js verwendet die vorhandenen Nationalitätsnamen. Filter DE gewählt, Optionen ohne nackte Kürzel.
+- P10/P11 match.js und match-bridge.js filtern auf Ligazugehörigkeit und Pokalteilnehmer, alle Auswahlen unter Tabelle. Gespeicherte Torereignisse je Pokal statt wettbewerbsübergreifender Summen. Gleichnamige Spieler desselben Vereins sind ohne gespeicherte ID nicht unterscheidbar. Teilnehmer, weitere Wettbewerbe und ein Test-Pokaltor geprüft.
+- P15 Historie 816f13b und v2.3.3-release/club.js, world.js geprüft. Originale Gruppen und Priorität, gelesene Nachrichten nach Bestätigung löschen. actions.js, career.js, bridge.js, design.css. Test mit drei Nachrichten inklusive Aktionspriorität, Gruppenfilter, Löschung und korrektem Öffnen. Beide Browser bestanden. Bilder in screens. Weiter mit D, danach E.
+
+### D · P16 · nach c9ffc4f
+bridge.js, ui.js und stadium-scene.js nutzen Kapazität und Dachzustand in Übersicht und Drehansicht. Die räumliche Darstellung berücksichtigt auch Stehplätze, VIP-Bereich und Bauprojekt. Geschlossene Kurven für große Modelle, geringere Polygonzahl durch zusammengefasste Reihen. Keine Änderungen an Ausbaugrenzen, Kosten oder Zeit. Dachvorschau bleibt separat. Dokumentation in README.md.
+acceptance.cjs D liefert zwölf Bildpaare bei 3.200 bis 105.000 Plätzen. stadium-profile.cjs Chromium: sieben Größen, jeweils Dach- und Bauvarianten, 55 Öffnungen. 75.000 Plätze bei 700 × 438 mit Median 3,5 ms, P95 20,8 ms. DOM-Knoten 507 vor und nach 50 Messzyklen, siehe performance-chromium.json. Keine iPhone-Messung. Nächster Schritt E einschließlich Speichertrennung und Regressionsfällen.
+
+### E · nach b9a3107
+[Einzelstatus P01–P20 und 29 Bildpaare](reports/v3.6.1/ABNAHME.md), [Testprotokolle](reports/v3.6.1/tests). WebKit meldete zunächst Wiedergabe ohne sicheren zweiten Player. audio-loop.cjs und kernel.js nutzen nun eine im Puffer gemischte 242-Schleife. Neutrale MP3 mit Originaldauer über die Schleifengrenze geprüft, keine stummen Messfenster in beiden Engines, Pause und Wiederaufnahme bestanden. WebKit-Stopp direkt am Knoten geprüft. Keine Originalton- oder Geräteabnahme.
+Regressionen, alte JSON-Kopien, Cachewechsel mit kontrollierter Aktivierung und Offlinebetrieb bestanden. Die neue Paketdatenbank ist fcm27-test-3601-packages, die Karrieredatenbank fcm27-test-3601. [ZIP](backups/FC_Manager_27_v3.6.1.zip) mit SHA-256 9dd415a0904e0df50a2caa6670cf8e6d4c63f7d7d1b18ca147056e110ea89384 entpackt und byteweise geprüft. Nächster Schritt ist der isolierte Testpfad in FCM-TEST mit festem Commit und HTTPS-Abgleich. Persönliche Abnahme offen.
+
+### 3.6.1 TEST · bereit für die persönliche Abnahme
+[Direktlink](https://rublmc.github.io/FCM-TEST/test-v3601/) · [Übergabe und iPhone-Prüfliste](reports/v3.6.1/UEBERGABE.md) · [P01–P20 und Bilder](reports/v3.6.1/ABNAHME.md).
+
+Ausgeliefert ist e2fa2107490c3b3ac06296a6273a28ef082b5aa3, festgelegt durch 80c7b7d im FCM-TEST-Pages-Workflow. [Lauf 50990320477](https://github.com/rublmc/FCM-TEST/actions/runs/50990320477) nach vorübergehendem 503 bei der 3.6.0-Kontrolle erfolgreich. Beide Versionen separat per HTTPS verglichen. 3.6.1 öffnet mit HTTP 200, Startseite und 35 Kandidatendateien stimmen. Chromium und WebKit legten eine Testkarriere an und öffneten diese offline. WebKit lieferte nach getrennter Verbindung die Startseite per Service Worker. Installierbarkeitsprüfung in regulärem Chromium-Profil ohne Fehler. Nachweise unter reports/v3.6.1/tests.
+
+Die offenen Punkte betreffen die persönliche iPhone-Abnahme, Hörprobe mit privater 242 und reale Geräteleistung. Weiter erst nach Michis Rückmeldung. Keine Live-Änderung und keine Folgeversion.
+
+
+# Aktueller technischer Abnahmebericht 3.6.1
+
+Quelle: reports/v3.6.1/ABNAHME.md. Relative Links beziehen sich auf das ursprüngliche Berichtsverzeichnis.
+
+# FC MANAGER 27 · 3.6.1 TEST
+
+**Technischer Prüfkandidat für Michi.** Keine persönliche Abnahme, keine Live-Freigabe. Die [Roadmap](../../FCM_ROADMAP_BIS_4.0.0.md) enthält den Verlauf. Alle Tests nutzten neu erzeugte Testkarrieren oder deren Exporte.
+
+[Testversion öffnen](https://rublmc.github.io/FCM-TEST/test-v3601/) · [Übergabe, Sicherung und iPhone-Prüfliste](UEBERGABE.md)
+
+Der öffentliche Link lieferte HTTP 200. Chromium und WebKit legten jeweils eine Testkarriere an und öffneten denselben Verein offline. Der WebKit-Schalter für simulierten Netzausfall brach selbst die Navigation mit einem internen Fehler ab. Deshalb wurde beim erfolgreichen Test die lokale Verbindung zur HTTPS-Adresse nach dem Laden getrennt, ein nicht gespeicherter Abruf schlug fehl und der Service Worker lieferte die Startseite mit HTTP 200. Der Chromium-Privatmodus meldete die erwartete Installationssperre. Im separaten regulären Testprofil waren Manifest und Installierbarkeitsprüfung fehlerfrei. [HTTPS](tests/https.log) · [Chromium](tests/pages-chromium.log) · [WebKit](tests/pages-webkit.log) · [Installierbarkeit](tests/install.log)
+
+## Einzelprüfung
+
+A, B und C liefen mit Playwright in Chromium und WebKit, 390 × 844 CSS-Pixel. D nutzte zusätzlich den Canvas-Test. Die [Screenshots](screens) vergleichen Chromium mit 3.6.0. Bei langen Inhaltsaufnahmen ist die feste Navigationsleiste teilweise ausgeblendet. Turnier, Transfer und Nachrichten sind kontrollierte Testdaten.
+
+| Punkt | Befund und Test |
+|---|---|
+| P01 | Bestanden. Spieler von Feldplatz 1 auf 10 versetzt. Anzeige gegen calculateSlotEffectiveRating für jeden besetzten Platz in 13 Formationen und nach Live-Wechsel geprüft. Auf zwei Nachkommastellen gerundet, Simulation unverändert. |
+| P02 | Bestanden. Nummer, Nachname, Grünwert und Positionen im Bild, keine Überschneidungen der getesteten Schaltflächen. Sehr lange Namen können abgekürzt erscheinen, vollständig im zugänglichen Namen. |
+| P03 | Bestanden. Sieben statt fünf Teams im Test mit 18 Vereinen. |
+| P04 | Bestanden. Header entspricht formatiertem Simulationsdatum. |
+| P05 | Bestanden. Markierung nach kontrolliertem Wechsel des Simulationsdatums um einen Tag aktualisiert. |
+| P06 | Bestanden. Übersicht ohne Einheiteneditor, Montagvormittag im Plan auf frei gesetzt. |
+| P07 | Bestanden. Keine bloßen Codes in den getesteten Optionen, Nationalitätsfilter DE auswählbar. |
+| P08 | Bestanden. 20 nominierte Spieler, EM-Qualifikation und Turnier geprüft. |
+| P09 | Bestanden. Ligatabelle mit 18 Einträgen, Wappen und kompakten Spalten. |
+| P10 | Bestanden. Auswahl gegen aktuelle Liga und Pokalteilnehmerlisten verglichen. Nationalteams weiter im eigenen Reiter. |
+| P11 | Bestanden. Zusätzliche Auswahl unter Tabelle, Testtorschütze unter Pokalspielplan. Nur gespeicherte Torereignisse sind auswertbar. Namensgleichheit im selben Verein ohne historische ID bleibt eine Grenze. |
+| P12 | Bestanden. Jugendtabelle mit Flaggen und Vertragsaktion im mobilen Layout geprüft. |
+| P13 | Bestanden. 85.500.000 Euro als 85,5 Mio. € angezeigt. Exaktbetrag als Titel und zugängliche Beschriftung. |
+| P14 | Bestanden. Trainerstation mit Saison, Zeitraum und Bilanz in der schmalen Ansicht. |
+| P15 | Bestanden. Handlungsaufforderung zuerst, Spielerfilter, gelesene Nachricht gelöscht, beide ungelesenen erhalten, Aktion nach Neusortierung geöffnet. |
+| P16 | Browserprüfungen bestanden. Sechs Vergleichsgrößen in Übersicht und Drehansicht. Sieben Profile mit Dach-, VIP-, Stehplatz- und Bauvarianten. Drehung und Stopp in beiden Engines, 55 Öffnungen pro Engine. iPhone-Leistung offen. |
+| P17 | Signaltest mit neutraler Mono-MP3 bei 24 kHz und 19,68 s über die Schleifengrenze. 650 ms Überblendung und Torereignis. Details unten. Persönlicher Hörtest und iOS-Unterbrechungen offen. |
+| P18 | Bestanden. Zehn Bankzeilen unter dem Feld, anschließend Taktik. Wechsel per Feld- und Bankauswahl ausgeführt und Wechselzähler geprüft. |
+| P19 | Bestanden. Note und Fitness gleichzeitig sichtbar. Unter 15 Einsatzminuten fehlt nach Kernregel die Note. Ohne gespeicherten Zufallsanteil zeigt die Vorschau die vorhandene Formel mit neutralem Anteil. Die Endnote kann abweichen. |
+| P20 | Bestanden. Zweiter Aufruf vor Anpfiff und in der Halbzeit ohne Änderung von Auswahl, Motivation oder Halbzeitbonus. |
+
+## Zusätzliche Prüfungen
+
+- [Protokolle](tests) zu 3.6.1. Chromium prüfte Trainerabschluss mit allen vier Zieloptionen, Zielerreichung und Verfehlung, Vertragsablauf bei vier Präsidiumsstimmungen, Gehaltskürzung, Übergangsmandat, Sponsor- und Personalkosten. Dazu Torwart-Platzverweis mit Ersatz, ausgeschöpftes Kontingent, 100 entschiedene Elfmeterschießen, Kredit, aufgeschobener Transfer mit und ohne Deckung, Termin- und Budgetkonflikte, Nachwuchsausbau und Monatskosten.
+- Nationaltrainerpfad mit Rückkehr zum Verein, EM und WM, EM-Finale mit Wiederaufnahme, Archiv und Kapitän. Ferner Presse, Chronik, Länderpaket, ungültiges ZIP, neutrale Testpakete und sieben Statistikansichten. Keine vollständige Kombinationsprüfung sämtlicher Zufallsereignisse.
+- [Chromium](layout-chromium.json) und [WebKit](layout-webkit.json) prüften 15 Ansichten in acht Größen von 320 bis 1920 Pixeln, zusätzlich Unteransichten bei 320 und 390. Kein gemeldeter Überlauf im Prüfumfang. Die Tabellenprüfung B kontrolliert sichtbare Zellen zusätzlich.
+- [Chromium-Profil](performance-chromium.json) und [WebKit-Profil](performance-webkit.json) zeigen bei 75.000 Plätzen Median 3,5 und 3 ms, P95 20,8 und 38 ms. Einzelne Ausreißer unter paralleler Last, insbesondere WebKit bei 40.500. Keine Garantie für reale Geräte.
+- JSON-Kopien aus 2.3.3 und 3.6.0 geladen und wieder exportiert, Spieler, Taktik, Wettbewerbsplan, Training, Verwaltung und Originalexport verglichen. Chromium prüfte zwei Karrieren in einem Browserprofil, eigene Datenbanken samt Paketdaten, getrennte Worker und Caches, simuliertes Worker-Update und Offline-Start beider Versionen. Während des Updates bleibt der alte Cache bis zur Aktivierung bestehen. Beide Browser starteten die entpackte ZIP-Kopie nach Serverstopp erneut und öffneten den gespeicherten Verein.
+
+## Wiederherstellung und Nachtest
+
+Das [ZIP](../../backups/FC_Manager_27_v3.6.1.zip) enthält die Anwendung, keine Karrieren oder privaten Sounds. SHA-256 mit [Prüfsumme](../../backups/FC_Manager_27_v3.6.1.zip.sha256) abgleichen, entpackt in eigenem Verzeichnis per HTTPS oder localhost bereitstellen. Rückfall auf unverändertes candidates/v3.6.0 bei daa1f71. Vorher JSON exportieren, nur Kopien importieren. Websitedaten der gemeinsamen Domain nicht pauschal löschen.
+
+Die Skripte verwenden Playwright, BASE als Serverwurzel mit test-v3600/ und test-v3601/. acceptance.cjs erhält Browser, Paketbuchstaben und optional before. Weitere Modi sind E und rare. neutral-mp3.py erzeugt mit ffmpeg ein separates Testpaket für AUDIO_FIXTURE. extract.cjs im Repository-Stamm nutzt acorn und eslint-scope, danach cache.py und backup.py im Stamm ausführen.
+
+## Audio im Detail
+
+Das Medienelement allein meldete unter WebKit Wiedergabe ohne zuverlässig beobachtbaren Übergang. Der finale Kandidat mischt den Beginn von 242 in das Ende des dekodierten Clips. Die Audio-Uhr wiederholt den Puffer ab Ende des eingemischten Anfangs. Der eingestellte Crossfade bleibt auf 800 ms und 10 % der Dauer begrenzt. Ohne passenden Audiokontext, bei Dekodierfehlern oder Dateien über 4 MB bleibt der Zwei-Player-Pfad mit nativer Schleife als Absicherung. Dieser Rückfallpfad ist unter WebKit nicht gleichwertig belegt.
+
+Im Hauptpfad maßen die Tests 787 bzw. 791 nicht stumme Signalfenster am AudioBufferSourceNode in Chromium und WebKit. Ereigniston gestartet, Spielpause, Halbzeit, zweite Hälfte und künstlich suspendierter AudioContext geprüft. WebKit liefert nach Trennen des Knotens kein zuverlässiges ended-Ereignis. Deshalb wurden stop und disconnect am tatsächlichen Knoten sowie der Neustart geprüft. Kein Nachweis der physischen Lautsprecherausgabe, kein Zugriff auf den privaten Originalsound und kein Nachweis der exakten Ursache in der früheren Bildschirmaufnahme.
+
+## Bildvergleich
+
+| Bereich | 3.6.0 | 3.6.1 |
+|---|---|---|
+| P01-02 | [Vorher](screens/P01-02-vor.jpg) | [Nachher](screens/P01-02-nach.jpg) |
+| P03-04 | [Vorher](screens/P03-04-vor.jpg) | [Nachher](screens/P03-04-nach.jpg) |
+| P05 | [Vorher](screens/P05-vor.jpg) | [Nachher](screens/P05-nach.jpg) |
+| P06 | [Vorher](screens/P06-vor.jpg) | [Nachher](screens/P06-nach.jpg) |
+| P07 | [Vorher](screens/P07-vor.jpg) | [Nachher](screens/P07-nach.jpg) |
+| P08-Quali | [Vorher](screens/P08-Quali-vor.jpg) | [Nachher](screens/P08-Quali-nach.jpg) |
+| P08-Turnier | [Vorher](screens/P08-Turnier-vor.jpg) | [Nachher](screens/P08-Turnier-nach.jpg) |
+| P08 | [Vorher](screens/P08-vor.jpg) | [Nachher](screens/P08-nach.jpg) |
+| P09 | [Vorher](screens/P09-vor.jpg) | [Nachher](screens/P09-nach.jpg) |
+| P10 | [Vorher](screens/P10-vor.jpg) | [Nachher](screens/P10-nach.jpg) |
+| P11 | [Vorher](screens/P11-vor.jpg) | [Nachher](screens/P11-nach.jpg) |
+| P12 | [Vorher](screens/P12-vor.jpg) | [Nachher](screens/P12-nach.jpg) |
+| P13 | [Vorher](screens/P13-vor.jpg) | [Nachher](screens/P13-nach.jpg) |
+| P14 | [Vorher](screens/P14-vor.jpg) | [Nachher](screens/P14-nach.jpg) |
+| P15 | [Vorher](screens/P15-vor.jpg) | [Nachher](screens/P15-nach.jpg) |
+| P16-105000-plan | [Vorher](screens/P16-105000-plan-vor.jpg) | [Nachher](screens/P16-105000-plan-nach.jpg) |
+| P16-105000 | [Vorher](screens/P16-105000-vor.jpg) | [Nachher](screens/P16-105000-nach.jpg) |
+| P16-24000-plan | [Vorher](screens/P16-24000-plan-vor.jpg) | [Nachher](screens/P16-24000-plan-nach.jpg) |
+| P16-24000 | [Vorher](screens/P16-24000-vor.jpg) | [Nachher](screens/P16-24000-nach.jpg) |
+| P16-3200-plan | [Vorher](screens/P16-3200-plan-vor.jpg) | [Nachher](screens/P16-3200-plan-nach.jpg) |
+| P16-3200 | [Vorher](screens/P16-3200-vor.jpg) | [Nachher](screens/P16-3200-nach.jpg) |
+| P16-40500-plan | [Vorher](screens/P16-40500-plan-vor.jpg) | [Nachher](screens/P16-40500-plan-nach.jpg) |
+| P16-40500 | [Vorher](screens/P16-40500-vor.jpg) | [Nachher](screens/P16-40500-nach.jpg) |
+| P16-75000-plan | [Vorher](screens/P16-75000-plan-vor.jpg) | [Nachher](screens/P16-75000-plan-nach.jpg) |
+| P16-75000 | [Vorher](screens/P16-75000-vor.jpg) | [Nachher](screens/P16-75000-nach.jpg) |
+| P16-9000-plan | [Vorher](screens/P16-9000-plan-vor.jpg) | [Nachher](screens/P16-9000-plan-nach.jpg) |
+| P16-9000 | [Vorher](screens/P16-9000-vor.jpg) | [Nachher](screens/P16-9000-nach.jpg) |
+| P18-19 | [Vorher](screens/P18-19-vor.jpg) | [Nachher](screens/P18-19-nach.jpg) |
+| P20 | [Vorher](screens/P20-vor.jpg) | [Nachher](screens/P20-nach.jpg) |
+
+
+# Aktuelle Übergabe an Michi 3.6.1
+
+Quelle: reports/v3.6.1/UEBERGABE.md. Relative Links beziehen sich auf das ursprüngliche Berichtsverzeichnis.
+
+# Übergabe 3.6.1 TEST an Michi
+
+[Direkter PWA-Test](https://rublmc.github.io/FCM-TEST/test-v3601/) · [Einzelstatus und Bildvergleiche](ABNAHME.md) · [Roadmap](../../FCM_ROADMAP_BIS_4.0.0.md)
+
+| Sicherung | Commit in rublmc/FCM-TEST |
+|---|---|
+| Stand von dev/v3.6.0 | daa1f71c1178b9a8a02508132fca9f31bacbfcbb |
+| Projektstart auf dev/v3.6.1 | 7d871b6 |
+| Live-Team und Ansprache | 156fe40 |
+| Tabellen | 1a53b9f |
+| Bedienung und Wettbewerbe | c9ffc4f |
+| Stadion | b9a3107 |
+| Ausgelieferter Kandidat mit Soundkorrektur, Testmatrix und ZIP | e2fa2107490c3b3ac06296a6273a28ef082b5aa3 |
+| Pages im TEST-Repository, ausschließlich Workflow auf main | 80c7b7d1d5a88c768fba6f41df7d0472a2c0dd9d |
+
+Die Anwendung auf Pages ist auf den Kandidaten-Commit festgelegt. Nachfolgende Dokumentation und Prüfskripte ändern die Auslieferung nicht. [GitHub Actions](https://github.com/rublmc/FCM-TEST/actions/runs/50990320477) meldete bei der ersten Kontrolle von 3.6.0 einen HTTP-503-Fehler. Bei der Wiederholung des fehlgeschlagenen Jobs wurden beide Versionen bestätigt. Die Startseiten und jeweils 35 Dateien wurden auch separat byteweise verglichen.
+
+Die Installation auf dem persönlichen iPhone steht aus. In Safari den Link öffnen, „Zum Home-Bildschirm“ wählen und „FCM 3.6.1“ separat starten. Versionshinweis TEST · 3.6.1 prüfen. Für den ersten Test eine neue Karriere anlegen. Bei Bedarf vorher exportierte JSON-Kopie in einen freien Testplatz importieren. Soundpakete müssen für diese Version separat importiert werden. Der Test greift nicht automatisch auf vorhandene Karrieren zu.
+
+## Noch durch Michi zu prüfen
+
+- [ ] Start über das eigene Symbol, Installation und Aktualisierung auf dem Gerät, Offline-Start und erneutes Laden.
+- [ ] Felddarstellung, enge Formationen, Bank, Wechsel und Traineransprachen mit Touch.
+- [ ] Tabellen, Trainingsplan und Posteingang mit persönlichen Testdaten.
+- [ ] Stadionleistung bei kleinen und großen Ausbauten.
+- [ ] Eigener Sound 242, zwei Schleifen, Torereignis, Pause, Halbzeit, Kontrollzentrum und Fortsetzung im aktiven Spiel.
+- [ ] Persönliche Abnahme oder konkrete Rückmeldung mit Gerät, iOS-Version und Spielminute.
+
+Die Live-Version wurde nicht verändert. Kein Auftrag für eine Folgeversion. Eine Live-Veröffentlichung erfordert eine separate Freigabe.
+
+
+## Dokumentationsabgleich 22.12.2026
+Michi hat die Aktualisierung dieser zentralen Datei ausdrücklich freigegeben. Historie erhalten, aktuelle Roadmap-Entscheidungen, Entwicklungsverlauf, Einzelprüfungen, Einschränkungen und persönliche Prüfliste übernommen. Kein erneuter technischer Test. Bestehendes geprüftes ZIP unverändert; Aufnahme der aktualisierten Übergabe in künftige versionierte Archive gemäß Dauerregel. Offene Abnahme und Live-Freigabe unverändert.
