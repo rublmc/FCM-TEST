@@ -69,21 +69,21 @@ export function compactEuro(value){
   const magnitude=Math.abs(value);
   const [scale,unit,precision]=magnitude>=999995000?[1e9,'Mrd.',2]:
     magnitude>=999500?[1e6,'Mio.',2]:[1000,'Tsd.',0];
-  const digits=precision&&Math.round(magnitude/scale*100)%100!==0?precision:0;
-  return (value/scale).toLocaleString('de-DE',{minimumFractionDigits:digits,maximumFractionDigits:precision})+' '+unit+' €';
+  return (value/scale).toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:precision})+' '+unit+' €';
 }
 export const moneyCell=value=>`<span class="amount" title="${escape(exactEuro(value))}" aria-label="${escape(exactEuro(value))}">${escape(compactEuro(value))}</span>`;
 export function table(headers,rows,emphasis=-1,options={}) {
   const title=h=>Array.isArray(h)?h[1]:h;
   const heading=h=>Array.isArray(h)?`<abbr title="${escape(h[1])}">${escape(h[0])}</abbr>`:h;
+  const cellClass=h=>/^(#|Sp\.?|S|U|N|St\.|Alter|Min\.|Tore|Pkt.*|Saison|Datum|Ablöse|Ländersp\.|Ergebnis|Kontostand|Veränderung)$/.test(title(h))?'fixed-value':'';
   const renderRow=(entry,i)=>{
     const {cells=entry,attrs=''}=entry;
     return `<tr role="row" ${attrs} ${i===emphasis?'class="highlight"':''}>${cells.map((c,index)=>
-      `<td role="cell"><span class="cell-label" aria-hidden="true">${escape(title(headers[index]))}</span><div class="cell-value">${c}</div></td>`
+      `<td role="cell" class="${cellClass(headers[index])}"><span class="cell-label" aria-hidden="true">${escape(title(headers[index]))}</span><div class="cell-value">${c}</div></td>`
     ).join('')}</tr>`;
   };
   return `<div class="data-table ${options.compact?'data-table-compact':''} ${options.layout?'table-'+escape(options.layout):''}"><table role="table"><thead role="rowgroup">
-    <tr role="row">${headers.map(h=>`<th role="columnheader" scope="col">${heading(h)}</th>`).join('')}</tr></thead>
+    <tr role="row">${headers.map(h=>`<th class="${cellClass(h)}" role="columnheader" scope="col">${heading(h)}</th>`).join('')}</tr></thead>
     <tbody role="rowgroup">${rows.map(renderRow).join('')}</tbody></table></div>`;
 }
 export const select=(label,key,items,value)=>`<label class="field">${label}<select data-setting="${key}">${items.map(x=>`<option value="${escape(Array.isArray(x)?x[0]:x)}" ${String(Array.isArray(x)?x[0]:x)===String(value)?'selected':''}>${escape(Array.isArray(x)?x[1]:x)}</option>`).join('')}</select></label>`;

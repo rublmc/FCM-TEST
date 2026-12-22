@@ -144,13 +144,13 @@ function nationalSquad(){
   return panel('Nationalkader · '+e(n.name),'<p>'+e(n.manager||'Trainerstelle vakant')+
     (n.user?' · Vertrag bis '+e(n.user.untilYear)+' · '+n.selected+'/'+n.limit+' Spieler':'')+
     (n.formation?' · '+e(n.formation):'')+'</p>'+controls+
-    (players.length?table(['Pos.','Spieler','Verein','St.','Ländersp.','Status',...(n.user?['Nominierung']:[])],players):'<p>Kein Kader berufen.</p>'),
+    (players.length?table(['Pos.','Spieler','Verein','St.','Ländersp.','Status',...(n.user?['Nominierung']:[])],players,-1,{layout:'records'}):'<p>Kein Kader berufen.</p>'),
     {symbol:'team'})+(offers?panel('Nationaltrainerangebote',offers,{symbol:'mail'}):'');
 }
 function national(){
   const n=matchOps.nationalCompetitions(ui.nation,ui.nationalGroup);
   if(!n)return panel('Nationalteams','<p>Für diese Karriere liegen noch keine Nationalmannschaftsdaten vor.</p>',{symbol:'cup'});
-  const dataTable=(labels,rows)=>rows.length?table(labels,rows.map(r=>r.map(e))):'<p>Keine Einträge vorhanden.</p>';
+  const dataTable=(labels,rows)=>rows.length?table(labels,rows.map(r=>r.map(e)),-1,{layout:'flow'}):'<p>Keine Einträge vorhanden.</p>';
   const groupHeaders=['#','Nation','Sp.','Tore','Pkt.'];
   const q=n.qualifying;
   const qualification=q?panel(e(q.name),
@@ -178,10 +178,10 @@ function league(tab){
   const selected=Number(ui.day)||0;
   const day=c.days[selected];
   const menu=choice('Wettbewerb','competition',c.choices,c.id);
-  const standings=table(['#','Verein','Sp','Tore','Pkt'],c.table.map((v,i)=>[i+1,`<span class="standings-club">${crest(v.crest)}<span>${e(v.name)}</span></span>`,e(v.played),e(v.gf+':'+v.ga),e(v.points)]));
+  const standings=table(['#','Verein','Sp','Tore','Pkt'],c.table.map((v,i)=>[i+1,`<span class="standings-club">${crest(v.crest)}<span>${e(v.name)}</span></span>`,e(v.played),e(v.gf+':'+v.ga),e(v.points)]),-1,{layout:'flow'});
   const schedule=c.days.length?choice('Spieltag oder Runde','day',c.days.map((d,i)=>[i,d.label+(d.date?' · '+d.date:'')]),selected)+
-    (day?table(['Heim','Ergebnis','Gast'],day.matches.filter(m=>tab!=='Ergebnisse'||m.homeGoals!=null).map(m=>[e(m.homeName),m.homeGoals==null?'–':e(m.homeGoals+':'+m.awayGoals),e(m.awayName)])):''):'<p>Keine Begegnungen angesetzt.</p>';
-  const goals=c.scorers?.length?panel('Torschützen',table(['Spieler','Verein','Tore'],c.scorers.map(r=>r.map(e))),{symbol:'pitch'}):'';
+    (day?table(['Heim','Ergebnis','Gast'],day.matches.filter(m=>tab!=='Ergebnisse'||m.homeGoals!=null).map(m=>[e(m.homeName),m.homeGoals==null?'–':e(m.homeGoals+':'+m.awayGoals),e(m.awayName)]),-1,{layout:'flow'}):''):'<p>Keine Begegnungen angesetzt.</p>';
+  const goals=c.scorers?.length?panel('Torschützen',table(['Spieler','Verein','Tore'],c.scorers.map(r=>r.map(e)),-1,{layout:'flow'}),{symbol:'pitch'}):'';
   return panel('Wettbewerb',menu,{symbol:'cup'})+(tab==='Tabelle'||tab==='Wettbewerbe'?panel('Tabelle',c.table.length?standings:'<p>Für diese Runde gibt es keine Tabelle.</p>',{symbol:'cup',classes:'standings'})+goals:'')+
     (tab!=='Tabelle'?panel(tab==='Ergebnisse'?'Ergebnisse':'Spielplan',schedule,{symbol:'calendar'}):'');
 }

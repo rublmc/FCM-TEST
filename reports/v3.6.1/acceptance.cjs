@@ -10,6 +10,21 @@ export const probe={
     const d=core.prepare(0);
     await d.create('Michi',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);
   },
+  prepareTournament(comp) {
+    GameState.meta.phase = 'preseason';
+    const year = comp === 'EM' ? 2028 : 2030;
+    GameState.meta.currentDate = year + '-07-01';
+    const t = GameState.intl;
+    t.quali = drawQualification(comp, year);
+    for (const group of t.quali.groups) {
+      for (const match of group.m) {
+        match[2] = t.elo[match[0]] > t.elo[match[1]] ? 2 : 0;
+        match[3] = 2 - match[2];
+      }
+    }
+    natCheckQualiComplete(false);
+    return { groups:t.tour.groups.map(group=>group.t), teams:t.tour.teams };
+  },
   start(){for(let n=0;n<4;n++)advanceBreakWeek();coTrainerLineup();startFromMatchPreparation();liveMatchState.autoPause=false;},
   snapshot(){const s=liveMatchState;return [s.phase,s.preTalk?.id,s.teamTalkId,s.teamTalkStrengthBonus,s.teamTalkCardMult,s.subsUsed,getClubPlayers().map(p=>p.motivation)]},
   rates(){return GameState.tactics.lineup.map((id,i)=>calculateSlotEffectiveRating(getClubPlayers().find(p=>p.id===id),getFormationSlots()[i]))},
@@ -40,6 +55,17 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='B'){
+   await run("GameState.intl.quali=drawQualification('EM',2028);GameState.intl.lastCalled={[intlFollowNat()]:natCandidates(intlFollowNat()).slice(0,20).map(p=>p.id)};ensureStatistics().transfers=[['Maximilian Musterhausen',85500000,...Object.keys(GameState.clubs).slice(0,2),'2026/27']]"); 
+   for(const [name,route,tab,sel] of [['P08','league',4,'.panel:has(h2:text("Nationalkader"))'],['P08-Quali','league',4,'.grid>.panel'],['P09','league',1,'.standings'],['P12','academy',1,'.table-youth'],['P13','statistics',2,'#content'],['P14','statistics',4,'#content'],['P08-Turnier','league',4,'.grid']]){
+     if(name==='P08-Quali')assert.ok(await page.locator('.grid').getByText(/Qualifikation/).count());if(name==='P08-Turnier')await run('probe.prepareTournament("EM")');
+     await go(route,tab);
+     const bad=await page.evaluate(()=>[...document.querySelectorAll('td,.cell-value,th')].filter(el=>el.closest('thead')?.offsetWidth!==1&&el.offsetWidth>2&&el.scrollWidth>el.clientWidth+2).map(el=>el.innerText).slice(0,5));
+     console.log(engine,name,bad,await page.locator('tbody tr').count());
+     if(!before){assert.deepEqual(bad,[]);if(name==='P13')assert.match(await page.locator('#content').innerText(),/85,5 Mio. €/)}
+     await shot(name,await page.locator(sel).count()?sel:'#content');
+   }
+ }
  if(stage==='A'){
    await run('probe.start()');await go('live');
    await action('match-control:pre:motivate');

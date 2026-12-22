@@ -383,3 +383,21 @@ dialog>header{align-items:flex-start}
 .team-pitch .slot-strength{color:var(--lime)}
 .shirt-player .armband,.shirt-player .role-arrow{position:absolute;top:2px;right:0}
 .shirt-player .role-arrow{left:0;right:auto}
+/* Flexible name columns and compact metrics share one layout across sections. */
+:is(.table-flow,.table-records,.table-youth) table{table-layout:auto}
+:is(.table-flow,.table-records,.table-youth) :is(td,th){hyphens:none;overflow-wrap:anywhere}
+:is(.table-flow,.table-records,.table-youth) .fixed-value{white-space:nowrap;width:1%;text-align:center;padding-inline:5px}
+.standings-club>span:last-child{min-width:0}
+.standings-club .crest{flex-shrink:0}
+@media(max-width:680px){
+  :is([data-route=league],[data-route=statistics],[data-route=academy]) .grid{grid-template-columns:minmax(0,1fr)}
+}
+@container(max-width:580px){
+  :is(.table-records,.table-youth) :is(table,tbody){display:block}
+  :is(.table-records,.table-youth) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is(.table-records,.table-youth) tbody tr:not([hidden]){display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px;align-items:center;border-bottom:1px solid var(--line)}
+  :is(.table-records,.table-youth) tbody tr td:nth-child(n){display:block;width:auto;max-width:100%;border:0;text-align:left;padding:0;white-space:nowrap}
+  :is(.table-records,.table-youth) tbody tr td:not(.fixed-value){flex:1 0 auto;white-space:normal}
+  :is(.table-records,.table-youth) .cell-label:not(:empty){display:block;color:var(--muted);font-size:.85em}
+  :is(.table-records,.table-youth) .text-button{min-height:28px;hyphens:none}
+}

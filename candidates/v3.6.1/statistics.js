@@ -1,14 +1,14 @@
 import {core,statisticsOps} from './kernel.js';
-import {escape as e,exactEuro,grid,link,panel,select,table} from './ui.js';
+import {escape as e,exactEuro,moneyCell,grid,link,panel,select,table} from './ui.js';
 
 const filters = {country:'',league:'',from:'',to:'',season:'',club:'',query:'',players:['','',''],intlCountry:'',nation:''};
-const tableOf = (heads, rows, options) => rows.length ? table(heads, rows.map(row => heads.map((_,i) => e(row[i] ?? '–'))), -1, options) :
+const tableOf = (heads, rows, options) => rows.length ? table(heads, rows.map(row => heads.map((_,i) => typeof row[i]==='object'&&row[i]?.amount!=null?moneyCell(row[i].amount):e(row[i] ?? '–'))), -1, options||{layout:heads.length>=5?'records':'flow'}) :
   '<p>Für diese Auswahl sind keine Daten gespeichert.</p>';
 const section = (title, heads, rows) => panel(title, tableOf(heads, rows), {symbol:'chart'});
 const choice = (label,key,items,value) => select(label,key,items,value).replace('data-setting=', 'data-statistics=');
 const selection = fields => panel('Auswahl', fields.join(''), {symbol:'search'});
 const moneyRows = (rows, indexes) => rows.map(row => indexes.reduce((cells,index) => {
-  cells[index] = exactEuro(cells[index]);
+  cells[index] = Number.isFinite(cells[index])?{amount:cells[index]}:'–';
   return cells;
 }, [...row]));
 const leagueHead = ['#','Verein','Sp.','S','U','N','Tore','Pkt.'];
