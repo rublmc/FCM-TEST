@@ -22522,8 +22522,12 @@ function requireClubAction(){
     requireCareer();
     if(matchBusy())throw Error('Diese Vereinsaktion ist erst nach der Begegnung möglich.');
 }
+function clubIdentity(clubId){
+    const club=GameState.clubs[clubId]||getExtClub(clubId);
+    return {club:clubId==='free'?'Vereinslos':getAnyClubName(clubId),crest:club?clubCrestSource(club):null};
+}
 function projectClubPlayer(p){
-    return {id:p.id,name:p.name,pos:p.pos,age:p.age,rating:p.rating,club:getAnyClubName(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,
+    return {id:p.id,name:p.name,pos:p.pos,age:p.age,rating:p.rating,...clubIdentity(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,
         fee:calculateTransferFee(p),value:calculateMarketValue(p),salary:p.salary,until:p.contractUntil,nat:p.nat,
         listed:p.transferListed,asking:p.askingMult||1,listedForSale:isOnTransferMarket(p),canTransfer:!p.loanFrom&&!p.pendingMove,loanFrom:p.loanFrom,
         loanUntil:p.loanUntil,loanShare:p.loanShare,loanOption:p.loanOption};
@@ -22547,8 +22551,8 @@ function scoutProjection(){
         countries:[...new Set(Object.values(GameState.leagues).map(l=>l.country||'DE'))].sort().map(c=>[c,COUNTRY_LABELS[c]||c]),
         positions:Object.keys(POS_ORDER).sort((a,b)=>POS_ORDER[a]-POS_ORDER[b]),
         reports:Object.entries(s.reports).flatMap(([id,report])=>{const p=playerById(id);return p?[{...report,id,name:p.name}]:[];}).reverse(),
-        shortlist:getScoutShortlist().map(playerById).filter(Boolean).map(projectClubPlayer),
-        results:s.results.map(r=>({date:r.date,label:describeScoutCrit(r.crit),players:r.ids.map(playerById).filter(Boolean).map(projectClubPlayer)}))};
+        shortlist:getScoutShortlist().map(playerById).filter(Boolean).map(p=>projectClubPlayer(p)),
+        results:s.results.map(r=>({date:r.date,label:describeScoutCrit(r.crit),players:r.ids.map(playerById).filter(Boolean).map(p=>projectClubPlayer(p))}))};
 }
 function academyProjection(){
     const a=GameState.youthAcademy,n=ensureNlz(),league=a?.league;
@@ -22579,13 +22583,14 @@ function marketProjection(criteria){
         marketNat:view.nation,marketSortBy:view.sort
     }).rows.map(row=>row.p):[];
     const page=Math.max(0,Number(view.page)||0);
-    return {total:list.length,players:list.slice(page*40,page*40+40).map(projectClubPlayer),window:getTransferWindow(),
+    return {total:list.length,players:list.slice(page*40,page*40+40).map(p=>projectClubPlayer(p)),window:getTransferWindow(),
         filters:search?{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
             nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,nationality(n).name]),
             years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)}:null,
-        own:getClubPlayers().map(projectClubPlayer),pending:getPendingTransfers().map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
+        today:GameState.meta.currentDate||getCurrentGameDate(),own:getClubPlayers().map(p=>projectClubPlayer(p)),pending:getPendingTransfers().map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
         offers:(GameState.transferOffers||[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),
-        loans:[...getLoanedInPlayers(),...getLoanedOutPlayers()].map(projectClubPlayer)};
+        loans:[...getLoanedInPlayers().map(p=>({...projectClubPlayer(p),loanClub:clubIdentity(p.loanFrom),direction:'Ausgeliehen'})),
+            ...getLoanedOutPlayers().map(p=>({...projectClubPlayer(p),loanClub:clubIdentity(p.clubId),direction:'Verliehen'}))]};
 }
 function clubPlayerProjection(id){
     const p=playerById(id);
@@ -22593,8 +22598,7 @@ function clubPlayerProjection(id){
     const scout=ensureScouting(),knowledge=getScoutedPotential(p);
     return {...projectClubPlayer(p),potential:knowledge,report:scout.reports[p.id],watch:getScoutShortlist().includes(p.id),
         canScout:getScoutLevel(p)<2&&!scout.jobs.some(j=>j.pid===p.id),scoutCost:scoutPlayerCost(p),
-        blocked:p.clubId===GameState.activeClubId?contractExtensionBlockReason(p):null,transferBlocked:isTransferBlocked(p.id),
-        crest:GameState.clubs[p.clubId]?clubCrestSource(GameState.clubs[p.clubId]):null};
+        blocked:p.clubId===GameState.activeClubId?contractExtensionBlockReason(p):null,transferBlocked:isTransferBlocked(p.id)};
 }
 export const clubOps={
     finance:financeProjection,stadium:stadiumProjection,sponsors:sponsorProjection,academy:academyProjection,

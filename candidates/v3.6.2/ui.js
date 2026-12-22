@@ -75,14 +75,14 @@ export const moneyCell=value=>`<span class="amount" title="${escape(exactEuro(va
 export function table(headers,rows,emphasis=-1,options={}) {
   const title=h=>Array.isArray(h)?h[1]:h;
   const heading=h=>Array.isArray(h)?`<abbr title="${escape(h[1])}">${escape(h[0])}</abbr>`:h;
-  const cellClass=h=>/^(#|Sp\.?|S|U|N|St\.|Alter|Min\.|Tore|Pkt.*|Saison|Datum|Ablöse|Ländersp\.|Ergebnis|Kontostand|Veränderung)$/.test(title(h))?'fixed-value':'';
+  const cellClass=h=>/^(#|Sp\.?|S|U|N|St\.|Alter|Min\.|Tore|Pkt.*|Saison|Datum|Ablöse|Vertragsrestlaufzeit|Vertrag bis|Leihe bis|Marktwert|Gehalt|Ländersp\.|Ergebnis|Kontostand|Veränderung)$/.test(title(h))?'fixed-value':'';
   const renderRow=(entry,i)=>{
     const {cells=entry,attrs=''}=entry;
     return `<tr role="row" ${attrs} ${i===emphasis?'class="highlight"':''}>${cells.map((c,index)=>
       `<td role="cell" class="${cellClass(headers[index])}"><span class="cell-label" aria-hidden="true">${escape(title(headers[index]))}</span><div class="cell-value">${c}</div></td>`
     ).join('')}</tr>`;
   };
-  return `<div class="data-table ${options.compact?'data-table-compact':''} ${options.layout?'table-'+escape(options.layout):''}"><table role="table"><thead role="rowgroup">
+  return `<div class="data-table ${options.compact?'data-table-compact':''} ${options.playerList?'player-list':''} ${options.layout?'table-'+escape(options.layout):''}"><table role="table"><thead role="rowgroup">
     <tr role="row">${headers.map(h=>`<th class="${cellClass(h)}" role="columnheader" scope="col">${heading(h)}</th>`).join('')}</tr></thead>
     <tbody role="rowgroup">${rows.map(renderRow).join('')}</tbody></table></div>`;
 }

@@ -1,3 +1,4 @@
+import {contractTerm} from './contracts-display.js';
 import {showStadiumViewer} from './stadium-viewer.js';
 import {core,clubOps} from './kernel.js';
 import {btn,crest,escape as e,flag,grid,link,moneyCell,panel,row,select,stadiumGraphic,table} from './ui.js';
@@ -13,9 +14,20 @@ const cellRows=(columns,rows)=>rows.length?table(columns,rows.map(r=>r.map(e))):
 const items=(values)=>'<dl class="facts">'+values.map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(v)+'</dd>').join('')+'</dl>';
 const values=(key)=>Object.fromEntries([...document.querySelectorAll(`[data-club-form="${key}"] select`)].map(el=>[el.dataset.setting.slice(5),el.value]));
 const form=(name,body)=>`<div data-club-form="${name}">${body}</div>`;
-const playerRows=(players,own=false)=>players.length?table(['Pos.','Spieler','Verein','Alter','St.',own?'Gehalt':'Marktwert','Vertr.'],
-  players.map(p=>[e(p.pos),actionPlayer(p),e(p.club),e(p.age),e(num(p.rating)),moneyCell(own?p.salary:p.value),e(p.until||'–')]),-1,{layout:'market'}):
-  '<p>Keine passenden Spieler.</p>';
+const clubBadge=p=>p.free?'<span class="free-club">Vereinslos</span>':crest(p.crest,p.club);
+function playerRows(players,{own=false,loan=false,today}={}){
+  if(!players.length)return '<p>Keine passenden Spieler.</p>';
+  const columns=['Pos.', 'Spieler', ...(!own?[loan?'Leihverein':'Verein']:[]), ['Alt.','Alter'], 'St.',
+    own?'Gehalt':'Marktwert',loan?'Leihe bis':today?['Rest','Vertragsrestlaufzeit']:['Vertr.','Vertrag bis']];
+  const rows=players.map(p=>{
+    const term=today?contractTerm(p.until,today):null;
+    const end=term?.end?' · '+e(term.end):'';
+    const expiry=term?`<span class="contract-term ${term.tone}">${e(term.text)}${end}</span>`:e((loan?p.loanUntil:p.until)||'–');
+    return [e(p.pos),actionPlayer(p)+(loan?`<small class="loan-direction">${e(p.direction)}</small>`:''),...(!own?[clubBadge(loan?p.loanClub:p)]:[]),
+      e(p.age),e(num(p.rating)),moneyCell(own?p.salary:p.value),expiry];
+  });
+  return table(columns,rows,-1,{layout:loan||today?'records':'flow',playerList:true});
+}
 const state={query:'',pos:'ALL',sort:'rating',scope:'market',maxAge:'',minAge:'',minRating:'',maxFee:'',contract:'',status:'ALL',league:'ALL',nation:'ALL',page:0,scout:{pos:'ALL',age:21,fee:0,region:'ALL'}};
 
 function negotiation(){
@@ -40,16 +52,16 @@ function market(tab){
   const w=m.window;
   const banner=panel('Transferfenster',items([['Status',w.label],['Termin',w.closesISO||w.nextOpenISO]]),{symbol:'calendar'});
   if(tab==='Personal')return staff();
-  if(tab==='Verträge')return banner+panel('Spielerverträge',playerRows(m.own,true),{symbol:'file'});
-  if(tab==='Leihen')return banner+panel('Laufende Leihen',playerRows(m.loans),{symbol:'arrows'})+
-    panel('Eigene Spieler verleihen',playerRows(m.own.filter(p=>!p.loanFrom),true),{symbol:'team'});
+  if(tab==='Verträge')return banner+panel('Spielerverträge',playerRows(m.own,{own:true,today:m.today}),{symbol:'file'});
+  if(tab==='Leihen')return banner+panel('Laufende Leihen',playerRows(m.loans,{loan:true}),{symbol:'arrows'})+
+    panel('Eigene Spieler verleihen',playerRows(m.own.filter(p=>!p.loanFrom),{own:true}),{symbol:'team'});
   const transfers=()=>panel('Vereinbarte Wechsel',cellRows(['Spieler','Termin','Ablöse'],
     m.pending.map(p=>[p.name,p.executeFrom||'–',money(p.fee)])),{symbol:'arrows'});
   if(tab==='Verhandlungen'){
     const offers=m.offers.map(o=>'<div class="list-row"><span><b>'+e(o.player)+'</b><small>'+e(o.buyer)+' · '+e(money(o.fee))+'</small></span>'+
       '<div class="toolbar">'+action('Verhandeln','sale',o.id)+action('Ablehnen','reject',o.id)+'</div></div>').join('');
     return banner+panel('Eingehende Angebote',offers||'<p>Keine offenen Transferangebote.</p>',{symbol:'mail'})+transfers()+
-      panel('Eigene Transferliste',playerRows(m.own.filter(p=>p.listed),true),{symbol:'team'});
+      panel('Eigene Transferliste',playerRows(m.own.filter(p=>p.listed),{own:true}),{symbol:'team'});
   }
   const filters=tab==='Beobachtung'?'':`<label class="field">Spieler finden<input type="search" value="${e(state.query)}" data-club-query></label>`+
     '<details'+(state.filtersOpen?' open':'')+' data-market-filter><summary>Suchfilter</summary>'+
@@ -178,7 +190,7 @@ function profile(p){
       (p.canTransfer&&!p.transferBlocked?action('Transfer verhandeln','buy',p.id,{primary:true}):'')+
       (!p.loanFrom&&!p.free?action('Leihe verhandeln','loan',p.id):'');
   }
-  return `<div class="profile-club">${crest(p.crest)} ${flag(p.nat)} <b>${e(p.club)}</b></div>`+info+
+  return `<div class="profile-club">${p.free?'':crest(p.crest,p.club)} ${flag(p.nat)} <b>${e(p.club)}</b></div>`+info+
     (p.report?p.report.lines.map(l=>'<p>'+e(l)+'</p>').join(''):'')+actions;
 }
 export function clubPage(route,tab){

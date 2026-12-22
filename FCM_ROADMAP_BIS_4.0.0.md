@@ -340,3 +340,9 @@ Nächster Schritt Paket A mit Taktikreitern prüfen.
 team.js trennt die vier Reiter und öffnet Rollen über die volle Breite. Spielphilosophie verwendet applyTacticalPhilosophy und bleibt erhalten. Die echte gespeicherte Vorlage war im Live-Menü erneut sichtbar und wurde nur dort aus der Oberfläche genommen. Stärkedarstellung bleibt auf dem Feld bis zwei Stellen, Kaderwerte bleiben im bisherigen Format. Chromium prüfte Reiterwechsel, Einstellungen und Positionsstärke. Bildvergleich in reports/v3.6.2/screens.
 
 Nächster Schritt P22–P25 auf vorhandene Markt- und Vertragsprojektionen anwenden.
+
+#### B · P22–P25 Spielertabellen · nach 6ed62da
+
+club.js, club-bridge.js, ui.js und design.css verwenden vorhandene flexible Tabellen mit Wappen und vollständigen zugänglichen Vereinsnamen. Vertragsrestlaufzeit samt Datum und Alarmstufe wiederverwendet. Leihgeber und Leihnehmer aus tatsächlicher Leihbeziehung. Chromium und WebKit prüften freien Spieler, beide Leihrichtungen und Verleihaktionen. Vorher und Nachher in screens.
+
+Nächster Schritt Sponsorenkacheln und Verlängerung prüfen.

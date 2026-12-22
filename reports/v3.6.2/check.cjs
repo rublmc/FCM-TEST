@@ -55,6 +55,39 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='B'){
+   const data=await run(`(()=>{
+     const own=getClubPlayers(), rival=GameState.players.find(p=>p.clubId!==GameState.activeClubId);
+     const club=rival.clubId, free=GameState.players.find(p=>p.clubId!==club&&p.clubId!==GameState.activeClubId);
+     Object.assign(rival,{clubId:GameState.activeClubId, loanFrom:club,loanUntil:2027});
+     Object.assign(own[0],{clubId:club,loanFrom:GameState.activeClubId,loanUntil:2027});
+     Object.assign(free,{clubId:'free',name:'Maximilian Musterhausen',transferListed:true});
+     return {club:getAnyClubName(club),incoming:rival.name,outgoing:own[0].name};
+   })()`);
+   await go('market');
+   await page.locator('summary').first().click();
+   await page.locator('[data-setting="club-filter-league"]').selectOption('free');
+   await page.locator('[data-club-query]').fill('Maximilian Musterhausen');
+   await page.getByText('Maximilian Musterhausen',{exact:true}).waitFor();
+   await shot('P22-Vereinslos');
+   if(!before)assert.match(await page.locator('tbody').innerText(),/Vereinslos/);
+   await page.locator('[data-club-query]').fill('');
+   await page.locator('[data-setting="club-filter-league"]').selectOption('ALL');
+   await shot('P22-Suche');
+   await action('tab:3');await shot('P23');
+   if(!before){
+     assert.ok((await page.locator('tbody').innerText()).includes('30.06.'));
+     assert.equal(await page.locator('th').getByText('Verein',{exact:true}).count(),0);
+   }
+   await action('tab:4');await shot('P24-25');
+   if(!before){
+     const rows=page.locator('tbody').first();
+     for(const name of [data.incoming,data.outgoing])
+       assert.equal(await rows.getByRole('row').filter({hasText:name}).getByRole('img',{name:data.club,exact:true}).count(),1);
+     await page.locator('tbody').last().locator('[data-action^="club:player:"]').first().click();
+     await page.getByRole('button',{name:'Spieler verleihen',exact:true}).waitFor();
+   }
+ }
  if(stage==='A'){
    await go('tactics');
    await shot('P21-Aufstellung');

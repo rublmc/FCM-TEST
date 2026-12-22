@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.2 · candidates/v3.6.2 · Build 3602. Ausgangsbranch
 
 Eigenständige statische PWA, Service Worker und versionsgebundene IndexedDB. kernel.js wird aus 2.3.3 und den Bridges unter reports/v3.6.2 mit acorn und eslint-scope erzeugt. cache.py aktualisiert die Integritätsliste. Playwright prüft Chromium und WebKit. Michi bestätigte 242 für 3.6.1. Die laufende Entwicklung folgt ausschließlich P21–P27. Dauerregel zur KI-Übergabe gilt unbefristet. Persönliche Abnahme und Live-Freigabe offen.
 
-Aktuell A · P21 Taktik. team.js trennt die vier Reiter und öffnet Rollen über die volle Breite. Spielphilosophie verwendet applyTacticalPhilosophy und bleibt erhalten. Die echte gespeicherte Vorlage war im Live-Menü erneut sichtbar und wurde nur dort aus der Oberfläche genommen. Stärkedarstellung bleibt auf dem Feld bis zwei Stellen, Kaderwerte bleiben im bisherigen Format. Chromium prüfte Reiterwechsel, Einstellungen und Positionsstärke. Bildvergleich in reports/v3.6.2/screens.
+Aktuell B · P22–P25 Spielertabellen. club.js, club-bridge.js, ui.js und design.css verwenden vorhandene flexible Tabellen mit Wappen und vollständigen zugänglichen Vereinsnamen. Vertragsrestlaufzeit samt Datum und Alarmstufe wiederverwendet. Leihgeber und Leihnehmer aus tatsächlicher Leihbeziehung. Chromium und WebKit prüften freien Spieler, beide Leihrichtungen und Verleihaktionen. Vorher und Nachher in screens.
 
-Nächster Schritt P22–P25 auf vorhandene Markt- und Vertragsprojektionen anwenden.
+Nächster Schritt Sponsorenkacheln und Verlängerung prüfen.
 
 ### Entwicklungsverlauf 3.6.2
 
@@ -19,6 +19,10 @@ Michi hat die Umsetzung autorisiert. Der Remote-Stand enthält seit 00368f9 auss
 #### A · P21 Taktik · nach 4e004b5
 
 team.js trennt die vier Reiter und öffnet Rollen über die volle Breite. Spielphilosophie verwendet applyTacticalPhilosophy und bleibt erhalten. Die echte gespeicherte Vorlage war im Live-Menü erneut sichtbar und wurde nur dort aus der Oberfläche genommen. Stärkedarstellung bleibt auf dem Feld bis zwei Stellen, Kaderwerte bleiben im bisherigen Format. Chromium prüfte Reiterwechsel, Einstellungen und Positionsstärke. Bildvergleich in reports/v3.6.2/screens.
+
+#### B · P22–P25 Spielertabellen · nach 6ed62da
+
+club.js, club-bridge.js, ui.js und design.css verwenden vorhandene flexible Tabellen mit Wappen und vollständigen zugänglichen Vereinsnamen. Vertragsrestlaufzeit samt Datum und Alarmstufe wiederverwendet. Leihgeber und Leihnehmer aus tatsächlicher Leihbeziehung. Chromium und WebKit prüften freien Spieler, beide Leihrichtungen und Verleihaktionen. Vorher und Nachher in screens.
 
 ## Aktueller Einstieg – 22.12.2026, Version 3.6.1 TEST
 

@@ -411,3 +411,14 @@ dialog>header{align-items:flex-start}
 .player-roles label{min-width:0;overflow-wrap:anywhere}
 .player-roles strong,.meter b{white-space:nowrap}
 .team-pitch .shirt-player small:not(.slot-strength){white-space:nowrap}
+.player-list .crest{width:24px;height:27px}
+.player-list .fixed-value,.player-list .amount{white-space:nowrap}
+.player-list .free-club{word-break:normal;overflow-wrap:normal}
+.player-list .loan-direction{display:block;color:var(--muted)}
+.player-list .player-name>span:last-child{overflow-wrap:normal;hyphens:none}
+.player-list.table-flow :is(td,th){padding-inline:3px}
+.player-list.table-flow .cell-value{overflow-wrap:normal}
+@container(max-width:340px){
+  .player-list.table-flow .player-name>span:last-child{overflow-wrap:anywhere}
+  .player-list.table-flow .player-name{flex-wrap:wrap}
+}
