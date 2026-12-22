@@ -1,3 +1,4 @@
+import {selectInbox} from './career.js';
 import {core,clubOps} from './kernel.js';
 import {pressArticle} from './office.js';
 import {btn,row,crest,escape as e} from './ui.js';
@@ -128,6 +129,8 @@ export function connect({show,go,render}){
         (contact?'<div class="toolbar">'+contact+'</div>':m.action&&!['newspaper','transferOffer','player','intlOffer'].includes(m.action)?
           '<p>Weiterführende Aktion noch nicht integriert.</p>':''));
     },
+    'mail-filter'(group){selectInbox(group);render()},
+    'clear-read'(){if(confirm('Alle gelesenen Nachrichten aus allen Kategorien löschen?')){core.clearRead();render()}},
     'mark-read'(){core.read(-1);render()},
     about(){show('FC Manager 27','<p>3.6.1 · Testversion · Korrekturversion</p><p>Eigene Testspielstände. Designvorschauen ändern die Karriere nicht.</p>')},
     offline(){show('App & Offline','<p>'+(navigator.serviceWorker?.controller?'Offline-Cache aktiv.':'Noch kein aktiver Offline-Cache. Online erneut öffnen.')+'</p>')},

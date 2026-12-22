@@ -55,6 +55,62 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='C'){
+   await go('home');await shot('P03-04','.frame');
+   if(!before){
+     assert.equal(await page.locator('.standings tbody tr').count(),7);
+     assert.equal(await page.locator('.game-date').innerText(),await run('formatGameDate(GameState.meta.currentDate,true)'));
+   }
+   await go('tactics');await shot('P01-02','.team-pitch');await check();
+   if(!before){
+     const old=await run('team.tactics().lineup[1]');
+     const oldRating=await run('probe.rates()[1]');
+     await action('pick-slot:pitch:1');await action('pick-slot:pitch:10');await check();
+     assert.equal(await run('team.tactics().lineup[10]'),old);
+     assert.notEqual(await run('probe.rates()[10]'),oldRating);
+     const formations=await run('team.tactics().formations');
+     for(const f of formations){
+       await page.locator('[data-team="tactic:formation"]').first().selectOption(f);
+       await check();
+     }
+     console.log('P01-04',formations.length,oldRating,await run('probe.rates()[10]'));
+   }
+   await run('team.train("mode","manual")');
+   await go('training');await shot('P06');
+   if(!before)assert.equal(await page.locator('[data-team^="unit:"]').count(),0);
+   await action('tab:1');await shot('P05');
+   if(!before){
+     const day=page.locator('.training-day[aria-current=date] b');
+     const prev=await day.innerText();
+     const unit=page.locator('[data-team="unit:1-am"]');
+     await unit.selectOption('frei');assert.equal(await run('team.training().plan[1].am'),'frei');
+     await run('GameState.meta.currentDate=toISODate(addDaysDate(fromISODate(GameState.meta.currentDate),1))');
+     await action('tab:1');assert.notEqual(await day.innerText(),prev);
+   }
+   await go('market');await page.locator('summary').first().click();
+   const nat=page.locator('[data-setting=club-filter-nation]');
+   if(!before)assert.ok(await nat.evaluate(el=>[...el.options].every(o=>o.value!==o.text)));
+   await nat.selectOption('DE');assert.equal(await nat.inputValue(),'DE');await shot('P07','[data-market-filter]');
+   console.log('P05-07 OK');
+   const cup=await run(`ensureCompetitionsInitialized();getClubPlayers()[0].seasonGoals=3;
+     const testCup=Object.values(GameState.cups.comps).find(c=>c.teams.includes(GameState.activeClubId)&&c.rounds[0]?.matches.length);
+     Object.assign(testCup.rounds[0].matches[0],{played:true,homeGoals:1,awayGoals:0,events:[{type:'goal',side:'home',playerName:'Pokaltester'}]});'cup:'+testCup.id`);
+   await go('league');await shot('P10');const comp=page.locator('[data-match-change=competition]');
+   const count=await comp.locator('option').count();
+   if(!before)assert.deepEqual(await comp.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value)),await run('[GameState.clubs[GameState.activeClubId].leagueId,...Object.values(GameState.cups.comps).filter(c=>c.teams.includes(GameState.activeClubId)).map(c=>"cup:"+c.id)]'));
+   await action('tab:1');if(!before)assert.ok(await comp.locator('option').count()>count);
+   await comp.selectOption(cup);await shot('P11');
+   if(!before)assert.match(await page.locator('#content').innerText(),/Spielplan[\s\S]+Torschützen[\s\S]+Pokaltester/);
+   await run(`GameState.inbox=[{title:"Gelesen",cat:"press",read:true},{title:"Ungelesen",cat:"training",read:false},{title:"Aktion",read:false,action:{type:"agendaGo",kind:"coach"}}].map((m,i)=>({...m,id:i,text:'Test',date:GameState.meta.currentDate}))`);
+   await go('office');await shot('P15');
+   if(!before){
+     assert.match(await page.locator('.message-row').first().innerText(),/Aktion/);
+     await action('mail-filter:players');assert.equal(await page.locator('.message-row').count(),1);
+     await action('mail-filter:all');await action('clear-read');
+     assert.deepEqual(await run('GameState.inbox.map(m=>m.title)'),['Ungelesen','Aktion']);
+     await action('message:1');assert.ok(await run('GameState.inbox[1].read'));
+   }
+ }
  if(stage==='B'){
    await run("GameState.intl.quali=drawQualification('EM',2028);GameState.intl.lastCalled={[intlFollowNat()]:natCandidates(intlFollowNat()).slice(0,20).map(p=>p.id)};ensureStatistics().transfers=[['Maximilian Musterhausen',85500000,...Object.keys(GameState.clubs).slice(0,2),'2026/27']]"); 
    for(const [name,route,tab,sel] of [['P08','league',4,'.panel:has(h2:text("Nationalkader"))'],['P08-Quali','league',4,'.grid>.panel'],['P09','league',1,'.standings'],['P12','academy',1,'.table-youth'],['P13','statistics',2,'#content'],['P14','statistics',4,'#content'],['P08-Turnier','league',4,'.grid']]){

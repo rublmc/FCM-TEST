@@ -401,3 +401,9 @@ dialog>header{align-items:flex-start}
   :is(.table-records,.table-youth) .cell-label:not(:empty){display:block;color:var(--muted);font-size:.85em}
   :is(.table-records,.table-youth) .text-button{min-height:28px;hyphens:none}
 }
+.clubbar .game-date{color:var(--lime);white-space:nowrap;overflow-wrap:normal}
+.training-day[aria-current=date]{border-inline-start:3px solid var(--lime);padding-inline:6px;background:#214a18}
+.training-day[aria-current=date]>b,.training-today{color:var(--lime)}
+.toolbar.mail-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(99px,1fr));gap:4px}
+.toolbar.mail-groups button{white-space:nowrap;padding-inline:3px}
+[data-route=office] .message-row i{max-inline-size:none;white-space:nowrap}

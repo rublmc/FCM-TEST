@@ -179,7 +179,7 @@ function training(tab) {
   const t=team.training();
   const units=Object.fromEntries(t.units.map(([k,label])=>[k,label]));
   const weekly=[1,2,3,4,5,6,0].map(day=>
-    `<div class="training-day"><b>${e(t.weekdays[day])}</b>${choices('Vormittag','unit:'+day+'-am',units,t.plan[day]?.am||'frei')}${choices('Nachmittag','unit:'+day+'-pm',units,t.plan[day]?.pm||'frei')}</div>`).join('');
+    `<div class="training-day" ${day===t.today?'aria-current="date"':''}><b>${e(t.weekdays[day])}${day===t.today?' · Heute':''}</b>${choices('Vormittag','unit:'+day+'-am',units,t.plan[day]?.am||'frei')}${choices('Nachmittag','unit:'+day+'-pm',units,t.plan[day]?.pm||'frei')}</div>`).join('');
   if (tab==='Einheiten') return panel('Trainingseinheiten',t.units.map(([,label,desc,drain])=>`<p><b>${e(label)}</b> · ${e(desc)} · Belastung ${e(drain)}</p>`).join(''),{symbol:'training'});
   if (tab==='Spielerwerte') {
     const sorters={pos:'Position',bonus:'Stärkebonus',...Object.fromEntries(t.attributes)};
@@ -192,18 +192,18 @@ function training(tab) {
       ]),-1,{layout:'training'})+
       '<p class="attribute-key">'+t.attributes.map(([,label,short])=>e(short)+' '+e(label)).join(' · ')+'</p>',{symbol:'team'});
   }
-  const plan=panel('Wochenplan',t.mode==='manual'?weekly+btn('Standardplan','train-action:default')+btn('Vorschlag Co-Trainer','train-action:copy'):'<p>Der Co-Trainer plant abhängig vom Spielplan und der Frische.</p>',{symbol:'calendar'});
+  const plan=panel('Wochenplan',(t.mode==='manual'?weekly+btn('Standardplan','train-action:default')+btn('Vorschlag Co-Trainer','train-action:copy'):'<p class="training-today">Heute · '+e(t.weekdays[t.today])+'</p><p>Der Co-Trainer plant abhängig vom Spielplan und der Frische.</p>'),{symbol:'calendar'});
   const upcoming=panel('Nächste Einheiten',t.upcoming.length?table(['Tag','Vormittag','Nachmittag'],t.upcoming.map(d=>[e(d.date),e(units[d.am]),e(units[d.pm])])):'<p>Vor der nächsten Begegnung ist kein Trainingstag angesetzt.</p>',{symbol:'calendar'});
-  const mode=panel('Trainingssteuerung',choices('Planung','train:mode',{co:'Co-Trainer',manual:'Selbst planen'},t.mode)+
-    '<p>Trainingswirkung '+number(t.efficiency*100,0)+' %</p>',{symbol:'training'});
+  const mode=panel('Trainingssteuerung',choices('Planung','train:mode',{co:'Co-Trainer',manual:'Selbst planen'},t.mode),{symbol:'training'});
   const report=t.report;
   const reportPanel=panel('Trainingsbericht',report?`<p>${e(report.from)} – ${e(report.to)} · Frische ${e(report.fitBefore)} → ${e(report.fitAfter)} %</p>`+
     (report.vacation?'<p>Sommerpause</p>':facts(Object.entries(report.units||{}).map(([k,count])=>[units[k]||k,count])))+
     facts([['Taktik',report.team?.tactics?.join(' → ')],['Pressing',report.team?.pressing?.join(' → ')],['Standards',report.team?.standards?.join(' → ')]])+
     (report.skills||[]).map(x=>'<p>'+e(x)+'</p>').join(''):'<p>Für diese Karriere ist noch kein Trainingsbericht gespeichert.</p>',{symbol:'file'});
-  const teamValues=panel('Mannschaftswerte',meter('Taktik',Math.round(t.team.tactics))+meter('Pressing',Math.round(t.team.pressing))+
+  const teamValues=panel('Mannschaftswerte','<p>Trainingswirkung '+number(t.efficiency*100,0)+' %</p>'+meter('Taktik',Math.round(t.team.tactics))+meter('Pressing',Math.round(t.team.pressing))+
     meter('Standards',Math.round(t.team.standards))+meter('Frische',Math.round(t.fitness)),{symbol:'chart'});
-  return arranged('training',{upcoming,mode,team:teamValues,week:plan,report:reportPanel});
+  if(tab==='Trainingsplan')return arranged('training',{mode,week:plan});
+  return arranged('training',{upcoming,team:teamValues,report:reportPanel});
 }
 export const teamRoutes=['squad','tactics','training'];
 export function teamPage(route,tab) {

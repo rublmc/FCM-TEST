@@ -65,7 +65,7 @@ function marketProjection(criteria){
     const page=Math.max(0,Number(view.page)||0);
     return {total:list.length,players:list.slice(page*40,page*40+40).map(projectClubPlayer),window:getTransferWindow(),
         filters:search?{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
-            nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,COUNTRY_LABELS[n]||n]),
+            nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,nationality(n).name]),
             years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)}:null,
         own:getClubPlayers().map(projectClubPlayer),pending:getPendingTransfers().map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
         offers:(GameState.transferOffers||[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),

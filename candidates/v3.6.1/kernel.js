@@ -4499,10 +4499,26 @@ function processBirthdays(oldISO, newISO) {
         }
     });
 }
+const INBOX_GROUPS = {
+    important: { icon: '⭐', label: 'WICHTIG' },
+    transfer: { icon: '💼', label: 'TRANSFERS' },
+    players: { icon: '👥', label: 'SPIELER' },
+    club: { icon: '🏟️', label: 'VEREIN' },
+    press: { icon: '📰', label: 'PRESSE' }
+};
+const INBOX_CAT_GROUP = {
+    transfer: 'transfer', loan: 'transfer',
+    injury: 'players', discipline: 'players', mood: 'players', birthday: 'players', training: 'players', squad: 'players', private: 'players', youth: 'players', contract: 'players',
+    newspaper: 'press', press: 'press', interview: 'press'
+};
 const INBOX_LIMIT = 150;
 function isInboxImportant(m) {
     if (m.action && m.action.type !== 'newspaper') return true;
     return /^(Angebot für|Anfrage für|Wechselwunsch|Ultimatum|Entlassung|Krisengespräch)/i.test(m.title || '') || (m.cat === 'coach');
+}
+function inboxGroupOf(m) {
+    if (isInboxImportant(m)) return 'important';
+    return INBOX_CAT_GROUP[m.cat] || 'club';
 }
 const INBOX_DIGESTS = [
     { key: 'tr', icon: '📰', cat: 'transfer', title: 'Transfer-Ticker der Woche', test: (icon, title, cat) => cat === 'transfer' && (icon === '📰' || /^Transferliste: /.test(title || '')), setting: 'transferNews' },
@@ -21670,16 +21686,16 @@ function dashboard(){
     }
     const g=GameState,c=g.clubs[g.activeClubId],cap=Number(c.stadium.capacity);
     const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
-    const first=Math.max(0,Math.min(rank-2,standings.length-5));
+    const first=Math.max(0,Math.min(rank-3,standings.length-7));
     return {
         name:c.name,manager:g.meta.managerName,league:g.leagues[c.leagueId].name,season:g.meta.season,
         day:g.meta.matchday,total:getLeagueTotalMatchdays(c.leagueId),date:formatGameDate(g.meta.currentDate,true),
         crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
         stadium:{name:getStadiumDisplayName(c),capacity:cap,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
-        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+5).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
+        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
         tasks:buildActionItems().map(t=>({text:t.text.replace(/<\/?strong>/g,''),target:t.goto||t.act})),
-        unread:getUnreadInboxCount(),messages:g.inbox.map(m=>({title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type})),
+        unread:getUnreadInboxCount(),groups:INBOX_GROUPS,messages:g.inbox.map((m,index)=>({index,group:inboxGroupOf(m),title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type})),
         events:getUpcomingOverview().map(e=>({date:formatGameDate(e.iso,true),text:e.text}))
     };
 }
@@ -21743,6 +21759,11 @@ export const core={
         if(key==='packageAudio'){PackageAudio.stopAll(true);SoundFX.stopAmbience();SoundFX.syncAmbience();}
     },
     snapshot:()=>sessionSlot?dashboard():null,
+    clearRead(){
+        if(!sessionSlot||matchBusy())return;
+        GameState.inbox=GameState.inbox.filter(m=>!m.read);
+        saveGame();
+    },
     read(index){if(!sessionSlot)return;GameState.inbox.forEach((m,i)=>{if(index===i||index===-1)m.read=true});saveGame()}
 };
 
@@ -21911,6 +21932,7 @@ function trainingView() {
         mode:t.mode, plan:structuredClone(t.plan), team:{...t.team}, report:structuredClone(t.lastReport),
         upcoming:getUpcomingTrainingDays(10).map(d=>({...d,date:formatGameDate(d.iso)})),
         units:TRAINING_UNIT_ORDER.map(k=>[k,TRAINING_UNITS[k].label,TRAINING_UNITS[k].desc,TRAINING_UNITS[k].drain]),
+        today:fromISODate(GameState.meta.currentDate||getCurrentGameDate()).getDay(),
         weekdays:WEEKDAY_LONG.slice(), efficiency:getTrainingEfficiency(), fitness:getTeamFreshness(),
         attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label,TRAIN_ATTRS[k].short]),
         players:getClubPlayers().map(p=>({
@@ -22174,19 +22196,37 @@ function historyReports(){
             netBalance:r.netBalance};
     });
 }
-function competitions(id) {
+function cupScorers(comp){
+    const totals=new Map();
+    for(const round of comp.rounds)for(const match of round.matches){
+        if(!match.played)continue;
+        for(const event of match.events||[]){
+            if(event.type!=='goal'||!event.playerName)continue;
+            const club=event.side==='home'?match.homeId:match.awayId;
+            // Stored live results only retain the scorer's name and side.
+            const key=JSON.stringify([club,event.playerName]);
+            if(!totals.has(key))totals.set(key,[event.playerName,getAnyClubName(club),0]);
+            totals.get(key)[2]++;
+        }
+    }
+    return [...totals.values()].sort((a,b)=>b[2]-a[2]);
+}
+function competitions(id,own=false) {
     const g=GameState;
     const league=Object.values(g.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]);
     const cups=Object.values(g.cups?.comps||{}).map(c=>['cup:'+c.id,c.name]);
-    id=id||g.clubs[g.activeClubId]?.leagueId;
+    const current=g.clubs[g.activeClubId]?.leagueId;
+    const choices=[...league,...cups].filter(([key])=>!own||key===current||
+        (key.startsWith('cup:')&&g.cups.comps[key.slice(4)].teams.includes(g.activeClubId)));
+    if(!choices.some(([key])=>key===id))id=current;
     if(id.startsWith('cup:')){
         const comp=g.cups?.comps?.[id.slice(4)];
         if(!comp)return null;
-        return {id,choices:[...league,...cups],table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})):[],
+        return {id,choices,scorers:cupScorers(comp),table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})):[],
             days:comp.rounds.map(r=>({label:r.name,date:r.date,matches:r.matches.map(fixtureProjection)}))};
     }
     return {
-        id,choices:[...league,...cups],scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})),
+        id,choices,scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})),
         days:(g.schedule[id]?.matchdays||[]).map(r=>({label:r.matchday+'. Spieltag',date:r.date,matches:r.matches.map(fixtureProjection)}))
     };
 }
@@ -22486,7 +22526,7 @@ function marketProjection(criteria){
     const page=Math.max(0,Number(view.page)||0);
     return {total:list.length,players:list.slice(page*40,page*40+40).map(projectClubPlayer),window:getTransferWindow(),
         filters:search?{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
-            nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,COUNTRY_LABELS[n]||n]),
+            nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,nationality(n).name]),
             years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)}:null,
         own:getClubPlayers().map(projectClubPlayer),pending:getPendingTransfers().map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
         offers:(GameState.transferOffers||[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),

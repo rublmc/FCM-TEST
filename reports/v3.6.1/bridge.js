@@ -113,16 +113,16 @@ function dashboard(){
     }
     const g=GameState,c=g.clubs[g.activeClubId],cap=Number(c.stadium.capacity);
     const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
-    const first=Math.max(0,Math.min(rank-2,standings.length-5));
+    const first=Math.max(0,Math.min(rank-3,standings.length-7));
     return {
         name:c.name,manager:g.meta.managerName,league:g.leagues[c.leagueId].name,season:g.meta.season,
         day:g.meta.matchday,total:getLeagueTotalMatchdays(c.leagueId),date:formatGameDate(g.meta.currentDate,true),
         crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
         stadium:{name:getStadiumDisplayName(c),capacity:cap,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
-        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+5).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
+        next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestSource(g.clubs[r.clubId])]),
         tasks:buildActionItems().map(t=>({text:t.text.replace(/<\/?strong>/g,''),target:t.goto||t.act})),
-        unread:getUnreadInboxCount(),messages:g.inbox.map(m=>({title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type})),
+        unread:getUnreadInboxCount(),groups:INBOX_GROUPS,messages:g.inbox.map((m,index)=>({index,group:inboxGroupOf(m),title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type})),
         events:getUpcomingOverview().map(e=>({date:formatGameDate(e.iso,true),text:e.text}))
     };
 }
@@ -186,5 +186,10 @@ export const core={
         if(key==='packageAudio'){PackageAudio.stopAll(true);SoundFX.stopAmbience();SoundFX.syncAmbience();}
     },
     snapshot:()=>sessionSlot?dashboard():null,
+    clearRead(){
+        if(!sessionSlot||matchBusy())return;
+        GameState.inbox=GameState.inbox.filter(m=>!m.read);
+        saveGame();
+    },
     read(index){if(!sessionSlot)return;GameState.inbox.forEach((m,i)=>{if(index===i||index===-1)m.read=true});saveGame()}
 };

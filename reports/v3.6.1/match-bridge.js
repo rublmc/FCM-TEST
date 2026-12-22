@@ -177,19 +177,37 @@ function historyReports(){
             netBalance:r.netBalance};
     });
 }
-function competitions(id) {
+function cupScorers(comp){
+    const totals=new Map();
+    for(const round of comp.rounds)for(const match of round.matches){
+        if(!match.played)continue;
+        for(const event of match.events||[]){
+            if(event.type!=='goal'||!event.playerName)continue;
+            const club=event.side==='home'?match.homeId:match.awayId;
+            // Stored live results only retain the scorer's name and side.
+            const key=JSON.stringify([club,event.playerName]);
+            if(!totals.has(key))totals.set(key,[event.playerName,getAnyClubName(club),0]);
+            totals.get(key)[2]++;
+        }
+    }
+    return [...totals.values()].sort((a,b)=>b[2]-a[2]);
+}
+function competitions(id,own=false) {
     const g=GameState;
     const league=Object.values(g.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]);
     const cups=Object.values(g.cups?.comps||{}).map(c=>['cup:'+c.id,c.name]);
-    id=id||g.clubs[g.activeClubId]?.leagueId;
+    const current=g.clubs[g.activeClubId]?.leagueId;
+    const choices=[...league,...cups].filter(([key])=>!own||key===current||
+        (key.startsWith('cup:')&&g.cups.comps[key.slice(4)].teams.includes(g.activeClubId)));
+    if(!choices.some(([key])=>key===id))id=current;
     if(id.startsWith('cup:')){
         const comp=g.cups?.comps?.[id.slice(4)];
         if(!comp)return null;
-        return {id,choices:[...league,...cups],table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})):[],
+        return {id,choices,scorers:cupScorers(comp),table:comp.type==='euro'?computeEuroTable(comp).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})):[],
             days:comp.rounds.map(r=>({label:r.name,date:r.date,matches:r.matches.map(fixtureProjection)}))};
     }
     return {
-        id,choices:[...league,...cups],scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})),
+        id,choices,scorers:getLeagueTopScorers(id).map(p=>[p.name,getAnyClubName(p.clubId),p.seasonGoals]),table:computeLeagueStandings(id).map(row=>({...row,crest:clubCrestSource(g.clubs[row.clubId])})),
         days:(g.schedule[id]?.matchdays||[]).map(r=>({label:r.matchday+'. Spieltag',date:r.date,matches:r.matches.map(fixtureProjection)}))
     };
 }

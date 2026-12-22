@@ -173,17 +173,20 @@ function national(){
 }
 function league(tab){
   if(tab==='Nationalteams')return national();
-  const c=matchOps.competitions(ui.competition);
+  const c=matchOps.competitions(ui.competition,tab==='Wettbewerbe');
   if(!c)return '';
-  const selected=Number(ui.day)||0;
+  const selected=c.id===ui.competition?Number(ui.day)||0:0;
   const day=c.days[selected];
   const menu=choice('Wettbewerb','competition',c.choices,c.id);
   const standings=table(['#','Verein','Sp','Tore','Pkt'],c.table.map((v,i)=>[i+1,`<span class="standings-club">${crest(v.crest)}<span>${e(v.name)}</span></span>`,e(v.played),e(v.gf+':'+v.ga),e(v.points)]),-1,{layout:'flow'});
   const schedule=c.days.length?choice('Spieltag oder Runde','day',c.days.map((d,i)=>[i,d.label+(d.date?' · '+d.date:'')]),selected)+
     (day?table(['Heim','Ergebnis','Gast'],day.matches.filter(m=>tab!=='Ergebnisse'||m.homeGoals!=null).map(m=>[e(m.homeName),m.homeGoals==null?'–':e(m.homeGoals+':'+m.awayGoals),e(m.awayName)]),-1,{layout:'flow'}):''):'<p>Keine Begegnungen angesetzt.</p>';
-  const goals=c.scorers?.length?panel('Torschützen',table(['Spieler','Verein','Tore'],c.scorers.map(r=>r.map(e)),-1,{layout:'flow'}),{symbol:'pitch'}):'';
-  return panel('Wettbewerb',menu,{symbol:'cup'})+(tab==='Tabelle'||tab==='Wettbewerbe'?panel('Tabelle',c.table.length?standings:'<p>Für diese Runde gibt es keine Tabelle.</p>',{symbol:'cup',classes:'standings'})+goals:'')+
-    (tab!=='Tabelle'?panel(tab==='Ergebnisse'?'Ergebnisse':'Spielplan',schedule,{symbol:'calendar'}):'');
+  const goals=panel('Torschützen',c.scorers.length?table(['Spieler','Verein','Tore'],c.scorers.map(r=>r.map(e)),-1,{layout:'flow'}):'<p>Noch keine Torschützen erfasst.</p>',{symbol:'pitch'});
+  const showTable=c.table.length&&(tab==='Tabelle'||tab==='Wettbewerbe');
+  const fixtures=panel(tab==='Ergebnisse'?'Ergebnisse':'Spielplan',schedule,{symbol:'calendar'});
+  return panel('Wettbewerb',menu,{symbol:'cup'})+(showTable?
+    panel('Tabelle',standings,{symbol:'cup',classes:'standings'})+goals+(tab==='Wettbewerbe'?fixtures:''):
+    fixtures+goals);
 }
 function breakPlanner(){
   const p=matchOps.breakCalendar();

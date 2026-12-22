@@ -163,6 +163,7 @@ function trainingView() {
         mode:t.mode, plan:structuredClone(t.plan), team:{...t.team}, report:structuredClone(t.lastReport),
         upcoming:getUpcomingTrainingDays(10).map(d=>({...d,date:formatGameDate(d.iso)})),
         units:TRAINING_UNIT_ORDER.map(k=>[k,TRAINING_UNITS[k].label,TRAINING_UNITS[k].desc,TRAINING_UNITS[k].drain]),
+        today:fromISODate(GameState.meta.currentDate||getCurrentGameDate()).getDay(),
         weekdays:WEEKDAY_LONG.slice(), efficiency:getTrainingEfficiency(), fitness:getTeamFreshness(),
         attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label,TRAIN_ATTRS[k].short]),
         players:getClubPlayers().map(p=>({

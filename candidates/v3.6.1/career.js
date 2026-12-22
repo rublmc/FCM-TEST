@@ -8,7 +8,7 @@ export function notification(count){
 }
 
 export function clubbar(g){
-  return g?`<section class="clubbar"><div>${crest(g.crest)}<span><b>${e(g.name)}</b><small>${e(g.league)}</small></span></div><div>${icon('calendar')}<span><small>Saison</small><b>${e(g.season)}</b></span></div><div>${icon('pitch')}<span><small>Spieltag</small><b>${e(g.day)} / ${e(g.total)}</b></span></div></section>`:'';
+  return g?`<section class="clubbar"><div>${crest(g.crest)}<span><b>${e(g.name)}</b><small>${e(g.league)}</small><small class="game-date">${e(g.date)}</small></span></div><div>${icon('calendar')}<span><small>Saison</small><b>${e(g.season)}</b></span></div><div>${icon('pitch')}<span><small>Spieltag</small><b>${e(g.day)} / ${e(g.total)}</b></span></div></section>`:'';
 }
 function stadium(s){
   const art=stadiumGraphic({...s,name:e(s.name)},true);
@@ -23,8 +23,23 @@ function next(g){
   return `<div class="match"><small>${e(f.label)}</small><div class="duel">${pair.join('<strong>VS</strong>')}</div>
     <div class="match-meta">${icon('calendar')} ${e(f.date)} ${f.time?icon('clock')+e(f.time):''}</div></div>`+link('Spielvorbereitung ›','prep',{primary:true});
 }
+let group='all';
+export function selectInbox(value){group=value}
+function mailbox(g){
+  const messagesForGroup=g.messages.filter(m=>group==='all'||group===m.group);
+  const pinned=m=>!m.read&&m.action&&m.action!=='newspaper';
+  const sorted=messagesForGroup.filter(pinned).concat(messagesForGroup.filter(m=>!pinned(m)));
+  const filters=Object.entries({all:{label:'Alle'},...g.groups}).map(([id,{label}])=>{
+    const unread=g.messages.filter(m=>!m.read&&(id==='all'||m.group===id)).length;
+    return btn(e(label)+(unread?' ('+unread+')':''),'mail-filter:'+id,{attrs:'aria-pressed="'+(group===id)+'"'});
+  });
+  return '<div class="toolbar mail-groups">'+filters.join('')+'</div><div class="toolbar">'+
+    (g.unread?btn('Alle als gelesen','mark-read',{icon:'check'}):'')+
+    btn('Gelesene löschen','clear-read',{attrs:g.unread===g.messages.length?'disabled':''})+
+    '</div>'+messages({messages:sorted},Infinity);
+}
 function messages(g,n){
-  return g.messages.slice(0,n).map((m,i)=>row((m.read?'':'<strong class="new-dot">● </strong>')+e(m.title),e(String(m.text||'').slice(0,n===3?36:68))+(m.text?.length>(n===3?36:68)?'…':''),'message:'+i,'mail',n===3?'›':e(m.date)).replace('class="', 'class="message-row ')).join('')||'<p>Keine Nachrichten.</p>';
+  return g.messages.slice(0,n).map((m,i)=>row((m.read?'':'<strong class="new-dot">● </strong>')+e(m.title),e(String(m.text||'').slice(0,n===3?36:68))+(m.text?.length>(n===3?36:68)?'…':''),'message:'+(m.index??i),'mail',n===3?'›':e(m.date)).replace('class="', 'class="message-row ')).join('')||'<p>Keine Nachrichten.</p>';
 }
 function tasks(g){
   const targets={inbox:'office',contracts:'market',sponsors:'sponsor',tactics:'tactics',squadmarket:'market',calendar:'calendar',agenda:'calendar',intl:'league',natlive:'league'};
@@ -66,7 +81,7 @@ export function careerPage(route,tab,g,state){
     if(tab==='Berichte')return officeReports();
     if(tab==='Presse')return pressReports();
     if(tab==='Chronik')return clubArchive();
-    return panel('Nachrichten',messages(g,g.messages.length)+(g.unread?btn('Alle als gelesen','mark-read',{icon:'check'}):''),{symbol:'mail'});
+    return panel('Nachrichten',mailbox(g),{symbol:'mail'});
   }
   const s=g.stadium;
   const recent=g.lastResult;
