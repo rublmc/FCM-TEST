@@ -299,3 +299,15 @@ Regressionen, alte JSON-Kopien, Cachewechsel mit kontrollierter Aktivierung und 
 Ausgeliefert ist e2fa2107490c3b3ac06296a6273a28ef082b5aa3, festgelegt durch 80c7b7d im FCM-TEST-Pages-Workflow. [Lauf 50990320477](https://github.com/rublmc/FCM-TEST/actions/runs/50990320477) nach vorübergehendem 503 bei der 3.6.0-Kontrolle erfolgreich. Beide Versionen separat per HTTPS verglichen. 3.6.1 öffnet mit HTTP 200, Startseite und 35 Kandidatendateien stimmen. Chromium und WebKit legten eine Testkarriere an und öffneten diese offline. WebKit lieferte nach getrennter Verbindung die Startseite per Service Worker. Installierbarkeitsprüfung in regulärem Chromium-Profil ohne Fehler. Nachweise unter reports/v3.6.1/tests.
 
 Die offenen Punkte betreffen die persönliche iPhone-Abnahme, Hörprobe mit privater 242 und reale Geräteleistung. Weiter erst nach Michis Rückmeldung. Keine Live-Änderung und keine Folgeversion.
+
+
+## Persönliche Abnahme 3.6.1 – weitere Rückmeldung 22.12.2026, 15:45
+
+Sieben Screenshots IMG_5543–5549 im Chat, nicht hochgeladen. Neue offene Befunde/Änderungswünsche (keine Programmierfreigabe):
+- P21 (IMG_5543–5545): Taktikmodul zeigt unter Aufstellung zusätzlich Taktik, Standards und Kapitän trotz eigener Reiter. Inhalte je Reiter trennen, Funktionen erhalten.
+- P22 (IMG_5546): Transfersuchtabelle Vereinsnamen durch Vereinswappen ersetzen, möglichst eine Zeile pro Spieler.
+- P23 (IMG_5547): Spielerverträge ohne Vereinsspalte, da eigene Spieler.
+- P24 (IMG_5548): Laufende Leihen mit Wappen des Leihvereins statt Vereinsname.
+- P25 (IMG_5548): Eigene Spieler verleihen ohne Vereinsspalte.
+- P26 (IMG_5549): Sponsoren-Schaltfläche Verlängern ohne Wortumbruch (aktuell Verlänger/n).
+Ergänzende Vorschläge von Dizzy Dot, noch nicht abgestimmt: Vereinslos statt free und neutrales Symbol, abgeschnittene Rollenbezeichnungen/Prozentwerte korrigieren (IMG_5544), kompakte Tabellen bei Erhalt relevanter Informationen. Bestehendes Design und Mechanik schützen. Persönliche Abnahme weiterhin offen; keine neue Version festgelegt, keine Programmierung oder Veröffentlichung. Weitere Rückmeldungen sammeln.
