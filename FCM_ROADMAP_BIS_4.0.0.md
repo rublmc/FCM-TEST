@@ -320,3 +320,7 @@ Weitere Vorschläge aus Sichtprüfung IMG_5543–5549, noch nicht abgestimmt: Ta
 
 ## Persönliche Prüfung – vorläufiger Abschluss der Befundsammlung
 Michi meldet, dass er nichts mehr Offensichtliches gefunden hat. Keine ausdrückliche vollständige Abnahme, kein bestätigter Originalsound-/Gerätetest und keine Live-Freigabe daraus ableiten. Vorschlag Dizzy Dot: 3.6.2 gezielte Korrektur P21–P27, Pakete A Taktik, B Tabellen/Verträge/Leihen, C Sponsoren, D Wappen, E gezielte Regression und Abnahme. Ergänzende Sichtprüfungsvorschläge weiterhin zur Zustimmung offen. Version und Arbeitsauftrag noch nicht freigegeben; keine Programmierung. Vor Folgeplanung insbesondere P17 Originalsound und verbleibende ursprüngliche Funktionsmatrix klären.
+
+
+## Persönliche Rückmeldung P17 – 22.12.2026, 21:07
+Michi bestätigt: „Das Grundrauschen funktioniert.“ P17 kontinuierliches Stadiongrundrauschen persönlich bestätigt; keine weitergehende Bestätigung sämtlicher Crossfade-, Unterbrechungs-, Offline- oder Geräteprüfungen daraus ableiten. Für vorgeschlagene 3.6.2 funktionierendes Soundsystem schützen, keine unnötigen Änderungen, gezielte Regression. P21–P27 offen, ergänzende Vorschläge und Auftrag 3.6.2 noch abzustimmen. Keine vollständige Abnahme oder Live-Freigabe, keine Programmierung.
