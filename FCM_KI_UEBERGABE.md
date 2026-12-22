@@ -1,5 +1,25 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller Einstieg – Version 3.6.2 TEST
+
+rublmc/FCM-TEST · dev/v3.6.2 · candidates/v3.6.2 · Build 3602. Ausgangsbranch dev/v3.6.1 bei 4e004b5ad74fa2e7d1f9b92ff8e2d9304435e57f, ausgelieferte Referenz e2fa210. Das geprüfte Archiv 3.6.1 und /FCM-TEST/test-v3601/ dienen der Wiederherstellung. Ziel /FCM-TEST/test-v3602/.
+
+Eigenständige statische PWA, Service Worker und versionsgebundene IndexedDB. kernel.js wird aus 2.3.3 und den Bridges unter reports/v3.6.2 mit acorn und eslint-scope erzeugt. cache.py aktualisiert die Integritätsliste. Playwright prüft Chromium und WebKit. Michi bestätigte 242 für 3.6.1. Die laufende Entwicklung folgt ausschließlich P21–P27. Dauerregel zur KI-Übergabe gilt unbefristet. Persönliche Abnahme und Live-Freigabe offen.
+
+Aktuell A · P21 Taktik. team.js trennt die vier Reiter und öffnet Rollen über die volle Breite. Spielphilosophie verwendet applyTacticalPhilosophy und bleibt erhalten. Die echte gespeicherte Vorlage war im Live-Menü erneut sichtbar und wurde nur dort aus der Oberfläche genommen. Stärkedarstellung bleibt auf dem Feld bis zwei Stellen, Kaderwerte bleiben im bisherigen Format. Chromium prüfte Reiterwechsel, Einstellungen und Positionsstärke. Bildvergleich in reports/v3.6.2/screens.
+
+Nächster Schritt P22–P25 auf vorhandene Markt- und Vertragsprojektionen anwenden.
+
+### Entwicklungsverlauf 3.6.2
+
+#### Auftrag und Ausgangsstand · nach 4e004b5
+
+Michi hat die Umsetzung autorisiert. Der Remote-Stand enthält seit 00368f9 ausschließlich Dokumentation. Alter Kandidat und Archiv bleiben verfügbar.
+
+#### A · P21 Taktik · nach 4e004b5
+
+team.js trennt die vier Reiter und öffnet Rollen über die volle Breite. Spielphilosophie verwendet applyTacticalPhilosophy und bleibt erhalten. Die echte gespeicherte Vorlage war im Live-Menü erneut sichtbar und wurde nur dort aus der Oberfläche genommen. Stärkedarstellung bleibt auf dem Feld bis zwei Stellen, Kaderwerte bleiben im bisherigen Format. Chromium prüfte Reiterwechsel, Einstellungen und Positionsstärke. Bildvergleich in reports/v3.6.2/screens.
+
 ## Aktueller Einstieg – 22.12.2026, Version 3.6.1 TEST
 
 Maßgeblicher Stand: dev/v3.6.1, zuletzt vor dieser Dokumentationsänderung 00368f92aa2a7a2a34696e2f58f8265b8184995b. Ausgelieferter Kandidat e2fa2107490c3b3ac06296a6273a28ef082b5aa3, candidates/v3.6.1, Build 3601. [Test-PWA](https://rublmc.github.io/FCM-TEST/test-v3601/). Pakete A–E umgesetzt und technisch geprüft laut Codex-Berichten; persönliche Abnahme einschließlich Originalsound 242, iOS-Unterbrechungen und realer Geräteleistung offen. Keine Live-Freigabe, keine Folgeversion beauftragt. Nächster Schritt: Michis persönliche Prüfung und konkrete Rückmeldung abwarten. Die nachfolgenden historischen Abschnitte zu 3.6.0 sind keine aktuellen Arbeitsaufträge; die neueren Entscheidungen und Berichte am Ende sind maßgeblich. Dauerregel zur KI-Übergabe gilt unbefristet. Diese Aktualisierung ist ausschließlich Dokumentation im Versionsbranch; keine neuen Tests, kein Spielcode, kein Pages-Deployment und keine Änderung des bereits geprüften ZIP. Die Live-Unverändertheit ist in den Entwicklungsberichten dokumentiert, nicht hier unabhängig erneut getestet.

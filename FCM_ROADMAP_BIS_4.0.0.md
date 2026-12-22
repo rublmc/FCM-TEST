@@ -328,3 +328,15 @@ Michi bestätigt: „Das Grundrauschen funktioniert.“ P17 kontinuierliches Sta
 
 ## Codex-Arbeitsauftrag 3.6.2 – vorbereitet
 Michi beauftragt die Erstellung des Arbeitsauftrags einschließlich ergänzender Verbesserungsvorschläge. Ziel dev/v3.6.2, candidates/v3.6.2, Build 3602, vorgesehener Testpfad /FCM-TEST/test-v3602/. Sol Mittel empfohlen. Pakete A P21 Taktikreiter trennen, Rollen/Prozentwerte, Voreinstellung und Anzeigepräzision prüfen; B P22–P25 Wappen in Transfers und laufenden Leihen, eigene Vereinsspalten entfernen, Vereinslos, Vertragsrestlaufzeit prüfen; C P26 Sponsoren-Schaltfläche und Überschrift/Kacheln; D P27 zentrale ligaunabhängige Wappen über bestehendes Grafikpaket, stabile IDs, eindeutige Aliase, neutrale Fallbacks, Flaggen konsistent, keine neuen Ligen; E Einzeltests, gezielte Regression, mobile Lesbarkeit, Vorher-Nachher-Bilder, getrennte PWA/Spielstände/Cache/Worker, geprüftes ZIP und SHA. P17 persönlich bestätigt, Audiolösung schützen. Dauerhafte KI-Übergabe bei relevanten Zwischenständen und im neuen versionierten Quellstand/ZIP, alte Archive unverändert. Keine automatische Folgeversion, ursprüngliche Restintegration separat nach persönlicher Abnahme bewerten. Auftrag im Chat erstellt, keine Programmierung durch diese Dokumentation, keine Live-Freigabe. Programmierstart erst nach ausdrücklicher Beauftragung.
+
+#### Auftrag und Ausgangsstand · nach 4e004b5
+
+Michi hat die Umsetzung autorisiert. Der Remote-Stand enthält seit 00368f9 ausschließlich Dokumentation. Alter Kandidat und Archiv bleiben verfügbar.
+
+Nächster Schritt Paket A mit Taktikreitern prüfen.
+
+#### A · P21 Taktik · nach 4e004b5
+
+team.js trennt die vier Reiter und öffnet Rollen über die volle Breite. Spielphilosophie verwendet applyTacticalPhilosophy und bleibt erhalten. Die echte gespeicherte Vorlage war im Live-Menü erneut sichtbar und wurde nur dort aus der Oberfläche genommen. Stärkedarstellung bleibt auf dem Feld bis zwei Stellen, Kaderwerte bleiben im bisherigen Format. Chromium prüfte Reiterwechsel, Einstellungen und Positionsstärke. Bildvergleich in reports/v3.6.2/screens.
+
+Nächster Schritt P22–P25 auf vorhandene Markt- und Vertragsprojektionen anwenden.
