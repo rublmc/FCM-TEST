@@ -444,3 +444,15 @@ Die Live-Version wurde nicht verändert. Kein Auftrag für eine Folgeversion. Ei
 
 ## Dokumentationsabgleich 22.12.2026
 Michi hat die Aktualisierung dieser zentralen Datei ausdrücklich freigegeben. Historie erhalten, aktuelle Roadmap-Entscheidungen, Entwicklungsverlauf, Einzelprüfungen, Einschränkungen und persönliche Prüfliste übernommen. Kein erneuter technischer Test. Bestehendes geprüftes ZIP unverändert; Aufnahme der aktualisierten Übergabe in künftige versionierte Archive gemäß Dauerregel. Offene Abnahme und Live-Freigabe unverändert.
+
+
+## Persönliche Abnahme 3.6.1 – weitere Rückmeldung 22.12.2026, 15:45
+
+Sieben Screenshots IMG_5543–5549 im Chat, nicht hochgeladen. Neue offene Befunde/Änderungswünsche (keine Programmierfreigabe):
+- P21 (IMG_5543–5545): Taktikmodul zeigt unter Aufstellung zusätzlich Taktik, Standards und Kapitän trotz eigener Reiter. Inhalte je Reiter trennen, Funktionen erhalten.
+- P22 (IMG_5546): Transfersuchtabelle Vereinsnamen durch Vereinswappen ersetzen, möglichst eine Zeile pro Spieler.
+- P23 (IMG_5547): Spielerverträge ohne Vereinsspalte, da eigene Spieler.
+- P24 (IMG_5548): Laufende Leihen mit Wappen des Leihvereins statt Vereinsname.
+- P25 (IMG_5548): Eigene Spieler verleihen ohne Vereinsspalte.
+- P26 (IMG_5549): Sponsoren-Schaltfläche Verlängern ohne Wortumbruch (aktuell Verlänger/n).
+Ergänzende Vorschläge von Dizzy Dot, noch nicht abgestimmt: Vereinslos statt free und neutrales Symbol, abgeschnittene Rollenbezeichnungen/Prozentwerte korrigieren (IMG_5544), kompakte Tabellen bei Erhalt relevanter Informationen. Bestehendes Design und Mechanik schützen. Persönliche Abnahme weiterhin offen; keine neue Version festgelegt, keine Programmierung oder Veröffentlichung. Weitere Rückmeldungen sammeln.
