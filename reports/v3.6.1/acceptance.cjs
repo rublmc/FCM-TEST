@@ -159,7 +159,7 @@ export const probe={
    }
  }
  if(stage==='B'){
-   await run("GameState.intl.quali=drawQualification('EM',2028);GameState.intl.lastCalled={[intlFollowNat()]:natCandidates(intlFollowNat()).slice(0,20).map(p=>p.id)};ensureStatistics().transfers=[['Maximilian Musterhausen',85500000,...Object.keys(GameState.clubs).slice(0,2),'2026/27']]"); 
+   await run("GameState.intl.quali=drawQualification('EM',2028);GameState.intl.lastCalled={[intlFollowNat()]:natCandidates(intlFollowNat()).slice(0,20).map(p=>p.id)};ensureStatistics().transfers=[['Maximilian Musterhausen',85500000,...Object.keys(GameState.clubs).slice(0,2),'2026/27']]");
    for(const [name,route,tab,sel] of [['P08','league',4,'.panel:has(h2:text("Nationalkader"))'],['P08-Quali','league',4,'.grid>.panel'],['P09','league',1,'.standings'],['P12','academy',1,'.table-youth'],['P13','statistics',2,'#content'],['P14','statistics',4,'#content'],['P08-Turnier','league',4,'.grid']]){
      if(name==='P08-Quali')assert.ok(await page.locator('.grid').getByText(/Qualifikation/).count());if(name==='P08-Turnier')await run('probe.prepareTournament("EM")');
      await go(route,tab);
@@ -168,6 +168,12 @@ export const probe={
      if(!before){assert.deepEqual(bad,[]);if(name==='P13')assert.match(await page.locator('#content').innerText(),/85,5 Mio. €/)}
      await shot(name,await page.locator(sel).count()?sel:'#content');
    }
+ }
+ if(stage==='live-image'){
+   await run('probe.start()');await go('live');
+   await action('match-control:pre:motivate');
+   await action('match-control:toggle');await action('match-control:skip');await action('tab:1');
+   await page.waitForSelector('.live-reserves');await shot('P18-19',before?'#content>.grid':'.live-team');
  }
  if(stage==='A'){
    await run('probe.start()');await go('live');

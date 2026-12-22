@@ -1,12 +1,42 @@
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const engine=process.argv[2]||'chromium';
+const { chromium,webkit } = require('playwright');
 
 (async () => {
   const app = 'https://rublmc.github.io/FCM-TEST/test-v3601/';
-  const browser = await chromium.launch({executablePath: '/usr/bin/chromium'});
+  // The headless WebKit offline flag can abort the navigation before SW delivery.
+  // Stop a loopback-only connection to this single HTTPS origin instead.
+  const sockets=new Set();
+  let requests=0,gate,proxy;
+  const disconnect=()=>{
+    if(gate?.listening)gate.close();
+    for(const socket of sockets)socket.destroy();
+  };
+  if(engine==='webkit'){
+    gate=require('node:http').createServer((req,res)=>{res.writeHead(403);res.end()});
+    gate.on('connect',(req,client,head)=>{
+      if(req.url!=='rublmc.github.io:443'){client.destroy();return}
+      requests++;
+      const proxyURL=process.env.HTTPS_PROXY||process.env.https_proxy;
+      const upstream=proxyURL?new URL(proxyURL):null;
+      const remote=require('node:net').connect(upstream?Number(upstream.port||80):443,upstream?.hostname||'rublmc.github.io',()=>{
+        if(upstream)remote.write('CONNECT '+req.url+' HTTP/1.1\r\nHost: '+req.url+'\r\n\r\n');
+        else client.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+        if(head.length)remote.write(head);
+        remote.pipe(client);client.pipe(remote);
+      });
+      for(const s of [client,remote]){
+        sockets.add(s);
+        s.on('error',()=>s.destroy());s.on('close',()=>sockets.delete(s));
+      }
+    });
+    await new Promise(resolve=>gate.listen(0,'127.0.0.1',resolve));
+    proxy={server:'http://127.0.0.1:'+gate.address().port};
+  }
+  const browser = engine==="webkit"?await webkit.launch({proxy}):await chromium.launch({executablePath: '/usr/bin/chromium'});
   try {
     const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
-    const page = await context.newPage();
+    let page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const document = await page.goto(app,{waitUntil:'domcontentloaded'});
@@ -14,6 +44,16 @@ const { chromium } = require('playwright');
     assert.equal(page.url(), app);
     const action = id => page.locator(`[data-action="${id}"]`).first().click();
     await page.locator('.start-brand').getByText('TEST · 3.6.1',{exact:true}).waitFor();
+    const manifest=await page.evaluate(async()=>await (await fetch(document.querySelector('link[rel=manifest]').href)).json());
+    for(const key of ['id','start_url'])assert.equal(new URL(manifest[key],app).href,app+'index.html');
+    assert.equal(new URL(manifest.scope,app).href,app);
+    assert.equal(manifest.display,'standalone');
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    if(engine==='chromium'){
+      const cdp=await context.newCDPSession(page);
+      const result=await cdp.send('Page.getInstallabilityErrors');
+      console.log('Chromium installability',JSON.stringify(result));
+    }
     await action('career');
     await action('database:0');
     await page.locator('#manager').fill('Pages Test 3601');
@@ -26,21 +66,32 @@ const { chromium } = require('playwright');
       await core.save();
       const registrations = await navigator.serviceWorker.getRegistrations();
       return { club:core.snapshot().name, scope:registrations.find(r=>r.scope===location.href.split('#')[0])?.scope,
-        databases:(await indexedDB.databases()).map(x=>x.name).sort() };
+        databases:indexedDB.databases?(await indexedDB.databases()).map(x=>x.name).sort():null,
+        caches:await caches.keys() };
     });
     assert.equal(storage.scope, app);
-    assert.ok(storage.databases.includes('fcm27-test-3601'));
-    assert.ok(!storage.databases.includes('fcm27'));
+    if(engine==='chromium'||storage.databases)assert.deepEqual(storage.databases,['fcm27-test-3601','fcm27-test-3601-packages']);
+    assert.ok(storage.caches.some(k=>k.startsWith('fcm-test-3601:'+app)));
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await page.evaluate(() => location.hash = 'start');
-    await context.setOffline(true);
-    await page.reload();
+    if(engine==='webkit'){
+      assert.ok(requests>0);
+      disconnect();
+      assert.ok(await page.evaluate(()=>fetch('./missing-'+Date.now()).then(()=>false,()=>true)));
+      await page.close();page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
+      const response=await page.goto(app+'index.html');
+      console.log('cached response',response.status(),response.fromServiceWorker());
+      assert.equal(response.status(),200);
+    }else {
+      await context.setOffline(true);
+      await page.reload();
+    }
     await action('continue');
     await page.waitForSelector('[data-route=home] .club-hero');
     assert.equal(await page.evaluate(async () => (await import('./kernel.js')).core.snapshot().name), storage.club);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({url:app,status:200,offline:true,...storage}));
+    console.log(JSON.stringify({engine,url:app,status:200,offline:true,...storage}));
   } finally {
-    await browser.close();
+    disconnect();await browser.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -292,3 +292,10 @@ acceptance.cjs D liefert zwölf Bildpaare bei 3.200 bis 105.000 Plätzen. stadiu
 ### E · nach b9a3107
 [Einzelstatus P01–P20 und 29 Bildpaare](reports/v3.6.1/ABNAHME.md), [Testprotokolle](reports/v3.6.1/tests). WebKit meldete zunächst Wiedergabe ohne sicheren zweiten Player. audio-loop.cjs und kernel.js nutzen nun eine im Puffer gemischte 242-Schleife. Neutrale MP3 mit Originaldauer über die Schleifengrenze geprüft, keine stummen Messfenster in beiden Engines, Pause und Wiederaufnahme bestanden. WebKit-Stopp direkt am Knoten geprüft. Keine Originalton- oder Geräteabnahme.
 Regressionen, alte JSON-Kopien, Cachewechsel mit kontrollierter Aktivierung und Offlinebetrieb bestanden. Die neue Paketdatenbank ist fcm27-test-3601-packages, die Karrieredatenbank fcm27-test-3601. [ZIP](backups/FC_Manager_27_v3.6.1.zip) mit SHA-256 9dd415a0904e0df50a2caa6670cf8e6d4c63f7d7d1b18ca147056e110ea89384 entpackt und byteweise geprüft. Nächster Schritt ist der isolierte Testpfad in FCM-TEST mit festem Commit und HTTPS-Abgleich. Persönliche Abnahme offen.
+
+### 3.6.1 TEST · bereit für die persönliche Abnahme
+[Direktlink](https://rublmc.github.io/FCM-TEST/test-v3601/) · [Übergabe und iPhone-Prüfliste](reports/v3.6.1/UEBERGABE.md) · [P01–P20 und Bilder](reports/v3.6.1/ABNAHME.md).
+
+Ausgeliefert ist e2fa2107490c3b3ac06296a6273a28ef082b5aa3, festgelegt durch 80c7b7d im FCM-TEST-Pages-Workflow. [Lauf 50990320477](https://github.com/rublmc/FCM-TEST/actions/runs/50990320477) nach vorübergehendem 503 bei der 3.6.0-Kontrolle erfolgreich. Beide Versionen separat per HTTPS verglichen. 3.6.1 öffnet mit HTTP 200, Startseite und 35 Kandidatendateien stimmen. Chromium und WebKit legten eine Testkarriere an und öffneten diese offline. WebKit lieferte nach getrennter Verbindung die Startseite per Service Worker. Installierbarkeitsprüfung in regulärem Chromium-Profil ohne Fehler. Nachweise unter reports/v3.6.1/tests.
+
+Die offenen Punkte betreffen die persönliche iPhone-Abnahme, Hörprobe mit privater 242 und reale Geräteleistung. Weiter erst nach Michis Rückmeldung. Keine Live-Änderung und keine Folgeversion.

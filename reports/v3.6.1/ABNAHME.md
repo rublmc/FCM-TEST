@@ -2,6 +2,10 @@
 
 **Technischer Prüfkandidat für Michi.** Keine persönliche Abnahme, keine Live-Freigabe. Die [Roadmap](../../FCM_ROADMAP_BIS_4.0.0.md) enthält den Verlauf. Alle Tests nutzten neu erzeugte Testkarrieren oder deren Exporte.
 
+[Testversion öffnen](https://rublmc.github.io/FCM-TEST/test-v3601/) · [Übergabe, Sicherung und iPhone-Prüfliste](UEBERGABE.md)
+
+Der öffentliche Link lieferte HTTP 200. Chromium und WebKit legten jeweils eine Testkarriere an und öffneten denselben Verein offline. Der WebKit-Schalter für simulierten Netzausfall brach selbst die Navigation mit einem internen Fehler ab. Deshalb wurde beim erfolgreichen Test die lokale Verbindung zur HTTPS-Adresse nach dem Laden getrennt, ein nicht gespeicherter Abruf schlug fehl und der Service Worker lieferte die Startseite mit HTTP 200. Der Chromium-Privatmodus meldete die erwartete Installationssperre. Im separaten regulären Testprofil waren Manifest und Installierbarkeitsprüfung fehlerfrei. [HTTPS](tests/https.log) · [Chromium](tests/pages-chromium.log) · [WebKit](tests/pages-webkit.log) · [Installierbarkeit](tests/install.log)
+
 ## Einzelprüfung
 
 A, B und C liefen mit Playwright in Chromium und WebKit, 390 × 844 CSS-Pixel. D nutzte zusätzlich den Canvas-Test. Die [Screenshots](screens) vergleichen Chromium mit 3.6.0. Bei langen Inhaltsaufnahmen ist die feste Navigationsleiste teilweise ausgeblendet. Turnier, Transfer und Nachrichten sind kontrollierte Testdaten.
