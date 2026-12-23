@@ -427,7 +427,9 @@ export const probe={
    await page.getByText('Wochenplanung abschließen',{exact:true}).waitFor();
    await page.waitForTimeout(450);await action('match-go:normal');
    await page.getByText('Zur Begegnung',{exact:true}).waitFor();
-   await page.waitForTimeout(450);await action('match-go:prep');
+   await go('home');
+   await page.waitForTimeout(450);
+   await page.getByRole('button',{name:'Zur Begegnung',exact:true}).click();
    await page.locator('[data-route=live]').waitFor();
    assert.equal(await run('liveMatchState.phase'),'PREMATCH');
  }

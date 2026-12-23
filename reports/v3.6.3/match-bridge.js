@@ -21,7 +21,11 @@ function queueMatchUpdate(viewName) {
 
 let advancing=false, lastAdvance=0;
 function matchBusy(){return Boolean(liveMatchState||interviewState||GameState.natCtx||advancing)}
-async function advanceCareer(mode) {
+function preparationIsCurrent(){
+    if(UI.currentView!=='matchprep'||!UI.prepEv)return false;
+    return getEventKey(UI.prepEv)===getEventKey(getNextUserEvent());
+}
+async function advanceCareer() {
     requireCareer();
     const now=performance.now();
     if(advancing||now-lastAdvance<400||liveMatchState||interviewState) {
@@ -33,8 +37,7 @@ async function advanceCareer(mode) {
         if(!GameState.natCtx) await flush();
         if(GameState.natCtx) natCtxKickoff();
         else if(natLiveHasPending()) natLiveOpenNext();
-        else if(mode==='prep'&&UI.currentView==='matchprep'&&
-            getEventKey(UI.prepEv)===getEventKey(getNextUserEvent())) startFromMatchPreparation();
+        else if(preparationIsCurrent()) startFromMatchPreparation();
         else startLiveMatchday();
         if(!liveMatchState&&!GameState.natCtx&&!interviewState) await flush();
     } finally {advancing=false;queueMatchUpdate()}
@@ -50,6 +53,8 @@ function fixtureProjection(m) {
 }
 function careerAdvanceLabel() {
     if(GameState.natCtx)return 'Länderspiel starten';
+    if(UI.currentView==='weekplan')return 'Wochenplanung abschließen';
+    if(preparationIsCurrent())return 'Zur Begegnung';
     if(GameState.meta.phase==='preseason')return 'Vorbereitung fortsetzen';
     if(GameState.meta.phase==='winter')return 'Winterpause fortsetzen';
     return isSeasonComplete()?'Saison abschließen':'Fortsetzen';
@@ -77,7 +82,7 @@ function preparation() {
         }
     }
     return {
-        fixture:nextMatch(club), week:UI.currentView==='weekplan', national:Boolean(GameState.natCtx),
+        fixture:nextMatch(club), week:UI.currentView==='weekplan',
         phase:GameState.meta.phase, status:getLineupStatus(), prediction, rotations:getRotationSuggestions(), warnings:getPrepWarnings().map(w=>w.t),
         prepMode:getSetting('matchPrep'), rank:table.findIndex(row=>row.clubId===club.id)+1,
         form:getRecentResultsOf(club.id), opponent:opponent?{
@@ -86,7 +91,7 @@ function preparation() {
             stadium:getStadiumDisplayName(opponent)
         }:null,
         date:GameState.meta.currentDate, venue:getStadiumDisplayName(club),
-        confirmPrep:Boolean(ev&&UI.currentView==='matchprep'&&getEventKey(ev)===getEventKey(UI.prepEv)),
+        confirmPrep:preparationIsCurrent(),
         nextAction:careerAdvanceLabel()
     };
 }

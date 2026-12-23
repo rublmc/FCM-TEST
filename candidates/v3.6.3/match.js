@@ -32,7 +32,7 @@ function prep(){
     (p.phase==='season'?panel('Vorbereitung',btn('Co-Trainer stellt auf','match-coach')+
       options('Pressing','prep-pressing',t.pressingLevels,t.pressing)+
       options('Vorbereitung künftig','prep-mode',{always:'Vor jedem Spiel',needed:'Bei Bedarf',co:'Co-Trainer'},p.prepMode),{symbol:'pitch'}):'')+
-    advance(p.national?'Länderspiel starten':p.week?'Wochenplanung abschließen':p.confirmPrep?'Zur Begegnung':p.nextAction,p.confirmPrep?'prep':'normal');
+    advance(p.nextAction,p.confirmPrep?'prep':'normal');
 }
 function eventList(events){
   return `<ol class="timeline real-ticker">${events.map(l=>`<li><time>${e(l.minLabel||l.minute)}</time><span>${icon(l.type==='goal'||l.type==='opp-goal'?'pitch':l.type==='sub'?'arrows':'file')}</span><span>${l.club?'<small>'+e(l.club)+'</small>':''}${e(String(l.text||'').replace(/<\/?strong>|<span class="tk-other">|<\/span>/g,''))}</span></li>`).join('')}</ol>`;

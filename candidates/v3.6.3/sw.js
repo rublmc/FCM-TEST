@@ -15,9 +15,9 @@ const files={
   "design.css": "d275a5736475c8ec7284ff28bf33629292f23df169b0277d07bb5459281375a9",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "034413aaddb7897618e391f4ffdbee3c93470168639972c5be4a9f8bf26923c3",
-  "kernel.js": "e877472a91f27ac3f0d6c319c3b889bb395a433e380278784c4b265ea0ba4403",
+  "kernel.js": "0253d7e544d24efaa76b4c9f518431769bc2049b678cfdca8db98fd1b5192150",
   "manifest.webmanifest": "f5e44079b6e780c9a41b1c0c9912f256a5d27dadfba484f3fec72ab31df43754",
-  "match.js": "8478b303f49fdfc80b075490640835e6ed05609e70a7a76dade472b6040a220c",
+  "match.js": "3507f1b39d8e998059582588068cf7b7c625a0474eceda49b67a28bb2191e7a1",
   "office.js": "5165df67954b4d3e2a011eae2e97179e9135fb2fc2274da9db3993fdbde52cfb",
   "routes.js": "9d8583bc3c672fd1f8ead236f44b9dc10daaa361fb5ac6bd113cceaaedda4cc7",
   "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
@@ -31,7 +31,7 @@ const files={
 };
 
 const prefix='fcm-test-3603:'+self.registration.scope+':';
-const version=prefix+'0c1dbb61759dd629';
+const version=prefix+'2854baa2911f4701';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

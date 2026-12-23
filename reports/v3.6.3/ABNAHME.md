@@ -31,9 +31,9 @@
 | P21 Taktikmodule | Vier getrennte Unterregister in beiden Browsern. Historischer Nachweis für Einstellungen und Rollen. |
 | P22 Transfersuche mit Wappen | Browserinventur und historischer Nachweis für Verein und Vereinslos. |
 | P23 Vertragsrestlaufzeit | D prüft einheitliches Raster. Restlaufzeit und Alarmstufen historisch belegt. |
-| P24 Laufende Leihen | Historisch mit gefüllter Liste belegt. Aktueller Menüpfad über Transfers → Leihen. |
-| P25 Eigene Spieler verleihen | Historisch belegt. Aktueller Menüpfad über Transfers → Leihen. |
-| P26 Sponsorenverlängerung | Historisch belegt. C prüft getrennte Sponsoransichten und P46 den Entwurf. |
+| P24 Laufende Leihen | Chromium prüft gefüllte Leihliste mit beiden Wappenzuordnungen und Rückkehr. |
+| P25 Eigene Spieler verleihen | Regressionssuite prüft die Verleihaktion und Rückkehr genau einmal. Menüpfad Transfers → Leihen. |
+| P26 Sponsorenverlängerung | Chromium prüft eine abgeschlossene Verlängerungsverhandlung. C und P46 prüfen Ansichten und Entwurf. |
 | P27 Wappen/Flaggen | Celtic und Bodø/Glimt, uneindeutige Namen und britische Verbände mit Testgrafiken. Persönliches Grafikpaket offen. |
 | P28 Nächstes Spiel | C prüft zwei barrierefrei beschriftete Wappen/Fallbacks in der Zentrale. |
 | P29 Wettbewerbe entflechten | B prüft eigene Übersicht, Tabelle, Spielplan, Ergebnisse und Detailzugriff. |
@@ -54,7 +54,7 @@
 | P44 Direkte Navigation | A prüft Vertragsaufgabe und Personalverwaltung bei absichtlich anderem Tab. Explizite Postfach- und Scouting-Ziele vorhanden. |
 | P45 Seiten-/Merkliste | A prüft Merken von Suche Seite 2, leere und kurze Listen, bestehende Merkliste-Obergrenze 30 und gültigen Seitenindex bei Suche über 40 Treffer. |
 | P46 Verhandlungen | A prüft Sponsorentwurf über Navigation hinweg, ohne Finanzformular. Entwurfssperre und Fachzuständigkeit für Spieler-, Personal-, Sponsor- und Kreditverhandlungen. |
-| P47 Spielvorbereitung | A prüft Wochenabschluss und Begegnungsvorbereitung bis Voransprache. Regulärer Co-Trainer-Pfad über Langzeittests. |
+| P47 Spielvorbereitung | A prüft Wochenabschluss, Wechsel in die Managerzentrale und Begegnungsvorbereitung bis Voransprache. Regulärer Co-Trainer-Pfad über Langzeittests. |
 | P48 Kalender | C prüft Übersicht ohne Monatsduplikat, Monatswechsel und Tagesdialog. |
 | P49 Jugend / Scouting | C prüft getrennte Kaderliste und Talentsichtung, bestehende Scouting-Liveprojektion separat. |
 | P50 Sponsoren | C prüft separate Listen und Verhandlungen, Verhandlungstest A. |
@@ -67,6 +67,7 @@
 
 - **P55** Ergebnisschlüssel können in späteren Saisons wiederkehren. Die Detailansicht verlangt zusätzlich den tatsächlich zugehörigen Termin sowie passende Mannschaften und Ergebnis. Die gespeicherten Spielberichte bleiben unverändert.
 - **P56** Die Schnellaktion „Transfers“ brach auf schmalen Bildschirmen innerhalb des Wortes um. Die Schnellaktionen bilden bis 430 px zwei Reihen.
+- **P57** Die Managerzentrale und das Vorbereitungsmodul verwenden dieselbe Aktion für den aktuellen Wochen- oder Begegnungszustand. Ein Umweg über die Zentrale löst die aktuelle Vorbereitung aus.
 - Altes Vorschau-Kommando ohne erreichbaren Bedienpfad entfernt. Nachrichten mit abgelaufenem Angebot bleiben lesbar und zeigen den Status der Aktion.
 
 ### Änderungen an Doppelungen und Zugangspfaden
@@ -99,6 +100,7 @@ Chromium und Playwright-WebKit. 320×568, 375×667, 390×844, 430×932, 480×960
 - Aufstellung und Stärke [vorher](screens/P33-vor.jpg) · [nachher](screens/P33-nach.jpg)
 - Verträge [vorher](screens/P34-vor.jpg) · [nachher](screens/P34-nach.jpg)
 - Live-Bank nach fünf Wechseln [vorher](screens/P35-vor.jpg) · [nachher](screens/P35-nach.jpg)
+- Live-Ticker [vorher](screens/P51-vor.jpg) · [nachher](screens/P51-nach.jpg)
 - Überschrift und Dock [vorher](screens/P41-P42-vor.jpg) · [nachher](screens/P41-P42-nach.jpg)
 
 [Ausführliche Prüfszenarien und Leistungsmessungen](TESTERGEBNISSE.md).

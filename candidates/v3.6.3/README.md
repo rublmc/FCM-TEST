@@ -4,7 +4,13 @@ Kandidat für FCM-TEST mit dem Speicherbereich `fcm27-test-3603`. Den Inhalt üb
 
 ## Korrekturen 3.6.3
 
-Taktikmodule, Spielertabellen, Sponsorenansicht und ligaunabhängige Wappenzuordnung. Eigene PWA unter test-v3603. Das Entfernen von Websitedaten kann alle Apps derselben Domain betreffen. Vorher JSON-Kopien exportieren.
+Navigation zu fachlichen Unterreitern, unabhängige Listenpositionen, zuständige Verhandlungsbereiche und eindeutige Spielvorbereitung. Getrennte Wettbewerbs-, Trainings-, Kalender-, Jugend-, Sponsor- und Live-Ansichten. Wieder erreichbare Vereins- und Spieldetails, einheitliche Standardanordnung und Mobilkorrekturen.
+
+Die eigene PWA unter test-v3603 und die bisherige TEST-Version verwenden getrennte Speicher. Vor dem Löschen von Website-Daten JSON-Kopien exportieren. Aktualisierte [Roadmap](FCM_ROADMAP_BIS_4.0.0.md) und [KI-Übergabe](FCM_KI_UEBERGABE.md) liegen bei. Prüfberichte sind im [Entwicklungsbranch](https://github.com/rublmc/FCM-TEST/tree/dev/v3.6.3/reports/v3.6.3) abgelegt.
+
+## Übernommener Stand 3.6.2
+
+Getrennte Taktikmodule, Spielertabellen, Sponsorenansicht und ligaunabhängige Wappenzuordnung.
 
 ## Übernommener Stand 3.6.1
 

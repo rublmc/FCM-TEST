@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-F · Funktionsregression und Sichtprüfung. Feldstärke bei 13 Formationen, Vor- und Halbzeitansprachen, Kredit und Transfer, Trainervertragsziele, Presse, EM-/WM-Turnier und Torwart-Platzverweis geprüft. P56 behebt den Wortumbruch der Schnellaktion Transfers. Die technische Matrix, Screenshots und Leistungsmesswerte sind erfasst. Nachgang für mehrjährige Karrieren, Wiederherstellung und Pages ist offen.
+F · Spielvorbereitung aus der Zentrale. P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereitung. Chromium und WebKit haben die Kette Wochenplanung → Vorbereitung → Zentrale → Voransprache geprüft. Sponsorverlängerung, laufende Leihen und einmalige Rückkehr sind in der Regression belegt. Beide Mehrjahresläufe haben Saison 2030/31 erreicht.
 
-Nächster Schritt Mehrjahresläufe auswerten, technische Einschränkungen bewerten, archivierten Stand und öffentliche TEST-PWA verifizieren.
+Nächster Schritt Nach erfolgreichem Erreichen von 2031/32 Messungen auswerten, Kandidat fixieren, ZIP-Wiederherstellung und anschließend HTTPS-Testbereitstellung prüfen.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -31,6 +31,10 @@ Chromium und WebKit haben die Browserinventur erreicht. Beide haben C, D, isolie
 #### F · Funktionsregression und Sichtprüfung · nach 86d3ec0
 
 Feldstärke bei 13 Formationen, Vor- und Halbzeitansprachen, Kredit und Transfer, Trainervertragsziele, Presse, EM-/WM-Turnier und Torwart-Platzverweis geprüft. P56 behebt den Wortumbruch der Schnellaktion Transfers. Die technische Matrix, Screenshots und Leistungsmesswerte sind erfasst. Nachgang für mehrjährige Karrieren, Wiederherstellung und Pages ist offen.
+
+#### F · Spielvorbereitung aus der Zentrale · nach 8bcd615
+
+P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereitung. Chromium und WebKit haben die Kette Wochenplanung → Vorbereitung → Zentrale → Voransprache geprüft. Sponsorverlängerung, laufende Leihen und einmalige Rückkehr sind in der Regression belegt. Beide Mehrjahresläufe haben Saison 2030/31 erreicht.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

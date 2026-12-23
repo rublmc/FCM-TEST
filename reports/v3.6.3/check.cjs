@@ -198,6 +198,13 @@ export const probe={
      await run('Math.random=()=>.10');
      await page.getByRole('button',{name:'Spieler verleihen',exact:true}).click();
      assert.equal(await run(`playerById(${JSON.stringify(playerId)}).loanFrom===GameState.activeClubId`),true);
+     const returned=await run(`(()=>{
+       const p=playerById(${JSON.stringify(playerId)});
+       const count=returnLoanedPlayers();
+       return [count,returnLoanedPlayers(),p.clubId===GameState.activeClubId,!p.loanFrom];
+     })()`);
+     assert.ok(returned[0]>=3);
+     assert.deepEqual(returned.slice(1),[0,true,true]);
    }
  }
  if(stage==='A'){

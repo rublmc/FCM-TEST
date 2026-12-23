@@ -5,7 +5,7 @@ Die Rohprotokolle liegen unter [tests](tests). Chromium verwendet eine frische t
 | Szenario | Art und Ergebnis |
 | --- | --- |
 | Aufgaben, Merkliste und Verhandlungsentwurf | A in beiden Browsern. Unterreiterziel nach fremder Auswahl, vorgemerkter Spieler von Suchseite 2, separat begrenzte Seitennavigation, Sponsorentwurf bleibt nach Ausflug zu Finanzen erhalten. |
-| Vorbereitung und Ligaspiel | A erreicht Wochenabschluss, Begegnungsvorbereitung und Voransprache. D führt die Wechsel im Live-Modul aus. Langzeitprotokoll dokumentiert Ligaspiel-Abschlüsse mit Wiederaufnahme. |
+| Vorbereitung und Ligaspiel | A erreicht Wochenabschluss, Begegnungsvorbereitung über die Zentrale und Voransprache. D führt die Wechsel im Live-Modul aus. Langzeitprotokoll dokumentiert Ligaspiel-Abschlüsse mit Wiederaufnahme. |
 | Wettbewerbe | B in beiden Browsern. Öffnen der letzten Ergebnisse und nächsten Spiele, manuell gewählter Spieltag, gleichnamige Staffeln, fremder Kader und vorhandene Berichtsszenen. |
 | Training, Kalender, Jugend, Sponsorenansichten | C in beiden Browsern. Training manuell/Co und nach erneutem Laden, Monat navigieren und Kalenderdialog öffnen. Kader und Talentsichtung getrennt. |
 | Bank, Verträge, NLZ und Kapitän | D in beiden Browsern. 0–5 Wechsel, zehn Plätze, lesbare freie Plätze, Vertragsraster, NLZ-Kosten/Abschluss, A→B→A und keine zweite identische Wahl. |
@@ -17,6 +17,7 @@ Die Rohprotokolle liegen unter [tests](tests). Chromium verwendet eine frische t
 | Trainervertrag, Presse und Präsidium | Trainervertragsziele, Verlängerungsstufen und Entlassungsschwelle in Chromium. Presseartikel, Chronik und Sponsoraufgabe aus Nachricht nach Länderpaketimport. Historische Verwaltungs- und Präsidiums-Sonderdialoge siehe Funktionsmatrix. |
 | Übertragungen, Kredit und Kosten | Chromium. Transferfenster mit 1 € zu wenig und ausreichender Deckung, zweite Ausführung ohne doppelte Abbuchung. Kreditantrag, Doppelantrag, Monatsrate und vorzeitige Tilgung. Personalabfindung und Sponsorkündigung gegen Budget geprüft. |
 | Kalendermechanik und Ausbau | Chromium. Doppelte Terminanlage abgewiesen, Absage bei fehlendem Budget, NLZ-Startkosten und Monatsunterhalt. Stadion-Canvas mit Drehschaltfläche, Ziehen, Autorotation und Stopp. Kalenderabschluss von NLZ und Stadion im Langzeittest. |
+| Taktik, Leihen, Verträge und Sponsorverlängerung | Gezielte 3.6.2-Regression in Chromium. Lange Rollenbezeichnung und Prozentwert bei 320 px, Einstellungserhalt zwischen Taktikreitern, Vereinslos, Vertragsende, Leihwappen, Verleihen und Rückkehr. Stadionnamensrechte bei 320 px verlängert. |
 | Wappen und Flaggen | Beide Browser mit neutralem Grafikpaket. Celtic Glasgow, Celtic FC, Celtic, Bodø/Glimt, uneindeutige Namen und fehlende Grafik. Schottland war nicht aktiv spielbar. Vier britische Verbände getrennt. Originalgrafiken nur aus lokalem Nutzerpaket. |
 | JSON-Kopien | Chromium 2.3.3 und 3.6.2, WebKit 3.6.2. Exportierte synthetische Spielstände geladen. |
 | Offline, Update und Speichertrennung | Chromium mit 3602/3603 unter derselben Test-Origin. Eigene Datenbanken und Cache-Scopes beider Versionen, vorheriger 3603-Worker aktualisiert, 3602-Cache unverändert, zwei Karrieren nach erneutem Offline-Öffnen fortgesetzt, 3603-Grafikpaket offline erneut geladen. |

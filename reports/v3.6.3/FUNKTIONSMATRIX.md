@@ -4,7 +4,7 @@ Referenz ist der veröffentlichte Quellstand unter [candidates/v2.3.3-release](.
 
 | Ursprüngliche Funktion | Integration und Weg in Build 3603 | Beleg / offene Entscheidung |
 | --- | --- | --- |
-| Karrierestart, Ländern und Ligen auswählen, Klub und Managername | Vollständig vorhanden. Start → Neue Karriere. | Browserinventur, Langzeitdaten. |
+| Karrierestart, Länder und Ligen auswählen, Klub und Managername | Vollständig vorhanden. Start → Neue Karriere. | Browserinventur, Langzeitdaten. |
 | Speicherplätze, Fortsetzen, Wechseln und Löschen | Vollständig vorhanden. Start → Spielstände. | Testprofile und Kopien, kein Zugriff auf persönliche Profile. |
 | JSON sichern und wiederherstellen | Gleichwertiger Weg. Start → Export/Import. | Versionskopien und PWA-Isolation. |
 | Unabhängige Datenbank-, Grafik- und Soundpakete | Vollständig vorhanden. Einstellungen → Datenpakete. | Paket- und Audiotests, internationale Testwappen. |

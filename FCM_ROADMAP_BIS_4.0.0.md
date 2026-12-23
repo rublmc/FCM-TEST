@@ -477,3 +477,9 @@ Nächster Schritt Mehrjahresläufe bis Saison 2031/32 fertigstellen, offene Funk
 Feldstärke bei 13 Formationen, Vor- und Halbzeitansprachen, Kredit und Transfer, Trainervertragsziele, Presse, EM-/WM-Turnier und Torwart-Platzverweis geprüft. P56 behebt den Wortumbruch der Schnellaktion Transfers. Die technische Matrix, Screenshots und Leistungsmesswerte sind erfasst. Nachgang für mehrjährige Karrieren, Wiederherstellung und Pages ist offen.
 
 Nächster Schritt Mehrjahresläufe auswerten, technische Einschränkungen bewerten, archivierten Stand und öffentliche TEST-PWA verifizieren.
+
+#### F · Spielvorbereitung aus der Zentrale · nach 8bcd615
+
+P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereitung. Chromium und WebKit haben die Kette Wochenplanung → Vorbereitung → Zentrale → Voransprache geprüft. Sponsorverlängerung, laufende Leihen und einmalige Rückkehr sind in der Regression belegt. Beide Mehrjahresläufe haben Saison 2030/31 erreicht.
+
+Nächster Schritt Nach erfolgreichem Erreichen von 2031/32 Messungen auswerten, Kandidat fixieren, ZIP-Wiederherstellung und anschließend HTTPS-Testbereitstellung prüfen.
