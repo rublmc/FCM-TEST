@@ -483,3 +483,9 @@ Nächster Schritt Mehrjahresläufe auswerten, technische Einschränkungen bewert
 P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereitung. Chromium und WebKit haben die Kette Wochenplanung → Vorbereitung → Zentrale → Voransprache geprüft. Sponsorverlängerung, laufende Leihen und einmalige Rückkehr sind in der Regression belegt. Beide Mehrjahresläufe haben Saison 2030/31 erreicht.
 
 Nächster Schritt Nach erfolgreichem Erreichen von 2031/32 Messungen auswerten, Kandidat fixieren, ZIP-Wiederherstellung und anschließend HTTPS-Testbereitstellung prüfen.
+
+#### F · Langzeitbefund zu Spieler-IDs · nach 78230d6
+
+Seed 3303 hat 2031/32 erreicht. Seed 3302 erkannte am fünften Saisonwechsel eine doppelte Spieler-ID. P59 sichert die ID-Vergabe neuer Spieler gegen vorhandene IDs und lässt bestehende Spielerzuordnungen unangetastet. P58 erhält Kreditentwürfe beim Ansichtswechsel und ist in beiden Browsern geprüft. Die TEST-Auslieferung bleibt bis zur erfolgreichen Langzeitregression offen.
+
+Nächster Schritt Erzwungene ID-Kollision und erneuten Seed-3302-Lauf auswerten. Vorher kein Abschlussarchiv und keine Testbereitstellung.

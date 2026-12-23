@@ -52,6 +52,19 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('packageSoundRoute'))d.text=d.text.replace(
    '    const categoryToken=',
    "    if (PackageAudio.sound242(sound)) return {category:'ambience',event:'stadium.loop',hint:'',size:null,side:null};\n    const categoryToken=");
+ if(d.names.includes('createGeneratedPlayer')){
+   const original='    const id = `gen_${Date.now().toString(36)}_${(generatedPlayerCounter++).toString(36)}_${Math.floor(Math.random() * 1e4)}`;';
+   if(!d.text.includes(original))throw Error('Generated player ID source changed');
+   d.text=d.text.replace(original,[
+     '    const stamp = Date.now().toString(36);',
+     '    const serial = generatedPlayerCounter++;',
+     '    const salt = Math.floor(Math.random() * 1e4);',
+     '    let id = `gen_${stamp}_${serial.toString(36)}_${salt}`;',
+     '    while (GameState.players.some(player => player.id === id)) {',
+     '        id = `gen_${stamp}_${(generatedPlayerCounter++).toString(36)}_${salt}`;',
+     '    }'
+   ].join('\n'));
+ }
  if(d.names.includes('setCaptain'))d.text=d.text
    .replace('if (pid === c.captainId) return false;', 'if (pid === c.captainId || pid === c.viceId) return false;')
    .replace('name: old.name, until: GameState.meta.season','name: old.name, from: c.sinceDate || c.since, until: GameState.meta.currentDate || GameState.meta.season')

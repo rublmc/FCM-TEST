@@ -10,12 +10,12 @@ const files={
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
   "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
   "career.js": "e86ed383ffe38daa09db92cd146d1b2a41808d6b779680f0e5654f5e3a2189bf",
-  "club.js": "8d9a05c2ad9513ddf0f389f307128a54a15bbc4b2d5df7a106260f6a2ff4cc7b",
+  "club.js": "43bb88f391721b0713838c929662e6e322135e491daf7081c2ed838a616e6dea",
   "contracts-display.js": "4153ff9a30b8d549b3927d8960857a349b29091cb8326b28b1fd62c43d5c9574",
   "design.css": "d275a5736475c8ec7284ff28bf33629292f23df169b0277d07bb5459281375a9",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "034413aaddb7897618e391f4ffdbee3c93470168639972c5be4a9f8bf26923c3",
-  "kernel.js": "0253d7e544d24efaa76b4c9f518431769bc2049b678cfdca8db98fd1b5192150",
+  "kernel.js": "5645e57336a5ee4193a5c777da37cd00fd125550f1c68c5cb1525758dd21ab86",
   "manifest.webmanifest": "f5e44079b6e780c9a41b1c0c9912f256a5d27dadfba484f3fec72ab31df43754",
   "match.js": "3507f1b39d8e998059582588068cf7b7c625a0474eceda49b67a28bb2191e7a1",
   "office.js": "5165df67954b4d3e2a011eae2e97179e9135fb2fc2274da9db3993fdbde52cfb",
@@ -31,7 +31,7 @@ const files={
 };
 
 const prefix='fcm-test-3603:'+self.registration.scope+':';
-const version=prefix+'2854baa2911f4701';
+const version=prefix+'ca1ed60ffb54cbbf';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

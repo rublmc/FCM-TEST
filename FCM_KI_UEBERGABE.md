@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-F · Spielvorbereitung aus der Zentrale. P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereitung. Chromium und WebKit haben die Kette Wochenplanung → Vorbereitung → Zentrale → Voransprache geprüft. Sponsorverlängerung, laufende Leihen und einmalige Rückkehr sind in der Regression belegt. Beide Mehrjahresläufe haben Saison 2030/31 erreicht.
+F · Langzeitbefund zu Spieler-IDs. Seed 3303 hat 2031/32 erreicht. Seed 3302 erkannte am fünften Saisonwechsel eine doppelte Spieler-ID. P59 sichert die ID-Vergabe neuer Spieler gegen vorhandene IDs und lässt bestehende Spielerzuordnungen unangetastet. P58 erhält Kreditentwürfe beim Ansichtswechsel und ist in beiden Browsern geprüft. Die TEST-Auslieferung bleibt bis zur erfolgreichen Langzeitregression offen.
 
-Nächster Schritt Nach erfolgreichem Erreichen von 2031/32 Messungen auswerten, Kandidat fixieren, ZIP-Wiederherstellung und anschließend HTTPS-Testbereitstellung prüfen.
+Nächster Schritt Erzwungene ID-Kollision und erneuten Seed-3302-Lauf auswerten. Vorher kein Abschlussarchiv und keine Testbereitstellung.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -35,6 +35,10 @@ Feldstärke bei 13 Formationen, Vor- und Halbzeitansprachen, Kredit und Transfer
 #### F · Spielvorbereitung aus der Zentrale · nach 8bcd615
 
 P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereitung. Chromium und WebKit haben die Kette Wochenplanung → Vorbereitung → Zentrale → Voransprache geprüft. Sponsorverlängerung, laufende Leihen und einmalige Rückkehr sind in der Regression belegt. Beide Mehrjahresläufe haben Saison 2030/31 erreicht.
+
+#### F · Langzeitbefund zu Spieler-IDs · nach 78230d6
+
+Seed 3303 hat 2031/32 erreicht. Seed 3302 erkannte am fünften Saisonwechsel eine doppelte Spieler-ID. P59 sichert die ID-Vergabe neuer Spieler gegen vorhandene IDs und lässt bestehende Spielerzuordnungen unangetastet. P58 erhält Kreditentwürfe beim Ansichtswechsel und ist in beiden Browsern geprüft. Die TEST-Auslieferung bleibt bis zur erfolgreichen Langzeitregression offen.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

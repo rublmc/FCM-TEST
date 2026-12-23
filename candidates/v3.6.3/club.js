@@ -80,14 +80,16 @@ function market(tab){
     action('Weiter','page',1,{attrs:(m.page+1)*40>=m.total?'disabled':''})+'</div>':'';
   return banner+panel(tab==='Beobachtung'?'Merkliste':'Spielersuche',filters+playerRows(m.players)+pager,{symbol:'search'});
 }
+const creditDrafts=new Map();
 function finances(tab){
   const f=clubOps.finance(),a=f.credit.active;
+  const draft=creditDrafts.get(core.current);
   const credits=a?items([['Kredit',money(a.amount)],['Restschuld',money(a.remaining)],['Monatsrate',money(a.inst)],
       ['Offene Raten',a.months-a.paidMonths],['Zinsen bezahlt',money(a.interestPaid)]])+action('Vorzeitig tilgen','repay'):
     form('credit',items([['Kreditrahmen',money(f.limit)],['Zins pro Jahr',num(f.rate*100)+' %']])+
        choose('Betrag','amount',[0.1,0.2,0.3,0.5,0.75,1].map(r=>Math.round(f.limit*r/100000)*100000)
-         .filter((v,i,all)=>v>0&&all.indexOf(v)===i).map(v=>[v,money(v)]))+
-       choose('Laufzeit','years',[[1,'1 Jahr'],[2,'2 Jahre'],[3,'3 Jahre'],[4,'4 Jahre']],2)+
+         .filter((v,i,all)=>v>0&&all.indexOf(v)===i).map(v=>[v,money(v)]),draft?.amount)+
+       choose('Laufzeit','years',[[1,'1 Jahr'],[2,'2 Jahre'],[3,'3 Jahre'],[4,'4 Jahre']],draft?.years??2)+
        action('Kredit aufnehmen','credit','',{primary:true,attrs:f.embargo?'disabled':''}));
   const ledger=(data)=>cellRows(['Buchung','Betrag'],Object.entries(data).map(([k,v])=>[f.labels[k]||k,money(v)]));
   const balance=panel('Finanzen · '+e(f.ledger.season),items([['Kontostand',money(f.budget)],['Saisonbeginn',money(f.ledger.openingBalance)],
@@ -248,6 +250,10 @@ export function connectClub({show,go,refresh,currentView}){
   });
   document.addEventListener('change',event=>{
     const key=event.target.dataset.setting;
+    if(['club-amount','club-years'].includes(key)&&event.target.closest('[data-club-form="credit"]')){
+      creditDrafts.set(core.current,values('credit'));
+      return;
+    }
     if(key?.startsWith('club-nego-')){
       clubOps.draft(key.slice(5),event.target.value);
       return;
@@ -306,7 +312,8 @@ export function connectClub({show,go,refresh,currentView}){
         }
         const data=values(key==='list'||key==='lend'?'own-actions':key);
         if(key==='search')state.scout=data;
-        clubOps.action(key,id,data);
+        const completed=clubOps.action(key,id,data);
+        if(key==='credit'&&completed)creditDrafts.delete(core.current);
         if(key==='reject'&&modal().open)modal().close();
         if(['watch','scout','list','option','lend','quick-sell'].includes(key)&&modal().open)player(id);
       }

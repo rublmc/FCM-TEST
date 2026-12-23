@@ -4891,7 +4891,13 @@ function createGeneratedPlayer(clubId, pos, avgRating, seasonEnd, isYouth = fals
     const aiClub = Boolean(GameState.clubs[clubId]) && clubId !== GameState.activeClubId;
     const youthPenalty = isYouth ? (aiClub ? 0.92 : 1.1) : (age <= 21 ? 0.4 : 0);
     const rating = parseFloat(Math.max(3.5, Math.min(9.0, avgRating - (aiClub ? 0.58 : 0.7) + Math.random() * 1.0 - youthPenalty)).toFixed(1));
-    const id = `gen_${Date.now().toString(36)}_${(generatedPlayerCounter++).toString(36)}_${Math.floor(Math.random() * 1e4)}`;
+    const stamp = Date.now().toString(36);
+    const serial = generatedPlayerCounter++;
+    const salt = Math.floor(Math.random() * 1e4);
+    let id = `gen_${stamp}_${serial.toString(36)}_${salt}`;
+    while (GameState.players.some(player => player.id === id)) {
+        id = `gen_${stamp}_${(generatedPlayerCounter++).toString(36)}_${salt}`;
+    }
     const p = {
         id, clubId, pos,
         name: randomPlayerName(country),
@@ -22722,8 +22728,7 @@ export const clubOps={
             break;
           }
           case 'credit':
-            if(Number.isSafeInteger(+values.amount)&&[1,2,3,4].includes(+values.years))takeCredit(+values.amount,+values.years);
-            return;
+            return Number.isSafeInteger(+values.amount)&&[1,2,3,4].includes(+values.years)&&takeCredit(+values.amount,+values.years);
           case 'repay':repayCreditEarly();return;
           case 'nlz':startNlzUpgrade();return;
           case 'youth-plan':{

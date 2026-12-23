@@ -1,0 +1,6 @@
+page.evaluate: Error: Doppelte Spieler-ID
+    at snapshot (http://127.0.0.1:3600/test-v3603/kernel.js:23719:52)
+    at playSeason (http://127.0.0.1:3600/test-v3603/kernel.js:23734:19)
+    at async eval (eval at evaluate (:290:30), <anonymous>:4:54)
+    at async <anonymous>:316:30
+    at /workspace/FCM-TEST/reports/v3.6.3/season.cjs:143:16

@@ -123,8 +123,7 @@ export const clubOps={
             break;
           }
           case 'credit':
-            if(Number.isSafeInteger(+values.amount)&&[1,2,3,4].includes(+values.years))takeCredit(+values.amount,+values.years);
-            return;
+            return Number.isSafeInteger(+values.amount)&&[1,2,3,4].includes(+values.years)&&takeCredit(+values.amount,+values.years);
           case 'repay':repayCreditEarly();return;
           case 'nlz':startNlzUpgrade();return;
           case 'youth-plan':{

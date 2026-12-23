@@ -68,6 +68,8 @@
 - **P55** Ergebnisschlüssel können in späteren Saisons wiederkehren. Die Detailansicht verlangt zusätzlich den tatsächlich zugehörigen Termin sowie passende Mannschaften und Ergebnis. Die gespeicherten Spielberichte bleiben unverändert.
 - **P56** Die Schnellaktion „Transfers“ brach auf schmalen Bildschirmen innerhalb des Wortes um. Die Schnellaktionen bilden bis 430 px zwei Reihen.
 - **P57** Die Managerzentrale und das Vorbereitungsmodul verwenden dieselbe Aktion für den aktuellen Wochen- oder Begegnungszustand. Ein Umweg über die Zentrale löst die aktuelle Vorbereitung aus.
+- **P58** Der Kreditantrag behält gewählten Betrag und Laufzeit beim Wechsel der Finance-Ansicht und wird nach erfolgreicher Verarbeitung geleert.
+- **P59** Seed 3302 erreichte den letzten Saisonwechsel, an dem die Erzeugung eine vorhandene Spieler-ID wiederverwenden konnte. Der Generator prüft nur neue IDs gegen den aktuellen Spielerbestand. Die IDs vorhandener Spieler werden nie umgeschrieben. Die Langzeitwiederholung ist erforderlich.
 - Altes Vorschau-Kommando ohne erreichbaren Bedienpfad entfernt. Nachrichten mit abgelaufenem Angebot bleiben lesbar und zeigen den Status der Aktion.
 
 ### Änderungen an Doppelungen und Zugangspfaden

@@ -1,0 +1,5311 @@
+{
+  "seed": 3303,
+  "checkpoints": [
+    {
+      "season": "2026/27",
+      "date": "2026-08-15",
+      "matchday": 2,
+      "fixtures": 306,
+      "processed": 9,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 28041628,
+      "placement": 7,
+      "news": 100,
+      "bytes": 4518619,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2026-09-12",
+      "matchday": 5,
+      "fixtures": 306,
+      "processed": 36,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 32814238,
+      "placement": 1,
+      "news": 136,
+      "bytes": 4967539,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          1
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2026-10-17",
+      "matchday": 9,
+      "fixtures": 306,
+      "processed": 72,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 37431115,
+      "placement": 1,
+      "news": 150,
+      "bytes": 5109433,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          2
+        ],
+        [
+          "Europa League",
+          2
+        ],
+        [
+          "Conference League",
+          2
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2026-11-10",
+      "matchday": 12,
+      "fixtures": 306,
+      "processed": 99,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 41463195,
+      "placement": 1,
+      "news": 150,
+      "bytes": 5237102,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          3
+        ],
+        [
+          "Europa League",
+          3
+        ],
+        [
+          "Conference League",
+          3
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2026-12-05",
+      "matchday": 15,
+      "fixtures": 306,
+      "processed": 126,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 44008805,
+      "placement": 1,
+      "news": 150,
+      "bytes": 5339781,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          5
+        ],
+        [
+          "Europa League",
+          5
+        ],
+        [
+          "Conference League",
+          5
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2026-12-21",
+      "matchday": 18,
+      "fixtures": 306,
+      "processed": 153,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 48217017,
+      "placement": 1,
+      "news": 150,
+      "bytes": 5875713,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2027-01-26",
+      "matchday": 20,
+      "fixtures": 306,
+      "processed": 171,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 49583897,
+      "placement": 2,
+      "news": 150,
+      "bytes": 5936330,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2027-02-17",
+      "matchday": 23,
+      "fixtures": 306,
+      "processed": 198,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 55751495,
+      "placement": 2,
+      "news": 150,
+      "bytes": 6025682,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          9
+        ],
+        [
+          "Europa League",
+          9
+        ],
+        [
+          "Conference League",
+          7
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2027-03-20",
+      "matchday": 27,
+      "fixtures": 306,
+      "processed": 234,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 58491993,
+      "placement": 2,
+      "news": 150,
+      "bytes": 6027681,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          12
+        ],
+        [
+          "Europa League",
+          12
+        ],
+        [
+          "Conference League",
+          10
+        ]
+      ]
+    },
+    {
+      "season": "2026/27",
+      "date": "2027-04-24",
+      "matchday": 32,
+      "fixtures": 306,
+      "processed": 279,
+      "clubCount": 670,
+      "players": 15410,
+      "budget": 62616254,
+      "placement": 2,
+      "news": 150,
+      "bytes": 6072848,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          5
+        ],
+        [
+          "Champions League",
+          15
+        ],
+        [
+          "Europa League",
+          15
+        ],
+        [
+          "Conference League",
+          13
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2027-07-19",
+      "matchday": 1,
+      "fixtures": 306,
+      "processed": 0,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 85003123,
+      "placement": 2,
+      "news": 150,
+      "bytes": 4663865,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2027-08-25",
+      "matchday": 3,
+      "fixtures": 306,
+      "processed": 18,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 85826814,
+      "placement": 3,
+      "news": 150,
+      "bytes": 5941910,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2027-09-25",
+      "matchday": 6,
+      "fixtures": 306,
+      "processed": 45,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 87337398,
+      "placement": 2,
+      "news": 150,
+      "bytes": 6101363,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          1
+        ],
+        [
+          "Europa League",
+          1
+        ],
+        [
+          "Conference League",
+          1
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2027-10-26",
+      "matchday": 10,
+      "fixtures": 306,
+      "processed": 81,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 92137743,
+      "placement": 7,
+      "news": 150,
+      "bytes": 6285603,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          2
+        ],
+        [
+          "Europa League",
+          2
+        ],
+        [
+          "Conference League",
+          2
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2027-11-27",
+      "matchday": 13,
+      "fixtures": 306,
+      "processed": 107,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 96173953,
+      "placement": 4,
+      "news": 150,
+      "bytes": 6330934,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          4
+        ],
+        [
+          "Europa League",
+          4
+        ],
+        [
+          "Conference League",
+          4
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2027-12-18",
+      "matchday": 16,
+      "fixtures": 306,
+      "processed": 135,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 98962220,
+      "placement": 7,
+      "news": 150,
+      "bytes": 6460269,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          5
+        ],
+        [
+          "Conference League",
+          5
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2028-01-22",
+      "matchday": 18,
+      "fixtures": 306,
+      "processed": 153,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 99413785,
+      "placement": 8,
+      "news": 150,
+      "bytes": 6520020,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2028-02-12",
+      "matchday": 21,
+      "fixtures": 306,
+      "processed": 180,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 116211118,
+      "placement": 5,
+      "news": 150,
+      "bytes": 6665942,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          8
+        ],
+        [
+          "Europa League",
+          7
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2028-03-11",
+      "matchday": 25,
+      "fixtures": 306,
+      "processed": 216,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 128837748,
+      "placement": 3,
+      "news": 150,
+      "bytes": 6732767,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          11
+        ],
+        [
+          "Europa League",
+          10
+        ],
+        [
+          "Conference League",
+          8
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2028-04-01",
+      "matchday": 28,
+      "fixtures": 306,
+      "processed": 243,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 143100624,
+      "placement": 3,
+      "news": 150,
+      "bytes": 6790490,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          13
+        ],
+        [
+          "Europa League",
+          12
+        ],
+        [
+          "Conference League",
+          10
+        ]
+      ]
+    },
+    {
+      "season": "2027/28",
+      "date": "2028-04-29",
+      "matchday": 32,
+      "fixtures": 306,
+      "processed": 279,
+      "clubCount": 670,
+      "players": 16299,
+      "budget": 146687187,
+      "placement": 3,
+      "news": 150,
+      "bytes": 6796493,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          5
+        ],
+        [
+          "Champions League",
+          15
+        ],
+        [
+          "Europa League",
+          15
+        ],
+        [
+          "Conference League",
+          13
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2028-07-17",
+      "matchday": 1,
+      "fixtures": 306,
+      "processed": 0,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 166560781,
+      "placement": 2,
+      "news": 150,
+      "bytes": 5264739,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2028-08-23",
+      "matchday": 3,
+      "fixtures": 306,
+      "processed": 18,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 166377762,
+      "placement": 18,
+      "news": 150,
+      "bytes": 6530555,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2028-09-23",
+      "matchday": 6,
+      "fixtures": 306,
+      "processed": 45,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 167798017,
+      "placement": 17,
+      "news": 150,
+      "bytes": 6691433,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          1
+        ],
+        [
+          "Europa League",
+          1
+        ],
+        [
+          "Conference League",
+          1
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2028-10-24",
+      "matchday": 10,
+      "fixtures": 306,
+      "processed": 81,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 168810256,
+      "placement": 16,
+      "news": 150,
+      "bytes": 6860027,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          2
+        ],
+        [
+          "Europa League",
+          2
+        ],
+        [
+          "Conference League",
+          2
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2028-11-18",
+      "matchday": 12,
+      "fixtures": 306,
+      "processed": 99,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 170551492,
+      "placement": 13,
+      "news": 150,
+      "bytes": 6886363,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          4
+        ],
+        [
+          "Europa League",
+          3
+        ],
+        [
+          "Conference League",
+          3
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2028-12-12",
+      "matchday": 16,
+      "fixtures": 306,
+      "processed": 135,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 172668077,
+      "placement": 11,
+      "news": 150,
+      "bytes": 7057039,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          5
+        ],
+        [
+          "Europa League",
+          5
+        ],
+        [
+          "Conference League",
+          5
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2029-01-01",
+      "matchday": 18,
+      "fixtures": 306,
+      "processed": 153,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 174305621,
+      "placement": 10,
+      "news": 150,
+      "bytes": 7096551,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2029-02-03",
+      "matchday": 20,
+      "fixtures": 306,
+      "processed": 171,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 174377264,
+      "placement": 11,
+      "news": 150,
+      "bytes": 7211584,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          7
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2029-02-24",
+      "matchday": 23,
+      "fixtures": 306,
+      "processed": 198,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 180975582,
+      "placement": 14,
+      "news": 150,
+      "bytes": 7280098,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          9
+        ],
+        [
+          "Europa League",
+          9
+        ],
+        [
+          "Conference League",
+          7
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2029-03-31",
+      "matchday": 28,
+      "fixtures": 306,
+      "processed": 241,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 181350612,
+      "placement": 17,
+      "news": 150,
+      "bytes": 7315230,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          12
+        ],
+        [
+          "Europa League",
+          12
+        ],
+        [
+          "Conference League",
+          10
+        ]
+      ]
+    },
+    {
+      "season": "2028/29",
+      "date": "2029-04-28",
+      "matchday": 32,
+      "fixtures": 306,
+      "processed": 278,
+      "clubCount": 670,
+      "players": 16827,
+      "budget": 181079126,
+      "placement": 14,
+      "news": 150,
+      "bytes": 7361907,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          5
+        ],
+        [
+          "Champions League",
+          15
+        ],
+        [
+          "Europa League",
+          15
+        ],
+        [
+          "Conference League",
+          13
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2029-07-09",
+      "matchday": 1,
+      "fixtures": 306,
+      "processed": 0,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 180831701,
+      "placement": 2,
+      "news": 150,
+      "bytes": 5752436,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2029-08-18",
+      "matchday": 2,
+      "fixtures": 306,
+      "processed": 9,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 180321983,
+      "placement": 18,
+      "news": 150,
+      "bytes": 6810982,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2029-09-22",
+      "matchday": 6,
+      "fixtures": 306,
+      "processed": 45,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 179510681,
+      "placement": 17,
+      "news": 150,
+      "bytes": 7162955,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          1
+        ],
+        [
+          "Europa League",
+          1
+        ],
+        [
+          "Conference League",
+          1
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2029-11-03",
+      "matchday": 11,
+      "fixtures": 306,
+      "processed": 90,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 179324326,
+      "placement": 12,
+      "news": 150,
+      "bytes": 7320974,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          3
+        ],
+        [
+          "Europa League",
+          3
+        ],
+        [
+          "Conference League",
+          3
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2029-12-15",
+      "matchday": 16,
+      "fixtures": 306,
+      "processed": 134,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 180180339,
+      "placement": 8,
+      "news": 150,
+      "bytes": 7425872,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          5
+        ],
+        [
+          "Europa League",
+          5
+        ],
+        [
+          "Conference League",
+          5
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2030-01-19",
+      "matchday": 18,
+      "fixtures": 306,
+      "processed": 152,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 180771895,
+      "placement": 7,
+      "news": 150,
+      "bytes": 7541006,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2030-02-23",
+      "matchday": 23,
+      "fixtures": 306,
+      "processed": 198,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 182881868,
+      "placement": 5,
+      "news": 150,
+      "bytes": 7647484,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          9
+        ],
+        [
+          "Europa League",
+          9
+        ],
+        [
+          "Conference League",
+          7
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2030-03-30",
+      "matchday": 28,
+      "fixtures": 306,
+      "processed": 243,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 184814960,
+      "placement": 7,
+      "news": 150,
+      "bytes": 7718785,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          12
+        ],
+        [
+          "Europa League",
+          12
+        ],
+        [
+          "Conference League",
+          10
+        ]
+      ]
+    },
+    {
+      "season": "2029/30",
+      "date": "2030-05-04",
+      "matchday": 33,
+      "fixtures": 306,
+      "processed": 288,
+      "clubCount": 670,
+      "players": 17047,
+      "budget": 185760958,
+      "placement": 9,
+      "news": 150,
+      "bytes": 7759419,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          5
+        ],
+        [
+          "Champions League",
+          16
+        ],
+        [
+          "Europa League",
+          16
+        ],
+        [
+          "Conference League",
+          14
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2030-07-22",
+      "matchday": 1,
+      "fixtures": 306,
+      "processed": 0,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 186276125,
+      "placement": 2,
+      "news": 150,
+      "bytes": 6274125,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          0
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2030-08-24",
+      "matchday": 3,
+      "fixtures": 306,
+      "processed": 18,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 186657532,
+      "placement": 10,
+      "news": 150,
+      "bytes": 7539997,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          0
+        ],
+        [
+          "Europa League",
+          0
+        ],
+        [
+          "Conference League",
+          0
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2030-10-12",
+      "matchday": 8,
+      "fixtures": 306,
+      "processed": 63,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 185815751,
+      "placement": 17,
+      "news": 150,
+      "bytes": 7740439,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          1
+        ],
+        [
+          "Champions League",
+          2
+        ],
+        [
+          "Europa League",
+          2
+        ],
+        [
+          "Conference League",
+          2
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2030-11-23",
+      "matchday": 13,
+      "fixtures": 306,
+      "processed": 108,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 184864040,
+      "placement": 17,
+      "news": 150,
+      "bytes": 7900097,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          2
+        ],
+        [
+          "Champions League",
+          4
+        ],
+        [
+          "Europa League",
+          4
+        ],
+        [
+          "Conference League",
+          4
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2030-12-23",
+      "matchday": 18,
+      "fixtures": 306,
+      "processed": 153,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 184903187,
+      "placement": 14,
+      "news": 150,
+      "bytes": 8151796,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2031-02-01",
+      "matchday": 20,
+      "fixtures": 306,
+      "processed": 171,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 184815054,
+      "placement": 14,
+      "news": 150,
+      "bytes": 8111497,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          3
+        ],
+        [
+          "Champions League",
+          6
+        ],
+        [
+          "Europa League",
+          6
+        ],
+        [
+          "Conference League",
+          6
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2031-03-08",
+      "matchday": 25,
+      "fixtures": 306,
+      "processed": 216,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 185060188,
+      "placement": 12,
+      "news": 150,
+      "bytes": 8200296,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          10
+        ],
+        [
+          "Europa League",
+          10
+        ],
+        [
+          "Conference League",
+          8
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2031-04-12",
+      "matchday": 30,
+      "fixtures": 306,
+      "processed": 261,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 186632020,
+      "placement": 9,
+      "news": 150,
+      "bytes": 8271545,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          4
+        ],
+        [
+          "Champions League",
+          14
+        ],
+        [
+          "Europa League",
+          14
+        ],
+        [
+          "Conference League",
+          12
+        ]
+      ]
+    },
+    {
+      "season": "2030/31",
+      "date": "2031-05-24",
+      "matchday": 35,
+      "fixtures": 306,
+      "processed": 306,
+      "clubCount": 670,
+      "players": 17338,
+      "budget": 187383300,
+      "placement": 13,
+      "news": 150,
+      "bytes": 8302010,
+      "competitions": [
+        [
+          "DFB-Pokal",
+          5
+        ],
+        [
+          "Champions League",
+          16
+        ],
+        [
+          "Europa League",
+          16
+        ],
+        [
+          "Conference League",
+          14
+        ]
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-08-15",
+      "tick": 5,
+      "score": [
+        2,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-08-19",
+      "tick": 6,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-08-22",
+      "tick": 7,
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-09-05",
+      "tick": 8,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-09-08",
+      "tick": 9,
+      "score": [
+        6,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-09-12",
+      "tick": 10,
+      "score": [
+        0,
+        4
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-09-19",
+      "tick": 11,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-09-22",
+      "tick": 12,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-09-26",
+      "tick": 13,
+      "score": [
+        0,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-10-10",
+      "tick": 14,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-10-17",
+      "tick": 15,
+      "score": [
+        0,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-10-20",
+      "tick": 16,
+      "score": [
+        0,
+        2
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-10-24",
+      "tick": 17,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-10-28",
+      "tick": 18,
+      "score": [
+        0,
+        3
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-10-31",
+      "tick": 19,
+      "score": [
+        2,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-11-10",
+      "tick": 20,
+      "score": [
+        4,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-11-14",
+      "tick": 21,
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-11-21",
+      "tick": 22,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-11-24",
+      "tick": 23,
+      "score": [
+        6,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-11-28",
+      "tick": 24,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-12-05",
+      "tick": 25,
+      "score": [
+        3,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-12-08",
+      "tick": 26,
+      "score": [
+        1,
+        4
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-12-12",
+      "tick": 27,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-12-16",
+      "tick": 28,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-12-19",
+      "tick": 29,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2026-12-21",
+      "tick": 30,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-01-23",
+      "tick": 34,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-01-26",
+      "tick": 35,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-01-30",
+      "tick": 36,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-02-02",
+      "tick": 37,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-02-06",
+      "tick": 38,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-02-13",
+      "tick": 39,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-02-17",
+      "tick": 40,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-02-20",
+      "tick": 41,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-02-27",
+      "tick": 42,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-03-06",
+      "tick": 43,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-03-13",
+      "tick": 44,
+      "score": [
+        5,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-03-20",
+      "tick": 45,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-03-27",
+      "tick": 46,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-04-03",
+      "tick": 47,
+      "score": [
+        4,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-04-10",
+      "tick": 48,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-04-17",
+      "tick": 49,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-04-24",
+      "tick": 50,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-05-01",
+      "tick": 51,
+      "score": [
+        4,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-05-08",
+      "tick": 52,
+      "score": [
+        2,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-05-22",
+      "tick": 53,
+      "score": [
+        3,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-08-21",
+      "tick": 59,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-08-25",
+      "tick": 60,
+      "score": [
+        3,
+        4
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-08-28",
+      "tick": 61,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-09-11",
+      "tick": 62,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-09-14",
+      "tick": 63,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-09-18",
+      "tick": 64,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-09-25",
+      "tick": 65,
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-09-28",
+      "tick": 66,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-10-02",
+      "tick": 67,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-10-16",
+      "tick": 68,
+      "score": [
+        5,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-10-23",
+      "tick": 69,
+      "score": [
+        4,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-10-26",
+      "tick": 70,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-10-30",
+      "tick": 71,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-11-06",
+      "tick": 72,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-11-16",
+      "tick": 73,
+      "score": [
+        2,
+        5
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-11-20",
+      "tick": 74,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-11-27",
+      "tick": 75,
+      "score": [
+        0,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-11-30",
+      "tick": 76,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-12-04",
+      "tick": 77,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-12-11",
+      "tick": 78,
+      "score": [
+        4,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-12-14",
+      "tick": 79,
+      "score": [
+        0,
+        4
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-12-18",
+      "tick": 80,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-12-25",
+      "tick": 81,
+      "score": [
+        4,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2027-12-27",
+      "tick": 82,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-01-29",
+      "tick": 86,
+      "score": [
+        2,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-02-01",
+      "tick": 87,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-02-05",
+      "tick": 88,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-02-08",
+      "tick": 89,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-02-12",
+      "tick": 90,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-02-19",
+      "tick": 91,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-02-26",
+      "tick": 92,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-03-04",
+      "tick": 93,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-03-07",
+      "tick": 94,
+      "score": [
+        4,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-03-11",
+      "tick": 95,
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-03-14",
+      "tick": 96,
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-03-18",
+      "tick": 97,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-03-25",
+      "tick": 98,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-03-28",
+      "tick": 99,
+      "score": [
+        1,
+        4
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-04-01",
+      "tick": 100,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-04-04",
+      "tick": 101,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-04-08",
+      "tick": 102,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-04-15",
+      "tick": 103,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-04-22",
+      "tick": 104,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-04-29",
+      "tick": 105,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-05-06",
+      "tick": 106,
+      "score": [
+        3,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-05-13",
+      "tick": 107,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-05-27",
+      "tick": 108,
+      "score": [
+        4,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-08-19",
+      "tick": 114,
+      "score": [
+        4,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-08-23",
+      "tick": 115,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF",
+        "pens",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-08-26",
+      "tick": 116,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-09-09",
+      "tick": 117,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-09-12",
+      "tick": 118,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-09-16",
+      "tick": 119,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-09-23",
+      "tick": 120,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-09-26",
+      "tick": 121,
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-09-30",
+      "tick": 122,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-10-14",
+      "tick": 123,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-10-21",
+      "tick": 124,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-10-24",
+      "tick": 125,
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-10-28",
+      "tick": 126,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-11-01",
+      "tick": 127,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF",
+        "pens",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-11-04",
+      "tick": 128,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-11-14",
+      "tick": 129,
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-11-18",
+      "tick": 130,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-11-25",
+      "tick": 131,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-11-28",
+      "tick": 132,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-12-02",
+      "tick": 133,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-12-09",
+      "tick": 134,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-12-12",
+      "tick": 135,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-12-16",
+      "tick": 136,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-12-20",
+      "tick": 137,
+      "score": [
+        0,
+        2
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF",
+        "pens",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-12-23",
+      "tick": 138,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2028-12-25",
+      "tick": 139,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-01-27",
+      "tick": 143,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-01-30",
+      "tick": 144,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-02-03",
+      "tick": 145,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-02-06",
+      "tick": 146,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-02-10",
+      "tick": 147,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-02-17",
+      "tick": 148,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-02-21",
+      "tick": 149,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-02-24",
+      "tick": 150,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-03-03",
+      "tick": 151,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-03-10",
+      "tick": 152,
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-03-17",
+      "tick": 153,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-03-24",
+      "tick": 154,
+      "score": [
+        0,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-03-31",
+      "tick": 155,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-04-07",
+      "tick": 156,
+      "score": [
+        4,
+        4
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-04-14",
+      "tick": 157,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-04-18",
+      "tick": 158,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-04-21",
+      "tick": 159,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-04-28",
+      "tick": 160,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-05-05",
+      "tick": 161,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-05-12",
+      "tick": 162,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-05-23",
+      "tick": 163,
+      "score": null
+    },
+    {
+      "mode": "catchup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-05-26",
+      "tick": 164,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-08-18",
+      "tick": 170,
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-08-22",
+      "tick": 171,
+      "score": [
+        0,
+        3
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-08-25",
+      "tick": 172,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-09-08",
+      "tick": 173,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-09-15",
+      "tick": 174,
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-09-22",
+      "tick": 175,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-09-29",
+      "tick": 176,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-10-13",
+      "tick": 177,
+      "score": [
+        3,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-10-20",
+      "tick": 178,
+      "score": [
+        3,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-10-27",
+      "tick": 179,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-11-03",
+      "tick": 180,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-11-17",
+      "tick": 181,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-11-24",
+      "tick": 182,
+      "score": [
+        4,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-12-01",
+      "tick": 183,
+      "score": [
+        1,
+        4
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-12-08",
+      "tick": 184,
+      "score": [
+        4,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-12-15",
+      "tick": 185,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-12-22",
+      "tick": 186,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2029-12-24",
+      "tick": 187,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-01-26",
+      "tick": 191,
+      "score": [
+        3,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-02-02",
+      "tick": 192,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-02-09",
+      "tick": 193,
+      "score": [
+        3,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-02-16",
+      "tick": 194,
+      "score": [
+        3,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-02-23",
+      "tick": 195,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-03-02",
+      "tick": 196,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-03-09",
+      "tick": 197,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-03-16",
+      "tick": 198,
+      "score": [
+        0,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-03-23",
+      "tick": 199,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-03-30",
+      "tick": 200,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-04-06",
+      "tick": 201,
+      "score": [
+        4,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-04-13",
+      "tick": 202,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-04-20",
+      "tick": 203,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-04-27",
+      "tick": 204,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-05-04",
+      "tick": 205,
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-05-11",
+      "tick": 206,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-05-25",
+      "tick": 207,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-08-17",
+      "tick": 213,
+      "score": [
+        4,
+        4
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-08-21",
+      "tick": 214,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "cup",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "start",
+        "SECOND_HALF",
+        "half",
+        "SECOND_HALF",
+        "pens",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-08-24",
+      "tick": 215,
+      "score": [
+        4,
+        4
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-09-07",
+      "tick": 216,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-09-14",
+      "tick": 217,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-09-21",
+      "tick": 218,
+      "score": [
+        3,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-09-28",
+      "tick": 219,
+      "score": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-10-12",
+      "tick": 220,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-10-19",
+      "tick": 221,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-10-26",
+      "tick": 222,
+      "score": [
+        0,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-11-02",
+      "tick": 223,
+      "score": [
+        0,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-11-16",
+      "tick": 224,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-11-23",
+      "tick": 225,
+      "score": [
+        4,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-11-30",
+      "tick": 226,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-12-07",
+      "tick": 227,
+      "score": [
+        0,
+        3
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-12-14",
+      "tick": 228,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-12-21",
+      "tick": 229,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2030-12-23",
+      "tick": 230,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-01-25",
+      "tick": 234,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-02-01",
+      "tick": 235,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-02-08",
+      "tick": 236,
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-02-15",
+      "tick": 237,
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-02-22",
+      "tick": 238,
+      "score": [
+        3,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-03-01",
+      "tick": 239,
+      "score": [
+        0,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-03-08",
+      "tick": 240,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-03-15",
+      "tick": 241,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-03-22",
+      "tick": 242,
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-03-29",
+      "tick": 243,
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-04-05",
+      "tick": 244,
+      "score": [
+        2,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-04-12",
+      "tick": 245,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-04-19",
+      "tick": 246,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-04-26",
+      "tick": 247,
+      "score": [
+        2,
+        2
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-05-03",
+      "tick": 248,
+      "score": [
+        2,
+        1
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-05-10",
+      "tick": 249,
+      "score": [
+        3,
+        0
+      ]
+    },
+    {
+      "mode": "league",
+      "phases": [
+        "FIRST_HALF",
+        "HALFTIME",
+        "SECOND_HALF",
+        "FULLTIME"
+      ],
+      "date": "2031-05-24",
+      "tick": 250,
+      "score": [
+        2,
+        2
+      ]
+    }
+  ],
+  "clubActions": [
+    {
+      "action": "Vertragsangebot",
+      "player": "Darenen Belorquell",
+      "old": 2027,
+      "after": 2031,
+      "status": "accepted"
+    },
+    {
+      "action": "Stadionauftrag, Sponsorenabschluss und Scoutingauftrag",
+      "capacity": 39820,
+      "sponsor": "Apex Financial Group"
+    },
+    {
+      "action": "Stadion und Scouting nach Saisonlauf",
+      "capacity": 42820,
+      "scoutingResults": 1
+    }
+  ],
+  "seasons": [
+    {
+      "finished": "2026/27",
+      "opening": {
+        "season": "2026/27",
+        "date": "2026-07-06",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 15410,
+        "budget": 27728600,
+        "placement": 2,
+        "news": 8,
+        "bytes": 2855713,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      },
+      "closing": {
+        "season": "2026/27",
+        "date": "2027-05-22",
+        "matchday": 35,
+        "fixtures": 306,
+        "processed": 306,
+        "clubCount": 670,
+        "players": 15410,
+        "budget": 65463123,
+        "placement": 1,
+        "news": 150,
+        "bytes": 6096980,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            5
+          ],
+          [
+            "Champions League",
+            16
+          ],
+          [
+            "Europa League",
+            16
+          ],
+          [
+            "Conference League",
+            14
+          ]
+        ]
+      },
+      "next": {
+        "season": "2027/28",
+        "date": "2027-07-12",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 16299,
+        "budget": 85003123,
+        "placement": 2,
+        "news": 150,
+        "bytes": 4649002,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "finished": "2027/28",
+      "opening": {
+        "season": "2027/28",
+        "date": "2027-07-12",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 16299,
+        "budget": 85003123,
+        "placement": 2,
+        "news": 150,
+        "bytes": 4649002,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      },
+      "closing": {
+        "season": "2027/28",
+        "date": "2028-05-27",
+        "matchday": 35,
+        "fixtures": 306,
+        "processed": 306,
+        "clubCount": 670,
+        "players": 16299,
+        "budget": 147990781,
+        "placement": 4,
+        "news": 150,
+        "bytes": 6806879,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            5
+          ],
+          [
+            "Champions League",
+            16
+          ],
+          [
+            "Europa League",
+            16
+          ],
+          [
+            "Conference League",
+            14
+          ]
+        ]
+      },
+      "next": {
+        "season": "2028/29",
+        "date": "2028-07-10",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 16827,
+        "budget": 166560781,
+        "placement": 2,
+        "news": 150,
+        "bytes": 5255078,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "finished": "2028/29",
+      "opening": {
+        "season": "2028/29",
+        "date": "2028-07-10",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 16827,
+        "budget": 166560781,
+        "placement": 2,
+        "news": 150,
+        "bytes": 5255078,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      },
+      "closing": {
+        "season": "2028/29",
+        "date": "2029-05-26",
+        "matchday": 35,
+        "fixtures": 306,
+        "processed": 306,
+        "clubCount": 670,
+        "players": 16827,
+        "budget": 180861701,
+        "placement": 14,
+        "news": 150,
+        "bytes": 7373811,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            5
+          ],
+          [
+            "Champions League",
+            16
+          ],
+          [
+            "Europa League",
+            16
+          ],
+          [
+            "Conference League",
+            14
+          ]
+        ]
+      },
+      "next": {
+        "season": "2029/30",
+        "date": "2029-07-09",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 17047,
+        "budget": 180831701,
+        "placement": 2,
+        "news": 150,
+        "bytes": 5761188,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "finished": "2029/30",
+      "opening": {
+        "season": "2029/30",
+        "date": "2029-07-09",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 17047,
+        "budget": 180831701,
+        "placement": 2,
+        "news": 150,
+        "bytes": 5761188,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      },
+      "closing": {
+        "season": "2029/30",
+        "date": "2030-05-25",
+        "matchday": 35,
+        "fixtures": 306,
+        "processed": 306,
+        "clubCount": 670,
+        "players": 17047,
+        "budget": 186306125,
+        "placement": 9,
+        "news": 150,
+        "bytes": 7770084,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            5
+          ],
+          [
+            "Champions League",
+            16
+          ],
+          [
+            "Europa League",
+            16
+          ],
+          [
+            "Conference League",
+            14
+          ]
+        ]
+      },
+      "next": {
+        "season": "2030/31",
+        "date": "2030-07-08",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 17338,
+        "budget": 186276125,
+        "placement": 2,
+        "news": 150,
+        "bytes": 6263640,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "finished": "2030/31",
+      "opening": {
+        "season": "2030/31",
+        "date": "2030-07-08",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 17338,
+        "budget": 186276125,
+        "placement": 2,
+        "news": 150,
+        "bytes": 6263640,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      },
+      "closing": {
+        "season": "2030/31",
+        "date": "2031-05-24",
+        "matchday": 35,
+        "fixtures": 306,
+        "processed": 306,
+        "clubCount": 670,
+        "players": 17338,
+        "budget": 187383300,
+        "placement": 13,
+        "news": 150,
+        "bytes": 8302010,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            5
+          ],
+          [
+            "Champions League",
+            16
+          ],
+          [
+            "Europa League",
+            16
+          ],
+          [
+            "Conference League",
+            14
+          ]
+        ]
+      },
+      "next": {
+        "season": "2031/32",
+        "date": "2031-07-07",
+        "matchday": 1,
+        "fixtures": 306,
+        "processed": 0,
+        "clubCount": 670,
+        "players": 17491,
+        "budget": 187353300,
+        "placement": 2,
+        "news": 150,
+        "bytes": 6733386,
+        "competitions": [
+          [
+            "DFB-Pokal",
+            0
+          ],
+          [
+            "Champions League",
+            0
+          ],
+          [
+            "Europa League",
+            0
+          ],
+          [
+            "Conference League",
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "exceptions": [],
+  "reload": {
+    "season": "2031/32",
+    "date": "2031-07-07",
+    "matchday": 1,
+    "fixtures": 306,
+    "processed": 0,
+    "clubCount": 670,
+    "players": 17491,
+    "budget": 187353300,
+    "placement": 2,
+    "news": 150,
+    "bytes": 6733386,
+    "competitions": [
+      [
+        "DFB-Pokal",
+        0
+      ],
+      [
+        "Champions League",
+        0
+      ],
+      [
+        "Europa League",
+        0
+      ],
+      [
+        "Conference League",
+        0
+      ]
+    ]
+  },
+  "end": {
+    "season": "2031/32",
+    "date": "2031-07-07",
+    "matchday": 1,
+    "fixtures": 306,
+    "processed": 0,
+    "clubCount": 670,
+    "players": 17491,
+    "budget": 187353300,
+    "placement": 2,
+    "news": 150,
+    "bytes": 6724751,
+    "competitions": [
+      [
+        "DFB-Pokal",
+        0
+      ],
+      [
+        "Champions League",
+        0
+      ],
+      [
+        "Europa League",
+        0
+      ],
+      [
+        "Conference League",
+        0
+      ]
+    ]
+  }
+}

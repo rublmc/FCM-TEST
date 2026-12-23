@@ -45,14 +45,22 @@ export async function playSeason(){
       clubOps.decide('cancel');
     }
     await window.seasonLog('club',{action:'Stadionauftrag, Sponsorenabschluss und Scoutingauftrag',capacity,sponsor:sponsor.name});
-    const snapshot=()=>{
+    const snapshot=(measureSize=false)=>{
       const club=GameState.clubs[GameState.activeClubId];
       const lid=club.leagueId;
       const standings=computeLeagueStandings(lid);
       const matches=GameState.schedule[lid].matchdays.flatMap(d=>d.matches);
       const results=matches.filter(m=>Number.isFinite(m.homeGoals)&&Number.isFinite(m.awayGoals));
       const ids=new Set(GameState.players.map(p=>String(p.id)));
-      if(ids.size!==GameState.players.length)throw Error('Doppelte Spieler-ID');
+      if(ids.size!==GameState.players.length){
+        const counted=new Set(), duplicates=[];
+        for(const p of GameState.players){
+          const id=String(p.id);
+          if(counted.has(id))duplicates.push(id);
+          counted.add(id);
+        }
+        throw Error('Doppelte Spieler-ID: '+JSON.stringify(duplicates));
+      }
       if(standings.reduce((n,r)=>n+r.played,0)!==results.length*2)throw Error('Tabellenspielzahl stimmt nicht');
       if(standings.reduce((n,r)=>n+r.gf-r.ga,0)!==0)throw Error('Tordifferenz nicht ausgeglichen');
       if(!Number.isFinite(club.budget))throw Error('Ungültiger Kontostand');
@@ -60,14 +68,14 @@ export async function playSeason(){
       if(new Set(report.map(r=>r.key)).size!==report.length)throw Error('Doppelte Archivbuchung');
       return {season:GameState.meta.season,date:GameState.meta.currentDate,matchday:GameState.meta.matchday,
         fixtures:matches.length,processed:results.length,clubCount:Object.keys(GameState.clubs).length,players:ids.size,budget:club.budget,
-        placement:standings.findIndex(r=>r.clubId===club.id)+1, news:GameState.inbox.length,bytes:serializeGameState().length,
+        placement:standings.findIndex(r=>r.clubId===club.id)+1, news:GameState.inbox.length,bytes:measureSize?serializeGameState().length:undefined,
         competitions:Object.values(GameState.cups.comps).map(c=>[c.name,c.rounds.filter(r=>r.played).length])};
     };
     let previousState;
     for(let n=0;n<650;n++){
       if(interviewState||GameState.natCtx)throw Error('Pflichtentscheidung offen: '+UI.currentView);
       if(GameState.meta.season!==currentSeason){
-        const end=snapshot();
+        const end=snapshot(true);
         if(completed===0){
           if(ensureNlz().level!==nlzStart+1||ensureNlz().build)throw Error('NLZ-Ausbau im Saisonlauf fehlt');
           if(managedClub().stadium.capacity!==capacity+offer.amount||GameState.stadiumProject)
@@ -78,7 +86,7 @@ export async function playSeason(){
         }
         await core.save();
         await core.open(core.current);
-        const reloaded=snapshot();
+        const reloaded=snapshot(true);
         await window.seasonLog('reload',reloaded);
         if(['season','date','matchday','fixtures','processed','clubCount','players','budget','placement'].some(k=>end[k]!==reloaded[k]))throw Error('Spielrelevante Abweichung nach Wiederaufnahme');
         await window.seasonLog('season',{finished:currentSeason,opening,closing:previousState,next:reloaded});
@@ -117,7 +125,7 @@ export async function playSeason(){
         await window.seasonLog('match',{mode,phases,date:GameState.meta.currentDate,tick:GameState.meta.tick,
           score:GameState.lastMatchReport?.match?[GameState.lastMatchReport.match.homeGoals,GameState.lastMatchReport.match.awayGoals]:null});
       }
-      if((GameState.meta.tick||0)!==elapsed&&GameState.meta.tick%5===0){await core.save();await window.seasonLog('checkpoint',snapshot())}
+      if((GameState.meta.tick||0)!==elapsed&&GameState.meta.tick%5===0){await core.save();await window.seasonLog('checkpoint',snapshot(true))}
     }
     throw Error('Saisonabschluss nach maximal 650 Fortschrittsaktionen nicht erreicht');
 }`;

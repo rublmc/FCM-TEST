@@ -96,6 +96,39 @@ export const probe={
    console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
    assert.deepEqual(failures,[]);
  }
+ if(stage==='player-ids'){
+   const data=await run(`(async()=>{
+     const clock=Date.now, random=Math.random;
+     const generate=()=>{
+       const club=managedClub();
+       Date.now=()=>1783339200000;
+       Math.random=()=>0.125;
+       try{return createGeneratedPlayer(club.id,'IV',7,2028,true);}
+       finally{Date.now=clock;Math.random=random;}
+     };
+     const first=generate();
+     appendIndexedPlayer(first);
+     await core.save();
+     await core.open(core.current);
+     const second=generate();
+     appendIndexedPlayer(second);
+     const copies=GameState.players.filter(p=>p.id===first.id).length;
+     await core.save();
+     await core.open(core.current);
+     return {copies,first:first.id,second:second.id,
+       secondLoaded:GameState.players.some(p=>p.id===second.id),
+       sameRating:first.rating===second.rating,sameAge:first.age===second.age};
+   })()`);
+   if(before){
+     assert.equal(data.copies,2);
+     assert.equal(data.first,data.second);
+   }else{
+     assert.equal(data.copies,1);
+     assert.notEqual(data.first,data.second);
+   }
+   assert.deepEqual([data.secondLoaded,data.sameRating,data.sameAge],[true,true,true]);
+   console.log(JSON.stringify(data));
+ }
  if(stage==='live-pair'){
    await run(`probe.start();liveMatchState.tickerLog=Array.from({length:14},(_,i)=>({
      minLabel:String(45-i),side:'system',type:'phase',text:'Szene '+(14-i)
@@ -419,6 +452,20 @@ export const probe={
    await go('sponsor',2);
    assert.equal(await years.inputValue(),expected);
    await action('club:cancel:');
+   await go('finance');
+   const creditAmount=page.locator('[data-setting="club-amount"]');
+   const creditYears=page.locator('[data-setting="club-years"]');
+   await creditAmount.selectOption({index:1});
+   await creditYears.selectOption('4');
+   const amount=await creditAmount.inputValue();
+   await action('tab:1');
+   assert.equal(await creditAmount.count(),0);
+   await action('tab:0');
+   assert.equal(await creditAmount.inputValue(),amount);
+   assert.equal(await creditYears.inputValue(),'4');
+   await action('club:credit:');
+   assert.equal(await run('ensureCredit().active.amount'),Number(amount));
+   assert.equal(await creditAmount.count(),0);
    await run('for(let n=0;n<4;n++)advanceBreakWeek();coTrainerLineup();true');
    await run("core.preference('weekPlan','always')");
    await run("core.preference('matchPrep','always')");
