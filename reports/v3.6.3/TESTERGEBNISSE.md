@@ -1,0 +1,49 @@
+# Prüfprotokoll · Build 3603 TEST
+
+Die Rohprotokolle liegen unter [tests](tests). Chromium verwendet eine frische temporäre Browserumgebung. WebKit ist Playwright-WebKit unter Linux. Synthetische Karrieren, Datenbank-, Grafik- und Audiofixtures sind unabhängig von persönlichen Spielständen. Der physische iPhone-Test steht aus.
+
+| Szenario | Art und Ergebnis |
+| --- | --- |
+| Aufgaben, Merkliste und Verhandlungsentwurf | A in beiden Browsern. Unterreiterziel nach fremder Auswahl, vorgemerkter Spieler von Suchseite 2, separat begrenzte Seitennavigation, Sponsorentwurf bleibt nach Ausflug zu Finanzen erhalten. |
+| Vorbereitung und Ligaspiel | A erreicht Wochenabschluss, Begegnungsvorbereitung und Voransprache. D führt die Wechsel im Live-Modul aus. Langzeitprotokoll dokumentiert Ligaspiel-Abschlüsse mit Wiederaufnahme. |
+| Wettbewerbe | B in beiden Browsern. Öffnen der letzten Ergebnisse und nächsten Spiele, manuell gewählter Spieltag, gleichnamige Staffeln, fremder Kader und vorhandene Berichtsszenen. |
+| Training, Kalender, Jugend, Sponsorenansichten | C in beiden Browsern. Training manuell/Co und nach erneutem Laden, Monat navigieren und Kalenderdialog öffnen. Kader und Talentsichtung getrennt. |
+| Bank, Verträge, NLZ und Kapitän | D in beiden Browsern. 0–5 Wechsel, zehn Plätze, lesbare freie Plätze, Vertragsraster, NLZ-Kosten/Abschluss, A→B→A und keine zweite identische Wahl. |
+| Feldstärke, Formationen, Spielwoche, Transfersuche und Postfach | Chromium, Funktionssuite C. 13 Formationen und Platztausch gegen vorhandene Berechnung verglichen. Sieben Ligazeilen, Simulationsdatum, Einheit und aktuelle Tagesmarkierung, Länderfilter, Löschaktion und Nachricht mit Folgeaktion. |
+| National- und Ligatabellen, Jugend, teuerste Ablösen, Trainerarchiv | Chromium, Funktionssuite B. Gefüllte Qualifikations- und Turnieransichten, Kürzung `85,5 Mio. €`, gültige Tabellenzellen bei 390 px. |
+| Vor-/Halbzeitansprachen, Fitness und Noten | Chromium, Funktionssuite A. Beide Wiederholungssperren anhand des Zustands, volle Ersatzbank und Wechsel kontrolliert. |
+| Seltene Situationen | Chromium, gezielte Szenarien: Torwart-Rot in Unterzahl mit Ersatztorwart, keine doppelte Ersetzung, 100 Elfmeterschießen mit Entscheidung. Reguläre Verlängerung und Elfmeterschießen außerdem im Saisonlauf. Kombinationen aller möglichen Verletzungs-/Kartenzeitpunkte bleiben außerhalb der Stichprobe. |
+| Nationaltrainer und Turniere | Chromium und WebKit mit Angebot, Nominierung, Freundschaft, Spielstart und Rückkehr. Gezieltes EM-Finale mit Wiederaufnahme sowie vollständige EM-/WM-Turnierberechnung in Chromium. |
+| Trainervertrag, Presse und Präsidium | Trainervertragsziele, Verlängerungsstufen und Entlassungsschwelle in Chromium. Presseartikel, Chronik und Sponsoraufgabe aus Nachricht nach Länderpaketimport. Historische Verwaltungs- und Präsidiums-Sonderdialoge siehe Funktionsmatrix. |
+| Übertragungen, Kredit und Kosten | Chromium. Transferfenster mit 1 € zu wenig und ausreichender Deckung, zweite Ausführung ohne doppelte Abbuchung. Kreditantrag, Doppelantrag, Monatsrate und vorzeitige Tilgung. Personalabfindung und Sponsorkündigung gegen Budget geprüft. |
+| Kalendermechanik und Ausbau | Chromium. Doppelte Terminanlage abgewiesen, Absage bei fehlendem Budget, NLZ-Startkosten und Monatsunterhalt. Stadion-Canvas mit Drehschaltfläche, Ziehen, Autorotation und Stopp. Kalenderabschluss von NLZ und Stadion im Langzeittest. |
+| Wappen und Flaggen | Beide Browser mit neutralem Grafikpaket. Celtic Glasgow, Celtic FC, Celtic, Bodø/Glimt, uneindeutige Namen und fehlende Grafik. Schottland war nicht aktiv spielbar. Vier britische Verbände getrennt. Originalgrafiken nur aus lokalem Nutzerpaket. |
+| JSON-Kopien | Chromium 2.3.3 und 3.6.2, WebKit 3.6.2. Exportierte synthetische Spielstände geladen. |
+| Offline, Update und Speichertrennung | Chromium mit 3602/3603 unter derselben Test-Origin. Eigene Datenbanken und Cache-Scopes beider Versionen, vorheriger 3603-Worker aktualisiert, 3602-Cache unverändert, zwei Karrieren nach erneutem Offline-Öffnen fortgesetzt, 3603-Grafikpaket offline erneut geladen. |
+| Manifest und Installierbarkeit | Frisches Chromium-Profil am lokalen Kandidaten. Manifest geladen und keine Installierbarkeitsfehler. Installation auf physischem iPhone bleibt offen. |
+| Audio 242 | Beide Browser. Kanal und temporärer Testton, 650 ms Crossfade, Ereignisübergänge, Pause, Halbzeit und Neustart von AudioContext geprüft. Im Messfenster 595 Chromium- und 448 WebKit-Pegelproben, ohne registrierte Lücke. Kein Hörurteil zum privaten Originalsound. |
+| Layoutinventur | 18 Routen einschließlich Startbildschirm, 62 Unterregister, neun Zielgrößen je Browser. Kein festgestellter relevanter Überlauf im automatisierten Inventur-Snapshot. Gezielte Text- und Dialogprüfungen in den jeweiligen Tests. |
+
+## Performance
+
+Zeit in Millisekunden. Vorher ist der Kandidat 3602, nachher der Entwicklungsstand 3603. Live misst nur das Erzeugen der Ansicht, ohne DOM-Einbau. Archivtest enthält 64 Berichte mit je 18 Szenen. 
+Die lokalen Messungen fanden bei geteilter Hostlast statt, einschließlich zweier parallel laufender Karrieren. Daraus folgt keine Geräteprognose.
+
+| Messung | Vorher | Nachher |
+| --- | ---: | ---: |
+| Live-Ticker, Median / P95 über 150 Messungen | 1,1 / 17,7 | unter Messauflösung / 0,1 |
+| Live-Aufstellungen/Konferenz, Median / P95 | 102,4 / 287,8 | 30,0 / 76,7 |
+| Live-Statistik, Median / P95 | 3,5 / 42,4 | unter Messauflösung / 0,2 |
+| Spielverlauf, Median / P95 | 5,1 / 42,5 | unter Messauflösung / 0,1 |
+| Archiv, Median Spielanalyse / Verlauf / Bewertungen | 0,6 / 1,3 / 1,2 | 1,7 / 0,8 / 0,9 |
+| Stadion, Median bis zum nächsten Animationsframe nach Drehen | 16,1 | 18,0 |
+| Spielerprofil, Öffnen und Schließen inklusive Browsersteuerung, Median | 334,6 | 486,2 |
+| Kadergröße, mit allen Ländern | 23 | 23 |
+
+Live-Projektionen beschränken sich auf den aktiven Reiter. Tabellen- und Jugendmodule laden nur die relevanten Listen. Messung bei zwölf wiederholten Profildialogen: Anzahl der DOM-Knoten und Ereignislistener innerhalb jedes Builds stabil, gemessener JS-Heap unter Chromium stieg um rund 0,11 MB je Durchlauf. Diese kurze Stichprobe kann ein längerfristiges Speicherleck nicht ausschließen. Stadion- und Archivmessungen gaben keinen Anlass zu einem Umbau. Nachlaufmessung der neuen Karriere und großer Listen gesondert dokumentiert.
+
+## Offene Nachweise
+
+- Spezielle Kombinationen aus National-, Vertrags-, Verwaltungs- und Präsidiumsentscheidungen sind nur teilweise geprüft. Integrationsstand nach [Funktionsmatrix](FUNKTIONSMATRIX.md).
+- Historische Fremdbegegnungen ohne gespeicherte Ereignisse zeigen nur die vorhandenen Daten. Entscheidungen über alte Sonderdialoge bleiben offen.
+- Physischer iPhone-Test, persönliche Grafiken und privater Originalsound warten auf Michis [Abnahme](UPDATE-RUECKFALL.md).

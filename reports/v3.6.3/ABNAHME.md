@@ -66,6 +66,7 @@
 ### Neue Befunde
 
 - **P55** Ergebnisschlüssel können in späteren Saisons wiederkehren. Die Detailansicht verlangt zusätzlich den tatsächlich zugehörigen Termin sowie passende Mannschaften und Ergebnis. Die gespeicherten Spielberichte bleiben unverändert.
+- **P56** Die Schnellaktion „Transfers“ brach auf schmalen Bildschirmen innerhalb des Wortes um. Die Schnellaktionen bilden bis 430 px zwei Reihen.
 - Altes Vorschau-Kommando ohne erreichbaren Bedienpfad entfernt. Nachrichten mit abgelaufenem Angebot bleiben lesbar und zeigen den Status der Aktion.
 
 ### Änderungen an Doppelungen und Zugangspfaden
@@ -93,6 +94,14 @@ Chromium und Playwright-WebKit. 320×568, 375×667, 390×844, 430×932, 480×960
 - Kalender [vorher](screens/P48-vor.jpg) · [nachher](screens/P48-nach.jpg)
 - Jugend [vorher](screens/P49-vor.jpg) · [nachher](screens/P49-nach.jpg)
 - Sponsoren [vorher](screens/P50-vor.jpg) · [nachher](screens/P50-nach.jpg)
+
+- NLZ [vorher](screens/P30-vor.jpg) · [nachher](screens/P30-nach.jpg)
+- Aufstellung und Stärke [vorher](screens/P33-vor.jpg) · [nachher](screens/P33-nach.jpg)
+- Verträge [vorher](screens/P34-vor.jpg) · [nachher](screens/P34-nach.jpg)
+- Live-Bank nach fünf Wechseln [vorher](screens/P35-vor.jpg) · [nachher](screens/P35-nach.jpg)
+- Überschrift und Dock [vorher](screens/P41-P42-vor.jpg) · [nachher](screens/P41-P42-nach.jpg)
+
+[Ausführliche Prüfszenarien und Leistungsmessungen](TESTERGEBNISSE.md).
 
 ## Freigabe und Rückfall
 

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 (async()=>{
- const app='https://rublmc.github.io/FCM-TEST/test-v3603/';
+ const app=process.env.FCM_TEST_URL||'https://rublmc.github.io/FCM-TEST/test-v3603/';
  const ctx=await chromium.launchPersistentContext('',{executablePath:'/usr/bin/chromium',viewport:{width:390,height:844},hasTouch:true});
  try {
    const page=ctx.pages()[0],cdp=await ctx.newCDPSession(page);

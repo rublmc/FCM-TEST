@@ -96,6 +96,54 @@ export const probe={
    console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
    assert.deepEqual(failures,[]);
  }
+ if(stage==='live-pair'){
+   await run(`probe.start();liveMatchState.tickerLog=Array.from({length:14},(_,i)=>({
+     minLabel:String(45-i),side:'system',type:'phase',text:'Szene '+(14-i)
+   }));true`);
+   await go('live');
+   assert.equal(await page.locator('.real-ticker li').count(),before?14:8);
+   assert.equal(await page.locator('.team-pitch').count(),0);
+   await shot('P51');
+   await action('tab:3');
+   assert.equal(await page.locator('.real-ticker li').count(),14);
+ }
+ if(stage==='diagnostics'){
+   assert.equal(engine,'chromium');
+   const cdp=await ctx.newCDPSession(page);
+   const usage=async()=>{
+     await cdp.send('HeapProfiler.collectGarbage');
+     const dom=await cdp.send('Memory.getDOMCounters');
+     const heap=await cdp.send('Runtime.getHeapUsage');
+     return {dom,heap:heap.usedSize};
+   };
+   await go('market',3);
+   const open=page.locator('.player-name').first(), close=page.locator('#dialog header button');
+   const openAndClose=async()=>{await open.click();await close.click();};
+   for(let i=0;i<2;i++)await openAndClose();
+   const first=await usage(), samples=[];
+   for(let i=0;i<12;i++){
+     const now=performance.now();
+     await openAndClose();
+     samples.push(performance.now()-now);
+   }
+   samples.sort((a,b)=>a-b);
+   const last=await usage();
+   await go('stadium');
+   await action('club:stadium-view:');
+   const frames=await page.locator('.stadium-viewer canvas').evaluate(async canvas=>{
+     const buttons=canvas.closest('.stadium-viewer').querySelector('[data-turn="1"]');
+     const elapsed=[];
+     for(let i=0;i<15;i++){
+       const start=performance.now();
+       buttons.click();
+       await new Promise(resolve=>requestAnimationFrame(resolve));
+       elapsed.push(performance.now()-start);
+     }
+     return elapsed.sort((a,b)=>a-b);
+   });
+   await close.click();
+   console.log(JSON.stringify({profileDialogMs:samples[6],first,last,stadiumFrameMs:frames[7]}));
+ }
  if(stage==='perf-archive'){
    const setup=await run(`(()=>{
      for(let i=0;i<64;i++){
@@ -151,6 +199,20 @@ export const probe={
      assert.equal(await page.locator('[data-action=layout],[data-action=team-layout]').count(),0);
      assert.equal(await page.locator('#content h2').first().innerText(),'Nächstes Spiel');
      assert.equal(await page.locator('#content .match .duel [role=img]').count(),2);
+     const shortcut=page.locator('.shortcuts:not(.metrics) a[href="#market"]');
+     for(const width of [320,375,390,430,480]){
+       await page.setViewportSize({width,height:844});
+       const lines=await shortcut.evaluate(link=>{
+         const text=[...link.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+         if(!text)return 0;
+         const range=document.createRange();
+         range.selectNodeContents(text);
+         return range.getClientRects().length;
+       });
+       assert.equal(lines,1,'Transfers at '+width+' CSS pixels');
+     }
+     await page.setViewportSize({width:390,height:844});
+
    }
    await go('training');await shot('P31');
    assert.equal(await page.locator('[data-team^="unit:"]').count(),0);
@@ -190,6 +252,14 @@ export const probe={
      await action('club:youth-scout:');
      assert.equal(await run('managedClub().budget'),0);
      assert.equal(await run('GameState.youthAcademy.players.length'),size+2);
+     await page.waitForTimeout(425);
+     await run('managedClub().budget=500000;true');
+     await action('tab:3');
+     await page.evaluate(()=>{
+       for(let i=0;i<2;i++)document.querySelector('[data-action="club:youth-scout:"]').click();
+     });
+     assert.equal(await run('managedClub().budget'),250000);
+     assert.equal(await run('GameState.youthAcademy.players.length'),size+4);
      await run('populateYouthRoster(20);managedClub().budget=250000;true');
      await action('tab:3');
      await page.getByText('Der Jugendkader ist voll.',{exact:false}).waitFor();
@@ -302,7 +372,11 @@ export const probe={
    await go('home');
    await page.getByRole('button',{name:/Kein Co-Trainer/}).first().click();
    assert.equal(await page.locator('.tabs [aria-pressed=true]').innerText(),'Personal');
-   await go('academy');
+   await go('academy',3);
+   await go('home');
+   await page.getByRole('link',{name:'Scouting',exact:true}).click();
+   await page.getByRole('button',{name:'Scouting',exact:true,pressed:true}).waitFor();
+   await action('tab:0');
    await page.getByRole('link',{name:'Personalverwaltung'}).click();
    assert.equal(await page.locator('.tabs [aria-pressed=true]').innerText(),'Personal');
    await action('tab:0');
@@ -322,6 +396,18 @@ export const probe={
    const large=await run("clubOps.market({mode:'Spielersuche',scope:'all',page:9999})");
    assert.equal(large.page,Math.ceil(large.total/40)-1);
    assert.ok(large.players.length>0&&large.players.length<=40);
+   const thresholds=await run(`(()=>{
+     const players=GameState.players.filter(p=>p.clubId!==GameState.activeClubId).slice(0,41);
+     const names=players.map(p=>p.name);
+     try {
+       return [0,1,40,41].map(n=>{
+         players.forEach((p,i)=>{p.name=i<n?'Seitentest '+i:names[i];});
+         const result=clubOps.market({mode:'Spielersuche',scope:'all',page:2,query:'Seitentest'});
+         return [result.total,result.page,result.players.length];
+       });
+     }finally{players.forEach((p,i)=>{p.name=names[i];});}
+   })()`);
+   assert.deepEqual(thresholds,[[0,0,0],[1,0,1],[40,0,40],[41,1,1]]);
    await go('sponsor',1);
    await page.locator('[data-action^="club:sponsor:"]').first().click();
    await page.locator('[data-club-form=negotiation]').waitFor();

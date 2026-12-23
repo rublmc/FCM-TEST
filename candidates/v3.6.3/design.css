@@ -265,7 +265,7 @@ dialog>header{display:flex;align-items:center;justify-content:space-between;gap:
 .standings .panel-heading{padding-right:3px}
 #content>.grid:has(.standings){align-items:stretch}
 .shortcuts:not(.metrics){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.shortcuts .button{min-width:0;padding:4px 2px;font-size:.92rem}
+.shortcuts .button{min-width:0;padding:4px 2px;font-size:.92rem;white-space:nowrap}
 .metrics .tile{font-size:.92rem}
 .metrics .tile span,.metrics .tile strong{overflow-wrap:normal}
 @media(min-width:366px) and (max-width:560px){
@@ -275,8 +275,10 @@ dialog>header{display:flex;align-items:center;justify-content:space-between;gap:
   .metrics .tile{flex-direction:column;text-align:center}
   .metrics .tile .icon{height:16px}
 }
-@media(max-width:365px){
+@media(max-width:430px){
   .shortcuts:not(.metrics){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:365px){
   .shortcuts.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:610px){

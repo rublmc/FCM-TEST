@@ -471,3 +471,9 @@ Nächster Schritt Gezielte Regressionen abschließen und Nachweise auswerten. Vo
 Chromium und WebKit haben die Browserinventur erreicht. Beide haben C, D, isolierte Nationaltrainerpfade, Wappen mit Testgrafiken sowie 242 mit neutralem Tonsignal geprüft. Versionen 2.3.3 und 3.6.2 wurden mit JSON-Kopien geladen. Chromium prüfte getrennte Datenbanken und Service Worker für 3602/3603, Update und erneuten Offline-Start. Direkte ursprüngliche Aufgabenpfade für Länderspiel und Backup wieder erreichbar. Tests, Screenshots, Funktionsmatrix und Rückfallplan liegen unter reports/v3.6.3.
 
 Nächster Schritt Mehrjahresläufe bis Saison 2031/32 fertigstellen, offene Funktionsregressionen und Performance auswerten. Danach Kandidat, Archiv und isolierte TEST-Bereitstellung prüfen.
+
+#### F · Funktionsregression und Sichtprüfung · nach 86d3ec0
+
+Feldstärke bei 13 Formationen, Vor- und Halbzeitansprachen, Kredit und Transfer, Trainervertragsziele, Presse, EM-/WM-Turnier und Torwart-Platzverweis geprüft. P56 behebt den Wortumbruch der Schnellaktion Transfers. Die technische Matrix, Screenshots und Leistungsmesswerte sind erfasst. Nachgang für mehrjährige Karrieren, Wiederherstellung und Pages ist offen.
+
+Nächster Schritt Mehrjahresläufe auswerten, technische Einschränkungen bewerten, archivierten Stand und öffentliche TEST-PWA verifizieren.
