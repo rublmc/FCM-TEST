@@ -7,7 +7,7 @@
 - Gelieferte Rückfallreferenz 3.6.2 `91dbaa496462a32a120851d2996999185e8cda14`. Deren öffentliche Startseite und 37 Dateien wurden gegen den Kandidaten geprüft.
 - Statisches JavaScript, CSS, Manifest und Service Worker. Der Kernel wird über `extract.cjs` aus Referenz 2.3.3 und Adaptern dieser Version erzeugt. Laufzeit-Abhängigkeit ist das lokal enthaltene pako. Testabhängigkeiten sind Playwright, Chromium/WebKit, Acorn und eslint-scope.
 - Kandidat nutzt `fcm27-test-3603` und `fcm27-test-3603-packages`. Worker und Caches sind an den 3603-Pfad gebunden.
-- Geplanter Pfad `/FCM-TEST/test-v3603/`. GitHub Pages bleibt bis zur erfolgreichen Prüfung des korrigierten Kandidaten offen.
+- Geprüfter [TEST-Pfad](https://rublmc.github.io/FCM-TEST/test-v3603/). Fester Kandidat `d6fe4c77c63a5baaa4d535166c07ddca38e509f9`. [Bereitstellungs- und Backupprotokoll](VEROEFFENTLICHUNG.md).
 
 ## Fortschritt und Prüfpunkte
 
@@ -26,4 +26,4 @@ P58 erhält den nicht abgesendeten Kreditantrag bei Navigation im aktiven Testsp
 
 ## Nächster Schritt und Freigabe
 
-Langzeitregression und Wiederherstellung verifizieren. Danach den festen Kandidaten ausschließlich in TEST ausliefern und den öffentlichen Pfad prüfen. Persönliche iPhone-Abnahme und separate Live-Freigabe stehen aus. Die ursprüngliche Roadmap und ihre Ausnahmen bleiben in den [zentralen Projektdokumenten](../../FCM_KI_UEBERGABE.md).
+Technische Langzeitregression und Wiederherstellung sind abgeschlossen. Die öffentliche TEST-PWA ist mit dem festen Kandidaten abgeglichen. Nächster Schritt ist Michis persönliche iPhone-Abnahme mit der verlinkten Checkliste. Persönliche iPhone-Abnahme und separate Live-Freigabe stehen aus. Die ursprüngliche Roadmap und ihre Ausnahmen bleiben in den [zentralen Projektdokumenten](../../FCM_KI_UEBERGABE.md).

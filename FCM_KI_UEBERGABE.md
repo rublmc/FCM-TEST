@@ -2,13 +2,13 @@
 
 ## Aktueller Einstieg – Version 3.6.3 TEST
 
-rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geplanter Pfad test-v3603.
+rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geprüfter [TEST-Pfad](https://rublmc.github.io/FCM-TEST/test-v3603/). [Veröffentlichungs- und Backupprotokoll](reports/v3.6.3/VEROEFFENTLICHUNG.md).
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-F · Technischer TEST-Kandidat freigegeben. P01–P54 und neue Befunde P55–P60 sind mit Status und Belegen erfasst. Chromium und WebKit decken 62 Unterregister an neun Zielgrößen ab. Zwei Testkarrieren erreichten 2031/32. Seed 3302 bestand nach Korrektur der Spieler-ID-Kollision. P60 bündelt die Beobachtungsliste und ist in beiden Browsern geprüft. Die noch offenen Altwerkzeuge und Sonderdialoge sind in der Funktionsmatrix bewertet. Die physische iPhone-Abnahme steht aus.
+3.6.3 TEST · öffentliche Prüfung bestanden. Fester Kandidat d6fe4c77c63a5baaa4d535166c07ddca38e509f9. ZIP und SHA-256 geprüft, entpackter Kandidat offline in Chromium und WebKit gestartet und fortgesetzt. Öffentliche Startseite und 34 Dateien verglichen. 3602 weiterhin mit 37 Dateien identisch. 3603 startete und setzte eine Testkarriere in beiden Browsern offline fort. Installierbarkeit in regulärem Chromium-Profil ohne Fehler; getrennte Speicher und Worker-Scope belegt. Berichte, Screenshots und offene Altpfade unter reports/v3.6.3.
 
-Nächster Schritt Quellstand und ZIP wiederherstellen und prüfen. Anschließend ausschließlich den separaten TEST-Pfad veröffentlichen und über HTTPS prüfen.
+Nächster Schritt Persönliche iPhone-Abnahme durch Michi einschließlich lokalem Originalsound abwarten. Separaten Entscheid zu einer eventuellen Live-Freigabe nur auf ausdrücklichen Auftrag treffen.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -47,6 +47,10 @@ Build 3602 reproduziert unter gleicher Testuhr und gleichem Zufallswert eine dop
 #### F · Technischer TEST-Kandidat freigegeben · nach f735db8
 
 P01–P54 und neue Befunde P55–P60 sind mit Status und Belegen erfasst. Chromium und WebKit decken 62 Unterregister an neun Zielgrößen ab. Zwei Testkarrieren erreichten 2031/32. Seed 3302 bestand nach Korrektur der Spieler-ID-Kollision. P60 bündelt die Beobachtungsliste und ist in beiden Browsern geprüft. Die noch offenen Altwerkzeuge und Sonderdialoge sind in der Funktionsmatrix bewertet. Die physische iPhone-Abnahme steht aus.
+
+#### 3.6.3 TEST · öffentliche Prüfung bestanden · nach d6fe4c7
+
+Fester Kandidat d6fe4c77c63a5baaa4d535166c07ddca38e509f9. ZIP und SHA-256 geprüft, entpackter Kandidat offline in Chromium und WebKit gestartet und fortgesetzt. Öffentliche Startseite und 34 Dateien verglichen. 3602 weiterhin mit 37 Dateien identisch. 3603 startete und setzte eine Testkarriere in beiden Browsern offline fort. Installierbarkeit in regulärem Chromium-Profil ohne Fehler; getrennte Speicher und Worker-Scope belegt. Berichte, Screenshots und offene Altpfade unter reports/v3.6.3.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

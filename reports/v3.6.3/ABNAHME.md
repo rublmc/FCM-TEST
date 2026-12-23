@@ -114,4 +114,4 @@ Chromium und Playwright-WebKit. 320×568, 375×667, 390×844, 430×932, 480×960
 Die belegten Einschränkungen lassen die isolierte TEST-Bereitstellung zu. Sie betreffen die persönliche Geräteprüfung, die Verfügbarkeit historischer Ereignisse und die in der Funktionsmatrix offenen Altwerkzeuge und Sonderdialoge. Für eine Live-Entscheidung werden Michis persönliche Prüfung und ausdrückliche Freigabe benötigt. Das Projekt bleibt bei 3.6.3.
 
 
-[Update-/Rückfallplan und persönliche Abnahmeliste](UPDATE-RUECKFALL.md). Veröffentlichungs- und Archivnachweise folgen nach Abschluss der technischen Prüfungen. Die gesicherte Version 3.6.2 bleibt der Rückfall. Die persönliche iPhone-Prüfung mit dem privaten Originalsound und eine separate Live-Freigabe stehen aus.
+[Update-/Rückfallplan und persönliche Abnahmeliste](UPDATE-RUECKFALL.md). [Veröffentlichungs-, Installations- und Archivnachweise](VEROEFFENTLICHUNG.md) sind geprüft. Die gesicherte Version 3.6.2 bleibt der Rückfall. Die persönliche iPhone-Prüfung mit dem privaten Originalsound und eine separate Live-Freigabe stehen aus.

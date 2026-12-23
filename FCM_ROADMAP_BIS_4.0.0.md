@@ -501,3 +501,11 @@ Nächster Schritt Erneuten Lauf 3302 bis 2031/32 und ergänzende Größenmatrix 
 P01–P54 und neue Befunde P55–P60 sind mit Status und Belegen erfasst. Chromium und WebKit decken 62 Unterregister an neun Zielgrößen ab. Zwei Testkarrieren erreichten 2031/32. Seed 3302 bestand nach Korrektur der Spieler-ID-Kollision. P60 bündelt die Beobachtungsliste und ist in beiden Browsern geprüft. Die noch offenen Altwerkzeuge und Sonderdialoge sind in der Funktionsmatrix bewertet. Die physische iPhone-Abnahme steht aus.
 
 Nächster Schritt Quellstand und ZIP wiederherstellen und prüfen. Anschließend ausschließlich den separaten TEST-Pfad veröffentlichen und über HTTPS prüfen.
+
+#### 3.6.3 TEST · öffentliche Prüfung bestanden · nach d6fe4c7
+
+Fester Kandidat d6fe4c77c63a5baaa4d535166c07ddca38e509f9. ZIP und SHA-256 geprüft, entpackter Kandidat offline in Chromium und WebKit gestartet und fortgesetzt. Öffentliche Startseite und 34 Dateien verglichen. 3602 weiterhin mit 37 Dateien identisch. 3603 startete und setzte eine Testkarriere in beiden Browsern offline fort. Installierbarkeit in regulärem Chromium-Profil ohne Fehler; getrennte Speicher und Worker-Scope belegt. Berichte, Screenshots und offene Altpfade unter reports/v3.6.3.
+
+Nächster Schritt Persönliche iPhone-Abnahme durch Michi einschließlich lokalem Originalsound abwarten. Separaten Entscheid zu einer eventuellen Live-Freigabe nur auf ausdrücklichen Auftrag treffen.
+
+[Geprüfte 3.6.3 TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v3603/) · [Nachweise](reports/v3.6.3/VEROEFFENTLICHUNG.md)
