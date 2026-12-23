@@ -1,5 +1,21 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller Einstieg – Version 3.6.3 TEST
+
+rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geplanter Pfad test-v3603.
+
+JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
+
+A · Navigation und Spielbetrieb. P44–P47 umgesetzt. Expliziter Route/Tab-Schlüssel, getrennte Seitennummern mit Begrenzung, fachlich gebundene Verhandlung und erhaltener Entwurf, erkennbare Wochen- und Vorbereitungsstufen. Chromium und WebKit prüften Vertragslink, Personal, Seite 2, Merkliste samt bestehender Obergrenze von 30, Sponsorentwurf sowie direkten Start bis zur Ansprache. Referenzmessung mit sämtlichen Ländern vor Änderungen abgelegt. Weitere Matrixfälle folgen.
+
+Nächster Schritt Wettbewerbs- und Detailnavigation in B verifizieren.
+
+### Entwicklungsprotokoll 3.6.3
+
+#### A · Navigation und Spielbetrieb · nach 18a8c84
+
+P44–P47 umgesetzt. Expliziter Route/Tab-Schlüssel, getrennte Seitennummern mit Begrenzung, fachlich gebundene Verhandlung und erhaltener Entwurf, erkennbare Wochen- und Vorbereitungsstufen. Chromium und WebKit prüften Vertragslink, Personal, Seite 2, Merkliste samt bestehender Obergrenze von 30, Sponsorentwurf sowie direkten Start bis zur Ansprache. Referenzmessung mit sämtlichen Ländern vor Änderungen abgelegt. Weitere Matrixfälle folgen.
+
 ## Aktueller Einstieg – Version 3.6.2 TEST
 
 rublmc/FCM-TEST · dev/v3.6.2 · candidates/v3.6.2 · Build 3602. Ausgangsbranch dev/v3.6.1 bei 4e004b5ad74fa2e7d1f9b92ff8e2d9304435e57f, ausgelieferte Referenz e2fa210. Das geprüfte Archiv 3.6.1 und /FCM-TEST/test-v3601/ dienen der Wiederherstellung. Ziel /FCM-TEST/test-v3602/.
