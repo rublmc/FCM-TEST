@@ -20,3 +20,7 @@ Der Kandidat verwendet eine eigene Manifest-Identität, einen eigenen Pfad und S
 - [ ] Lokales Originalsoundpaket in 3603 installieren. Stadiongrundrauschen 242, Crossfade, Ereignisse, Pause, Halbzeit und Wiederaufnahme hören.
 - [ ] Grafikpaket einlesen. Celtic und Bodø/Glimt sowie Vereinslos-Fallback prüfen.
 - [ ] Abweichungen mit Build, Gerät, Bildschirmaufnahme und reproduzierbarem Ablauf festhalten.
+
+## Zweiter Kandidat derselben Build-Nummer
+
+Die Nachprüfung verwendet weiterhin dieselbe 3603-Testkarriere. Ein Worker-Update ersetzt nur den 3603-Cache. Der ursprüngliche 3603-Quellstand und sein ursprüngliches Archiv bleiben am Commit d6fe4c7 abrufbar. Ein gezielter Rückfall innerhalb von 3603 erfolgt über beide Kandidatenreferenzen im TEST-Pages-Workflow. Dabei bleiben die Datenbanken erhalten. Für einen getrennteren Rückfallpfad bleibt die vorhandene 3602-PWA verfügbar.

@@ -1,4 +1,6 @@
-# Veröffentlichung · FC Manager 27 3.6.3 TEST
+# Erste Veröffentlichung · FC Manager 27 3.6.3 TEST
+
+Die spätere Auslieferung von 3603 und ihr aktualisiertes Backup sind in der [Nachprüfung](NACHPRUEFUNG.md#veröffentlichung-und-archiv) dokumentiert.
 
 [TEST 3.6.3 öffnen](https://rublmc.github.io/FCM-TEST/test-v3603/)
 
