@@ -6,15 +6,19 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-A · Navigation und Spielbetrieb. P44–P47 umgesetzt. Expliziter Route/Tab-Schlüssel, getrennte Seitennummern mit Begrenzung, fachlich gebundene Verhandlung und erhaltener Entwurf, erkennbare Wochen- und Vorbereitungsstufen. Chromium und WebKit prüften Vertragslink, Personal, Seite 2, Merkliste samt bestehender Obergrenze von 30, Sponsorentwurf sowie direkten Start bis zur Ansprache. Referenzmessung mit sämtlichen Ländern vor Änderungen abgelegt. Weitere Matrixfälle folgen.
+B · Wettbewerbe und Spieldetails. Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- und Ergebnisdetails aus P53. Reiter trennen Übersicht, Rangliste/Torschützen, offene und fertige Partien. Spieltagswahl je Reiter und Wettbewerb, eindeutige Ligabezeichnungen. Karten und Wechsel aus gespeicherten Berichten geprüft. Die 2.3.3-Fremdspielsimulation erfand fehlende Ereignisse nachträglich, was hier offen bleibt. Weitere Altpfade im Abgleich für F.
 
-Nächster Schritt Wettbewerbs- und Detailnavigation in B verifizieren.
+Nächster Schritt Doppelungen, Layoutdialoge sowie Trainings- und Jugendpfade bereinigen.
 
 ### Entwicklungsprotokoll 3.6.3
 
 #### A · Navigation und Spielbetrieb · nach 18a8c84
 
 P44–P47 umgesetzt. Expliziter Route/Tab-Schlüssel, getrennte Seitennummern mit Begrenzung, fachlich gebundene Verhandlung und erhaltener Entwurf, erkennbare Wochen- und Vorbereitungsstufen. Chromium und WebKit prüften Vertragslink, Personal, Seite 2, Merkliste samt bestehender Obergrenze von 30, Sponsorentwurf sowie direkten Start bis zur Ansprache. Referenzmessung mit sämtlichen Ländern vor Änderungen abgelegt. Weitere Matrixfälle folgen.
+
+#### B · Wettbewerbe und Spieldetails · nach 2bca35c
+
+Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- und Ergebnisdetails aus P53. Reiter trennen Übersicht, Rangliste/Torschützen, offene und fertige Partien. Spieltagswahl je Reiter und Wettbewerb, eindeutige Ligabezeichnungen. Karten und Wechsel aus gespeicherten Berichten geprüft. Die 2.3.3-Fremdspielsimulation erfand fehlende Ereignisse nachträglich, was hier offen bleibt. Weitere Altpfade im Abgleich für F.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

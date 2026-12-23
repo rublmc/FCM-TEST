@@ -453,3 +453,9 @@ Michi beauftragt die Erstellung des Arbeitsauftrags für eine reine Stabilitäts
 P44–P47 umgesetzt. Expliziter Route/Tab-Schlüssel, getrennte Seitennummern mit Begrenzung, fachlich gebundene Verhandlung und erhaltener Entwurf, erkennbare Wochen- und Vorbereitungsstufen. Chromium und WebKit prüften Vertragslink, Personal, Seite 2, Merkliste samt bestehender Obergrenze von 30, Sponsorentwurf sowie direkten Start bis zur Ansprache. Referenzmessung mit sämtlichen Ländern vor Änderungen abgelegt. Weitere Matrixfälle folgen.
 
 Nächster Schritt Wettbewerbs- und Detailnavigation in B verifizieren.
+
+#### B · Wettbewerbe und Spieldetails · nach 2bca35c
+
+Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- und Ergebnisdetails aus P53. Reiter trennen Übersicht, Rangliste/Torschützen, offene und fertige Partien. Spieltagswahl je Reiter und Wettbewerb, eindeutige Ligabezeichnungen. Karten und Wechsel aus gespeicherten Berichten geprüft. Die 2.3.3-Fremdspielsimulation erfand fehlende Ereignisse nachträglich, was hier offen bleibt. Weitere Altpfade im Abgleich für F.
+
+Nächster Schritt Doppelungen, Layoutdialoge sowie Trainings- und Jugendpfade bereinigen.
