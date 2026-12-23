@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-F · Langzeitbefund zu Spieler-IDs. Seed 3303 hat 2031/32 erreicht. Seed 3302 erkannte am fünften Saisonwechsel eine doppelte Spieler-ID. P59 sichert die ID-Vergabe neuer Spieler gegen vorhandene IDs und lässt bestehende Spielerzuordnungen unangetastet. P58 erhält Kreditentwürfe beim Ansichtswechsel und ist in beiden Browsern geprüft. Die TEST-Auslieferung bleibt bis zur erfolgreichen Langzeitregression offen.
+F · ID-Kollision reproduziert und gezielt geprüft. Build 3602 reproduziert unter gleicher Testuhr und gleichem Zufallswert eine doppelte ID und lehnt den Testspielstand danach ab. Der korrigierte Build lädt beide Spieler mit getrennten IDs in Chromium und WebKit. Gezielter Saisonwechsel prüfte außerdem Aufstieg, Abstieg, Vertragsablauf und Kapitänshistorie. Eine eingegebene Verletzung blieb nach genau einer Meldung und Wiederaufnahme korrekt bestehen.
 
-Nächster Schritt Erzwungene ID-Kollision und erneuten Seed-3302-Lauf auswerten. Vorher kein Abschlussarchiv und keine Testbereitstellung.
+Nächster Schritt Erneuten Lauf 3302 bis 2031/32 und ergänzende Größenmatrix abwarten. Danach Archive, Wiederherstellung und TEST-Pages.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -39,6 +39,10 @@ P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereit
 #### F · Langzeitbefund zu Spieler-IDs · nach 78230d6
 
 Seed 3303 hat 2031/32 erreicht. Seed 3302 erkannte am fünften Saisonwechsel eine doppelte Spieler-ID. P59 sichert die ID-Vergabe neuer Spieler gegen vorhandene IDs und lässt bestehende Spielerzuordnungen unangetastet. P58 erhält Kreditentwürfe beim Ansichtswechsel und ist in beiden Browsern geprüft. Die TEST-Auslieferung bleibt bis zur erfolgreichen Langzeitregression offen.
+
+#### F · ID-Kollision reproduziert und gezielt geprüft · nach 9fcc098
+
+Build 3602 reproduziert unter gleicher Testuhr und gleichem Zufallswert eine doppelte ID und lehnt den Testspielstand danach ab. Der korrigierte Build lädt beide Spieler mit getrennten IDs in Chromium und WebKit. Gezielter Saisonwechsel prüfte außerdem Aufstieg, Abstieg, Vertragsablauf und Kapitänshistorie. Eine eingegebene Verletzung blieb nach genau einer Meldung und Wiederaufnahme korrekt bestehen.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

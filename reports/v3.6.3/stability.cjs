@@ -55,8 +55,11 @@ export const probe={
    }))));
  };
  await run('probe.career()');
- if(stage==='browser'){
-   const sizes=[[320,568],[375,667],[390,844],[430,932],[480,960],[1280,720],[1440,900],[1920,1080],[844,390]];
+ if(stage==='browser'||stage==='browser-remaining'){
+   const remaining=stage==='browser-remaining';
+   const primary=[320,390,844];
+   const plan=[[320,568],[375,667],[390,844],[430,932],[480,960],[1280,720],[1440,900],[1920,1080],[844,390]];
+   const sizes=remaining?plan.filter(([width])=>!primary.includes(width)):plan;
    const failures=[],views=new Set(),routesSeen=new Set();
    const routeTabs=await page.evaluate(async()=>{
      const {routes,tabs}=await import('./routes.js');
@@ -76,7 +79,7 @@ export const probe={
    for(const [width,height] of sizes){
      await page.setViewportSize({width,height});
      for(const [route,tabs] of routeTabs){
-       for(const tab of width===320||width===390||width===844?tabs:tabs.slice(0,1)){
+       for(const tab of remaining?tabs.slice(1):primary.includes(width)?tabs:tabs.slice(0,1)){
          await page.evaluate(([route,tab])=>location.hash=route+(tab?'/'+encodeURIComponent(tab):''),[route,tab]);
          await page.waitForFunction(([route,tab])=>document.querySelector('#app').dataset.route===route&&
            (!tab||document.querySelector('.tabs [aria-pressed=true]')?.textContent.trim()===tab),[route,tab]);
@@ -84,17 +87,79 @@ export const probe={
        }
      }
    }
-   await run('probe.start()');
-   await page.locator('[data-route=live]').waitFor();
-   for(const [width,height] of sizes){
-     await page.setViewportSize({width,height});
-     for(const [i,name] of ['Live-Ticker','Aufstellungen','Statistik','Spielverlauf'].entries()){
-       await action('tab:'+i);
-       await examine('live',name,width,height);
+   if(!remaining){
+     await run('probe.start()');
+     await page.locator('[data-route=live]').waitFor();
+     for(const [width,height] of sizes){
+       await page.setViewportSize({width,height});
+       for(const [i,name] of ['Live-Ticker','Aufstellungen','Statistik','Spielverlauf'].entries()){
+         await action('tab:'+i);
+         await examine('live',name,width,height);
+       }
      }
    }
    console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
    assert.deepEqual(failures,[]);
+ }
+ if(stage==='injury'){
+   const data=await run(`(async()=>{
+     probe.start();
+     matchOps.control('toggle');
+     const state=liveMatchState, id=GameState.tactics.lineup[3];
+     const injured=playerById(id);
+     const due=registerLiveInjury(injured,INJURY_REASONS[0]);
+     for(let step=0;step<12&&liveMatchState;step++){
+       if(liveMatchState.phase==='HALFTIME'){matchOps.control('half','none');matchOps.control('toggle');}
+       else if(liveMatchState.phase==='FULLTIME')matchOps.control('toggle');
+       else matchOps.control('skip');
+     }
+     if(liveMatchState)throw Error('Live-Spiel nicht abgeschlossen');
+     await core.save();
+     await core.open(core.current);
+     return {due,persisted:playerById(id).injuredMatches,
+       out:!GameState.tactics.lineup.includes(id),
+       notices:GameState.inbox.filter(m=>m.title==='Verletzung: '+injured.name).length};
+   })()`);
+   assert.ok(data.due>=3);
+   assert.equal(data.persisted,data.due);
+   assert.equal(data.out,true);
+   assert.equal(data.notices,1);
+   console.log(JSON.stringify(data));
+ }
+ if(stage==='season-boundary'){
+   const data=await run(`(async()=>{
+     const club=managedClub(), startLeague=club.leagueId;
+     const lower=Object.values(GameState.leagues).find(l=>l.country==='DE'&&l.tier===2);
+     const challenger=Object.values(GameState.clubs).find(club=>club.leagueId===lower.id&&!club.reserve).id;
+     for(const schedule of Object.values(GameState.schedule)){
+       for(const day of schedule.matchdays){
+         for(const match of day.matches){
+           const homeWin=match.awayId===club.id||match.homeId===challenger;
+           const awayWin=match.homeId===club.id||match.awayId===challenger;
+           match.homeGoals=homeWin?3:awayWin?0:1;
+           match.awayGoals=awayWin?3:homeWin?0:1;
+         }
+         day.played=true;
+       }
+     }
+     GameState.catchUps=[];
+     Object.assign(GameState.meta,{phase:'season',currentDate:'2027-06-30',matchday:getLeagueTotalMatchdays(startLeague)+1});
+     const [a,b,expiring]=getClubPlayers();
+     a.contractUntil=b.contractUntil=2029;
+     expiring.contractUntil=2027;
+     setCaptain(a.id);setCaptain(b.id);setCaptain(a.id);
+     const priorHistory=JSON.stringify(ensureCaptain().history);
+     finishSeasonAndAdvance();
+     const repeated=finishSeasonAndAdvance();
+     await core.save();
+     await core.open(core.current);
+     return {season:GameState.meta.season,repeated,relegated:managedClub().leagueId===lower.id,
+       promoted:GameState.clubs[challenger].leagueId===startLeague,
+       contractExpired:playerById(expiring.id)?.clubId==='free',
+       captain:ensureCaptain().captainId===a.id,history:JSON.stringify(ensureCaptain().history)===priorHistory};
+   })()`);
+   assert.deepEqual(data,{season:'2027/28',repeated:false,relegated:true,promoted:true,contractExpired:true,captain:true,history:true});
+   console.log(JSON.stringify(data));
  }
  if(stage==='player-ids'){
    const data=await run(`(async()=>{
@@ -114,19 +179,25 @@ export const probe={
      appendIndexedPlayer(second);
      const copies=GameState.players.filter(p=>p.id===first.id).length;
      await core.save();
-     await core.open(core.current);
-     return {copies,first:first.id,second:second.id,
-       secondLoaded:GameState.players.some(p=>p.id===second.id),
+     let loadError='';
+     try{await core.open(core.current);}
+     catch(error){loadError=error.message;}
+     return {copies,first:first.id,second:second.id,loadError,
+       secondLoaded:!loadError&&GameState.players.some(p=>p.id===second.id),
        sameRating:first.rating===second.rating,sameAge:first.age===second.age};
    })()`);
    if(before){
      assert.equal(data.copies,2);
      assert.equal(data.first,data.second);
+     assert.equal(data.secondLoaded,false);
+     assert.match(data.loadError,/Spielstand konnte nicht geladen werden/);
    }else{
      assert.equal(data.copies,1);
      assert.notEqual(data.first,data.second);
+     assert.equal(data.secondLoaded,true);
+     assert.equal(data.loadError,'');
    }
-   assert.deepEqual([data.secondLoaded,data.sameRating,data.sameAge],[true,true,true]);
+   assert.deepEqual([data.sameRating,data.sameAge],[true,true]);
    console.log(JSON.stringify(data));
  }
  if(stage==='live-pair'){

@@ -46,7 +46,7 @@
 | P36 Gesamtes Spiel | Chromium und WebKit, 17 Fachmodule plus Startbildschirm, 62 Unterregister. Zustandsabhängige Dialoge siehe Tests und Funktionsmatrix. |
 | P37 Lange Trainingseinheiten | C und Browserinventur, Plan- und Fortschrittsdarstellung mit tatsächlichen Einheiten. |
 | P38 Jugendkarten | C prüft gefüllte Ansicht und Verfügbarkeit des Spielerprofils. |
-| P39 Kapitänshistorie | D prüft A→B→A und wiederholte identische Wahl. Alte Einträge bleiben lesbar. |
+| P39 Kapitänshistorie | D prüft A→B→A und wiederholte identische Wahl. Alte Einträge bleiben lesbar. Ein gezielter Saisonwechsel mit anschließendem Öffnen erhält Amtsinhaber und Historie. |
 | P40 Default-Termin und Auswahl | B prüft letzten abgeschlossenen, nächsten offenen und manuell gewählten Spieltag. |
 | P41 Überschrift | Umbruch an Wortgrenze. Browserinventur bei 320/375 px. |
 | P42 Navigationsleiste | Deckende Leiste mit reserviertem Abstand und Safe Area. Browserinventur, physisches iPhone ausstehend. |
@@ -61,15 +61,15 @@
 | P51 Live-Ticker / Spielverlauf | Gemeinsames Ereignisprotokoll, acht Einträge im Ticker und separate Chronik. Keine zweite Darstellung des Spielfelds im Ticker. |
 | P52 Gleichnamige Staffeln | B prüft eindeutige Bezeichnungen und Auswahl. IDs bleiben fest. |
 | P53 Ursprüngliche Details | B prüft Vereins-/Kaderdialog und echte Tore, Karten und Wechsel aus dem Archiv. Umfang und Grenzen in der [Funktionsmatrix](FUNKTIONSMATRIX.md). |
-| P54 Talentsichtung | C prüft 249.999 €, 250.000 € und vollen Kader. Zwei neue Spieler und genau eine Geldbewegung beim gültigen Aufruf. |
+| P54 Talentsichtung | C prüft 249.999 €, 250.000 € und vollen Kader. Zwei neue Spieler und genau eine Geldbewegung beim gültigen Aufruf. Schnelle Doppelbetätigung mit ausreichendem weiterem Budget löst nur eine Sichtung aus. |
 
 ### Neue Befunde
 
 - **P55** Ergebnisschlüssel können in späteren Saisons wiederkehren. Die Detailansicht verlangt zusätzlich den tatsächlich zugehörigen Termin sowie passende Mannschaften und Ergebnis. Die gespeicherten Spielberichte bleiben unverändert.
 - **P56** Die Schnellaktion „Transfers“ brach auf schmalen Bildschirmen innerhalb des Wortes um. Die Schnellaktionen bilden bis 430 px zwei Reihen.
 - **P57** Die Managerzentrale und das Vorbereitungsmodul verwenden dieselbe Aktion für den aktuellen Wochen- oder Begegnungszustand. Ein Umweg über die Zentrale löst die aktuelle Vorbereitung aus.
-- **P58** Der Kreditantrag behält gewählten Betrag und Laufzeit beim Wechsel der Finance-Ansicht und wird nach erfolgreicher Verarbeitung geleert.
-- **P59** Seed 3302 erreichte den letzten Saisonwechsel, an dem die Erzeugung eine vorhandene Spieler-ID wiederverwenden konnte. Der Generator prüft nur neue IDs gegen den aktuellen Spielerbestand. Die IDs vorhandener Spieler werden nie umgeschrieben. Die Langzeitwiederholung ist erforderlich.
+- **P58** Der Kreditantrag behält gewählten Betrag und Laufzeit beim Wechsel der Finanzansicht und wird nach erfolgreicher Verarbeitung geleert.
+- **P59** Seed 3302 erreichte den letzten Saisonwechsel, an dem die Erzeugung eine vorhandene Spieler-ID wiederverwenden konnte. Der Generator prüft nur neue IDs gegen den aktuellen Spielerbestand. Die IDs vorhandener Spieler werden nie umgeschrieben. Der erzwungene Wiederholungsfall liefert in 3602 zwei gleiche IDs, gefolgt von einem abgewiesenen Wiederöffnen. In 3603 ergeben Chromium und WebKit zwei unterschiedliche IDs bei gleichen Testwerten für Alter und Stärke. Langzeitwiederholung läuft.
 - Altes Vorschau-Kommando ohne erreichbaren Bedienpfad entfernt. Nachrichten mit abgelaufenem Angebot bleiben lesbar und zeigen den Status der Aktion.
 
 ### Änderungen an Doppelungen und Zugangspfaden

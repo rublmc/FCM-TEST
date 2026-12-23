@@ -489,3 +489,9 @@ Nächster Schritt Nach erfolgreichem Erreichen von 2031/32 Messungen auswerten, 
 Seed 3303 hat 2031/32 erreicht. Seed 3302 erkannte am fünften Saisonwechsel eine doppelte Spieler-ID. P59 sichert die ID-Vergabe neuer Spieler gegen vorhandene IDs und lässt bestehende Spielerzuordnungen unangetastet. P58 erhält Kreditentwürfe beim Ansichtswechsel und ist in beiden Browsern geprüft. Die TEST-Auslieferung bleibt bis zur erfolgreichen Langzeitregression offen.
 
 Nächster Schritt Erzwungene ID-Kollision und erneuten Seed-3302-Lauf auswerten. Vorher kein Abschlussarchiv und keine Testbereitstellung.
+
+#### F · ID-Kollision reproduziert und gezielt geprüft · nach 9fcc098
+
+Build 3602 reproduziert unter gleicher Testuhr und gleichem Zufallswert eine doppelte ID und lehnt den Testspielstand danach ab. Der korrigierte Build lädt beide Spieler mit getrennten IDs in Chromium und WebKit. Gezielter Saisonwechsel prüfte außerdem Aufstieg, Abstieg, Vertragsablauf und Kapitänshistorie. Eine eingegebene Verletzung blieb nach genau einer Meldung und Wiederaufnahme korrekt bestehen.
+
+Nächster Schritt Erneuten Lauf 3302 bis 2031/32 und ergänzende Größenmatrix abwarten. Danach Archive, Wiederherstellung und TEST-Pages.
