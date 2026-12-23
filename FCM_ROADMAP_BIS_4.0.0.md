@@ -533,3 +533,9 @@ Nächster Schritt Michis persönliche iPhone-Abnahme einschließlich privatem Or
 Michi hat ausschließlich die Auswahl der Überblenddauer freigegeben. Einstellungen → Sound bietet Paketangabe, 220 ms und 400 ms. In Chromium und WebKit wurden die Speicherung nach Reload und die tatsächlichen Audiofenster mit neutralem Testton gemessen. Der Worker-Update-Test vom vorherigen 3603-Kandidaten bestätigt erhaltene Spielstände und getrennte Caches neben 3602. Die persönliche iPhone-Abnahme mit Originalsound bleibt offen.
 
 Nächster Schritt Aktualisiertes Archiv wiederherstellen und die öffentliche TEST-PWA gegen den neuen festen Kandidaten prüfen.
+
+#### P59 · öffentliche TEST-PWA verifiziert · nach 6783be9
+
+Fester Kandidat 6783be9b82f8c2d325052aaa9f05689bf6ac8374. Ausschließlich die freigegebene Crossfade-Auswahl ergänzt. Einstellungen mit neutralem MP3 in Chromium und WebKit nach Reload als 650 ms Paketvorgabe, 220 ms und 400 ms gemessen. Aktualisiertes ZIP und Offline-Wiederherstellung geprüft. Öffentlicher 3603-Pfad mit 34 Dateien bytegleich und offline in beiden Browsern geprüft. 3602 blieb bytegleich.
+
+Nächster Schritt Persönliche iPhone-Abnahme und Hörtest mit lokalem Originalsound durch Michi abwarten.

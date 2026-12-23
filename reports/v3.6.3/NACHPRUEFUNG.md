@@ -31,3 +31,13 @@ Der [TEST-Pfad](https://rublmc.github.io/FCM-TEST/test-v3603/) liefert Build 360
 Das [aktualisierte ZIP](../../backups/FC_Manager_27_v3.6.3.zip) enthält Roadmap und KI-Übergabe zum Fixierungszeitpunkt. Integrität, ausgepackte Dateien und Offline-Wiederaufnahme aus dem entpackten Archiv sind geprüft. SHA-256 `b1b2491834c5748add79c73c8ae16e3986381b9c24dbb8bf04d0a4d9807addec`. [Wiederherstellung](tests/followup-zip.log) · [Vorheriges unverändertes Archiv im ursprünglichen Commit](https://github.com/rublmc/FCM-TEST/blob/d6fe4c77c63a5baaa4d535166c07ddca38e509f9/backups/FC_Manager_27_v3.6.3.zip)
 
 Die technische Nachprüfung ist für TEST abgeschlossen. Die persönliche iPhone-Abnahme und der Hörtest stehen aus. Die spätere P59-Entscheidung ist in der Soundprüfung vermerkt. Das Live-Repository blieb unverändert.
+
+## Veröffentlichung von P59
+
+Der [TEST-Pfad](https://rublmc.github.io/FCM-TEST/test-v3603/) liefert den Kandidaten `6783be9b82f8c2d325052aaa9f05689bf6ac8374`. Startseite und alle 34 Dateien stimmen bytegenau. Chromium und WebKit haben eine gespeicherte Testkarriere am öffentlichen Pfad offline fortgesetzt. Die installierbare PWA behält Build 3603 und seine Datenbanken. Der öffentliche Stand 3602 blieb bytegleich. [Dateivergleich](tests/P59-https.log) · [Installierbarkeit](tests/P59-public-install.log) · [GitHub Actions](https://github.com/rublmc/FCM-TEST/actions/runs/51459724574)
+
+[Sound vorher](screens/P59-Sound-vor.jpg) · [Sound nachher](screens/P59-Sound-nach.jpg) · [Tatsächliche Crossfade-Zeiten](SOUND.md#p59--einstellung-und-technische-wiedergabe)
+
+Das [aktualisierte ZIP](../../backups/FC_Manager_27_v3.6.3.zip) enthält die vollständige Roadmap und KI-Übergabe zum Fixierungszeitpunkt. Integrität und Offline-Wiederherstellung aus dem entpackten Archiv sind geprüft. SHA-256 `0dcc795158b6dbaf558fcd8c1868db4c18c53ecafe489125506616cc11d85421`. [Prüfsummendatei](../../backups/FC_Manager_27_v3.6.3.zip.sha256) · [Wiederherstellung](tests/P59-zip.log)
+
+Die persönliche iPhone-Abnahme mit Originalsound bleibt ausstehend. Die Änderung betrifft ausschließlich FCM-TEST.
