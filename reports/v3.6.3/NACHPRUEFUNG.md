@@ -8,12 +8,12 @@ Ausgangspunkt ist der bereits ausgelieferte Kandidat d6fe4c7 und der dokumentier
 | P56 | Kein neuer Befund zugewiesen. Der dokumentierte Wortumbruch-Befund bleibt gültig. |
 | P57 Spielstandherkunft | Der Import legte eine getrennte ID an. Die Liste zeigte die Herkunft nicht. Der Import kennzeichnet die Kopie in derselben atomaren Transaktion. Neue lokale Karrieren sind separat gekennzeichnet. Ältere Einträge ohne Herkunftsdaten bleiben unverändert und werden als solche angezeigt. |
 | P58 Soundzuordnungen | Der Import speicherte Warnungen, das Paketmenü zeigte sie nicht. Die Liste macht sie nach Import und erneutem Öffnen sichtbar. |
-| P59 Audiooptionen | 2.3.3 enthielt manuelle Wahl des Grundsounds und Crossfade mit Paketwert, 220 ms oder 400 ms. Die vorhandenen Regler für Sound, Kategorien und Lautstärke sind übernommen. Eine Wiedereinführung der zusätzlichen Optionen hängt von Michis Entscheidung ab. |
+| P59 Audiooptionen | 2.3.3 enthielt manuelle Wahl des Grundsounds und Crossfade mit Paketwert, 220 ms oder 400 ms. Die vorhandenen Regler für Sound, Kategorien und Lautstärke sind übernommen. Michi hat ausschließlich die Crossfade-Auswahl freigegeben. Unter Einstellungen → Sound stehen Paketangabe, 220 ms und 400 ms zur Wahl. |
 | P60 Live-Warnungen | Die Simulation lieferte Verletzungs- und Platzverweiswarnungen. Die Oberfläche las die falschen Detailfelder und zeigte das Objekt nicht an. Titel, Spielminute, Spieler und Begründung werden jetzt angezeigt. Schließen und Fortsetzen sind getrennte Aktionen. |
 
 ## Prüfumfang
 
-Die vorher geprüften Spielmechaniken, Ausbaustände, Langzeitläufe bis 2031/32, Aufstellungsregeln, Tabellen und Navigation sind im [bisherigen Testbericht](TESTERGEBNISSE.md) belegt. Die Nachprüfung konzentriert sich auf den geänderten Umfang. Offene Altpfade stehen in der [Funktionsmatrix](FUNKTIONSMATRIX.md). Die Funktionsregressionen und der Updatepfad sind bestanden. Die Entscheidung zu P59, der Hörtest mit Originalsound und offene Altpfade sind abgegrenzt. Die technische Prüfung erlaubt die isolierte TEST-Bereitstellung.
+Die vorher geprüften Spielmechaniken, Ausbaustände, Langzeitläufe bis 2031/32, Aufstellungsregeln, Tabellen und Navigation sind im [bisherigen Testbericht](TESTERGEBNISSE.md) belegt. Die Nachprüfung konzentriert sich auf den geänderten Umfang. Offene Altpfade stehen in der [Funktionsmatrix](FUNKTIONSMATRIX.md). Die Funktionsregressionen und der Updatepfad sind bestanden. Der Hörtest mit Originalsound und offene Altpfade sind abgegrenzt. Die technische Prüfung erlaubt die isolierte TEST-Bereitstellung.
 
 [Soundprüfung](SOUND.md) · [Performance](PERFORMANCE.md) · [Checkliste](TECHNISCHE-CHECKLISTE.md) · [Änderungsprotokoll](CHANGELOG.md)
 
@@ -24,10 +24,10 @@ Die vorher geprüften Spielmechaniken, Ausbaustände, Langzeitläufe bis 2031/32
 - **P58** Einstellungen → Daten & Import. Das neutrale Soundpaket enthält unbekannte und ausgeschlossene Zuordnungen. Die Hinweise erscheinen nach dem Import und beim erneuten Öffnen. Der bestehende Sound-Auswahlfilter lehnt die ausgeschlossene Testdatei weiterhin ab.
 - **P60** Der Browserfall spielt die vorhandenen Warnungsdaten über die Ereignisschnittstelle ein. Bei Verletzung hält Auto-Pause an. Hinweis schließen lässt die Partie pausiert. Fortsetzen startet sie. Der Platzverweis mit deaktivierter Auto-Pause zeigt den Hinweis bei weiterlaufender Partie. Ergänzend belegen die früheren Spielabläufe echte Ausfälle und Karten mit Speicherung.
 
-## Veröffentlichung und Archiv
+## Veröffentlichung der vorangegangenen Nachprüfung
 
 Der [TEST-Pfad](https://rublmc.github.io/FCM-TEST/test-v3603/) liefert Build 3603 mit dem festen Kandidaten `3de007de6a75bb45328dab2624b7ecf60134ef6e`. Der TEST-Workflow-Commit ist `5bee49d52f469c31aadb1b135a5023b06ad7be56`. Die öffentliche Startseite und alle 34 Dateien stimmen bytegenau mit dem Kandidaten überein. 3602 ist weiterhin bytegleich mit seiner Referenz. Chromium und WebKit haben eine Karriere am öffentlichen Pfad gespeichert und offline fortgesetzt. Die reguläre Chromium-Installierbarkeitsprüfung ergab keine Fehler. [Dateivergleich](tests/followup-https.log) · [Chromium](tests/followup-public-chromium.log) · [WebKit](tests/followup-public-webkit.log) · [GitHub Actions](https://github.com/rublmc/FCM-TEST/actions/runs/51457475484)
 
 Das [aktualisierte ZIP](../../backups/FC_Manager_27_v3.6.3.zip) enthält Roadmap und KI-Übergabe zum Fixierungszeitpunkt. Integrität, ausgepackte Dateien und Offline-Wiederaufnahme aus dem entpackten Archiv sind geprüft. SHA-256 `b1b2491834c5748add79c73c8ae16e3986381b9c24dbb8bf04d0a4d9807addec`. [Wiederherstellung](tests/followup-zip.log) · [Vorheriges unverändertes Archiv im ursprünglichen Commit](https://github.com/rublmc/FCM-TEST/blob/d6fe4c77c63a5baaa4d535166c07ddca38e509f9/backups/FC_Manager_27_v3.6.3.zip)
 
-Die technische Nachprüfung ist für TEST abgeschlossen. Die Entscheidung zu P59, persönliche iPhone-Abnahme und Hörtest stehen aus. Das Live-Repository blieb unverändert.
+Die technische Nachprüfung ist für TEST abgeschlossen. Die persönliche iPhone-Abnahme und der Hörtest stehen aus. Die spätere P59-Entscheidung ist in der Soundprüfung vermerkt. Das Live-Repository blieb unverändert.

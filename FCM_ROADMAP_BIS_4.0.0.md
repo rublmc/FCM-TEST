@@ -527,3 +527,9 @@ Nächster Schritt Aktualisiertes ZIP wiederherstellen und die neue Referenz auss
 Fester Kandidat 3de007de6a75bb45328dab2624b7ecf60134ef6e. ZIP und Wiederherstellung verifiziert. Die öffentliche PWA ist bytegleich, Chromium und WebKit setzen gespeicherte Karrieren offline fort. 3602 ist unverändert. P55, P57, P58 und P60 gemäß jüngstem Auftrag sind mit Nachweisen abgeschlossen. P59 wartet auf Michis Entscheidung über zwei historische Audiooptionen.
 
 Nächster Schritt Michis persönliche iPhone-Abnahme einschließlich privatem Originalsound und Entscheidung zu P59 abwarten.
+
+#### P59 · Crossfade-Auswahl technisch geprüft · nach 9a2df53
+
+Michi hat ausschließlich die Auswahl der Überblenddauer freigegeben. Einstellungen → Sound bietet Paketangabe, 220 ms und 400 ms. In Chromium und WebKit wurden die Speicherung nach Reload und die tatsächlichen Audiofenster mit neutralem Testton gemessen. Der Worker-Update-Test vom vorherigen 3603-Kandidaten bestätigt erhaltene Spielstände und getrennte Caches neben 3602. Die persönliche iPhone-Abnahme mit Originalsound bleibt offen.
+
+Nächster Schritt Aktualisiertes Archiv wiederherstellen und die öffentliche TEST-PWA gegen den neuen festen Kandidaten prüfen.

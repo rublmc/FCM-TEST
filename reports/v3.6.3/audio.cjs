@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const engine=process.argv[2]||'chromium';
+const crossfade=process.env.CROSSFADE_TEST;
 const base=process.env.BASE||'http://127.0.0.1:3000/';
 const root=path.join(__dirname,'../../candidates/v3.6.3');
 const result={engine,events:[]};
@@ -72,6 +73,26 @@ export const probe={
     page.on('dialog',d=>d.accept());page.setDefaultTimeout(15000);page.on('console',m=>console.log(m.text()));
     await page.goto(base+'test-v3603/');
     await page.waitForSelector('[data-action=career]');
+    if(crossfade!==undefined){
+      await page.goto(base+'test-v3603/#settings');
+      const control=page.locator('[data-option=stadiumCrossfade]');
+      await control.waitFor();
+      assert.deepEqual(await control.locator('option').allTextContents(),['Nach Paketangabe','220 ms','400 ms']);
+      assert.equal(await page.locator('[data-option=stadiumSound242]').count(),0);
+      assert.equal(await control.inputValue(),'0');
+      if(crossfade==='0'){
+        await control.selectOption('400');
+        await page.waitForFunction(async()=>(await import('./kernel.js')).core.profile().stadiumCrossfade===400);
+      }
+      await control.selectOption(crossfade);
+      await page.waitForFunction(async value=>(await import('./kernel.js')).core.profile().stadiumCrossfade===Number(value),crossfade);
+      await page.reload();
+      assert.equal(await control.inputValue(),crossfade);
+      assert.equal(await page.evaluate(async ()=>(await import('./kernel.js')).core.profile().stadiumCrossfade),Number(crossfade));
+      if(engine==='chromium'&&crossfade==='400')
+        await control.locator('..').screenshot({path:__dirname+'/screens/P59-Crossfade.jpg'});
+      await page.getByRole('heading',{name:'Sound',exact:true}).click();
+    }
     await page.evaluate(async()=>{const {probe}=await import('./kernel.js');await probe.career()});
     const file=fs.readFileSync(process.env.AUDIO_FIXTURE||path.join(__dirname,'../../fixtures/v2.3.0/neutral-sound.zip'));
     await ctx.route('**/neutral.zip',r=>r.fulfill({body:file,contentType:'application/zip'}));
@@ -111,6 +132,17 @@ export const probe={
     await sync();
     await page.waitForFunction(()=>loops.length>0&&loops[0].source.context.currentTime>loops[0].start+.15);
     const playing=()=>page.evaluate(()=>loops.filter(l=>!l.ended&&!l.stopped).length);
+    if(crossfade!==undefined){
+      const fade=await page.evaluate(()=>loops[0].source.loopStart);
+      const expected=Number(crossfade||0)/1000||0.65;
+      assert.ok(Math.abs(fade-expected)<.001);
+      assert.equal(await playing(),1);
+      await sync(true);
+      await page.waitForFunction(()=>loops[0].stopped&&loops[0].disconnected);
+      assert.equal(await playing(),0);
+      console.log(JSON.stringify({engine,saved:Number(crossfade),effectiveSeconds:fade,oneLoop:true,pause:true}));
+      return;
+    }
     await page.evaluate(async()=>{(await import('./kernel.js')).probe.goal()});
     await page.waitForFunction(()=>beds.some(b=>!b.loop&&!b.paused));
     assert.equal(await playing(),1);

@@ -179,11 +179,19 @@ export const core={
     download(key){const p=PackageStore.get(key);PackageStore.download(new Blob([p.archive],{type:'application/zip'}),p.archiveName)},
     profile:getSettings, awake:applyWakeLock, categories:PACKAGE_AUDIO_CATEGORIES, audio:PackageAudio.settings,
     async preference(key,val){
+        if(key==='stadiumCrossfade'){
+            val=Number(val);
+            if(![0,220,400].includes(val))throw Error('Ungültiger Stadion-Crossfade.');
+        }
         const settings=getSettings();settings[key]=val;
         checked(await storeSet(SETTINGS_KEY,JSON.stringify(settings)));
         if(key==='sound')SoundFX.onSettingChanged(val);
         if(key==='wakeLock')await applyWakeLock();
         if(key==='packageAudio'){PackageAudio.stopAll(true);SoundFX.stopAmbience();SoundFX.syncAmbience();}
+        if(key==='stadiumCrossfade'){
+            PackageAudio.syncAmbience(null,false);
+            SoundFX.syncAmbience();
+        }
     },
     snapshot:()=>sessionSlot?dashboard():null,
     clearRead(){

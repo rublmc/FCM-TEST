@@ -49,5 +49,5 @@ Beim Abgleich eindeutig wiederhergestellt sind fremde Kader und vorhandene Spiel
 | Import als separate Spielstandkopie | Vorhanden und funktionsfähig | Vergabe eines separaten Platzes geprüft. Neue Einträge tragen eine Herkunftskennzeichnung |
 | Warnungen für nicht automatisch genutzte Paketzuordnungen | Fehlend im vorher ausgelieferten Kandidaten | In der Datenverwaltung wieder sichtbar |
 | Verletzungs- und Platzverweiswarnungen | Vorhanden, aber fehlerhaft | Live-Anzeige und getrennte Bedienung von Hinweis und Pause wiederhergestellt |
-| Manuelle Wahl für Sound 242 und Crossfade | Fehlend in der Oberfläche | Vorhandene automatische Auswahl und vorhandene Kanalregler geprüft. Michis Entscheidung über Wiederherstellung offen |
+| Manuelle Wahl für Sound 242 und Crossfade | Fehlend in der Oberfläche | Paketangabe, 220 ms und 400 ms wieder auswählbar. Manuelle Grundsoundwahl laut Michis Entscheidung weiterhin ohne Bedienfeld. |
 | Ursprüngliche Verwaltungs- und Präsidiums-Sonderdialoge | Nicht ausreichend geprüft | Einzelfälle und vorhandene Alternativpfade siehe Hauptmatrix |

@@ -1,0 +1,4 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Service Worker registration blocked by Playwright
+Service Worker registration blocked by Playwright
+{"engine":"webkit","saved":400,"effectiveSeconds":0.4,"oneLoop":true,"pause":true}

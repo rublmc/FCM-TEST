@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-Ergänzende Prüfung · technischer Kandidat fixiert. P55, P57, P58 und P60 gemäß jüngstem Auftrag korrigiert und in Chromium und WebKit geprüft. 2.3.3 und 3.6.2 als JSON-Kopie erneut geladen, Update vom zuerst veröffentlichten 3603-Teststand und Offlinebetrieb geprüft. Sound 242 mit zwei Schleifenübergängen, Decoder-Fallback, großer WAV-Datei und Offline-Wiedergabe getestet. P59 und die persönliche Abnahme bleiben offen. Der frühere veröffentlichte Kandidat d6fe4c7 und sein Archiv bleiben über den Commit abrufbar.
+P59 · Crossfade-Auswahl technisch geprüft. Michi hat ausschließlich die Auswahl der Überblenddauer freigegeben. Einstellungen → Sound bietet Paketangabe, 220 ms und 400 ms. In Chromium und WebKit wurden die Speicherung nach Reload und die tatsächlichen Audiofenster mit neutralem Testton gemessen. Der Worker-Update-Test vom vorherigen 3603-Kandidaten bestätigt erhaltene Spielstände und getrennte Caches neben 3602. Die persönliche iPhone-Abnahme mit Originalsound bleibt offen.
 
-Nächster Schritt Aktualisiertes ZIP wiederherstellen und die neue Referenz ausschließlich im bestehenden TEST-Pfad prüfen.
+Nächster Schritt Aktualisiertes Archiv wiederherstellen und die öffentliche TEST-PWA gegen den neuen festen Kandidaten prüfen.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -59,6 +59,14 @@ Neu zugewiesene P55 und P57–P60 sind in reports/v3.6.3/NACHPRUEFUNG.md dem jü
 #### Ergänzende Prüfung · technischer Kandidat fixiert · nach a85b5f8
 
 P55, P57, P58 und P60 gemäß jüngstem Auftrag korrigiert und in Chromium und WebKit geprüft. 2.3.3 und 3.6.2 als JSON-Kopie erneut geladen, Update vom zuerst veröffentlichten 3603-Teststand und Offlinebetrieb geprüft. Sound 242 mit zwei Schleifenübergängen, Decoder-Fallback, großer WAV-Datei und Offline-Wiedergabe getestet. P59 und die persönliche Abnahme bleiben offen. Der frühere veröffentlichte Kandidat d6fe4c7 und sein Archiv bleiben über den Commit abrufbar.
+
+#### Ergänzende Prüfung · TEST-PWA aktualisiert und verifiziert · nach 3de007d
+
+Fester Kandidat 3de007de6a75bb45328dab2624b7ecf60134ef6e. ZIP und Wiederherstellung verifiziert. Die öffentliche PWA ist bytegleich, Chromium und WebKit setzen gespeicherte Karrieren offline fort. 3602 ist unverändert. P55, P57, P58 und P60 gemäß jüngstem Auftrag sind mit Nachweisen abgeschlossen. P59 wartet auf Michis Entscheidung über zwei historische Audiooptionen.
+
+#### P59 · Crossfade-Auswahl technisch geprüft · nach 9a2df53
+
+Michi hat ausschließlich die Auswahl der Überblenddauer freigegeben. Einstellungen → Sound bietet Paketangabe, 220 ms und 400 ms. In Chromium und WebKit wurden die Speicherung nach Reload und die tatsächlichen Audiofenster mit neutralem Testton gemessen. Der Worker-Update-Test vom vorherigen 3603-Kandidaten bestätigt erhaltene Spielstände und getrennte Caches neben 3602. Die persönliche iPhone-Abnahme mit Originalsound bleibt offen.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

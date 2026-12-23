@@ -67,7 +67,9 @@ function settings(){
     panel('Sound',toggle('Sound','sound',s.sound)+Object.entries(core.categories).map(([k,label])=>{
       const a=core.audio(k);
       return toggle(label,'enabled:'+k,a.enabled)+`<label class="field">Lautstärke · ${label}<input type="range" min="0" max="100" data-option="volume:${k}" value="${Math.round(100*a.volume)}"></label>`;
-    }).join('')+'<p>Lautstärke und Soundart können getrennt eingestellt werden.</p>',{symbol:'play'}),
+    }).join('')+options('stadiumCrossfade','Stadion-Crossfade',
+      [[0,'Nach Paketangabe'],[220,'220 ms'],[400,'400 ms']],Number(s.stadiumCrossfade)||0)+
+      '<p>Lautstärke und Soundart können getrennt eingestellt werden.</p>',{symbol:'play'}),
     panel('Daten & Import',row('Daten importieren','Datenbank-, Grafik- und Soundpakete','import','arrows')+row('Spielstände','Laden, speichern und JSON-Backup','load','file')+row('App & Offline','Installationsstatus','offline','power'),{symbol:'file'}),
     panel('Über FC Manager 27',row('Testversion 3.6.3','Korrekturversion','about','shield'),{symbol:'shield'}));
 }
