@@ -103,7 +103,7 @@ export const probe={
  }
  if(stage==='followup'){
    await go('finance');
-   await shot('Nachpruefung-Finanzen');
+   if(before)await shot('Nachpruefung-Finanzen');
    if(!before){
      const rows=await run('clubOps.finance().plan');
      assert.equal(await page.locator('#content details').count(),6);
@@ -111,6 +111,12 @@ export const probe={
      const open=page.locator('#content details[open]');
      for(const label of ['TV und Merchandising','Spieltagskosten','Kreditraten und Sollzinsen','Voraussichtlicher Kontostand'])
        await open.getByText(label,{exact:true}).waitFor();
+     await shot('Nachpruefung-Finanzen');
+     for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[480,960],[1280,720],[1440,900],[1920,1080]]){
+       await page.setViewportSize({width,height});
+       assert.ok(await open.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Financial detail at '+width);
+     }
+     await page.setViewportSize({width:390,height:844});
      for(const scenario of rows)for(const y of scenario)
        assert.equal(y.net,Math.round(y.tickets+y.sponsors+y.tvAndMerch-y.fixed-y.matchCosts-y.debtService));
      await go('start');
@@ -140,10 +146,15 @@ export const probe={
      await go('settings');await action('import');
      await page.locator('input[data-import=sound]').setInputFiles(process.env.WARNING_FIXTURE);
      await page.getByText(/installiert|Vorgang abgebrochen/).first().waitFor();
-     console.log(JSON.stringify({packages:await run('core.packages()'),dialog:await page.locator('#dialog-body').innerText()}));
+     const activeWarnings=await run("core.packages().find(p=>p.key==='sound').warnings");
+     assert.equal(activeWarnings.length,3);
      await page.getByText(/nicht automatisch verwendete Zuordnungen/).click({timeout:3000});
      await page.getByText('neutral-unsupported: Ereignis oder Kategorie wird nicht unterstützt').waitFor();
      await page.getByText('neutral-excluded: ausgeschlossen').waitFor();
+     assert.equal(await run("isSupportedPackageSound(PackageStore.get('sound').data.sounds.find(s=>s.id==='neutral-excluded'))"),false);
+     await page.locator('#dialog header button').click();
+     await action('import');
+     await page.getByText('3 nicht automatisch verwendete Zuordnungen').waitFor();
      await page.locator('#dialog header button').click();
    }
    await run('probe.start()');

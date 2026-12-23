@@ -20,7 +20,7 @@ export const probe={
   prepare(){
     const pack=PackageStore.get('sound');
     const template=pack.data.sounds||pack.data;
-    for(let i=template.length-1;i>=0;i--)if(template[i].event==='chance')template.splice(i,1);
+    for(let i=template.length-1;i>=0;i--)if(['chance','goal','praise'].includes(template[i].event))template.splice(i,1);
     const base=template.find(s=>s.id==='sound-242');base.loopCrossfadeMs=650;
     for(const [id,event,meta] of [
         ['fixture-home-card','card',{side:'home',priority:50}],
@@ -55,6 +55,11 @@ export const probe={
   half(){matchOps.control('half','praise');return liveMatchState.halfAudioWaiting},
   halfState(){return [liveMatchState.halfAudioWaiting,liveMatchState.teamTalkId,liveMatchState.teamTalkApplied]},
   skipHalf(){matchOps.control('stop-audio')},
+  repeatHalf(){matchOps.control('half','calm');return this.halfState()},
+  async ambience(enabled,volume){
+    await core.preference('packageAudio',{...(getSetting('packageAudio')||{}),ambience:{enabled,volume}});
+    return PackageAudio.settings('ambience');
+  },
   goal(){PackageAudio.ticker("opp-goal","away","Tor")},
 };
 `;
@@ -109,26 +114,28 @@ export const probe={
     await page.evaluate(async()=>{(await import('./kernel.js')).probe.goal()});
     await page.waitForFunction(()=>beds.some(b=>!b.loop&&!b.paused));
     assert.equal(await playing(),1);
-    const samples=await page.evaluate(async()=>{
-      const {meter,source,start}=loops[0], data=new Float32Array(meter.fftSize);
-      let count=0,gaps=0,peak=0;
-      const duration=source.buffer.duration;
-      const until=start+duration*2+1;
-      const stop=performance.now()+60000;
-      while(source.context.currentTime<until&&performance.now()<stop){
-        meter.getFloatTimeDomainData(data);
-        const amplitude=data.reduce((a,b)=>Math.max(a,Math.abs(b)),0);
-        peak=Math.max(peak,amplitude);
-        if(amplitude<.0001)gaps++;
-        count++;
-        await new Promise(r=>setTimeout(r,25));
-      }
-      return {duration,fade:source.loopStart,elapsed:source.context.currentTime-start,count,gaps,peak};
-    });
-    console.log(engine,samples);
-    assert.ok(samples.elapsed>samples.duration*2&&samples.count>10);
-    assert.ok(Math.abs(samples.fade-Math.min(.65,samples.duration*.1))<.001);
-    assert.equal(samples.gaps,0);
+    if(!process.env.AUDIO_EXT_ONLY){
+      const samples=await page.evaluate(async()=>{
+        const {meter,source,start}=loops[0], data=new Float32Array(meter.fftSize);
+        let count=0,gaps=0,peak=0;
+        const duration=source.buffer.duration;
+        const until=start+duration*2+1;
+        const stop=performance.now()+60000;
+        while(source.context.currentTime<until&&performance.now()<stop){
+          meter.getFloatTimeDomainData(data);
+          const amplitude=data.reduce((a,b)=>Math.max(a,Math.abs(b)),0);
+          peak=Math.max(peak,amplitude);
+          if(amplitude<.0001)gaps++;
+          count++;
+          await new Promise(r=>setTimeout(r,25));
+        }
+        return {duration,fade:source.loopStart,elapsed:source.context.currentTime-start,count,gaps,peak};
+      });
+      console.log(engine,samples);
+      assert.ok(samples.elapsed>samples.duration*2&&samples.count>10);
+      assert.ok(Math.abs(samples.fade-Math.min(.65,samples.duration*.1))<.001);
+      assert.equal(samples.gaps,0);
+    }
     console.log("pre-pause",await page.evaluate(()=>loops.map(l=>[l.ended,l.stopped,l.source.loopStart])));
     await sync(true);await page.waitForFunction(()=>loops[0].stopped&&loops[0].disconnected);assert.equal(await playing(),0);
     await sync();console.log('resume',await page.evaluate(()=>[loops.map(l=>[l.ended,l.source.loopStart,l.source.context.state]),beds.length]));await page.waitForFunction(()=>loops.length===2);assert.equal(await playing(),1);
@@ -158,9 +165,10 @@ export const probe={
     assert.ok(await page.evaluate(()=>audioTrace.includes('fixture-kickoff')&&audioTrace.includes('fixture-kickoff-b')));
     await sync(false,'HALFTIME');
     assert.equal(await invoke('half'),true);
-    await page.waitForFunction(()=>audioTrace.includes('fixture-half-praise')&&beds.some(b=>!b.paused));
+    await page.waitForFunction(()=>['talk','fixture-half-praise'].includes(audioTrace.at(-1))&&beds.some(b=>!b.paused&&!b.loop));
     await invoke('skipHalf');
     assert.deepEqual(await invoke('halfState'),[false,'praise',true]);
+    assert.deepEqual(await invoke('repeatHalf'),[false,'praise',true]);
     await sync(false,'SECOND_HALF');
     await invoke('reset','reject');
     await page.waitForFunction(()=>beds.some(b=>b.loop&&!b.paused&&b.currentTime>0.15));
@@ -181,6 +189,10 @@ export const probe={
       await page.waitForFunction(()=>beds.some(b=>b.loop&&!b.paused&&b.currentTime>0.15));
       console.log('Offline restart from locally imported sound OK');
     }
+    assert.deepEqual(await invoke('ambience',false,0.25),{enabled:false,volume:0.25});
+    await page.waitForFunction(()=>beds.every(b=>b.paused));
+    assert.deepEqual(await invoke('ambience',true,0.25),{enabled:true,volume:0.25});
+    await page.waitForFunction(()=>beds.some(b=>b.loop&&!b.paused&&b.currentTime>0.15));
     await page.evaluate(async()=>{await (await import('./kernel.js')).core.preference('sound',false)});
     await page.waitForFunction(()=>beds.every(b=>b.paused));
     console.log('Home/away routes, kickoff variation, half-time cancellation, decoder fallback, large asset routing and mute OK');

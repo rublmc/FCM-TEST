@@ -4,7 +4,9 @@ let update=false;
 const server=http.createServer((req,res)=>{
  const [,scope,filename]=/^\/(test-v360[23])\/(.*)$/.exec(new URL(req.url,'http://localhost').pathname)||[];
  if(!scope){res.writeHead(404);res.end();return}
- const file=path.resolve(__dirname,'../../candidates/v3.6.'+scope.at(-1),filename||'index.html');
+ const candidate=scope==='test-v3603'&&!update&&process.env.PREVIOUS_3603||
+     path.resolve(__dirname,'../../candidates/v3.6.'+scope.at(-1));
+ const file=path.resolve(candidate,filename||'index.html');
  if(!fs.existsSync(file)){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':types[file.split('.').pop()]||'text/plain','Cache-Control':'no-store'});
  // Simulate an earlier worker build with the same application assets.

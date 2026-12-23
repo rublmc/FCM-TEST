@@ -40,3 +40,14 @@ Referenz ist der veröffentlichte Quellstand unter [candidates/v2.3.3-release](.
 | Individuelle Anordnung, zusätzliche Designvarianten, Porträts und separates Chancenmodell | Bewusst entfallen. Standardanordnung mit bestehender Kompaktoption, freigegebenes Design 3.0.0. | P32 und frühere Roadmap-Entscheidungen. |
 
 Beim Abgleich eindeutig wiederhergestellt sind fremde Kader und vorhandene Spieldetails. Für seltene Trainervertragsziele, Präsidiums-/Presse-Sonderdialoge und die alte Verwaltungsoberfläche bleibt eine fachliche Entscheidung zur vollständigen Parität offen. Eine Änderung der Mechaniken erfordert eine getrennte Freigabe.
+
+## Ergänzende Bewertung nach dem zweiten Auftrag
+
+| 2.3.3-Funktion | Zustand bei Nachprüfung | Aktueller Stand |
+| --- | --- | --- |
+| Vollständige Aufschlüsselung des Finanzplans | Vorhanden, aber fehlerhaft | Anzeige aller gelieferten Posten wiederhergestellt |
+| Import als separate Spielstandkopie | Vorhanden und funktionsfähig | Vergabe eines separaten Platzes geprüft. Neue Einträge tragen eine Herkunftskennzeichnung |
+| Warnungen für nicht automatisch genutzte Paketzuordnungen | Fehlend im vorher ausgelieferten Kandidaten | In der Datenverwaltung wieder sichtbar |
+| Verletzungs- und Platzverweiswarnungen | Vorhanden, aber fehlerhaft | Live-Anzeige und getrennte Bedienung von Hinweis und Pause wiederhergestellt |
+| Manuelle Wahl für Sound 242 und Crossfade | Fehlend in der Oberfläche | Vorhandene automatische Auswahl und vorhandene Kanalregler geprüft. Michis Entscheidung über Wiederherstellung offen |
+| Ursprüngliche Verwaltungs- und Präsidiums-Sonderdialoge | Nicht ausreichend geprüft | Einzelfälle und vorhandene Alternativpfade siehe Hauptmatrix |

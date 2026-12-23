@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-Ergänzender Auftrag · Stand aufgenommen. Neu zugewiesene P55 und P57–P60 sind in reports/v3.6.3/NACHPRUEFUNG.md dem jüngsten Auftrag zugeordnet. Finanzplanung, Spielstandherkunft, Warnungen im Paketspeicher und Live-Warnungen werden mit bestehenden Daten nachgezogen. P59 benötigt Michis Entscheidung zu den früheren Audiooptionen. Der bereits veröffentlichte Kandidat bleibt bis zur erneuten technischen Prüfung verfügbar.
+Ergänzende Prüfung · technischer Kandidat fixiert. P55, P57, P58 und P60 gemäß jüngstem Auftrag korrigiert und in Chromium und WebKit geprüft. 2.3.3 und 3.6.2 als JSON-Kopie erneut geladen, Update vom zuerst veröffentlichten 3603-Teststand und Offlinebetrieb geprüft. Sound 242 mit zwei Schleifenübergängen, Decoder-Fallback, großer WAV-Datei und Offline-Wiedergabe getestet. P59 und die persönliche Abnahme bleiben offen. Der frühere veröffentlichte Kandidat d6fe4c7 und sein Archiv bleiben über den Commit abrufbar.
 
-Nächster Schritt Browser- und Audio-Nachprüfung auswerten, aktuelle Nachweise sichern und nur nach bestandener technischer Prüfung die isolierte TEST-PWA aktualisieren.
+Nächster Schritt Aktualisiertes ZIP wiederherstellen und die neue Referenz ausschließlich im bestehenden TEST-Pfad prüfen.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -55,6 +55,10 @@ Fester Kandidat d6fe4c77c63a5baaa4d535166c07ddca38e509f9. ZIP und SHA-256 geprü
 #### Ergänzender Auftrag · Stand aufgenommen · nach 01b394a
 
 Neu zugewiesene P55 und P57–P60 sind in reports/v3.6.3/NACHPRUEFUNG.md dem jüngsten Auftrag zugeordnet. Finanzplanung, Spielstandherkunft, Warnungen im Paketspeicher und Live-Warnungen werden mit bestehenden Daten nachgezogen. P59 benötigt Michis Entscheidung zu den früheren Audiooptionen. Der bereits veröffentlichte Kandidat bleibt bis zur erneuten technischen Prüfung verfügbar.
+
+#### Ergänzende Prüfung · technischer Kandidat fixiert · nach a85b5f8
+
+P55, P57, P58 und P60 gemäß jüngstem Auftrag korrigiert und in Chromium und WebKit geprüft. 2.3.3 und 3.6.2 als JSON-Kopie erneut geladen, Update vom zuerst veröffentlichten 3603-Teststand und Offlinebetrieb geprüft. Sound 242 mit zwei Schleifenübergängen, Decoder-Fallback, großer WAV-Datei und Offline-Wiedergabe getestet. P59 und die persönliche Abnahme bleiben offen. Der frühere veröffentlichte Kandidat d6fe4c7 und sein Archiv bleiben über den Commit abrufbar.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

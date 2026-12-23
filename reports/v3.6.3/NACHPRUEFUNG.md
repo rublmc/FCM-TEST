@@ -13,4 +13,6 @@ Ausgangspunkt ist der bereits ausgelieferte Kandidat d6fe4c7 und der dokumentier
 
 ## Prüfumfang
 
-Die vorher geprüften Spielmechaniken, Ausbaustände, Langzeitläufe bis 2031/32, Aufstellungsregeln, Tabellen und Navigation sind im [bisherigen Testbericht](TESTERGEBNISSE.md) belegt. Die Nachprüfung konzentriert sich auf den geänderten Umfang. Offene Altpfade stehen in der [Funktionsmatrix](FUNKTIONSMATRIX.md). Die neue technische Freigabe und eine eventuelle erneute Auslieferung setzen die ausstehenden Regressionsnachweise voraus.
+Die vorher geprüften Spielmechaniken, Ausbaustände, Langzeitläufe bis 2031/32, Aufstellungsregeln, Tabellen und Navigation sind im [bisherigen Testbericht](TESTERGEBNISSE.md) belegt. Die Nachprüfung konzentriert sich auf den geänderten Umfang. Offene Altpfade stehen in der [Funktionsmatrix](FUNKTIONSMATRIX.md). Die Funktionsregressionen und der Updatepfad sind bestanden. Die Entscheidung zu P59, der Hörtest mit Originalsound und offene Altpfade sind abgegrenzt. Die technische Prüfung erlaubt die isolierte TEST-Bereitstellung.
+
+[Soundprüfung](SOUND.md) · [Performance](PERFORMANCE.md) · [Checkliste](TECHNISCHE-CHECKLISTE.md) · [Änderungsprotokoll](CHANGELOG.md)
