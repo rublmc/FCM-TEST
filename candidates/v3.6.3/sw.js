@@ -1,23 +1,23 @@
 const files={
-  "actions.js": "8416fae20998e956ed4d5848b14865206520b091ff720442d4fd86cf17c8bd90",
+  "actions.js": "6dd6b253742240b111e789c2447cc0e992ee726389b160dfb5511deb13f31ec3",
   "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
   "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
-  "app.js": "0f7a334d872b8a149cb7a81158dd3529720f4368bf6b379615e825e3132f8b66",
+  "app.js": "05c0a70a7c0b4ac2111d172e4cacbf677d3cebfc5568e0f6134a8cb03e19676f",
   "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
   "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
   "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
   "career.js": "e86ed383ffe38daa09db92cd146d1b2a41808d6b779680f0e5654f5e3a2189bf",
-  "club.js": "8c24002490c08658d2bc1d3f397dc789bf19a7d20842fd005ce474a9b0ecc214",
+  "club.js": "051e00a79c48c1043ee62d54236225981bfc5c1e659385353e99477a4c6c8cb4",
   "contracts-display.js": "4153ff9a30b8d549b3927d8960857a349b29091cb8326b28b1fd62c43d5c9574",
   "design.css": "d275a5736475c8ec7284ff28bf33629292f23df169b0277d07bb5459281375a9",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "034413aaddb7897618e391f4ffdbee3c93470168639972c5be4a9f8bf26923c3",
-  "kernel.js": "b0686d255e16ec4e0e3adec1283364043143152b752e7572694d7103acc9c29d",
+  "kernel.js": "01bd711e4f2d689d8b9bf25e6cced451dcaab819e783402121327920e000ba25",
   "manifest.webmanifest": "f5e44079b6e780c9a41b1c0c9912f256a5d27dadfba484f3fec72ab31df43754",
-  "match.js": "3507f1b39d8e998059582588068cf7b7c625a0474eceda49b67a28bb2191e7a1",
+  "match.js": "50941bc9e8e2eb96fa3076a37d3f34642b295132008e4c14a3ad7a4646bb5a15",
   "office.js": "5165df67954b4d3e2a011eae2e97179e9135fb2fc2274da9db3993fdbde52cfb",
   "routes.js": "9d8583bc3c672fd1f8ead236f44b9dc10daaa361fb5ac6bd113cceaaedda4cc7",
   "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
@@ -31,7 +31,7 @@ const files={
 };
 
 const prefix='fcm-test-3603:'+self.registration.scope+':';
-const version=prefix+'17896da01e343fa9';
+const version=prefix+'1a6d8552972cb894';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

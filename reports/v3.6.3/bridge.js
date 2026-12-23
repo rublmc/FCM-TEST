@@ -42,7 +42,7 @@ async function activate(id, draft){
         if(loadGame(text)===false) throw Error('Spielstand konnte nicht geladen werden.');
         initGameWorld();
         const snapshot=dashboard();
-        checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true}));
+        checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true, origin:draft?'local':undefined}));
         sessionSlot=id;
         activeNegotiation=null;
         calendarFriendlyOffers=[];
@@ -174,7 +174,7 @@ export const core={
         activeNegotiation=null;
         GameState=JSON.parse(initialState);
     },
-    packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version})),
+    packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version,warnings:[...(p.warnings||[])]})),
     install:(file,type)=>PackageStore.install(file,type),removePackage:key=>PackageStore.remove(key),
     download(key){const p=PackageStore.get(key);PackageStore.download(new Blob([p.archive],{type:'application/zip'}),p.archiveName)},
     profile:getSettings, awake:applyWakeLock, categories:PACKAGE_AUDIO_CATEGORIES, audio:PackageAudio.settings,

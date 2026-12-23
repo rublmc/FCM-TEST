@@ -52,6 +52,10 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('packageSoundRoute'))d.text=d.text.replace(
    '    const categoryToken=',
    "    if (PackageAudio.sound242(sound)) return {category:'ambience',event:'stadium.loop',hint:'',size:null,side:null};\n    const categoryToken=");
+ if(d.names.includes('saveSlotAtomic'))d.text=d.text.replace(
+   'const meta = { id, ...buildSlotMeta(gs) };',
+   'const meta = { id, ...buildSlotMeta(gs), ...(opts.origin ? { origin: opts.origin } : {}) };');
+ if(d.names.includes('importSlotBackup'))d.text=d.text.replace('{ db: useDb }',"{ db: useDb, origin: 'copy' }");
  if(d.names.includes('createGeneratedPlayer')){
    const original='    const id = `gen_${Date.now().toString(36)}_${(generatedPlayerCounter++).toString(36)}_${Math.floor(Math.random() * 1e4)}`;';
    if(!d.text.includes(original))throw Error('Generated player ID source changed');

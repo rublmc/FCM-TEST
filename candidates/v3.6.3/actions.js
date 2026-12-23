@@ -9,7 +9,7 @@ export function connect({show,go,render}){
   function slots(note=''){
     const list=core.slots();
     show('Testspielstände',note+(core.current?btn('Aktuelle Karriere speichern','save',{primary:true}):'')+
-      (list.map(s=>`<section class="setup">${row(e(s.club),[s.manager,s.season,s.gameDate].map(e).join(' · '),'open:'+e(s.id),'play','Laden')}
+      (list.map(s=>`<section class="setup">${row(e(s.club),[s.origin==='copy'?'Importierte Kopie':s.origin==='local'?'Lokal erstellt':'Herkunft nicht erfasst',s.manager,s.season,s.gameDate].map(e).join(' · '),'open:'+e(s.id),'play','Laden')}
       <div class="toolbar">${btn('JSON-Backup','backup:'+e(s.id))}${btn('Löschen','delete:'+e(s.id))}</div></section>`).join('')||'<p>Noch keine Testspielstände.</p>')+
       pick('JSON-Backup als Kopie importieren','save')+(list.length>1?btn('Alle außer dem letzten löschen','prune'):''));
   }
@@ -24,7 +24,7 @@ export function connect({show,go,render}){
       '<details><summary>Lokale Datenbank und Administration</summary>'+stats+
       pick('Älteres Länderpaket mit Spielern und Vereinen · JSON','league')+
       btn('Lokale TEST-Karrieren und alte Länderpakete löschen','reset-local')+'</details>'+
-      core.packages().map((p,i)=>`<b>${e(p.name)} · ${e(p.version)}</b><div class="toolbar">${btn('Export','zip:'+i)}${btn('Entfernen','remove:'+i)}</div>`).join('')+btn('Neue Karriere','career'));
+      core.packages().map((p,i)=>`<b>${e(p.name)} · ${e(p.version)}</b>${p.warnings.length?'<details><summary>'+e(p.warnings.length)+' nicht automatisch verwendete Zuordnungen</summary><ul>'+p.warnings.map(w=>'<li>'+e(w)+'</li>').join('')+'</ul></details>':''}<div class="toolbar">${btn('Export','zip:'+i)}${btn('Entfernen','remove:'+i)}</div>`).join('')+btn('Neue Karriere','career'));
   }
   function world(){
     show('Manager & Spielwelt',`<label class="field">Managername<input id="manager" maxlength="24" autocomplete="off" value="${e(manager)}"></label>

@@ -124,7 +124,7 @@ function currentLive(section='') {
             unavailable:isPlayerUnavailable(p)
         }]),
         kickHeading:Boolean(st.teamTalkApplied), subUsed:st.subsUsed, maxSubs:st.maxSubs, autoPause:st.autoPause,
-        alert:st.inAppAlert?{title:st.inAppAlert.title,text:st.inAppAlert.text}:null,
+        alert:st.inAppAlert?{title:st.inAppAlert.title,minute:st.inAppAlert.minute,headline:st.inAppAlert.headline,detail:st.inAppAlert.detail}:null,
         penaltyPick:structuredClone(st.penState?.userPick||[]), talk:st.phase==='PREMATCH'?PRE_TALK_OPTIONS:st.phase==='HALFTIME'?TEAM_TALK_OPTIONS:st.etBreak?ET_TALKS:[],
         opponent:tactics&&match?((st.xiCache?.[match.homeId===GameState.activeClubId?match.awayId:match.homeId])||[]).map(p=>[p.pos,p.name]):[],
         selected:st.phase==='PREMATCH'?st.preTalk?.id:st.teamTalkId,
@@ -389,7 +389,7 @@ function interviewProjection(){
 }
 function showPendingCelebration(){queueMatchUpdate();return Boolean(GameState.pendingCelebrations?.length)}
 export const matchOps={
-    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, livePhase:()=>liveMatchState?.phase, control:liveChoice,tactic:liveTacticControl,
+    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, livePhase:()=>liveMatchState?.phase, liveAlert:()=>liveMatchState?.inAppAlert, control:liveChoice,tactic:liveTacticControl,
     pauseForTactics(){
         const st=liveMatchState;
         if(st&&!st.isPaused&&['FIRST_HALF','SECOND_HALF'].includes(st.phase)){

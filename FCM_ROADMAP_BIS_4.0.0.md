@@ -509,3 +509,9 @@ Fester Kandidat d6fe4c77c63a5baaa4d535166c07ddca38e509f9. ZIP und SHA-256 geprü
 Nächster Schritt Persönliche iPhone-Abnahme durch Michi einschließlich lokalem Originalsound abwarten. Separaten Entscheid zu einer eventuellen Live-Freigabe nur auf ausdrücklichen Auftrag treffen.
 
 [Geprüfte 3.6.3 TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v3603/) · [Nachweise](reports/v3.6.3/VEROEFFENTLICHUNG.md)
+
+#### Ergänzender Auftrag · Stand aufgenommen · nach 01b394a
+
+Neu zugewiesene P55 und P57–P60 sind in reports/v3.6.3/NACHPRUEFUNG.md dem jüngsten Auftrag zugeordnet. Finanzplanung, Spielstandherkunft, Warnungen im Paketspeicher und Live-Warnungen werden mit bestehenden Daten nachgezogen. P59 benötigt Michis Entscheidung zu den früheren Audiooptionen. Der bereits veröffentlichte Kandidat bleibt bis zur erneuten technischen Prüfung verfügbar.
+
+Nächster Schritt Browser- und Audio-Nachprüfung auswerten, aktuelle Nachweise sichern und nur nach bestandener technischer Prüfung die isolierte TEST-PWA aktualisieren.

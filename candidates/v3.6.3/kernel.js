@@ -303,7 +303,7 @@ function queueSlotWrite(write) {
     return next;
 }
 function saveSlotAtomic(id, saveText, gs, opts = {}) {
-    const meta = { id, ...buildSlotMeta(gs) };
+    const meta = { id, ...buildSlotMeta(gs), ...(opts.origin ? { origin: opts.origin } : {}) };
     return queueSlotWrite(() => {
         const entries = [[slotKey(id), saveText], [SLOT_INDEX_KEY, JSON.stringify(buildSlotIndexWithMeta(meta))]];
         if (opts.activate) entries.push([ACTIVE_SLOT_KEY, id]);
@@ -466,7 +466,7 @@ async function importSlotBackup(text) {
     if (err) { alert('⚠️ Backup nicht importiert:\n\n' + err); return null; }
     const id = createSlotId();
     let ok = false;
-    try { ok = await saveSlotAtomic(id, save, gs, { db: useDb }); } catch (e) { ok = false; }
+    try { ok = await saveSlotAtomic(id, save, gs, { db: useDb, origin: 'copy' }); } catch (e) { ok = false; }
     if (!ok) {
         alert('⚠️ Das Backup konnte nicht gespeichert werden (Speicher voll oder privater Modus).');
         return null;
@@ -21694,7 +21694,7 @@ async function activate(id, draft){
         if(loadGame(text)===false) throw Error('Spielstand konnte nicht geladen werden.');
         initGameWorld();
         const snapshot=dashboard();
-        checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true}));
+        checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true, origin:draft?'local':undefined}));
         sessionSlot=id;
         activeNegotiation=null;
         calendarFriendlyOffers=[];
@@ -21826,7 +21826,7 @@ export const core={
         activeNegotiation=null;
         GameState=JSON.parse(initialState);
     },
-    packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version})),
+    packages:()=>PackageStore.all().map(p=>({name:p.manifest.name,key:p.key,version:p.manifest.version,warnings:[...(p.warnings||[])]})),
     install:(file,type)=>PackageStore.install(file,type),removePackage:key=>PackageStore.remove(key),
     download(key){const p=PackageStore.get(key);PackageStore.download(new Blob([p.archive],{type:'application/zip'}),p.archiveName)},
     profile:getSettings, awake:applyWakeLock, categories:PACKAGE_AUDIO_CATEGORIES, audio:PackageAudio.settings,
@@ -22222,7 +22222,7 @@ function currentLive(section='') {
             unavailable:isPlayerUnavailable(p)
         }]),
         kickHeading:Boolean(st.teamTalkApplied), subUsed:st.subsUsed, maxSubs:st.maxSubs, autoPause:st.autoPause,
-        alert:st.inAppAlert?{title:st.inAppAlert.title,text:st.inAppAlert.text}:null,
+        alert:st.inAppAlert?{title:st.inAppAlert.title,minute:st.inAppAlert.minute,headline:st.inAppAlert.headline,detail:st.inAppAlert.detail}:null,
         penaltyPick:structuredClone(st.penState?.userPick||[]), talk:st.phase==='PREMATCH'?PRE_TALK_OPTIONS:st.phase==='HALFTIME'?TEAM_TALK_OPTIONS:st.etBreak?ET_TALKS:[],
         opponent:tactics&&match?((st.xiCache?.[match.homeId===GameState.activeClubId?match.awayId:match.homeId])||[]).map(p=>[p.pos,p.name]):[],
         selected:st.phase==='PREMATCH'?st.preTalk?.id:st.teamTalkId,
@@ -22487,7 +22487,7 @@ function interviewProjection(){
 }
 function showPendingCelebration(){queueMatchUpdate();return Boolean(GameState.pendingCelebrations?.length)}
 export const matchOps={
-    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, livePhase:()=>liveMatchState?.phase, control:liveChoice,tactic:liveTacticControl,
+    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, livePhase:()=>liveMatchState?.phase, liveAlert:()=>liveMatchState?.inAppAlert, control:liveChoice,tactic:liveTacticControl,
     pauseForTactics(){
         const st=liveMatchState;
         if(st&&!st.isPaused&&['FIRST_HALF','SECOND_HALF'].includes(st.phase)){

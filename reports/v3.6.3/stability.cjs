@@ -101,6 +101,71 @@ export const probe={
    console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
    assert.deepEqual(failures,[]);
  }
+ if(stage==='followup'){
+   await go('finance');
+   await shot('Nachpruefung-Finanzen');
+   if(!before){
+     const rows=await run('clubOps.finance().plan');
+     assert.equal(await page.locator('#content details').count(),6);
+     await page.locator('#content details summary').first().click();
+     const open=page.locator('#content details[open]');
+     for(const label of ['TV und Merchandising','Spieltagskosten','Kreditraten und Sollzinsen','Voraussichtlicher Kontostand'])
+       await open.getByText(label,{exact:true}).waitFor();
+     for(const scenario of rows)for(const y of scenario)
+       assert.equal(y.net,Math.round(y.tickets+y.sponsors+y.tvAndMerch-y.fixed-y.matchCosts-y.debtService));
+     await go('start');
+     await action('load');
+     await page.getByText(/Lokal erstellt/).waitFor();
+     const initial=await run('core.slots().length');
+     const saved=await run('serializeGameState()');
+     const picker=page.locator('input[data-import=save]');
+     await picker.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{')});
+     await page.getByText('Import abgebrochen.',{exact:true}).waitFor();
+     assert.equal(await run('core.slots().length'),initial);
+     await picker.setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(saved)});
+     await page.getByText(/Importierte Kopie/).waitFor();
+     const copy=await run("core.slots().find(s=>s.origin==='copy').id");
+     assert.notEqual(copy,await run('core.current'));
+     assert.equal(await run('storeGet(slotKey('+JSON.stringify(copy)+'))'),saved);
+     await action('open:'+copy);
+     await page.locator('[data-route=home]').waitFor();
+     await run('core.save()');
+     await page.reload();
+     await go('start');
+     await action('load');
+     await page.getByText(/Importierte Kopie/).waitFor();
+     await page.getByText(/Lokal erstellt/).waitFor();
+     await action('open:'+copy);
+     await page.locator('[data-route=home]').waitFor();
+     await go('settings');await action('import');
+     await page.locator('input[data-import=sound]').setInputFiles(process.env.WARNING_FIXTURE);
+     await page.getByText(/installiert|Vorgang abgebrochen/).first().waitFor();
+     console.log(JSON.stringify({packages:await run('core.packages()'),dialog:await page.locator('#dialog-body').innerText()}));
+     await page.getByText(/nicht automatisch verwendete Zuordnungen/).click({timeout:3000});
+     await page.getByText('neutral-unsupported: Ereignis oder Kategorie wird nicht unterstützt').waitFor();
+     await page.getByText('neutral-excluded: ausgeschlossen').waitFor();
+     await page.locator('#dialog header button').click();
+   }
+   await run('probe.start()');
+   await go('live');await action('match-control:toggle');
+   if(!before)await action('match-control:auto-pause');
+   await run("showLiveInAppAlert({title:'Spieler verletzt',minute:'12',headline:'Testspieler muss raus',detail:'Diagnose und Wechselhinweis'});triggerLiveInterruption('VERLETZUNG');queueMatchUpdate();true");
+   await shot('Nachpruefung-Verletzung');
+   if(!before){
+     await page.getByRole('alert').getByText('Diagnose und Wechselhinweis').waitFor();
+     assert.equal(await run('liveMatchState.isPaused'),true);
+     await action('match-control:alert');
+     assert.equal(await run('liveMatchState.isPaused'),true);
+     await action('match-control:toggle');
+     assert.equal(await run('liveMatchState.isPaused'),false);
+     await action('match-control:auto-pause');
+     await run("showLiveInAppAlert({title:'Platzverweis',minute:'15',headline:'Rote Karte',detail:'Sperre und Grund'});triggerLiveInterruption('PLATZVERWEIS');queueMatchUpdate();true");
+     await page.getByRole('alert').getByText('Sperre und Grund').waitFor();
+     assert.equal(await run('liveMatchState.isPaused'),false);
+     await action('match-control:alert');
+     assert.equal(await run('liveMatchState.inAppAlert'),null);
+   }
+ }
  if(stage==='scout-link'){
    const name=await run(`(()=>{
      const watched=GameState.players.find(p=>p.clubId!==GameState.activeClubId);

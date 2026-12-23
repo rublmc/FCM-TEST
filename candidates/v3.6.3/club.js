@@ -100,8 +100,11 @@ function finances(tab){
   if(tab==='Transfers')return balance+panel('Transferbuchungen',ledger(Object.fromEntries(Object.entries(f.ledger.items).filter(([k])=>['transfersIn','transfersOut','agents'].includes(k)))),{symbol:'arrows'});
   return balance+grid(panel('Saisonbilanz',ledger(f.ledger.items),{symbol:'chart'}),panel('Bankkredit',credits,{symbol:'coins'}))+
     panel('Finanzplanung',f.plan.map((scenario,i)=>'<h3>'+['Basis','Vorsichtig'][i]+'</h3>'+
-      cellRows(['Saisonende','Spieltagserlöse','Sponsoren','Fixkosten','Saldo','Kontostand'],
-        scenario.map(y=>[y.end,money(y.tickets),money(y.sponsors),money(y.fixed),money(y.net),money(y.cash)]))).join(''),{symbol:'chart'});
+      scenario.map(y=>'<details><summary>'+e(y.end)+' · Saldo '+moneyCell(y.net)+' · Kontostand '+moneyCell(y.cash)+'</summary>'+
+        items([['Ligaspiele',y.games],['Heimspiele',y.home],['Angenommener Tabellenplatz',y.seasonRank],
+          ['Spieltagserlöse',money(y.tickets)],['Sponsoren',money(y.sponsors)],['TV und Merchandising',money(y.tvAndMerch)],
+          ['Fixkosten',money(y.fixed)],['Spieltagskosten',money(y.matchCosts)],['Kreditraten und Sollzinsen',money(y.debtService)],
+          ['Saldo (gerundet)',money(y.net)],['Voraussichtlicher Kontostand',money(y.cash)]])+'</details>').join('')).join(''),{symbol:'chart'});
 }
 function stadium(tab){
   const s=clubOps.stadium(),f=s.facilities;

@@ -108,6 +108,9 @@ function livePage(tab){
   const kickoff=live.penalty?panel('Elfmeterschützen',[0,1,2,3,4].map(i=>choice((i+1)+'. Schütze','penalty:'+i,
     [['','Co-Trainer'],...live.penalty.map(p=>[p.id,p.name])],live.penaltyPick[i]||'')).join(''),{symbol:'pitch'}):'';
   const pauseInfo=live.pause&&live.reason?'<p>'+e(live.reason)+'</p>':'';
+  const warning=live.alert?panel(e(live.alert.title),
+    '<div role="alert"><small>'+e(live.alert.minute)+'</small><p><strong>'+e(live.alert.headline)+'</strong></p><p>'+e(live.alert.detail)+'</p></div>'+
+    btn('Hinweis schließen','match-control:alert'),{symbol:'shield'}):'';
   const stats=panel('Spielstatistiken',live.stats||'<p>Vor dem Anpfiff liegen keine Spielwerte vor.</p>',{symbol:'chart'});
   let body;
   if(tab==='Aufstellungen'){
@@ -116,7 +119,7 @@ function livePage(tab){
   }else if(tab==='Statistik')body=stats;
   else if(tab==='Spielverlauf')body=panel('Spielverlauf',eventList(live.events),{symbol:'mail'});
   else body=panel('Letzte Ereignisse',eventList(live.events.slice(0,8))+btn('Zum vollständigen Spielverlauf','tab:3'),{symbol:'mail'});
-  return score+control+pauseInfo+talks(live)+kickoff+body;
+  return score+warning+control+pauseInfo+talks(live)+kickoff+body;
 }
 function reports(tab){
   const all=matchOps.reports();

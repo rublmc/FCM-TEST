@@ -2,13 +2,13 @@
 
 ## Aktueller Einstieg – Version 3.6.3 TEST
 
-rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geprüfter [TEST-Pfad](https://rublmc.github.io/FCM-TEST/test-v3603/). [Veröffentlichungs- und Backupprotokoll](reports/v3.6.3/VEROEFFENTLICHUNG.md).
+rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geplanter Pfad test-v3603.
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-3.6.3 TEST · öffentliche Prüfung bestanden. Fester Kandidat d6fe4c77c63a5baaa4d535166c07ddca38e509f9. ZIP und SHA-256 geprüft, entpackter Kandidat offline in Chromium und WebKit gestartet und fortgesetzt. Öffentliche Startseite und 34 Dateien verglichen. 3602 weiterhin mit 37 Dateien identisch. 3603 startete und setzte eine Testkarriere in beiden Browsern offline fort. Installierbarkeit in regulärem Chromium-Profil ohne Fehler; getrennte Speicher und Worker-Scope belegt. Berichte, Screenshots und offene Altpfade unter reports/v3.6.3.
+Ergänzender Auftrag · Stand aufgenommen. Neu zugewiesene P55 und P57–P60 sind in reports/v3.6.3/NACHPRUEFUNG.md dem jüngsten Auftrag zugeordnet. Finanzplanung, Spielstandherkunft, Warnungen im Paketspeicher und Live-Warnungen werden mit bestehenden Daten nachgezogen. P59 benötigt Michis Entscheidung zu den früheren Audiooptionen. Der bereits veröffentlichte Kandidat bleibt bis zur erneuten technischen Prüfung verfügbar.
 
-Nächster Schritt Persönliche iPhone-Abnahme durch Michi einschließlich lokalem Originalsound abwarten. Separaten Entscheid zu einer eventuellen Live-Freigabe nur auf ausdrücklichen Auftrag treffen.
+Nächster Schritt Browser- und Audio-Nachprüfung auswerten, aktuelle Nachweise sichern und nur nach bestandener technischer Prüfung die isolierte TEST-PWA aktualisieren.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -51,6 +51,10 @@ P01–P54 und neue Befunde P55–P60 sind mit Status und Belegen erfasst. Chromi
 #### 3.6.3 TEST · öffentliche Prüfung bestanden · nach d6fe4c7
 
 Fester Kandidat d6fe4c77c63a5baaa4d535166c07ddca38e509f9. ZIP und SHA-256 geprüft, entpackter Kandidat offline in Chromium und WebKit gestartet und fortgesetzt. Öffentliche Startseite und 34 Dateien verglichen. 3602 weiterhin mit 37 Dateien identisch. 3603 startete und setzte eine Testkarriere in beiden Browsern offline fort. Installierbarkeit in regulärem Chromium-Profil ohne Fehler; getrennte Speicher und Worker-Scope belegt. Berichte, Screenshots und offene Altpfade unter reports/v3.6.3.
+
+#### Ergänzender Auftrag · Stand aufgenommen · nach 01b394a
+
+Neu zugewiesene P55 und P57–P60 sind in reports/v3.6.3/NACHPRUEFUNG.md dem jüngsten Auftrag zugeordnet. Finanzplanung, Spielstandherkunft, Warnungen im Paketspeicher und Live-Warnungen werden mit bestehenden Daten nachgezogen. P59 benötigt Michis Entscheidung zu den früheren Audiooptionen. Der bereits veröffentlichte Kandidat bleibt bis zur erneuten technischen Prüfung verfügbar.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

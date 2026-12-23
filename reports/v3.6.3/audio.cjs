@@ -20,6 +20,7 @@ export const probe={
   prepare(){
     const pack=PackageStore.get('sound');
     const template=pack.data.sounds||pack.data;
+    for(let i=template.length-1;i>=0;i--)if(template[i].event==='chance')template.splice(i,1);
     const base=template.find(s=>s.id==='sound-242');base.loopCrossfadeMs=650;
     for(const [id,event,meta] of [
         ['fixture-home-card','card',{side:'home',priority:50}],
@@ -28,8 +29,12 @@ export const probe={
         ['fixture-corner','corner',{}],
         ['fixture-kickoff','kickoff',{}],
         ['fixture-fulltime','fulltime',{}],
-        ['fixture-away-goal','goal',{side:'away'}]
-    ])template.push({...base,id,soundNumber:null,file:'audio/'+id+'.wav',category:'events',event,loopCrossfadeMs:0,...meta});
+        ['fixture-away-goal','goal',{side:'away'}],
+        ['fixture-home-goal','goal',{side:'home'}],
+        ['fixture-home-chance','chance',{side:'home'}],
+        ['fixture-kickoff-b','kickoff',{}],
+        ['fixture-half-praise','praise',{}]
+    ])template.push({...base,id,soundNumber:null,file:'audio/'+id+'.wav',category:event==='praise'?'teamTalk':'events',event,loopCrossfadeMs:0,...meta});
     const oldUrl=PackageStore.url.bind(PackageStore);
     const names=new Map(template.map(s=>[s.file,s.id]));
     PackageStore.url=(type,file)=>{
@@ -38,6 +43,18 @@ export const probe={
     };
   },
   sync(paused,phase){Object.assign(liveMatchState,{isPaused:paused,phase});SoundFX.syncAmbience()},
+  event(name,side){PackageAudio.ticker('info',side,'Test',name)},
+  async reset(mode){
+    PackageAudio.resetPackage();
+    if(mode==='reject'){
+      const context=SoundFX.ensure();
+      context.decodeAudioData=()=>Promise.reject(Error('Test: Decoder lehnt Datei ab'));
+    }
+    SoundFX.syncAmbience();
+  },
+  half(){matchOps.control('half','praise');return liveMatchState.halfAudioWaiting},
+  halfState(){return [liveMatchState.halfAudioWaiting,liveMatchState.teamTalkId,liveMatchState.teamTalkApplied]},
+  skipHalf(){matchOps.control('stop-audio')},
   goal(){PackageAudio.ticker("opp-goal","away","Tor")},
 };
 `;
@@ -96,8 +113,8 @@ export const probe={
       const {meter,source,start}=loops[0], data=new Float32Array(meter.fftSize);
       let count=0,gaps=0,peak=0;
       const duration=source.buffer.duration;
-      const until=start+duration+1;
-      const stop=performance.now()+45000;
+      const until=start+duration*2+1;
+      const stop=performance.now()+60000;
       while(source.context.currentTime<until&&performance.now()<stop){
         meter.getFloatTimeDomainData(data);
         const amplitude=data.reduce((a,b)=>Math.max(a,Math.abs(b)),0);
@@ -109,7 +126,7 @@ export const probe={
       return {duration,fade:source.loopStart,elapsed:source.context.currentTime-start,count,gaps,peak};
     });
     console.log(engine,samples);
-    assert.ok(samples.elapsed>samples.duration&&samples.count>10);
+    assert.ok(samples.elapsed>samples.duration*2&&samples.count>10);
     assert.ok(Math.abs(samples.fade-Math.min(.65,samples.duration*.1))<.001);
     assert.equal(samples.gaps,0);
     console.log("pre-pause",await page.evaluate(()=>loops.map(l=>[l.ended,l.stopped,l.source.loopStart])));
@@ -130,5 +147,42 @@ export const probe={
     }
     await page.waitForFunction(()=>loops[2].source.context.state==='running');
     console.log('AudioContext restart OK');
+    const invoke=(name,...args)=>page.evaluate(async ({name,args})=>(await import('./kernel.js')).probe[name](...args),{name,args});
+    for(const [event,side,id] of [['card','home','fixture-home-card'],['card','away','fixture-away-card'],['chance','home','fixture-home-chance'],['goal','home','fixture-home-goal']]){
+      await invoke('reset');
+      await invoke('event',event,side);
+      console.log('Event',event,side,await page.evaluate(()=>audioTrace.slice(-4)));
+      await page.waitForFunction(id=>audioTrace.includes(id)&&beds.some(b=>!b.paused&&!b.loop),id);
+    }
+    for(let i=0;i<5;i++){await invoke('reset');await invoke('event','kickoff','home');}
+    assert.ok(await page.evaluate(()=>audioTrace.includes('fixture-kickoff')&&audioTrace.includes('fixture-kickoff-b')));
+    await sync(false,'HALFTIME');
+    assert.equal(await invoke('half'),true);
+    await page.waitForFunction(()=>audioTrace.includes('fixture-half-praise')&&beds.some(b=>!b.paused));
+    await invoke('skipHalf');
+    assert.deepEqual(await invoke('halfState'),[false,'praise',true]);
+    await sync(false,'SECOND_HALF');
+    await invoke('reset','reject');
+    await page.waitForFunction(()=>beds.some(b=>b.loop&&!b.paused&&b.currentTime>0.15));
+    const large=fs.readFileSync(process.env.LARGE_AUDIO_FIXTURE);
+    await ctx.route('**/large.zip',r=>r.fulfill({body:large,contentType:'application/zip'}));
+    await page.evaluate(async()=>{
+      const bytes=await (await fetch('./large.zip')).arrayBuffer();
+      const {core,probe}=await import('./kernel.js');
+      await core.install(new File([bytes],'large.zip'),'sound');
+      await probe.reset();
+    });
+    await page.waitForFunction(()=>beds.some(b=>b.loop&&!b.paused&&b.currentTime>0.15));
+    if(engine==='chromium'){
+      await ctx.setOffline(true);
+      assert.equal(await page.evaluate(()=>fetch('./missing-offline').then(()=>true,()=>false)),false);
+      await sync(true);
+      await sync(false,'SECOND_HALF');
+      await page.waitForFunction(()=>beds.some(b=>b.loop&&!b.paused&&b.currentTime>0.15));
+      console.log('Offline restart from locally imported sound OK');
+    }
+    await page.evaluate(async()=>{await (await import('./kernel.js')).core.preference('sound',false)});
+    await page.waitForFunction(()=>beds.every(b=>b.paused));
+    console.log('Home/away routes, kickoff variation, half-time cancellation, decoder fallback, large asset routing and mute OK');
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

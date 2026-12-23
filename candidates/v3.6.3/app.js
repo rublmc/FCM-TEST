@@ -127,13 +127,15 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)void core.awake();
 });
 const coreRoutes={liveticker:'live',weekplan:'prep',matchprep:'prep',intl:'league',trainer:'career-block'};
-let shownLivePhase;
+let shownLivePhase, shownLiveAlert;
 window.addEventListener('fcm-match',event=>{
   const target=event.detail.route;
   if(target){go(coreRoutes[target]||target,target==='intl'?tabs.league.indexOf('Nationalteams'):target==='tactics'?0:undefined);return;}
   const phase=route==='live'?matchOps.livePhase():null;
-  const samePhase=phase===shownLivePhase;
+  const alert=phase?matchOps.liveAlert():null;
+  const samePhase=phase===shownLivePhase&&alert===shownLiveAlert;
   shownLivePhase=phase;
+  shownLiveAlert=alert;
   if(route==='live'&&samePhase&&document.activeElement?.matches('[data-match-change]')){
     const next=document.createElement('template');
     next.innerHTML=liveScore(matchOps.live('score'));
