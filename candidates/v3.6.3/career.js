@@ -17,7 +17,10 @@ function stadium(s){
 function next(g){
   const f=g.next;
   if(!f)return '<p>Keine Begegnung angesetzt.</p>';
-  const team=(src,name)=>`<div>${crest(src)}<b title="${e(name)}">${e(name)}</b></div>`;
+  const team=(src,name)=>{
+    const initials=String(name).trim().split(/\s+/).slice(0,3).map(word=>Array.from(word)[0]||'').join('').toUpperCase();
+    return `<div>${crest(src,name)}${src?'':`<small class="fixture-initials" aria-hidden="true">${e(initials)}</small>`}</div>`;
+  };
   const pair=[team(g.crest,g.name),team(f.crest,f.opp)];
   if(f.isHome===false)pair.reverse();
   return `<div class="match"><small>${e(f.label)}</small><div class="duel">${pair.join('<strong>VS</strong>')}</div>
@@ -54,7 +57,7 @@ function options(key,label,list,selected){
 const toggle=(label,key,on)=>`<label class="toggle">${label}<input type="checkbox" data-option="${key}" ${on?'checked':''}></label>`;
 function settings(){
   const s=core.profile();
-  return grid(panel('Spiel',row('Darstellung','Dichte und individuelle Anordnung','layout','pitch')+
+  return grid(panel('Spiel',toggle('Kompakte Ansicht','compact',s.dashboard?.compact===true)+
     options('difficulty','Schwierigkeit',[['easy','Leicht'],['normal','Normal'],['hard','Schwer']],s.difficulty)+
     toggle('Interviews','interviews',s.interviews)+toggle('Vorbesprechung','preTalk',s.preTalk)+toggle('Transfernachrichten','transferNews',s.transferNews)+
     toggle('Bildschirm eingeschaltet lassen','wakeLock',s.wakeLock)+toggle('Schlussphase langsamer','dramaSlow',s.dramaSlow)+
@@ -68,7 +71,7 @@ function settings(){
     panel('Daten & Import',row('Daten importieren','Datenbank-, Grafik- und Soundpakete','import','arrows')+row('Spielstände','Laden, speichern und JSON-Backup','load','file')+row('App & Offline','Installationsstatus','offline','power'),{symbol:'file'}),
     panel('Über FC Manager 27',row('Testversion 3.6.3','Korrekturversion','about','shield'),{symbol:'shield'}));
 }
-export function careerPage(route,tab,g,state){
+export function careerPage(route,tab,g){
   if(route==='settings')return settings();
   if(route==='start'){
     const last=core.slots().find(s=>s.id===(core.current||core.last()));
@@ -92,10 +95,10 @@ export function careerPage(route,tab,g,state){
   const blocks={
     next:panel('Nächstes Spiel',next(g)+recap+btn(e(matchOps.advanceLabel()),'match-go:normal',{icon:'play',primary:true,className:'wide'}),{symbol:'calendar'}),
     table:panel('Ligatabelle',table(['#','Verein','Sp.','Pkt.'],g.table.map(([pos,name,played,,points,source])=>[e(pos),`<span class="standings-crest">${crest(source,name)}</span>`,e(played),e(points)]),g.rank,{compact:true}),{symbol:'cup',side:link('›','league/Tabelle'),classes:'standings'}),
-    news:panel('Aktuelle Nachrichten',messages(g,3),{symbol:'mail'}),
+    news:panel('Aktuelle Nachrichten',messages(g,3),{symbol:'mail',classes:'latest-news'}),
     tasks:panel('Aufgaben ('+g.tasks.length+')',tasks(g),{symbol:'check'})
   };
   const metrics=tile('Kader',g.count+' Spieler','team','squad')+tile('Finanzen',moneyCell(g.budgetValue),'coins','finance')+tile('Stadion',s.capacity.toLocaleString('de-DE')+' Plätze','stadium','stadium')+tile('Spielzeit',e(g.date),'calendar','calendar');
   return `<section class="club-hero">${stadium(s)}<small class="venue-name">${e(s.name)} · ${e(g.manager)}</small><div class="shortcuts metrics">${metrics}</div></section>`+
-    grid(...state.dashboardOrder.map(key=>blocks[key]))+panel('Schnellaktionen','<div class="shortcuts">'+[['Kader','squad','team'],['Taktik','tactics','pitch'],['Training','training','training'],['Transfers','market','arrows'],['Scouting','academy/Scouting','search'],['Stadion','stadium','stadium']].map(([label,id,ic])=>link(label,id,{icon:ic})).join('')+'</div>',{symbol:'bolt'});
+    grid(...Object.values(blocks))+panel('Schnellaktionen','<div class="shortcuts">'+[['Kader','squad','team'],['Taktik','tactics','pitch'],['Training','training','training'],['Transfers','market','arrows'],['Scouting','academy/Scouting','search'],['Stadion','stadium','stadium']].map(([label,id,ic])=>link(label,id,{icon:ic})).join('')+'</div>',{symbol:'bolt'});
 }

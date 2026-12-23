@@ -116,7 +116,7 @@ export const probe={
    assert.equal(data.scotland,0);
    await go('league',1);
    await page.locator('[data-match-change=competition]').selectOption('cup:sample');
-   await action('tab:2');
+   await action(before?'tab:2':'tab:3');
    await shot('P27');
    if(!before){
      assert.ok(data.away.startsWith('blob:'));

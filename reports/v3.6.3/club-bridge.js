@@ -38,9 +38,19 @@ function scoutProjection(){
         shortlist:getScoutShortlist().map(playerById).filter(Boolean).map(p=>projectClubPlayer(p)),
         results:s.results.map(r=>({date:r.date,label:describeScoutCrit(r.crit),players:r.ids.map(playerById).filter(Boolean).map(p=>projectClubPlayer(p))}))};
 }
+function youthScoutBlock(){
+    if((GameState.youthAcademy?.players?.length||0)>=YOUTH_TEAM_MAX)return 'Der Jugendkader ist voll.';
+    if(managedClub().budget<250000)return 'Für die Talentsichtung fehlen Mittel. Kosten 250.000 €.';
+    return '';
+}
 function academyProjection(){
     const a=GameState.youthAcademy,n=ensureNlz(),league=a?.league;
-    return {facility:{...getNlzInfo(),level:n.level,build:structuredClone(n.build),next:n.level<5?getNlzInfo(n.level+1):null},
+    const next=n.level<5?getNlzInfo(n.level+1):null;
+    const target=n.build&&getNlzInfo(n.build.to);
+    const blocked=!next?'Höchste Ausbaustufe erreicht.':isTransferEmbargo()?'Bei kritischer Finanzlage ist kein Ausbau möglich.':
+        managedClub().budget<next.cost?'Für den Ausbau fehlen Mittel.':'';
+    return {limit:YOUTH_TEAM_MAX,scoutBlocked:youthScoutBlock(),facility:{...getNlzInfo(),level:n.level,
+        build:n.build?{...n.build,cost:target.cost,monthly:target.monthly}:null,next,blocked},
         players:(a?.players||[]).map(y=>({id:y.id,name:y.name,nat:y.nat,pos:y.pos,age:y.age,rating:y.rating,potential:y.potential,
             fee:y.fee,plan:y.plan,plans:Object.entries(YOUTH_PLAN_LABELS),apps:y.apps,minutes:y.minutes,goals:y.goals,history:y.history,blocked:getYouthPromotionBlock(y)})),
         league:league?getYouthStandings(league):[],staff:structuredClone(GameState.staff||{})};
@@ -60,6 +70,9 @@ function sponsorProjection(){
 function marketProjection(criteria){
     const view=criteria||{};
     const search=!view.mode||view.mode==='Spielersuche';
+    const own=!view.mode||['Verträge','Leihen','Verhandlungen'].includes(view.mode);
+    const deals=!view.mode||view.mode==='Verhandlungen';
+    const loans=!view.mode||view.mode==='Leihen';
     const list=view.watch?getScoutShortlist().map(playerById).filter(Boolean):search?getMarketFilteredPlayers({
         marketNameSearch:view.query,marketScope:view.scope,marketAgeMin:view.minAge,marketAgeMax:view.maxAge,
         marketMinRating:view.minRating,marketMaxFee:view.maxFee,marketContractMax:view.contract,
@@ -71,10 +84,10 @@ function marketProjection(criteria){
         filters:search?{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
             nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,nationality(n).name]),
             years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)}:null,
-        today:GameState.meta.currentDate||getCurrentGameDate(),own:getClubPlayers().map(p=>projectClubPlayer(p)),pending:getPendingTransfers().map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
-        offers:(GameState.transferOffers||[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),
-        loans:[...getLoanedInPlayers().map(p=>({...projectClubPlayer(p),loanClub:clubIdentity(p.loanFrom),direction:'Ausgeliehen'})),
-            ...getLoanedOutPlayers().map(p=>({...projectClubPlayer(p),loanClub:clubIdentity(p.clubId),direction:'Verliehen'}))]};
+        today:GameState.meta.currentDate||getCurrentGameDate(),own:(own?getClubPlayers():[]).map(p=>projectClubPlayer(p)),pending:(deals?getPendingTransfers():[]).map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
+        offers:(deals?GameState.transferOffers||[]:[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),
+        loans:loans?[...getLoanedInPlayers().map(p=>({...projectClubPlayer(p),loanClub:clubIdentity(p.loanFrom),direction:'Ausgeliehen'})),
+            ...getLoanedOutPlayers().map(p=>({...projectClubPlayer(p),loanClub:clubIdentity(p.clubId),direction:'Verliehen'}))]:[]};
 }
 function clubPlayerProjection(id){
     const p=playerById(id);
@@ -121,7 +134,7 @@ export const clubOps={
             break;
           }
           case 'youth-scout':
-            if(c.budget<250000||GameState.youthAcademy.players.length>=YOUTH_TEAM_MAX)return;
+            if(youthScoutBlock())throw Error(youthScoutBlock());
             if(bookMoney('youth',-250000)){
                 const added=ensureYouthPool(true);
                 setStatus(`${added.length} Jugendtalente gescoutet (−250k €).`);

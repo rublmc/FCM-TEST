@@ -1,7 +1,7 @@
 import {contractTerm} from './contracts-display.js';
 import {showStadiumViewer} from './stadium-viewer.js';
 import {core,clubOps} from './kernel.js';
-import {btn,crest,escape as e,flag,grid,link,moneyCell,panel,row,select,stadiumGraphic,table} from './ui.js';
+import {strength,btn,crest,escape as e,flag,grid,link,moneyCell,panel,row,select,stadiumGraphic,table} from './ui.js';
 
 export const clubRoutes=['market','finance','sponsor','stadium','academy'];
 const currency=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
@@ -21,12 +21,12 @@ function playerRows(players,{own=false,loan=false,today}={}){
     own?'Gehalt':'Marktwert',loan?'Leihe bis':today?['Rest','Vertragsrestlaufzeit']:['Vertr.','Vertrag bis']];
   const rows=players.map(p=>{
     const term=today?contractTerm(p.until,today):null;
-    const end=term?.end?' · '+e(term.end):'';
+    const end=term?.end?'<small>'+e(term.end)+'</small>':'';
     const expiry=term?`<span class="contract-term ${term.tone}">${e(term.text)}${end}</span>`:e((loan?p.loanUntil:p.until)||'–');
     return [e(p.pos),actionPlayer(p)+(loan?`<small class="loan-direction">${e(p.direction)}</small>`:''),...(!own?[clubBadge(loan?p.loanClub:p)]:[]),
-      e(p.age),e(num(p.rating)),moneyCell(own?p.salary:p.value),expiry];
+      e(p.age),e(strength(p.rating)),moneyCell(own?p.salary:p.value),expiry];
   });
-  return table(columns,rows,-1,{layout:loan||today?'records':'flow',playerList:true});
+  return table(columns,rows,-1,{layout:today?'contract-list':loan?'records':'flow',playerList:true});
 }
 const state={query:'',pos:'ALL',sort:'rating',scope:'market',maxAge:'',minAge:'',minRating:'',maxFee:'',contract:'',status:'ALL',league:'ALL',nation:'ALL',pages:{},scout:{pos:'ALL',age:21,fee:0,region:'ALL'}};
 
@@ -119,7 +119,7 @@ function stadium(tab){
   if(tab==='Ausbau')return project+panel('Ausbauoptionen',s.offers.map(o=>'<div class="list-row"><span><b>'+e(o.title)+'</b><small>'+
     e([money(o.cost),o.days+' Tage',o.blocked||o.desc].join(' · '))+'</small></span>'+
     action('Beauftragen','stadium-build',o.id,{attrs:s.project||o.blocked||s.budget<o.cost?'disabled':''})+'</div>').join(''),{symbol:'stadium'});
-  return overview+grid(project,tickets);
+  return overview+project+link('Ticketpreise und Einnahmen','stadium/Einnahmen');
 }
 function sponsor(tab){
   const s=clubOps.sponsors();
@@ -127,12 +127,20 @@ function sponsor(tab){
       ['Siegprämie',money(d.winBonus)],['Erfolgsprämie',money(d.successBonus)],...(d.share!=null?[['Fanartikel',num(d.share*100)+' %']]:[]),
       ...(d.renewal?[['Verlängerung bis',d.renewal.untilYear]]:[])])+
       '<div class="toolbar sponsor-actions">'+action('Verlängern','sponsor-renew',slot)+action('Kündigen','sponsor-end',slot)+'</div>':'<p>Werbeplatz frei.</p>';
-  const content=s.slots.map(slot=>panel(e(slot.label),(tab==='Angebote'?'':deal(slot.id,slot.deal))+
-    (tab==='Übersicht'?'':slot.offers.map(o=>'<div class="list-row"><span><b>'+e(o.name)+'</b><small>'+e(money(o.perMatch))+' je Spiel · '+e(money(o.signOnBonus))+
-      ' Antritt</small></span>'+btn('Verhandeln','club:sponsor:'+encodeURIComponent(slot.id)+':'+encodeURIComponent(o.id))+'</div>').join('')||
-      '<p>Keine Angebote vorliegend.</p>'),{symbol:'hand'}));
-  return '<div class="grid sponsor-grid">'+content.join('')+'</div>'+((tab==='Angebote'||tab==='Verhandlungen')?panel('Sponsorenmarkt',
-    action('Angebote einholen · 100.000 €','sponsor-refresh')+' '+link('Termin planen','calendar'),{symbol:'calendar'}):'');
+  if(tab==='Verhandlungen'){
+    const n=clubOps.negotiation();
+    return n?.kind==='sponsor'?'':panel('Verhandlungen','<p>Keine aktive Sponsorenverhandlung.</p>'+
+      link('Zu den Angeboten','sponsor/Angebote'),{symbol:'hand'});
+  }
+  const offerList=slot=>slot.offers.filter(o=>!o.renewalOf&&!slot.deal).map(o=>
+    '<div class="list-row"><span><b>'+e(o.name)+'</b><small>'+e(money(o.perMatch))+' je Spiel · '+
+    e(money(o.signOnBonus))+' Antritt</small></span>'+btn('Verhandeln','club:sponsor:'+encodeURIComponent(slot.id)+':'+encodeURIComponent(o.id))+'</div>').join('');
+  const content=s.slots.map(slot=>panel(e(slot.label),tab==='Angebote'?
+    offerList(slot)||'<p>Keine freien Angebote.</p>':deal(slot.id,slot.deal),{symbol:'hand'}));
+  return '<div class="grid sponsor-grid">'+content.join('')+'</div>'+(tab==='Angebote'?panel('Sponsorenmarkt',
+    action('Angebote einholen · 100.000 €','sponsor-refresh')+' '+link('Termin planen','calendar/Monat'),{symbol:'calendar'}):
+    panel('Sponsorenübersicht','<p>'+s.slots.filter(slot=>slot.deal).length+' von '+s.slots.length+' Plätzen belegt.</p>',
+      {symbol:'chart'}));
 }
 function staff(){
   const roles=clubOps.staff();
@@ -163,17 +171,24 @@ function academy(tab){
   if(tab==='Scouting')return scouting();
   const a=clubOps.academy(),f=a.facility;
   const youthTable=a.players.length?table(['Pos.','Name','Alter','St.','Potenzial','Sp.','Min.',''],
-      a.players.map(y=>[e(y.pos),btn(flag(y.nat)+'<span>'+e(y.name)+'</span>','club:youth-profile:'+encodeURIComponent(y.id),{className:'text-button player-name'}),e(y.age),e(num(y.rating)),
+      a.players.map(y=>[e(y.pos),btn(flag(y.nat)+'<span>'+e(y.name)+'</span>','club:youth-profile:'+encodeURIComponent(y.id),{className:'text-button player-name'}),e(y.age),e(strength(y.rating)),
         e(y.potential),e(y.apps??0),e(y.minutes??0),y.blocked?e(y.blocked):action('Vertrag','youth',y.id)]),-1,{layout:'youth'}):'<p>Keine Nachwuchsspieler vorhanden.</p>';
-  const facility=panel('Nachwuchsleistungszentrum',items([['Stufe',f.level],['Anlage',f.label],['Kosten pro Monat',money(f.monthly)],
-    ...(f.build?[['Ausbau bis',f.build.doneISO]]:[]),...(f.next?[['Nächster Ausbau',money(f.next.cost)],['Bauzeit',f.next.days+' Tage']]:[])])+
-    (f.next&&!f.build?action('Ausbau prüfen','nlz'):'')+' '+link('Personalverwaltung','market/Personal'),{symbol:'stadium'});
+  const reason=f.build?'Ein weiterer Ausbau ist erst nach der Fertigstellung möglich.':f.blocked;
+  const facility=panel('Nachwuchsleistungszentrum',items([['Aktuelle Stufe',f.level],['Anlage',f.label],['Kosten pro Monat',money(f.monthly)],
+    ...(f.build?[['Zielstufe',f.build.to],['Fertigstellung',f.build.doneISO],['Baukosten',money(f.build.cost)],
+      ['Monatlich nach Ausbau',money(f.build.monthly)]]:f.next?[['Nächster Ausbau',money(f.next.cost)],['Bauzeit',f.next.days+' Tage']]:[])])+
+    (reason?'<p>'+e(reason)+'</p>':'')+
+    (f.next&&!f.build?action('Ausbau prüfen','nlz','',{attrs:reason?'disabled':''}):'')+' '+link('Personalverwaltung','market/Personal'),{symbol:'stadium'});
+  if(tab==='Talente')return panel('Talentsichtung',items([['Jugendkader',a.players.length+' / '+a.limit]])+
+    (a.scoutBlocked?'<p>'+e(a.scoutBlocked)+'</p>':'')+
+    action('Talentsichtung · 250.000 €','youth-scout','',{attrs:a.scoutBlocked?'disabled':''}),{symbol:'search'});
+  if(tab==='Jugend')return panel('Jugendspieler',youthTable,{symbol:'team'});
   const standings=panel('U19-Liga',cellRows(['#','Verein','Sp.','Tore','Pkt.'],a.league.map((r,i)=>[i+1,r.name,r.played,r.gf+':'+r.ga,r.points])),{symbol:'cup'});
-  return (tab==='Übersicht'?facility:'')+panel('Jugendspieler',youthTable+
-    action('Talentsichtung · 250.000 €','youth-scout'),{symbol:'team'})+(tab==='Talente'?'':standings);
+  return facility+panel('Jugendübersicht',items([['Jugendspieler',a.players.length+' / '+a.limit]])+
+    link('Zum Jugendkader','academy/Jugend')+' '+link('Zur Talentsichtung','academy/Talente'),{symbol:'team'})+standings;
 }
 function profile(p){
-  const info=items([['Verein',p.club],['Position',p.pos],['Alter',p.age],['Stärke',num(p.rating)],['Marktwert',money(p.value)],
+  const info=items([['Verein',p.club],['Position',p.pos],['Alter',p.age],['Stärke',strength(p.rating)],['Marktwert',money(p.value)],
     ['Ablöse',money(p.fee)],['Vertrag bis',p.until||'–'],...(p.own?[['Gehalt pro Jahr',money(p.salary)]]:[]),
     ['Potenzial',num(p.potential.lo)+' – '+num(p.potential.hi)],...(p.loanFrom?[['Leihe bis',p.loanUntil]]:[])]);
   let actions='';
@@ -215,7 +230,7 @@ export function clubPage(route,tab){
   return negotiationAt(route,tab)+views[route](tab);
 }
 export function connectClub({show,go,refresh,currentView}){
-  let debounce,lastSubmit=-Infinity;
+  let debounce,lastSubmit=-Infinity,lastYouthScout=-Infinity;
   document.addEventListener('input',event=>{
     const input=event.target;
     if(!input.matches('[data-club-query]'))return;
@@ -255,7 +270,7 @@ export function connectClub({show,go,refresh,currentView}){
       if(key==='player'){player(id);return true;}
       if(key==='youth-profile'){
         const y=clubOps.academy().players.find(y=>y.id===id);
-        if(y)show(y.name,flag(y.nat)+items([['Pos.',y.pos],['Alter',y.age],['Stärke',num(y.rating)],['Potenzial',y.potential],['Spiele',y.apps],
+        if(y)show(y.name,flag(y.nat)+items([['Pos.',y.pos],['Alter',y.age],['Stärke',strength(y.rating)],['Potenzial',y.potential],['Spiele',y.apps],
           ['Minuten',y.minutes],['Ausbildungsgebühr',money(y.fee)]])+
           form('youth-plan',choose('Förderplan','plan',y.plans,y.plan)+action('Förderplan speichern','youth-plan',y.id))+
           (y.history?.length?cellRows(['Saison','Stärke','Spiele','Minuten'],y.history.map(h=>[h.season,num(h.rating),h.apps,h.minutes])):'')+
@@ -285,6 +300,10 @@ export function connectClub({show,go,refresh,currentView}){
         }
         if(modal().open)modal().close();
       }else{
+        if(key==='youth-scout'){
+          if(performance.now()-lastYouthScout<400)return true;
+          lastYouthScout=performance.now();
+        }
         const data=values(key==='list'||key==='lend'?'own-actions':key);
         if(key==='search')state.scout=data;
         clubOps.action(key,id,data);

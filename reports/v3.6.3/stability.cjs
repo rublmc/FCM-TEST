@@ -55,13 +55,171 @@ export const probe={
    }))));
  };
  await run('probe.career()');
+ if(stage==='browser'){
+   const sizes=[[320,568],[375,667],[390,844],[430,932],[480,960],[1280,720],[1440,900],[1920,1080],[844,390]];
+   const failures=[],views=new Set(),routesSeen=new Set();
+   const routeTabs=await page.evaluate(async()=>{
+     const {routes,tabs}=await import('./routes.js');
+     return Object.keys(routes).filter(r=>!['interview','career-block','live'].includes(r)).map(r=>[r,tabs[r]||['']]);
+   });
+   async function examine(route,tab,width,height){
+     const result=await page.evaluate(()=>{
+       const visible=el=>el.getClientRects().length&&el.clientWidth>0;
+       const nodes=[document.documentElement,...document.querySelectorAll('#content .panel,#content .panel-body,#content td,#content button,.dock')];
+       return nodes.filter(el=>visible(el)&&el.scrollWidth>el.clientWidth+3)
+         .map(el=>[String(el.className),el.clientWidth,el.scrollWidth,el.innerText?.trim().slice(0,100)]).slice(0,8);
+     });
+     if(result.length)failures.push({route,tab,width,height,result});
+     if(tab)views.add(route+'/'+tab);
+     routesSeen.add(route);
+   }
+   for(const [width,height] of sizes){
+     await page.setViewportSize({width,height});
+     for(const [route,tabs] of routeTabs){
+       for(const tab of width===320||width===390||width===844?tabs:tabs.slice(0,1)){
+         await page.evaluate(([route,tab])=>location.hash=route+(tab?'/'+encodeURIComponent(tab):''),[route,tab]);
+         await page.waitForFunction(([route,tab])=>document.querySelector('#app').dataset.route===route&&
+           (!tab||document.querySelector('.tabs [aria-pressed=true]')?.textContent.trim()===tab),[route,tab]);
+         await examine(route,tab,width,height);
+       }
+     }
+   }
+   await run('probe.start()');
+   await page.locator('[data-route=live]').waitFor();
+   for(const [width,height] of sizes){
+     await page.setViewportSize({width,height});
+     for(const [i,name] of ['Live-Ticker','Aufstellungen','Statistik','Spielverlauf'].entries()){
+       await action('tab:'+i);
+       await examine('live',name,width,height);
+     }
+   }
+   console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
+   assert.deepEqual(failures,[]);
+ }
+ if(stage==='perf-live'){
+   await run('probe.start()');
+   const result=await page.evaluate(async()=>{
+     const {matchPage}=await import('./match.js'), results={};
+     for(const tab of ['Live-Ticker','Aufstellungen','Statistik','Spielverlauf']){
+       for(let i=0;i<5;i++)matchPage('live',tab);
+       const samples=[];
+       for(let i=0;i<150;i++){
+         const now=performance.now();
+         matchPage('live',tab);samples.push(performance.now()-now);
+       }
+       samples.sort((a,b)=>a-b);
+       results[tab]={median:samples[75],p95:samples[142]};
+     }
+     return results;
+   });
+   console.log(JSON.stringify(result));
+ }
+ if(stage==='C'){
+   await run("core.preference('dashboard',{order:['tasks','news','next','table'],compact:false})");
+   await go('home');await shot('P28-P32');
+   if(!before){
+     assert.equal(await page.locator('[data-action=layout],[data-action=team-layout]').count(),0);
+     assert.equal(await page.locator('#content h2').first().innerText(),'Nächstes Spiel');
+     assert.equal(await page.locator('#content .match .duel [role=img]').count(),2);
+   }
+   await go('training');await shot('P31');
+   assert.equal(await page.locator('[data-team^="unit:"]').count(),0);
+   await action('tab:1');
+   await page.locator('[data-team="train:mode"]').selectOption('manual');
+   const am=page.locator('[data-team="unit:1-am"]');
+   await am.selectOption({index:2});
+   const expected=await am.inputValue();
+   await page.locator('[data-team="train:mode"]').selectOption('co');
+   await page.locator('[data-team="train:mode"]').selectOption('manual');
+   assert.equal(await am.inputValue(),expected);
+   await run('core.save()');
+   await page.reload();await go('start');await action('continue');await page.locator('[data-route=home]').waitFor();await go('training');
+   await action('tab:1');assert.equal(await am.inputValue(),expected);
+   await go('calendar');
+   await shot('P48');
+   if(!before)assert.equal(await page.locator('.month-grid').count(),0);
+   await action('tab:1');
+   await action('match-month:1');
+   await page.locator('.month-grid button[data-action^="match-day:"]').first().click();
+   await page.locator('#dialog[open]').waitFor();
+   await page.locator('#dialog header button').click();
+   await go('academy');
+   await shot('P49');
+   if(!before){
+     assert.equal(await page.locator('[data-action^="club:youth-profile:"]').count(),0);
+     await action('tab:1');
+     assert.ok(await page.locator('[data-action^="club:youth-profile:"]').count()>0);
+     assert.equal(await page.locator('[data-action="club:youth-scout:"]').count(),0);
+     await run('managedClub().budget=249999;true');
+     await action('tab:3');
+     assert.equal(await page.locator('[data-action="club:youth-scout:"]').isDisabled(),true);
+     await page.getByText('Für die Talentsichtung fehlen Mittel.',{exact:false}).waitFor();
+     await run('managedClub().budget=250000;true');
+     await action('tab:3');
+     const size=await run('GameState.youthAcademy.players.length');
+     await action('club:youth-scout:');
+     assert.equal(await run('managedClub().budget'),0);
+     assert.equal(await run('GameState.youthAcademy.players.length'),size+2);
+     await run('populateYouthRoster(20);managedClub().budget=250000;true');
+     await action('tab:3');
+     await page.getByText('Der Jugendkader ist voll.',{exact:false}).waitFor();
+   }
+   await go('sponsor',2);await shot('P50');
+   if(!before)assert.equal(await page.locator('[data-action^="club:sponsor:"]').count(),0);
+ }
+ if(stage==='D'){
+   await go('tactics');
+   await page.setViewportSize({width:320,height:780});
+   await shot('P33','.team-workspace');
+   if(!before)assert.match(await page.locator('.reserve-player small').first().innerText(),/ · \d,\d/);
+   await go('market',3);await shot('P34');
+   await go('academy');
+   const old=await run('ensureNlz().level');
+   const budget=await run('managedClub().budget');
+   const cost=await run('getNlzInfo(ensureNlz().level+1).cost');
+   await action('club:nlz:');
+   await shot('P30');
+   if(!before){
+     await page.getByText('Zielstufe',{exact:true}).waitFor();
+     assert.equal(await page.locator('[data-action="club:nlz:"]').count(),0);
+     assert.equal(await run('managedClub().budget'),budget-cost);
+     const finish=await run('ensureNlz().build.doneISO');
+     await run(`processNlz('${finish}','${finish}');processNlz('${finish}','${finish}');true`);
+     await action('tab:0');
+     assert.equal(await run('ensureNlz().level'),old+1);
+     assert.equal(await run('GameState.inbox.filter(m=>m.title.startsWith("NLZ fertig")).length'),1);
+     await page.getByRole('button',{name:'Ausbau prüfen'}).waitFor();
+     const history=await run(`(()=>{
+       const ids=getClubPlayers().slice(0,2).map(p=>p.id);
+       setCaptain(ids[0]);const a=ensureCaptain().history.length;
+       setCaptain(ids[1]);setCaptain(ids[0]);setCaptain(ids[0]);
+       return ensureCaptain().history.length-a;
+     })()`);
+     assert.equal(history,2);
+     await go("tactics");await check();
+   }
+   await run('probe.start()');await go('live');await action('match-control:toggle');
+   await action('tab:1');
+   await page.locator('[data-action^="match-pick:bench:"]').first().waitFor();
+   for(let i=0;i<5;i++){
+     await action('match-pick:pitch:'+(i+1));await action('match-pick:bench:'+i);await action('match-sub');
+     await page.getByText((i+1)+' / 5 Wechsel',{exact:true}).waitFor();
+     if(!before)assert.equal(await page.locator('.reserve-empty').count(),i+1);
+   }
+   await shot('P35','.live-reserves');
+   if(!before){
+     assert.equal(await page.locator('.live-reserves > *').count(),10);
+     assert.equal(await page.locator('[data-action="match-sub"]').isDisabled(),true);
+     assert.ok(await page.locator('.reserve-empty').first().evaluate(el=>el.clientHeight<60&&el.scrollWidth<=el.clientWidth));
+   }
+ }
  if(stage==='B'){
    const data=await run(`(()=>{
      const id=GameState.clubs[GameState.activeClubId].leagueId;
      const days=GameState.schedule[id].matchdays;
      for(const day of days.slice(0,2))for(const m of day.matches)Object.assign(m,{homeGoals:1,awayGoals:0});
      const m=days[1].matches[0];
-     GameState.matchReports.push({key:'L:'+id+':'+days[1].matchday+':0',match:{...m},highlights:[
+     GameState.matchReports.push({key:'L:'+id+':'+days[1].matchday+':0',match:{...m},date:days[1].date,highlights:[
        {min:23,type:'goal',text:'Tor Testspieler'},{min:42,type:'card-yellow',text:'Gelbe Karte Demo'},
        {min:60,type:'sub',text:'Wechsel Testspieler'}]});
      const other=Object.values(GameState.leagues).find(l=>l.id!==id);

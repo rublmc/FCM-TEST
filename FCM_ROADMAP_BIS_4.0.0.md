@@ -459,3 +459,9 @@ Nächster Schritt Wettbewerbs- und Detailnavigation in B verifizieren.
 Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- und Ergebnisdetails aus P53. Reiter trennen Übersicht, Rangliste/Torschützen, offene und fertige Partien. Spieltagswahl je Reiter und Wettbewerb, eindeutige Ligabezeichnungen. Karten und Wechsel aus gespeicherten Berichten geprüft. Die 2.3.3-Fremdspielsimulation erfand fehlende Ereignisse nachträglich, was hier offen bleibt. Weitere Altpfade im Abgleich für F.
 
 Nächster Schritt Doppelungen, Layoutdialoge sowie Trainings- und Jugendpfade bereinigen.
+
+#### C–E · Bedienung, Darstellung und Projektionen · nach fa9e2cb
+
+Entfernt sind der alte Layouteditor und seine Prototypdateien. Training, Kalender, Jugend, Sponsoren und Live-Ticker haben abgegrenzte Ansichten. NLZ-Projektstatus, Bank und Tribüne, Vertragsliste, Kapitänshistorie, Stärkedarstellung und Dock sind angepasst. P55: Detailberichte auf den betreffenden Termin begrenzt, damit eine Begegnung früherer Saisons nicht erscheint. Chromium hat C sowie sämtliche Unterregister erreicht. D bestand in Chromium und WebKit, darunter fünf Wechsel, NLZ-Abschluss und Wiederwahl. Performanceprüfungen und Mehrjahresläufe sind in Arbeit.
+
+Nächster Schritt Gezielte Regressionen abschließen und Nachweise auswerten. Vor der Bereitstellung gelten ZIP-Wiederherstellung und PWA-Isolationsnachweis.

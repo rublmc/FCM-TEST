@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-B · Wettbewerbe und Spieldetails. Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- und Ergebnisdetails aus P53. Reiter trennen Übersicht, Rangliste/Torschützen, offene und fertige Partien. Spieltagswahl je Reiter und Wettbewerb, eindeutige Ligabezeichnungen. Karten und Wechsel aus gespeicherten Berichten geprüft. Die 2.3.3-Fremdspielsimulation erfand fehlende Ereignisse nachträglich, was hier offen bleibt. Weitere Altpfade im Abgleich für F.
+C–E · Bedienung, Darstellung und Projektionen. Entfernt sind der alte Layouteditor und seine Prototypdateien. Training, Kalender, Jugend, Sponsoren und Live-Ticker haben abgegrenzte Ansichten. NLZ-Projektstatus, Bank und Tribüne, Vertragsliste, Kapitänshistorie, Stärkedarstellung und Dock sind angepasst. P55: Detailberichte auf den betreffenden Termin begrenzt, damit eine Begegnung früherer Saisons nicht erscheint. Chromium hat C sowie sämtliche Unterregister erreicht. D bestand in Chromium und WebKit, darunter fünf Wechsel, NLZ-Abschluss und Wiederwahl. Performanceprüfungen und Mehrjahresläufe sind in Arbeit.
 
-Nächster Schritt Doppelungen, Layoutdialoge sowie Trainings- und Jugendpfade bereinigen.
+Nächster Schritt Gezielte Regressionen abschließen und Nachweise auswerten. Vor der Bereitstellung gelten ZIP-Wiederherstellung und PWA-Isolationsnachweis.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -19,6 +19,10 @@ P44–P47 umgesetzt. Expliziter Route/Tab-Schlüssel, getrennte Seitennummern mi
 #### B · Wettbewerbe und Spieldetails · nach 2bca35c
 
 Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- und Ergebnisdetails aus P53. Reiter trennen Übersicht, Rangliste/Torschützen, offene und fertige Partien. Spieltagswahl je Reiter und Wettbewerb, eindeutige Ligabezeichnungen. Karten und Wechsel aus gespeicherten Berichten geprüft. Die 2.3.3-Fremdspielsimulation erfand fehlende Ereignisse nachträglich, was hier offen bleibt. Weitere Altpfade im Abgleich für F.
+
+#### C–E · Bedienung, Darstellung und Projektionen · nach fa9e2cb
+
+Entfernt sind der alte Layouteditor und seine Prototypdateien. Training, Kalender, Jugend, Sponsoren und Live-Ticker haben abgegrenzte Ansichten. NLZ-Projektstatus, Bank und Tribüne, Vertragsliste, Kapitänshistorie, Stärkedarstellung und Dock sind angepasst. P55: Detailberichte auf den betreffenden Termin begrenzt, damit eine Begegnung früherer Saisons nicht erscheint. Chromium hat C sowie sämtliche Unterregister erreicht. D bestand in Chromium und WebKit, darunter fünf Wechsel, NLZ-Abschluss und Wiederwahl. Performanceprüfungen und Mehrjahresläufe sind in Arbeit.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

@@ -64,6 +64,9 @@ export function flag(code) {
   const {name,flag:graphic}=nationality(code);
   return graphic||`<span class="nat-placeholder" role="img" aria-label="${escape(name)}" title="${escape(name)}">–</span>`;
 }
+const strengthFormats=[1,2].map(n=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}));
+export const strength=(value,digits=1)=>Number.isFinite(Number(value))&&value!=null&&value!==''?
+  strengthFormats[digits-1].format(Number(value)):'–';
 const euro=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 export const exactEuro=value=>Number.isFinite(value)?euro.format(value):'–';
 export function compactEuro(value){

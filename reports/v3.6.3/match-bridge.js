@@ -90,14 +90,17 @@ function preparation() {
         nextAction:careerAdvanceLabel()
     };
 }
-function currentLive() {
+function currentLive(section='') {
     const st=liveMatchState;
     if(!st)return null;
     const match=st.userMatch;
-    const begun=st.minute>0&&st.phase!=='PREMATCH';
+    const tactics=!section||section==='Aufstellungen';
+    const statistics=!section||section==='Statistik';
+    const events=!section||section==='Spielverlauf'?100:section==='Live-Ticker'?8:0;
+    const begun=statistics&&st.minute>0&&st.phase!=='PREMATCH';
     const stats=begun?st.stats:null;
     const ownLineup=GameState.tactics.lineup;
-    const positions=getFormationSlots();
+    const positions=tactics?getFormationSlots():[];
     // The original rating method draws and stores grade noise on first use.
     // Reading the panel must never draw from the simulation RNG.
     const liveGrade=p=>{
@@ -110,7 +113,7 @@ function currentLive() {
     return {
         match:fixtureProjection(match), phase:st.phase, label:st.label, date:st.dateISO, minute:getLiveClockInfo(st).clockDisplay,
         pause:st.isPaused, reason:st.pauseReason, speed:st.speed, halfWaiting:st.halfAudioWaiting,
-        playerStatus:getClubPlayers().map(p=>[p.id,{
+        playerStatus:(tactics?getClubPlayers():[]).map(p=>[p.id,{
             fitness:getLiveStamina(p.id),grade:liveGrade(p),yellow:st.yellowCardIds?.includes(p.id),red:st.sentOffIds?.includes(p.id),
             injured:st.injuredIds?.includes(p.id),subbed:st.subbedOutIds?.includes(p.id),
             unavailable:isPlayerUnavailable(p)
@@ -118,13 +121,13 @@ function currentLive() {
         kickHeading:Boolean(st.teamTalkApplied), subUsed:st.subsUsed, maxSubs:st.maxSubs, autoPause:st.autoPause,
         alert:st.inAppAlert?{title:st.inAppAlert.title,text:st.inAppAlert.text}:null,
         penaltyPick:structuredClone(st.penState?.userPick||[]), talk:st.phase==='PREMATCH'?PRE_TALK_OPTIONS:st.phase==='HALFTIME'?TEAM_TALK_OPTIONS:st.etBreak?ET_TALKS:[],
-        opponent:match?((st.xiCache?.[match.homeId===GameState.activeClubId?match.awayId:match.homeId])||[]).map(p=>[p.pos,p.name]):[],
+        opponent:tactics&&match?((st.xiCache?.[match.homeId===GameState.activeClubId?match.awayId:match.homeId])||[]).map(p=>[p.pos,p.name]):[],
         selected:st.phase==='PREMATCH'?st.preTalk?.id:st.teamTalkId,
-        events:st.tickerLog.slice(0,100).map(row=>({...row,club:getTickerClubLabel(row,st)?.name})),
+        events:st.tickerLog.slice(0,events).map(row=>({...row,club:getTickerClubLabel(row,st)?.name})),
         stats:classicMatchStatisticsHtml(stats,begun?st.metrics:null),
         scorers:match?matchReportScorersHtml(match,st.tickerLog):'',
         decision:match?matchReportDecisionHtml(match):'',
-        conference:Object.values(st.leaguesMatches).flat().filter(m=>m!==match).slice(0,40).map(m=>{
+        conference:(tactics?Object.values(st.leaguesMatches).flat().filter(m=>m!==match).slice(0,40):[]).map(m=>{
             const score=getConfScore(m,getConfCurrentMinute(st));
             return [m.homeName,m.awayName,score.h,score.a];
         }),
@@ -257,10 +260,11 @@ function competitionClub(id){
         players:getClubPlayers(id).map(p=>({name:p.name,pos:p.pos,age:p.age,nation:p.nat}))};
 }
 function competitionResult(id,key){
-    const d=competitionDays(id).flatMap(day=>day.matches).find(x=>x.key===key&&completedFixture(x.match));
+    const d=competitionDays(id).flatMap(day=>day.matches.map(value=>({...value,date:day.date}))).find(x=>x.key===key&&completedFixture(x.match));
     if(!d)return null;
     const m=d.match;
     const saved=(GameState.matchReports||[]).slice().reverse().find(r=>r.key===key&&
+        (r.date===d.date||(r.isCatchUp&&m.wasPostponed&&r.date?.slice(0,4)>=GameState.meta.season.slice(0,4)))&&
         r.match?.homeId===m.homeId&&r.match?.awayId===m.awayId&&r.match?.homeGoals===m.homeGoals&&r.match?.awayGoals===m.awayGoals);
     const events=saved?.highlights?.length?saved.highlights.map(h=>({minute:h.min,text:h.text,type:h.type})):
         (m.events||[]).map(ev=>({minute:ev.minute,club:getAnyClubName(ev.side==='home'?m.homeId:m.awayId),
@@ -380,7 +384,7 @@ function interviewProjection(){
 }
 function showPendingCelebration(){queueMatchUpdate();return Boolean(GameState.pendingCelebrations?.length)}
 export const matchOps={
-    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, control:liveChoice,tactic:liveTacticControl,
+    advance:advanceCareer, advanceLabel:careerAdvanceLabel, busy:matchBusy, prep:preparation, live:currentLive, livePhase:()=>liveMatchState?.phase, control:liveChoice,tactic:liveTacticControl,
     pauseForTactics(){
         const st=liveMatchState;
         if(st&&!st.isPaused&&['FIRST_HALF','SECOND_HALF'].includes(st.phase)){

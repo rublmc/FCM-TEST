@@ -224,8 +224,7 @@ progress::-moz-progress-bar{background:var(--lime)}
 .empty{padding:12px;color:var(--muted)}
 dialog{background:linear-gradient(145deg,#103446,#041726);color:var(--txt);width:min(93vw,640px);max-height:85dvh;border:1px solid var(--line);border-radius:14px;padding:10px;overflow:auto}
 dialog::backdrop{background:#010710d3}
-dialog>header,.layout-line{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);margin-bottom:5px}
-.layout-line b{flex:1}
+dialog>header{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);margin-bottom:5px}
 .menu-group>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .menu-group{padding-block:6px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -425,4 +424,38 @@ dialog>header{align-items:flex-start}
 .sponsor-grid .panel-heading h2{hyphens:none;overflow-wrap:normal}
 @media(max-width:600px){
   .sponsor-grid{grid-template-columns:minmax(0,1fr)}
+}
+.dock{background:#02101b}
+.dock a span{white-space:nowrap}
+html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.latest-news .panel-heading h2{hyphens:none;overflow-wrap:normal}
+.fixture-initials{display:block;color:var(--muted)}
+.live-reserves .reserve-empty{display:flex;align-items:center;min-height:44px;padding-inline:8px;
+  border:1px solid var(--line);border-radius:8px;color:var(--muted);white-space:nowrap}
+.training-day{column-gap:12px}
+.training-day .field{min-width:0}
+.table-training-week :is(th,td){padding-inline:6px;hyphens:none;overflow-wrap:normal}
+.table-training-week :is(th,td):first-child{width:26%}
+.table-contract-list table{table-layout:auto}
+.table-contract-list :is(td,th){hyphens:none;overflow-wrap:normal}
+.table-contract-list .contract-term small{display:block}
+.table-contract-list :is(.contract-term,.amount){white-space:nowrap}
+.table-contract-list .player-name>span:last-child{overflow-wrap:anywhere}
+@container(max-width:480px){
+  .table-contract-list :is(table,tbody){display:block}
+  .table-contract-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table-contract-list tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px}
+  .table-contract-list td{width:auto;border:0;text-align:left;padding:2px;min-width:0}
+  .table-contract-list td:nth-child(2){grid-column:span 2}
+  .table-contract-list td:nth-child(3){grid-column:1}
+  .table-contract-list td:nth-child(6){grid-column:span 3}
+  .table-contract-list .cell-label{display:block;color:var(--muted);font-size:.85em}
+}
+@container(max-width:360px){
+  .table-training-week :is(table,tbody){display:block}
+  .table-training-week thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table-training-week tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px}
+  .table-training-week td{width:auto;border:0;min-width:0}
+  .table-training-week td:first-child{width:auto;grid-column:1/-1}
+  .table-training-week .cell-label{display:block;color:var(--muted);font-size:.85em}
 }

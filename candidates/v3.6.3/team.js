@@ -1,6 +1,6 @@
 import {contractTerm} from './contracts-display.js';
 import {core, matchOps, team} from './kernel.js';
-import {btn, crest, escape as e, flag, grid, icon, meter, moneyCell, panel, row, table} from './ui.js';
+import {strength,btn, crest, escape as e, flag, grid, icon, meter, moneyCell, panel, row, table} from './ui.js';
 
 export const regions = {
   tactics:{lineup:'Spielfeld',bench:'Ersatzbank',stands:'Tribüne',approach:'Taktik',roles:'Spielerrollen',standards:'Standards',captain:'Kapitän',chemistry:'Eingespieltheit'},
@@ -31,13 +31,8 @@ export function filterRoster(root=document) {
   }
   if (count) count.textContent=`${visible} von ${rows.length} Spielern`;
 }
-function arranged(route, blocks) {
-  const order=normalizeOrder(route,core.profile().moduleOrder?.[route]);
-  return order.filter(key=>blocks[key]).map(key=>blocks[key]).join('');
-}
-export function normalizeOrder(route,order) {
-  const keys=Object.keys(regions[route]||{});
-  return [...new Set([...(Array.isArray(order)?order.filter(x=>keys.includes(x)):[]),...keys])];
+function arranged(route,blocks){
+  return Object.keys(regions[route]).map(key=>blocks[key]||'').join('');
 }
 function squad(tab) {
   const roster=team.roster();
@@ -58,7 +53,7 @@ function squad(tab) {
   const rows=roster.sort(order).map(p=>{
     const term=contractTerm(p.contract,today);
     const remain=`<span class="contract-term ${term.tone}" ${term.end?`title="Vertragsende ${e(term.end)}"`:''}>${e(term.text)}</span>`;
-    const values=tab==='Verträge'?[remain,moneyCell(p.salary),moneyCell(p.value)]:tab==='Status'?[number(p.fitness,0)+' %',p.morale+' %',p.status]:[number(p.rating),number(p.fitness,0)+' %',p.selection+(p.captain?' · Kapitän':'')];
+    const values=tab==='Verträge'?[remain,moneyCell(p.salary),moneyCell(p.value)]:tab==='Status'?[number(p.fitness,0)+' %',p.morale+' %',p.status]:[strength(p.rating),number(p.fitness,0)+' %',p.selection+(p.captain?' · Kapitän':'')];
     return {attrs:`data-roster-name="${e(p.name)}" data-roster-pos="${e(p.pos)}"`,
       cells:[e(p.number),pbutton(p),e(p.pos),e(p.age),...(tab==='Verträge'?values:values.map(e))]};
   });
@@ -70,7 +65,7 @@ export function playerDialog(id, notice='') {
   const title=p.name;
   const overview=`<div class="profile-club">${crest(p.crest)}<span>${e(p.club)} · ${flag(p.nationCode)} ${e(p.nation)} · Nr. ${e(p.number)}</span></div>`;
   const state=facts([
-    ['Alter',p.age],['Geburtstag',p.birthday],['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',number(p.rating)],['Basis',number(p.base)],
+    ['Alter',p.age],['Geburtstag',p.birthday],['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',strength(p.rating)],['Basis',number(p.base)],
     ['Potenzial',number(p.potential)],['Talent',p.talent],['Fitness',number(p.fitness,0)+' %'],['Form',number(p.form,2)],
     ['Moral',p.morale+' %'],['Status',[p.status,p.injuryReason,p.suspensionReason].filter(Boolean).join(' · ')],['Nominierung',p.selection+(p.captain?' · Kapitän':p.vice?' · Vize-Kapitän':'')],
     ['Vertrag bis',contractTerm(p.contract,team.date()).end],['Im Verein seit',p.clubSince],['Jahresgehalt',money(p.salary)],['Marktübliches Gehalt',money(p.expectedSalary)],['Marktwert',money(p.value)],['Eingewöhnung',number(p.chemistry,0)+' %']
@@ -109,14 +104,14 @@ export function pitch(t,players,{selected=view.selected, editing=view.editing, a
     const label=[p?.name||'Freier Platz',t.positions[i],note].filter(Boolean).join(' · ');
     const sel=selected?.[0]==='pitch'&&selected[1]===String(i);
     const role=arrows?t.roles.find(r=>r.slot===i):null;
-    return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${layout.slots[i].x}%;--y:${layout.slots[i].top}px;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b>${e(p?.number??t.positions[i])}</b><small>${e(p?.short??t.positions[i])}</small>${p?`<small class="slot-strength">${number(t.effective[i],2)}</small><small>${availability?number(availability.get(p.id)?.grade)+' · '+number(availability.get(p.id)?.fitness,0)+'%':e(p.positions.join('/'))}</small>`:''}${p?.armband?'<span class="armband">©</span>':''}${role?.role?`<small class="role-arrow">${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;
+    return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${layout.slots[i].x}%;--y:${layout.slots[i].top}px;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b>${e(p?.number??t.positions[i])}</b><small>${e(p?.short??t.positions[i])}</small>${p?`<small class="slot-strength">${strength(t.effective[i],2)}</small><small>${availability?number(availability.get(p.id)?.grade)+' · '+number(availability.get(p.id)?.fitness,0)+'%':e(p.positions.join('/'))}</small>`:''}${p?.armband?'<span class="armband">©</span>':''}${role?.role?`<small class="role-arrow">${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;
   });
   return `<div style="height:${layout.height}px" class="pitch team-pitch ${editing?'editing':''}"><div class="midline"></div><div class="circle"></div><div class="box upper"></div><div class="box lower"></div>${parts.join('')}</div>`;
 }
 function reserve(zone,key,p){
   const value=encodeURIComponent(key);
   const selected=view.selected?.[0]===zone&&view.selected[1]===value;
-  return btn(p?`<b>${e(p.number)}</b> ${e(p.short)}<small>${e(p.pos)}${p.unavailable?' · Ausfall':''}</small>`:'Freier Platz',
+  return btn(p?`<b>${e(p.number)}</b> ${e(p.short)}<small>${e(p.pos)} · ${strength(p.rating)}${p.unavailable?' · Ausfall':''}</small>`:'Freier Platz',
     `pick-slot:${zone}:${value}`,{attrs:`draggable="${Boolean(p)}" aria-pressed="${selected}" aria-label="${e(p?.name||'Freier Platz')}"`,className:'reserve-player'});
 }
 function tactics(tab) {
@@ -144,7 +139,7 @@ function tactics(tab) {
     select('Vize-Kapitän','vice',eligible,t.captain.viceId)+
     btn('Mannschaft wählen lassen','captain-vote')+
     (t.captain.vote?.ranking?.length?table(['Spieler','Stimmen'],t.captain.vote.ranking.slice(0,5).map(p=>[e(p.name),e(p.votes)])):'')+
-    (t.captain.history?.length?table(['Ehemaliger Kapitän','Bis'],t.captain.history.map(p=>[e(p.name),e(p.until)])):'')+
+    (t.captain.history?.length?table(['Ehemaliger Kapitän','Von','Bis'],t.captain.history.map(p=>[e(p.name),e(p.from||'–'),e(p.until)]),-1,{layout:'flow'}):'')+
     `<p>Kapitän ${e(name(t.captain.captainId))} · Vize ${e(name(t.captain.viceId))}</p>`,{symbol:'shield'});
   const f=matchOps.nationalFixture();
   if(f&&tab==='Aufstellung'){
@@ -194,7 +189,7 @@ function training(tab) {
       '<p class="attribute-key">'+t.attributes.map(([,label,short])=>e(short)+' '+e(label)).join(' · ')+'</p>',{symbol:'team'});
   }
   const plan=panel('Wochenplan',(t.mode==='manual'?weekly+btn('Standardplan','train-action:default')+btn('Vorschlag Co-Trainer','train-action:copy'):'<p class="training-today">Heute · '+e(t.weekdays[t.today])+'</p><p>Der Co-Trainer plant abhängig vom Spielplan und der Frische.</p>'),{symbol:'calendar'});
-  const upcoming=panel('Nächste Einheiten',t.upcoming.length?table(['Tag','Vormittag','Nachmittag'],t.upcoming.map(d=>[e(d.date),e(units[d.am]),e(units[d.pm])])):'<p>Vor der nächsten Begegnung ist kein Trainingstag angesetzt.</p>',{symbol:'calendar'});
+  const upcoming=panel('Nächste Einheiten',t.upcoming.length?table(['Tag','Vormittag','Nachmittag'],t.upcoming.map(d=>[e(d.date),e(units[d.am]),e(units[d.pm])]),-1,{layout:'training-week'}):'<p>Vor der nächsten Begegnung ist kein Trainingstag angesetzt.</p>',{symbol:'calendar'});
   const mode=panel('Trainingssteuerung',choices('Planung','train:mode',{co:'Co-Trainer',manual:'Selbst planen'},t.mode),{symbol:'training'});
   const report=t.report;
   const reportPanel=panel('Trainingsbericht',report?`<p>${e(report.from)} – ${e(report.to)} · Frische ${e(report.fitBefore)} → ${e(report.fitAfter)} %</p>`+

@@ -1,9 +1,9 @@
 import {openFormationEditor} from './formation-editor.js';
 import {core, team} from './kernel.js';
-import {playerDialog, view, filterRoster, normalizeOrder, regions} from './team.js';
-import {btn, escape as e} from './ui.js';
+import {playerDialog, view, filterRoster} from './team.js';
+import {escape as e} from './ui.js';
 
-export function connectTeam({show,refresh,currentRoute}) {
+export function connectTeam({show,refresh}) {
   const update=()=>{
     const details=[...document.querySelectorAll('#content details')].map(node=>node.open);
     refresh();
@@ -13,11 +13,6 @@ export function connectTeam({show,refresh,currentRoute}) {
   function error(err) {show('Aktion nicht ausgeführt','<p>'+e(err.message)+'</p>');}
   async function run(action) {
     try {await action()} catch (err) {error(err)}
-  }
-  function layout() {
-    const route=currentRoute();
-    const order=normalizeOrder(route,core.profile().moduleOrder?.[route]);
-    show('Bereiche anordnen',order.map((key,i)=>`<div class="layout-line"><b>${e(regions[route][key])}</b>${btn('↑','team-order:'+i+':-1',{attrs:i===0?'disabled aria-label="Nach oben"':'aria-label="Nach oben"'})}${btn('↓','team-order:'+i+':1',{attrs:i===order.length-1?'disabled aria-label="Nach unten"':'aria-label="Nach unten"'})}</div>`).join('')+btn('Standardreihenfolge','team-order:reset'));
   }
   const commands = {
     member:id=>profile(decodeURIComponent(id)),
@@ -39,21 +34,6 @@ export function connectTeam({show,refresh,currentRoute}) {
     'apply-philosophy':()=>{team.tactic('philosophy',view.philosophy||team.tactics().philosophy);update()},
     'captain-vote':()=>{if(confirm('Die Mannschaft wählt ihren Kapitän. Abstimmung starten?')){team.tactic('vote');update()}},
     'train-action':key=>{team.train(key);update()},
-    'team-layout':layout,
-    async 'team-order'(key,step){
-      const route=currentRoute(), all=core.profile().moduleOrder||{};
-      const order=normalizeOrder(route,all[route]);
-      if(key==='reset') delete all[route];
-      else {
-        const i=Number(key),j=i+Number(step);
-        if(!order[i]||!order[j])return;
-        [order[i],order[j]]=[order[j],order[i]];
-        all[route]=order;
-      }
-      await core.preference('moduleOrder',all);
-      update();
-      layout();
-    }
   };
   document.addEventListener('change',event=>{
     const control=event.target;

@@ -24,7 +24,7 @@ export const tabs = {
   statistics:['Ewige Tabellen','Saisonarchiv','Vereinsrekorde','Spielervergleich','Trainerarchiv','International','Taktikbilanz'],
   office:['Nachrichten','Aufgaben','Termine','Berichte','Presse','Chronik'],
   finance:['Übersicht','Einnahmen','Ausgaben','Gehälter','Transfers'],
-  sponsor:['Übersicht','Angebote','Verhandlungen'],
+  sponsor:['Verträge','Angebote','Verhandlungen'],
   stadium:['Übersicht','Ausbau','Einnahmen','Wartung'],
   academy:['Übersicht','Jugend','Scouting','Talente'],
   calendar:['Übersicht','Monat','Woche','Termine']

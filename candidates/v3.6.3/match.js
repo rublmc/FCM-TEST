@@ -1,6 +1,6 @@
 import {core, team, matchOps, restOps} from './kernel.js';
 import {pitch} from './team.js';
-import {btn, clubLabel, crest, escape as e, flag, grid, icon, link, panel, row, table} from './ui.js';
+import {strength,btn, clubLabel, crest, escape as e, flag, grid, icon, link, panel, row, table} from './ui.js';
 
 export const matchRoutes=['prep','live','report','league','calendar','interview','career-block'];
 const ui={competition:'',days:new Map(),month:null,report:0,out:'',in:'',nation:'',nationalGroup:'',agendaType:''};
@@ -21,11 +21,11 @@ function prep(){
   const form=items=>items.map(r=>e(r.res)+' '+e(r.txt)).join(' · ')||'–';
   return panel(p.week?'Wochenplanung':'Nächstes Spiel',result(fixture,next?[next.label,next.date,next.time].filter(Boolean).join(' · '):'Kein Gegner angesetzt'),{symbol:'calendar'})+
     grid(panel('Taktische Hinweise',(p.warnings.length?p.warnings.map(w=>'<p>'+e(w)+'</p>').join(''):'<p>Keine Hinweise zur Aufstellung.</p>')+
-      '<p>Formation '+e(t.formation)+' · Stärke '+e(t.strength)+' · '+t.status.onPitch+'/'+t.status.required+'</p>'+
+      '<p>Formation '+e(t.formation)+' · Stärke '+strength(t.strength,2)+' · '+t.status.onPitch+'/'+t.status.required+'</p>'+
       link('Aufstellung und Taktik','tactics/Aufstellung',{icon:'pitch'}),{symbol:'pitch'}),
       panel('Formvergleich',`<p>${e(club.name)} · Platz ${e(p.rank||'–')}<br>${form(p.form)}</p>`+
       (p.opponent?`<p>${e(p.opponent.name)} · Platz ${e(p.opponent.rank||'–')}<br>${form(p.opponent.form)}</p><p>${e(p.opponent.style||'')} · ${e(next?.isHome?p.venue:p.opponent.stadium)}</p>`:''),{symbol:'chart'}))+
-    (p.prediction?panel('Erwartete Aufstellung',`<p>${e(p.prediction.formation)} · Ø Stärke ${e(p.prediction.strength.toFixed(2))}</p>`+
+    (p.prediction?panel('Erwartete Aufstellung',`<p>${e(p.prediction.formation)} · Ø Stärke ${strength(p.prediction.strength,2)}</p>`+
       table(['Position','Spieler'],p.prediction.players.map(x=>[e(x.pos),e(x.name)])),{symbol:'team'}):'')+
     (p.rotations.length?panel('Rotation',p.rotations.map(r=>`<p>${e(r.pos)} · ${e(r.outName)} → ${e(r.inName)}</p>`).join('')+
       btn('Rotation des Co-Trainers übernehmen','match-rotation'),{symbol:'team'}):'')+
@@ -62,7 +62,8 @@ function tacticsLive(live){
   const availability=new Map(live.playerStatus);
   const reserves=t.bench.map((id,i)=>{
     const p=players.get(id), state=availability.get(id);
-    return btn(p?`<span>${e(p.pos)}</span><b>${e(p.short)}</b><span>${e(p.rating.toLocaleString('de-DE'))}</span><small>${e(status.get(id))}</small><span>⇄</span>`:'Freier Platz',
+    if(!p)return '<div class="reserve-empty">Freier Platz</div>';
+    return btn(`<span>${e(p.pos)}</span><b>${e(p.short)}</b><span>${e(strength(p.rating))}</span><small>${e(status.get(id))}</small><span>⇄</span>`,
       'match-pick:bench:'+i,{className:'reserve-player',attrs:`aria-label="Einwechseln: ${e(p?.name||'Freier Platz')} ${e(status.get(id))}" aria-pressed="${ui.in===String(i)}" ${!p||locked||state?.unavailable||state?.injured||state?.red||state?.subbed?'disabled':''}`});
   });
   const departed=live.playerStatus.filter(([,state])=>state.subbed||state.red).map(([id])=>
@@ -86,8 +87,12 @@ function tacticsLive(live){
     options('Spieltempo','tactic:tempo',t.fields.tempo[1],t.plan.tempo),
     {symbol:'pitch'})+'</div>';
 }
+export function liveScore(live){
+  if(!live)return '';
+  return panel(live.label||'Live',`<div data-live-score>${result(live.match,live.minute)}${live.scorers}${live.decision}</div>`,{symbol:'pitch',classes:'scoreboard'});
+}
 function livePage(tab){
-  const live=matchOps.live();
+  const live=matchOps.live(tab);
   if(!live)return panel('Kein Spiel aktiv',link('Zur Spielvorbereitung','prep',{icon:'calendar'})+link('Spielauswertung','report',{icon:'chart'}),{symbol:'pitch'});
   const label=live.phase==='FULLTIME'?'Ergebnis übernehmen':live.phase==='HALFTIME'?'Zweite Halbzeit starten':live.phase==='PREMATCH'?'Anpfiff':
     live.pause?'Fortsetzen':'Pause';
@@ -99,20 +104,18 @@ function livePage(tab){
     :panel('Spielsteuerung',`<div class="toolbar">${btn(label,'match-control:toggle',{primary:true,attrs:disabled?'disabled':''})}${running?btn('Bis zur Pause','match-control:skip'):''}</div>`+
     (running?`<div class="toolbar">${[1,2,4].map(n=>btn(n+'×','match-control:speed:'+n,{attrs:`aria-pressed="${live.speed===n}"`})).join('')}${btn('Auto-Pause','match-control:auto-pause',{attrs:`aria-pressed="${live.autoPause}"`})}</div>`:''),
     {symbol:'play'});
-  const score=panel(live.label||'Live',`<div data-live-score>${result(live.match,live.minute)}${live.scorers}${live.decision}</div>`,{symbol:'pitch',classes:'scoreboard'});
+  const score=liveScore(live);
   const kickoff=live.penalty?panel('Elfmeterschützen',[0,1,2,3,4].map(i=>choice((i+1)+'. Schütze','penalty:'+i,
     [['','Co-Trainer'],...live.penalty.map(p=>[p.id,p.name])],live.penaltyPick[i]||'')).join(''),{symbol:'pitch'}):'';
   const pauseInfo=live.pause&&live.reason?'<p>'+e(live.reason)+'</p>':'';
   const stats=panel('Spielstatistiken',live.stats||'<p>Vor dem Anpfiff liegen keine Spielwerte vor.</p>',{symbol:'chart'});
   let body;
   if(tab==='Aufstellungen'){
-    const t=team.tactics();
-    const names=new Map(t.squad.map(p=>[p.id,p.name]));
-    body=tacticsLive(live)+panel('Aufstellungen',
-    table(['Pos','Eigene Startelf'],t.lineup.map((id,i)=>[e(t.positions[i]),e(names.get(id)||'–')]))+
-    (live.opponent.length?table(['Pos','Gegner'],live.opponent.map(r=>r.map(e))):''),{symbol:'team'})+panel('Konferenz',table(['Heim','Gast','Tore Heim','Tore Gast'],live.conference.map(r=>r.map(e))),{symbol:'team'});
+    body=tacticsLive(live)+(live.opponent.length?panel('Gegnerische Aufstellung',
+      table(['Pos','Gegner'],live.opponent.map(r=>r.map(e))),{symbol:'team'}):'')+panel('Konferenz',table(['Heim','Gast','Tore Heim','Tore Gast'],live.conference.map(r=>r.map(e))),{symbol:'team'});
   }else if(tab==='Statistik')body=stats;
-  else body=panel(tab==='Spielverlauf'?'Spielverlauf':'Live-Ticker',eventList(live.events),{symbol:'mail'});
+  else if(tab==='Spielverlauf')body=panel('Spielverlauf',eventList(live.events),{symbol:'mail'});
+  else body=panel('Letzte Ereignisse',eventList(live.events.slice(0,8))+btn('Zum vollständigen Spielverlauf','tab:3'),{symbol:'mail'});
   return score+control+pauseInfo+talks(live)+kickoff+body;
 }
 function reports(tab){
@@ -134,7 +137,7 @@ function nationalSquad(){
     choice('Taktik','national-tactic',[['off','Offensiv'],['bal','Ausgewogen'],['def','Defensiv']],n.tactic)+
     '<div class="toolbar">'+btn('Co-Trainer-Vorschlag','match-national:auto')+btn('Kader leeren','match-national:clear')+
     btn('Rücktritt','match-national:resign')+'</div>':'';
-  const players=n.players.map(p=>[e(p.pos),flag(p.nat)+e(p.name),e(p.club),e(p.rating.toFixed(1)),e(p.caps??'–'),
+  const players=n.players.map(p=>[e(p.pos),flag(p.nat)+e(p.name),e(p.club),strength(p.rating),e(p.caps??'–'),
     e([p.eleven?'Startelf':'',p.injured?'Verletzt':''].filter(Boolean).join(' · ')),
     ...(n.user?[btn(p.selected?'Abwählen':'Nominieren','match-national:pick:'+encodeURIComponent(p.id),
        {attrs:!p.selected&&p.injured?'disabled':''})]:[])]);
@@ -248,8 +251,16 @@ function calendar(tab){
     return advance(matchOps.advanceLabel())+panel('Die nächsten sieben Tage',dayRows(week),{symbol:'calendar'})+
       (run?panel('Letzter Tagesablauf',run.days.map(d=>'<h3>'+e(d.iso)+'</h3><ul>'+d.items.map(i=>'<li>'+e(i.text)+'</li>').join('')+'</ul>').join(''),{symbol:'clock'}):'');
   }
-  return advance(matchOps.advanceLabel())+breakPlanner()+grid(panel(title,`<div class="month-grid">${gridDays}</div>`,{symbol:'calendar',side:btn('‹','match-month:-1',{attrs:'aria-label="Voriger Monat"'})+btn('›','match-month:1',{attrs:'aria-label="Nächster Monat"'})}),
-    termPanel);
+  if(tab==='Übersicht'){
+    const current=matchOps.calendar();
+    return advance(matchOps.advanceLabel())+breakPlanner()+panel('Kalenderübersicht',
+      dayRows(current.days.filter(d=>d.today))+
+      '<div class="toolbar">'+link('Zum Monatskalender','calendar/Monat')+
+      link('Nächste sieben Tage','calendar/Woche')+link('Terminliste','calendar/Termine')+'</div>',{symbol:'calendar'});
+  }
+  return grid(panel(title,`<div class="month-grid">${gridDays}</div>`,{symbol:'calendar',side:btn('‹','match-month:-1',{attrs:'aria-label="Voriger Monat"'})+btn('›','match-month:1',{attrs:'aria-label="Nächster Monat"'})}),
+    panel('Terminverwaltung','<p>Im Kalender einen Tag auswählen, um seine Termine zu öffnen oder zu planen.</p>'+
+      link('Alle Termine des Monats','calendar/Termine'),{symbol:'clock'}));
 }
 function interview(){
   const i=matchOps.interview();

@@ -65,7 +65,8 @@ export function connect({show,go,render}){
       if(channel){
         const groups=core.profile().packageAudio||{};
         groups[channel]={...core.audio(channel),[key]:value};await core.preference('packageAudio',groups);
-      }else await core.preference(key,value);
+      }else if(key==='compact'){await core.preference('dashboard',{...core.profile().dashboard,compact:value});render();}
+      else await core.preference(key,value);
     });
   });
   const commands={

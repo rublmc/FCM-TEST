@@ -52,6 +52,10 @@ for(const d of decls.filter(d=>used.has(d))){
  if(d.names.includes('packageSoundRoute'))d.text=d.text.replace(
    '    const categoryToken=',
    "    if (PackageAudio.sound242(sound)) return {category:'ambience',event:'stadium.loop',hint:'',size:null,side:null};\n    const categoryToken=");
+ if(d.names.includes('setCaptain'))d.text=d.text
+   .replace('if (pid === c.captainId) return false;', 'if (pid === c.captainId || pid === c.viceId) return false;')
+   .replace('name: old.name, until: GameState.meta.season','name: old.name, from: c.sinceDate || c.since, until: GameState.meta.currentDate || GameState.meta.season')
+   .replace('c.since = GameState.meta.season;', 'c.since = GameState.meta.season;\n    c.sinceDate = GameState.meta.currentDate || null;');
  if(d.names.includes('applyHalfTimeTeamTalk'))d.text=d.text.replace("|| liveMatchState.halfAudioWaiting","|| liveMatchState.teamTalkApplied || liveMatchState.halfAudioWaiting");
  if(d.names.includes('clubCrestSource'))d.text=require('./crests.cjs')(d.text);
  if(d.names.includes('PackageAudio'))d.text=d.text
