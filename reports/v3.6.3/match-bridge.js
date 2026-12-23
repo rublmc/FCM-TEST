@@ -260,11 +260,11 @@ function competitionClub(id){
         players:getClubPlayers(id).map(p=>({name:p.name,pos:p.pos,age:p.age,nation:p.nat}))};
 }
 function competitionResult(id,key){
-    const d=competitionDays(id).flatMap(day=>day.matches.map(value=>({...value,date:day.date}))).find(x=>x.key===key&&completedFixture(x.match));
-    if(!d)return null;
-    const m=d.match;
+    const day=competitionDays(id).find(day=>day.matches.some(fixture=>fixture.key===key));
+    const m=day?.matches.find(fixture=>fixture.key===key)?.match;
+    if(!m||!completedFixture(m))return null;
     const saved=(GameState.matchReports||[]).slice().reverse().find(r=>r.key===key&&
-        (r.date===d.date||(r.isCatchUp&&m.wasPostponed&&r.date?.slice(0,4)>=GameState.meta.season.slice(0,4)))&&
+        (r.date===day.date||(r.isCatchUp&&m.wasPostponed&&r.date>day.date&&r.date<=GameState.meta.currentDate))&&
         r.match?.homeId===m.homeId&&r.match?.awayId===m.awayId&&r.match?.homeGoals===m.homeGoals&&r.match?.awayGoals===m.awayGoals);
     const events=saved?.highlights?.length?saved.highlights.map(h=>({minute:h.min,text:h.text,type:h.type})):
         (m.events||[]).map(ev=>({minute:ev.minute,club:getAnyClubName(ev.side==='home'?m.homeId:m.awayId),

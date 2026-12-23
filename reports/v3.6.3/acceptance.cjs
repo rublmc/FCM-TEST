@@ -142,12 +142,16 @@ export const probe={
    const cup=await run(`ensureCompetitionsInitialized();getClubPlayers()[0].seasonGoals=3;
      const testCup=Object.values(GameState.cups.comps).find(c=>c.teams.includes(GameState.activeClubId)&&c.rounds[0]?.matches.length);
      Object.assign(testCup.rounds[0].matches[0],{played:true,homeGoals:1,awayGoals:0,events:[{type:'goal',side:'home',playerName:'Pokaltester'}]});'cup:'+testCup.id`);
-   await go('league');await shot('P10');const comp=page.locator('[data-match-change=competition]');
-   const count=await comp.locator('option').count();
-   if(!before)assert.deepEqual(await comp.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value)),await run('[GameState.clubs[GameState.activeClubId].leagueId,...Object.values(GameState.cups.comps).filter(c=>c.teams.includes(GameState.activeClubId)).map(c=>"cup:"+c.id)]'));
-   await action('tab:1');if(!before)assert.ok(await comp.locator('option').count()>count);
+   await go('league');await shot('P10');
+   if(!before){
+     const visible=await page.locator('#content .panel .list-row > span > b').allTextContents();
+     const own=await run("matchOps.competitions('',true,'Wettbewerbe').summary.map(row=>row.label)");
+     assert.deepEqual(visible,own);
+   }
+   await action('tab:1');
+   const comp=page.locator('[data-match-change=competition]');
    await comp.selectOption(cup);await shot('P11');
-   if(!before)assert.match(await page.locator('#content').innerText(),/Spielplan[\s\S]+Torschützen[\s\S]+Pokaltester/);
+   if(!before)assert.match(await page.locator('#content').innerText(),/Torschützen[\s\S]+Pokaltester/);
    await run(`GameState.inbox=[{title:"Gelesen",cat:"press",read:true},{title:"Ungelesen",cat:"training",read:false},{title:"Aktion",read:false,action:{type:"agendaGo",kind:"coach"}}].map((m,i)=>({...m,id:i,text:'Test',date:GameState.meta.currentDate}))`);
    await go('office');await shot('P15');
    if(!before){

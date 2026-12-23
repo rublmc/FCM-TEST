@@ -47,7 +47,7 @@ function messages(g,n){
 function tasks(g){
   const targets={inbox:'go:office/Nachrichten',contracts:'go:market/Verträge',sponsors:'go:sponsor/Angebote',
     tactics:'go:tactics/Aufstellung',squadmarket:'go:market/Spielersuche',calendar:'go:calendar/Termine',
-    agenda:'go:calendar/Monat',intl:'go:league/Nationalteams',natlive:'go:prep',backup:'load',finishseason:'match-go:normal'};
+    agenda:'go:calendar/Monat',intl:'go:league/Nationalteams',natlive:'match-go:normal',backup:'backup-current',finishseason:'match-go:normal'};
   return g.tasks.map(t=>row(e(t.text),'',t.sub==='staff'?'go:market/Personal':
     t.filter==='important'?'open-important':targets[t.target]||'go:office/Aufgaben','check')).join('')||'<p>Keine offenen Aufgaben.</p>';
 }

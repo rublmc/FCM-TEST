@@ -465,3 +465,9 @@ Nächster Schritt Doppelungen, Layoutdialoge sowie Trainings- und Jugendpfade be
 Entfernt sind der alte Layouteditor und seine Prototypdateien. Training, Kalender, Jugend, Sponsoren und Live-Ticker haben abgegrenzte Ansichten. NLZ-Projektstatus, Bank und Tribüne, Vertragsliste, Kapitänshistorie, Stärkedarstellung und Dock sind angepasst. P55: Detailberichte auf den betreffenden Termin begrenzt, damit eine Begegnung früherer Saisons nicht erscheint. Chromium hat C sowie sämtliche Unterregister erreicht. D bestand in Chromium und WebKit, darunter fünf Wechsel, NLZ-Abschluss und Wiederwahl. Performanceprüfungen und Mehrjahresläufe sind in Arbeit.
 
 Nächster Schritt Gezielte Regressionen abschließen und Nachweise auswerten. Vor der Bereitstellung gelten ZIP-Wiederherstellung und PWA-Isolationsnachweis.
+
+#### F · Zwischenstand technische Abnahme · nach 3bf1b45
+
+Chromium und WebKit haben die Browserinventur erreicht. Beide haben C, D, isolierte Nationaltrainerpfade, Wappen mit Testgrafiken sowie 242 mit neutralem Tonsignal geprüft. Versionen 2.3.3 und 3.6.2 wurden mit JSON-Kopien geladen. Chromium prüfte getrennte Datenbanken und Service Worker für 3602/3603, Update und erneuten Offline-Start. Direkte ursprüngliche Aufgabenpfade für Länderspiel und Backup wieder erreichbar. Tests, Screenshots, Funktionsmatrix und Rückfallplan liegen unter reports/v3.6.3.
+
+Nächster Schritt Mehrjahresläufe bis Saison 2031/32 fertigstellen, offene Funktionsregressionen und Performance auswerten. Danach Kandidat, Archiv und isolierte TEST-Bereitstellung prüfen.

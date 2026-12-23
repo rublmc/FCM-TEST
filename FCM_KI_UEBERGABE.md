@@ -6,9 +6,9 @@ rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgang
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-C–E · Bedienung, Darstellung und Projektionen. Entfernt sind der alte Layouteditor und seine Prototypdateien. Training, Kalender, Jugend, Sponsoren und Live-Ticker haben abgegrenzte Ansichten. NLZ-Projektstatus, Bank und Tribüne, Vertragsliste, Kapitänshistorie, Stärkedarstellung und Dock sind angepasst. P55: Detailberichte auf den betreffenden Termin begrenzt, damit eine Begegnung früherer Saisons nicht erscheint. Chromium hat C sowie sämtliche Unterregister erreicht. D bestand in Chromium und WebKit, darunter fünf Wechsel, NLZ-Abschluss und Wiederwahl. Performanceprüfungen und Mehrjahresläufe sind in Arbeit.
+F · Zwischenstand technische Abnahme. Chromium und WebKit haben die Browserinventur erreicht. Beide haben C, D, isolierte Nationaltrainerpfade, Wappen mit Testgrafiken sowie 242 mit neutralem Tonsignal geprüft. Versionen 2.3.3 und 3.6.2 wurden mit JSON-Kopien geladen. Chromium prüfte getrennte Datenbanken und Service Worker für 3602/3603, Update und erneuten Offline-Start. Direkte ursprüngliche Aufgabenpfade für Länderspiel und Backup wieder erreichbar. Tests, Screenshots, Funktionsmatrix und Rückfallplan liegen unter reports/v3.6.3.
 
-Nächster Schritt Gezielte Regressionen abschließen und Nachweise auswerten. Vor der Bereitstellung gelten ZIP-Wiederherstellung und PWA-Isolationsnachweis.
+Nächster Schritt Mehrjahresläufe bis Saison 2031/32 fertigstellen, offene Funktionsregressionen und Performance auswerten. Danach Kandidat, Archiv und isolierte TEST-Bereitstellung prüfen.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -23,6 +23,10 @@ Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- un
 #### C–E · Bedienung, Darstellung und Projektionen · nach fa9e2cb
 
 Entfernt sind der alte Layouteditor und seine Prototypdateien. Training, Kalender, Jugend, Sponsoren und Live-Ticker haben abgegrenzte Ansichten. NLZ-Projektstatus, Bank und Tribüne, Vertragsliste, Kapitänshistorie, Stärkedarstellung und Dock sind angepasst. P55: Detailberichte auf den betreffenden Termin begrenzt, damit eine Begegnung früherer Saisons nicht erscheint. Chromium hat C sowie sämtliche Unterregister erreicht. D bestand in Chromium und WebKit, darunter fünf Wechsel, NLZ-Abschluss und Wiederwahl. Performanceprüfungen und Mehrjahresläufe sind in Arbeit.
+
+#### F · Zwischenstand technische Abnahme · nach 3bf1b45
+
+Chromium und WebKit haben die Browserinventur erreicht. Beide haben C, D, isolierte Nationaltrainerpfade, Wappen mit Testgrafiken sowie 242 mit neutralem Tonsignal geprüft. Versionen 2.3.3 und 3.6.2 wurden mit JSON-Kopien geladen. Chromium prüfte getrennte Datenbanken und Service Worker für 3602/3603, Update und erneuten Offline-Start. Direkte ursprüngliche Aufgabenpfade für Länderspiel und Backup wieder erreichbar. Tests, Screenshots, Funktionsmatrix und Rückfallplan liegen unter reports/v3.6.3.
 
 ## Aktueller Einstieg – Version 3.6.2 TEST
 

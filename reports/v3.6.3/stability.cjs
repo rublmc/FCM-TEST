@@ -96,6 +96,36 @@ export const probe={
    console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
    assert.deepEqual(failures,[]);
  }
+ if(stage==='perf-archive'){
+   const setup=await run(`(()=>{
+     for(let i=0;i<64;i++){
+       const ids=Object.keys(GameState.clubs);
+       GameState.matchReports.push({
+         key:'fixture:'+i,label:'Archivspiel '+i,date:'2027-01-03',
+         match:{homeId:ids[0],awayId:ids[1],homeGoals:1,awayGoals:0},
+         highlights:Array.from({length:18},(_,j)=>({type:'goal',text:'Szene '+j,min:j*5})),
+         stats:{homeShots:6,awayShots:4}
+       });
+     }
+     return GameState.matchReports.length;
+   })()`);
+   const measurements=await page.evaluate(async()=>{
+     const {matchPage}=await import('./match.js');
+     const results={};
+     for(const tab of ['Spielanalyse','Spielverlauf','Spielerbewertungen']){
+       const samples=[];
+       for(let i=0;i<11;i++){
+         const now=performance.now(), markup=matchPage('report',tab);
+         if(!markup.includes('Archivspiel 63'))throw Error('Missing archived match');
+         samples.push(performance.now()-now);
+       }
+       samples.sort((a,b)=>a-b);
+       results[tab]={median:samples[5],max:samples[10]};
+     }
+     return results;
+   });
+   console.log(JSON.stringify({reports:setup,measurements}));
+ }
  if(stage==='perf-live'){
    await run('probe.start()');
    const result=await page.evaluate(async()=>{
@@ -168,6 +198,13 @@ export const probe={
    if(!before)assert.equal(await page.locator('[data-action^="club:sponsor:"]').count(),0);
  }
  if(stage==='D'){
+   await page.setViewportSize({width:320,height:780});
+   await go('home');
+   if(engine==='chromium')await page.screenshot({path:__dirname+'/screens/P41-P42-'+(before?'vor':'nach')+'.jpg',quality:86});
+   if(!before){
+     assert.ok(await page.locator('.dock').evaluate(el=>!getComputedStyle(el).backgroundColor.startsWith('rgba(')));
+     assert.ok(await page.getByText('Aktuelle Nachrichten',{exact:true}).evaluate(el=>el.scrollWidth===el.clientWidth));
+   }
    await go('tactics');
    await page.setViewportSize({width:320,height:780});
    await shot('P33','.team-workspace');
@@ -222,6 +259,8 @@ export const probe={
      GameState.matchReports.push({key:'L:'+id+':'+days[1].matchday+':0',match:{...m},date:days[1].date,highlights:[
        {min:23,type:'goal',text:'Tor Testspieler'},{min:42,type:'card-yellow',text:'Gelbe Karte Demo'},
        {min:60,type:'sub',text:'Wechsel Testspieler'}]});
+     const report=GameState.matchReports.at(-1);
+     GameState.matchReports.push({...report,date:'2025-08-16',isCatchUp:true,highlights:[{type:'goal',text:'Fremde Saison'}]});
      const other=Object.values(GameState.leagues).find(l=>l.id!==id);
      other.name=GameState.leagues[id].name;
      return {id,other:other.id};

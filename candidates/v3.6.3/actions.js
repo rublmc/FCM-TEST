@@ -101,6 +101,7 @@ export function connect({show,go,render}){
     async open(id){if(id!==core.current)await core.open(id);go('home')},
     async save(){await core.save();slots('<p>Gespeichert.</p>')},
     backup:id=>core.export(id),
+    'backup-current':()=>core.export(core.current),
     async delete(id){if(confirm('Diesen Testspielstand endgültig löschen?')){await core.remove(id);render();slots()}},
     async prune(){
       const keep=core.current||core.last()||core.slots()[0].id;
@@ -128,15 +129,13 @@ export function connect({show,go,render}){
       }
       if(a?.type==='player')contact=button('Spieler öffnen','player',a.pid);
       show(m.title,'<small>'+e(m.date)+'</small><p class="letter">'+e(m.text)+'</p>'+
-        (contact?'<div class="toolbar">'+contact+'</div>':m.action&&!['newspaper','transferOffer','player','intlOffer'].includes(m.action)?
-          '<p>Weiterführende Aktion noch nicht integriert.</p>':''));
+        (contact?'<div class="toolbar">'+contact+'</div>':m.action?'<p>Zu dieser Nachricht ist keine Aktion mehr verfügbar.</p>':''));
     },
     'mail-filter'(group){selectInbox(group);render()},
     'clear-read'(){if(confirm('Alle gelesenen Nachrichten aus allen Kategorien löschen?')){core.clearRead();render()}},
     'mark-read'(){core.read(-1);render()},
     about(){show('FC Manager 27','<p>3.6.3 · Testversion · Korrekturversion</p><p>Eigene Testspielstände. Designvorschauen ändern die Karriere nicht.</p>')},
-    offline(){show('App & Offline','<p>'+(navigator.serviceWorker?.controller?'Offline-Cache aktiv.':'Noch kein aktiver Offline-Cache. Online erneut öffnen.')+'</p>')},
-    pending(){show('Vorschau','<p>Diese Aktion ist noch nicht integriert.</p>')}
+    offline(){show('App & Offline','<p>'+(navigator.serviceWorker?.controller?'Offline-Cache aktiv.':'Noch kein aktiver Offline-Cache. Online erneut öffnen.')+'</p>')}
   };
   return (key,value)=>{
     if(!Object.hasOwn(commands,key))return false;

@@ -1,5 +1,5 @@
 const files={
-  "actions.js": "8759f9f85d6b3155c02853f9978286819f40f0f4673aec26c0607b41d8586727",
+  "actions.js": "8416fae20998e956ed4d5848b14865206520b091ff720442d4fd86cf17c8bd90",
   "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
@@ -9,13 +9,13 @@ const files={
   "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
   "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
-  "career.js": "ea069f32c201761d2a2428a17467544d2d9644b4eb5574bc98ba598027013c5a",
+  "career.js": "e86ed383ffe38daa09db92cd146d1b2a41808d6b779680f0e5654f5e3a2189bf",
   "club.js": "8d9a05c2ad9513ddf0f389f307128a54a15bbc4b2d5df7a106260f6a2ff4cc7b",
   "contracts-display.js": "4153ff9a30b8d549b3927d8960857a349b29091cb8326b28b1fd62c43d5c9574",
   "design.css": "8554fc996922a7c6e37cc4c4414ee23df188ffc6cf5177eebd374356fee40bd2",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "034413aaddb7897618e391f4ffdbee3c93470168639972c5be4a9f8bf26923c3",
-  "kernel.js": "f1e48a2fd9361b2a16d8a3c63259f4eadeba9e4a4f19b52b8b468fac148fd1ff",
+  "kernel.js": "e877472a91f27ac3f0d6c319c3b889bb395a433e380278784c4b265ea0ba4403",
   "manifest.webmanifest": "f5e44079b6e780c9a41b1c0c9912f256a5d27dadfba484f3fec72ab31df43754",
   "match.js": "8478b303f49fdfc80b075490640835e6ed05609e70a7a76dade472b6040a220c",
   "office.js": "5165df67954b4d3e2a011eae2e97179e9135fb2fc2274da9db3993fdbde52cfb",
@@ -31,7 +31,7 @@ const files={
 };
 
 const prefix='fcm-test-3603:'+self.registration.scope+':';
-const version=prefix+'200dc58354312015';
+const version=prefix+'289579b2ed8b645d';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{
