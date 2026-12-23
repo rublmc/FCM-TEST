@@ -101,6 +101,22 @@ export const probe={
    console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
    assert.deepEqual(failures,[]);
  }
+ if(stage==='scout-link'){
+   const name=await run(`(()=>{
+     const watched=GameState.players.find(p=>p.clubId!==GameState.activeClubId);
+     ensureScouting().shortlists[GameState.activeClubId]=[watched.id];
+     return watched.name;
+   })()`);
+   await go('market',5);
+   await go('academy',2);
+   await shot('P60');
+   assert.equal(await page.locator('#content').getByText(name,{exact:true}).count(),before?1:0);
+   if(!before){
+     await page.getByRole('link',{name:'Zur Beobachtungsliste',exact:true}).click();
+     await page.getByRole('button',{name:'Beobachtung',pressed:true}).waitFor();
+     await page.locator('#content tbody').getByText(name,{exact:true}).waitFor();
+   }
+ }
  if(stage==='injury'){
    const data=await run(`(async()=>{
      probe.start();

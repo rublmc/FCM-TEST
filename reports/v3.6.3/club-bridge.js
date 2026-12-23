@@ -35,7 +35,7 @@ function scoutProjection(){
         countries:[...new Set(Object.values(GameState.leagues).map(l=>l.country||'DE'))].sort().map(c=>[c,COUNTRY_LABELS[c]||c]),
         positions:Object.keys(POS_ORDER).sort((a,b)=>POS_ORDER[a]-POS_ORDER[b]),
         reports:Object.entries(s.reports).flatMap(([id,report])=>{const p=playerById(id);return p?[{...report,id,name:p.name}]:[];}).reverse(),
-        shortlist:getScoutShortlist().map(playerById).filter(Boolean).map(p=>projectClubPlayer(p)),
+        shortlistCount:getScoutShortlist().map(playerById).filter(Boolean).length,
         results:s.results.map(r=>({date:r.date,label:describeScoutCrit(r.crit),players:r.ids.map(playerById).filter(Boolean).map(p=>projectClubPlayer(p))}))};
 }
 function youthScoutBlock(){

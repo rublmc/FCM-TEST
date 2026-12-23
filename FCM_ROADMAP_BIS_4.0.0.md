@@ -495,3 +495,9 @@ Nächster Schritt Erzwungene ID-Kollision und erneuten Seed-3302-Lauf auswerten.
 Build 3602 reproduziert unter gleicher Testuhr und gleichem Zufallswert eine doppelte ID und lehnt den Testspielstand danach ab. Der korrigierte Build lädt beide Spieler mit getrennten IDs in Chromium und WebKit. Gezielter Saisonwechsel prüfte außerdem Aufstieg, Abstieg, Vertragsablauf und Kapitänshistorie. Eine eingegebene Verletzung blieb nach genau einer Meldung und Wiederaufnahme korrekt bestehen.
 
 Nächster Schritt Erneuten Lauf 3302 bis 2031/32 und ergänzende Größenmatrix abwarten. Danach Archive, Wiederherstellung und TEST-Pages.
+
+#### F · Technischer TEST-Kandidat freigegeben · nach f735db8
+
+P01–P54 und neue Befunde P55–P60 sind mit Status und Belegen erfasst. Chromium und WebKit decken 62 Unterregister an neun Zielgrößen ab. Zwei Testkarrieren erreichten 2031/32. Seed 3302 bestand nach Korrektur der Spieler-ID-Kollision. P60 bündelt die Beobachtungsliste und ist in beiden Browsern geprüft. Die noch offenen Altwerkzeuge und Sonderdialoge sind in der Funktionsmatrix bewertet. Die physische iPhone-Abnahme steht aus.
+
+Nächster Schritt Quellstand und ZIP wiederherstellen und prüfen. Anschließend ausschließlich den separaten TEST-Pfad veröffentlichen und über HTTPS prüfen.

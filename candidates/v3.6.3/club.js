@@ -164,7 +164,7 @@ function scouting(){
     choose('Region','region',[['ALL','Weltweit'],...s.countries],state.scout.region)+action('Suchauftrag starten','search','',{primary:true}));
   return panel('Scouting',search,{symbol:'search'})+panel('Laufende Aufträge',cellRows(['Auftrag','Fällig','Kosten'],
     s.jobs.map(j=>[j.label,j.doneISO,money(j.cost)])),{symbol:'clock'})+
-    panel('Merkliste',playerRows(s.shortlist),{symbol:'team'})+
+    panel('Merkliste',items([['Beobachtete Spieler',s.shortlistCount]])+link('Zur Beobachtungsliste','market/Beobachtung'),{symbol:'team'})+
     s.results.map(r=>panel(e(r.label)+' · '+e(r.date),playerRows(r.players),{symbol:'search'})).join('')+
     s.reports.map(r=>panel(e(r.name),'<p>'+e(r.date)+'</p>'+r.lines.map(l=>'<p>'+e(l)+'</p>').join('')+
       '<p><b>'+e(r.rec)+'</b></p>'+action('Spieler öffnen','player',r.id),{symbol:'file'})).join('');

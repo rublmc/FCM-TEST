@@ -25,7 +25,20 @@ Die Rohprotokolle liegen unter [tests](tests). Chromium verwendet eine frische t
 | Offline, Update und Speichertrennung | Chromium mit 3602/3603 unter derselben Test-Origin. Eigene Datenbanken und Cache-Scopes beider Versionen, vorheriger 3603-Worker aktualisiert, 3602-Cache unverändert, zwei Karrieren nach erneutem Offline-Öffnen fortgesetzt, 3603-Grafikpaket offline erneut geladen. |
 | Manifest und Installierbarkeit | Frisches Chromium-Profil am lokalen Kandidaten. Manifest geladen und keine Installierbarkeitsfehler. Installation auf physischem iPhone bleibt offen. |
 | Audio 242 | Beide Browser. Kanal und temporärer Testton, 650 ms Crossfade, Ereignisübergänge, Pause, Halbzeit und Neustart von AudioContext geprüft. Im Messfenster 595 Chromium- und 448 WebKit-Pegelproben, ohne registrierte Lücke. Kein Hörurteil zum privaten Originalsound. |
-| Layoutinventur | 18 Routen einschließlich Startbildschirm, 62 Unterregister, neun Zielgrößen je Browser. Kein festgestellter relevanter Überlauf im automatisierten Inventur-Snapshot. Gezielte Text- und Dialogprüfungen in den jeweiligen Tests. |
+| Layoutinventur | 18 Routen einschließlich Startbildschirm, 62 Unterregister, neun Zielgrößen je Browser. Ergänzungsläufe deckten die zuvor ausgelassenen Unterregister ab. Kein festgestellter relevanter Überlauf im automatisierten Inventur-Snapshot. Gezielte Text- und Dialogprüfungen in den jeweiligen Tests. |
+
+## Mehrjährige Karrieren
+
+Beide Profile erreichten den Start der Saison 2031/32 am 07.07.2031. Die Läufe verwendeten unterschiedliche Vereine und Länderprofile. An jedem Saisonübergang wurde der Spielstand gespeichert und neu geöffnet. Nach dem Wiederöffnen wurden Saison, Datum, Spieltag, Rang, Kontostand, Spielerbestand und Spielplan verglichen.
+
+| Seed und Ausgangsbedingungen | Abgeschlossene Saisons | Spiele | Ende |
+| --- | ---: | --- | --- |
+| 3302, DE und erster Bundesliga-Verein im Testdatensatz | 5 | 220, davon 170 Liga und 50 Pokal. Drei Elfmeterschießen | Build mit P59. 670 Vereine, 17.520 Spieler, rund 6,73 MB logischer Spielstand. |
+| 3303, DE und AT mit zweitem Bundesliga-Verein | 5 | 211, davon 170 Liga, 40 Pokal und ein Nachholspiel. Vier Elfmeterschießen | Entwicklungsstand vor P59. 670 Vereine, 17.491 Spieler, rund 6,72 MB logischer Spielstand. |
+
+Kontrollen umfassten eindeutige aktive Spieler-IDs und Spielberichtsschlüssel, gültige Tabellen und Kontostände sowie den Kalenderabschluss von NLZ- und Stadionauftrag. Beide Läufe führten Sponsor- und Ausbauaufträge sowie einen Scoutingauftrag aus. Beim vorigen Versuch von Seed 3302 schlug die Prüfung beim fünften Saisonwechsel wegen doppelter ID fehl. Das ursprüngliche Fehlerprotokoll bleibt erhalten. Der betroffene Ablauf und die gezielte Kollision wurden auf dem korrigierten Stand geprüft.
+
+[Evidenz 3302](tests/season-1.json) · [Evidenz 3303](tests/season-2.json) · [ursprünglicher Befund](tests/season-1-vor-P59-fehler.log)
 
 ## Performance
 

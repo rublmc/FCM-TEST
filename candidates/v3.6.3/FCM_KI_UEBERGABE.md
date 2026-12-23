@@ -1,14 +1,62 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller Einstieg – Version 3.6.3 TEST
+
+rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geplanter Pfad test-v3603.
+
+JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
+
+F · Technischer TEST-Kandidat freigegeben. P01–P54 und neue Befunde P55–P60 sind mit Status und Belegen erfasst. Chromium und WebKit decken 62 Unterregister an neun Zielgrößen ab. Zwei Testkarrieren erreichten 2031/32. Seed 3302 bestand nach Korrektur der Spieler-ID-Kollision. P60 bündelt die Beobachtungsliste und ist in beiden Browsern geprüft. Die noch offenen Altwerkzeuge und Sonderdialoge sind in der Funktionsmatrix bewertet. Die physische iPhone-Abnahme steht aus.
+
+Nächster Schritt Quellstand und ZIP wiederherstellen und prüfen. Anschließend ausschließlich den separaten TEST-Pfad veröffentlichen und über HTTPS prüfen.
+
+### Entwicklungsprotokoll 3.6.3
+
+#### A · Navigation und Spielbetrieb · nach 18a8c84
+
+P44–P47 umgesetzt. Expliziter Route/Tab-Schlüssel, getrennte Seitennummern mit Begrenzung, fachlich gebundene Verhandlung und erhaltener Entwurf, erkennbare Wochen- und Vorbereitungsstufen. Chromium und WebKit prüften Vertragslink, Personal, Seite 2, Merkliste samt bestehender Obergrenze von 30, Sponsorentwurf sowie direkten Start bis zur Ansprache. Referenzmessung mit sämtlichen Ländern vor Änderungen abgelegt. Weitere Matrixfälle folgen.
+
+#### B · Wettbewerbe und Spieldetails · nach 2bca35c
+
+Chromium und WebKit prüften P29/P40/P52 sowie die wiederhergestellten Kader- und Ergebnisdetails aus P53. Reiter trennen Übersicht, Rangliste/Torschützen, offene und fertige Partien. Spieltagswahl je Reiter und Wettbewerb, eindeutige Ligabezeichnungen. Karten und Wechsel aus gespeicherten Berichten geprüft. Die 2.3.3-Fremdspielsimulation erfand fehlende Ereignisse nachträglich, was hier offen bleibt. Weitere Altpfade im Abgleich für F.
+
+#### C–E · Bedienung, Darstellung und Projektionen · nach fa9e2cb
+
+Entfernt sind der alte Layouteditor und seine Prototypdateien. Training, Kalender, Jugend, Sponsoren und Live-Ticker haben abgegrenzte Ansichten. NLZ-Projektstatus, Bank und Tribüne, Vertragsliste, Kapitänshistorie, Stärkedarstellung und Dock sind angepasst. P55: Detailberichte auf den betreffenden Termin begrenzt, damit eine Begegnung früherer Saisons nicht erscheint. Chromium hat C sowie sämtliche Unterregister erreicht. D bestand in Chromium und WebKit, darunter fünf Wechsel, NLZ-Abschluss und Wiederwahl. Performanceprüfungen und Mehrjahresläufe sind in Arbeit.
+
+#### F · Zwischenstand technische Abnahme · nach 3bf1b45
+
+Chromium und WebKit haben die Browserinventur erreicht. Beide haben C, D, isolierte Nationaltrainerpfade, Wappen mit Testgrafiken sowie 242 mit neutralem Tonsignal geprüft. Versionen 2.3.3 und 3.6.2 wurden mit JSON-Kopien geladen. Chromium prüfte getrennte Datenbanken und Service Worker für 3602/3603, Update und erneuten Offline-Start. Direkte ursprüngliche Aufgabenpfade für Länderspiel und Backup wieder erreichbar. Tests, Screenshots, Funktionsmatrix und Rückfallplan liegen unter reports/v3.6.3.
+
+#### F · Funktionsregression und Sichtprüfung · nach 86d3ec0
+
+Feldstärke bei 13 Formationen, Vor- und Halbzeitansprachen, Kredit und Transfer, Trainervertragsziele, Presse, EM-/WM-Turnier und Torwart-Platzverweis geprüft. P56 behebt den Wortumbruch der Schnellaktion Transfers. Die technische Matrix, Screenshots und Leistungsmesswerte sind erfasst. Nachgang für mehrjährige Karrieren, Wiederherstellung und Pages ist offen.
+
+#### F · Spielvorbereitung aus der Zentrale · nach 8bcd615
+
+P57 korrigiert die zentrale Fortsetzen-Aktion im Zustand der laufenden Vorbereitung. Chromium und WebKit haben die Kette Wochenplanung → Vorbereitung → Zentrale → Voransprache geprüft. Sponsorverlängerung, laufende Leihen und einmalige Rückkehr sind in der Regression belegt. Beide Mehrjahresläufe haben Saison 2030/31 erreicht.
+
+#### F · Langzeitbefund zu Spieler-IDs · nach 78230d6
+
+Seed 3303 hat 2031/32 erreicht. Seed 3302 erkannte am fünften Saisonwechsel eine doppelte Spieler-ID. P59 sichert die ID-Vergabe neuer Spieler gegen vorhandene IDs und lässt bestehende Spielerzuordnungen unangetastet. P58 erhält Kreditentwürfe beim Ansichtswechsel und ist in beiden Browsern geprüft. Die TEST-Auslieferung bleibt bis zur erfolgreichen Langzeitregression offen.
+
+#### F · ID-Kollision reproduziert und gezielt geprüft · nach 9fcc098
+
+Build 3602 reproduziert unter gleicher Testuhr und gleichem Zufallswert eine doppelte ID und lehnt den Testspielstand danach ab. Der korrigierte Build lädt beide Spieler mit getrennten IDs in Chromium und WebKit. Gezielter Saisonwechsel prüfte außerdem Aufstieg, Abstieg, Vertragsablauf und Kapitänshistorie. Eine eingegebene Verletzung blieb nach genau einer Meldung und Wiederaufnahme korrekt bestehen.
+
+#### F · Technischer TEST-Kandidat freigegeben · nach f735db8
+
+P01–P54 und neue Befunde P55–P60 sind mit Status und Belegen erfasst. Chromium und WebKit decken 62 Unterregister an neun Zielgrößen ab. Zwei Testkarrieren erreichten 2031/32. Seed 3302 bestand nach Korrektur der Spieler-ID-Kollision. P60 bündelt die Beobachtungsliste und ist in beiden Browsern geprüft. Die noch offenen Altwerkzeuge und Sonderdialoge sind in der Funktionsmatrix bewertet. Die physische iPhone-Abnahme steht aus.
+
 ## Aktueller Einstieg – Version 3.6.2 TEST
 
 rublmc/FCM-TEST · dev/v3.6.2 · candidates/v3.6.2 · Build 3602. Ausgangsbranch dev/v3.6.1 bei 4e004b5ad74fa2e7d1f9b92ff8e2d9304435e57f, ausgelieferte Referenz e2fa210. Das geprüfte Archiv 3.6.1 und /FCM-TEST/test-v3601/ dienen der Wiederherstellung. Ziel /FCM-TEST/test-v3602/.
 
 Eigenständige statische PWA, Service Worker und versionsgebundene IndexedDB. kernel.js wird aus 2.3.3 und den Bridges unter reports/v3.6.2 mit acorn und eslint-scope erzeugt. cache.py aktualisiert die Integritätsliste. Playwright prüft Chromium und WebKit. Michi bestätigte 242 für 3.6.1. Die laufende Entwicklung folgt ausschließlich P21–P27. Dauerregel zur KI-Übergabe gilt unbefristet. Persönliche Abnahme und Live-Freigabe offen.
 
-Aktuell E · Technische Abnahme. P21–P27 in Chromium und WebKit mit fünf mobilen Breiten und PC geprüft. Reiter, Rollenwert, echte Leihe und Sponsorverlängerung, Paketwappen und Fallbacks bestanden. Live, Positionen, Wettbewerbe, Stadion, Training, Postfach und Nationalpfad gezielt regressionsgeprüft. Audioroutinen bytegleich, 242 mit neutraler MP3 technisch geprüft. Getrennte Datenbanken, Offline-Grafik, Worker-Update und JSON-Kopie 3.6.1 bestanden. Berichte und Screenshots unter reports/v3.6.2.
+Aktuell 3.6.2 TEST · öffentliche Prüfung bestanden. Ausgelieferter Kandidat 91dbaa496462a32a120851d2996999185e8cda14, FCM-TEST Pages Workflow 7aae955, Lauf 51166886155. Testlink https://rublmc.github.io/FCM-TEST/test-v3602/. HTTP 200 und 37 Dateien bytegleich. 3.6.1 weiterhin verfügbar und 35 Dateien bytegleich. Installierbarkeit in regulärem Chromium-Profil ohne Fehler, Offline-Wiederaufnahme der öffentlichen PWA in Chromium und WebKit, eigener Scope sowie Karriere- und Paketdatenbanken bestätigt. ZIP c312768972c38235e03713d3a2f406684ce4d27ca0a78f45ac5d4a863375d6ce, 37 Dateien und Offline-Start nach Wiederherstellung geprüft. Vollständige KI-Übergabe und Roadmap im versionierten Quellstand und seinem ZIP. Nachweise, Wappenlücken und Vorher-Nachher-Bilder unter reports/v3.6.2. Live-Zugriffe und Veröffentlichungsfreigabe waren nicht Teil des Deployments.
 
-Nächster Schritt Versionsstand samt vollständiger Übergabe und Roadmap sichern, entpackt prüfen und ausschließlich als FCM-TEST-Preview bereitstellen.
+Nächster Schritt Persönliche Abnahme durch Michi abwarten. Die ursprünglichen offenen Funktionsbereiche der Roadmap bleiben einer späteren gemeinsamen Entscheidung vorbehalten.
 
 ### Entwicklungsverlauf 3.6.2
 
@@ -35,6 +83,10 @@ Ursache ist die Beschränkung der Projektion auf GameState.clubs. Externe IDs we
 #### E · Technische Abnahme · nach df91658
 
 P21–P27 in Chromium und WebKit mit fünf mobilen Breiten und PC geprüft. Reiter, Rollenwert, echte Leihe und Sponsorverlängerung, Paketwappen und Fallbacks bestanden. Live, Positionen, Wettbewerbe, Stadion, Training, Postfach und Nationalpfad gezielt regressionsgeprüft. Audioroutinen bytegleich, 242 mit neutraler MP3 technisch geprüft. Getrennte Datenbanken, Offline-Grafik, Worker-Update und JSON-Kopie 3.6.1 bestanden. Berichte und Screenshots unter reports/v3.6.2.
+
+#### 3.6.2 TEST · öffentliche Prüfung bestanden · nach 91dbaa4
+
+Ausgelieferter Kandidat 91dbaa496462a32a120851d2996999185e8cda14, FCM-TEST Pages Workflow 7aae955, Lauf 51166886155. Testlink https://rublmc.github.io/FCM-TEST/test-v3602/. HTTP 200 und 37 Dateien bytegleich. 3.6.1 weiterhin verfügbar und 35 Dateien bytegleich. Installierbarkeit in regulärem Chromium-Profil ohne Fehler, Offline-Wiederaufnahme der öffentlichen PWA in Chromium und WebKit, eigener Scope sowie Karriere- und Paketdatenbanken bestätigt. ZIP c312768972c38235e03713d3a2f406684ce4d27ca0a78f45ac5d4a863375d6ce, 37 Dateien und Offline-Start nach Wiederherstellung geprüft. Vollständige KI-Übergabe und Roadmap im versionierten Quellstand und seinem ZIP. Nachweise, Wappenlücken und Vorher-Nachher-Bilder unter reports/v3.6.2. Live-Zugriffe und Veröffentlichungsfreigabe waren nicht Teil des Deployments.
 
 ## Aktueller Einstieg – 22.12.2026, Version 3.6.1 TEST
 
@@ -509,3 +561,43 @@ Michi bestätigt: „Das Grundrauschen funktioniert.“ P17 kontinuierliches Sta
 
 ## Codex-Arbeitsauftrag 3.6.2 – vorbereitet
 Michi beauftragt die Erstellung des Arbeitsauftrags einschließlich ergänzender Verbesserungsvorschläge. Ziel dev/v3.6.2, candidates/v3.6.2, Build 3602, vorgesehener Testpfad /FCM-TEST/test-v3602/. Sol Mittel empfohlen. Pakete A P21 Taktikreiter trennen, Rollen/Prozentwerte, Voreinstellung und Anzeigepräzision prüfen; B P22–P25 Wappen in Transfers und laufenden Leihen, eigene Vereinsspalten entfernen, Vereinslos, Vertragsrestlaufzeit prüfen; C P26 Sponsoren-Schaltfläche und Überschrift/Kacheln; D P27 zentrale ligaunabhängige Wappen über bestehendes Grafikpaket, stabile IDs, eindeutige Aliase, neutrale Fallbacks, Flaggen konsistent, keine neuen Ligen; E Einzeltests, gezielte Regression, mobile Lesbarkeit, Vorher-Nachher-Bilder, getrennte PWA/Spielstände/Cache/Worker, geprüftes ZIP und SHA. P17 persönlich bestätigt, Audiolösung schützen. Dauerhafte KI-Übergabe bei relevanten Zwischenständen und im neuen versionierten Quellstand/ZIP, alte Archive unverändert. Keine automatische Folgeversion, ursprüngliche Restintegration separat nach persönlicher Abnahme bewerten. Auftrag im Chat erstellt, keine Programmierung durch diese Dokumentation, keine Live-Freigabe. Programmierstart erst nach ausdrücklicher Beauftragung.
+
+
+## Persönlicher Test 3.6.2 – 23.12.2026 / geplante 3.6.3
+Keine Live-Freigabe. Screenshots IMG_5550–5557: P28 Zentrale nächstes Spiel nur Wappen; Celtic-Wappen persönlich sichtbar. P29 Wettbewerbe/Tabelle/Spielplan/Ergebnisse/Nationalteams entflechten; match.js 180–188 bestätigt doppelte Tabellen, Fixtures und Torschützen; bevorstehende Spiele vs abgeschlossene Ergebnisse trennen, eigene Wettbewerbe im Wettbewerbe-Tab, alle Tabellen/Torschützen im Tabelle-Tab, Pokale ohne Tabelle sinnvoll behandeln. P30 NLZ-Ausbau prüfen: club.js 168–169 zeigt Ausbauaktion nur ohne laufendes Projekt; Screenshot zeigt laufenden Ausbau bis 25.02.2028. Status und Sperrgrund klar anzeigen, Start nach Abschluss und tatsächlichen Ausbau prüfen, keine parallelen Projekte erfinden. P31 Training Übersicht rein informativ, Trainingsplan editierbar; team.js 206–207 trennt bereits Inhalte im Quellcode, Nutzer meldet dennoch Doppelung: realen Ablauf/Navigation/Altpfade prüfen. P32 funktionslose individuelle Layoutkonfiguration samt Zahnrädern und alten Zugängen entfernen, keine anderen Einstellungen oder Spielstände beschädigen. P33 Stärke auf Bank/Tribüne ergänzen, vorhandene Bewertungsformel nutzen. P34 Vertragsliste einheitliches responsives Raster, keine zeilenabhängigen Layoutwechsel. P35 Live-Bank nach Wechsel: Freier Platz über volle Breite kompakt, keine Buchstabenumbrüche; Wechselregeln unverändert, auch 0–5 Wechsel testen. P36 vollständige systematische Prüfung aller Routen und Untertabs auf doppelte, tote oder alte UI und fehlende Aktionen, inklusive Jugend/Scouting, Kapitänshistorie (aktueller Kapitän erscheint auch als ehemaliger: Historie prüfen, nicht blind löschen), Trainingsspaltenabstände. Bestehende Funktionen erhalten. Keine neuen großen Features in diesem Korrekturpaket. Technische Abnahme Chromium/WebKit und persönliche iPhone-Abnahme vor Live; keine Veröffentlichung ohne separate ausdrückliche Freigabe. Restumfang der ursprünglichen Roadmap bleibt offen und ist vor Live-Entscheidung transparent zu bewerten. Noch keine Programmierung beauftragt oder ausgeführt.
+
+
+### Ergänzende Prüfung 3.6.2 / 3.6.3
+P37 Trainingsspalten mit langen Einheiten und ausreichendem Abstand. P38 Jugendkarten kompakt und konsistent, Aktionen erhalten. P39 Kapitänshistorie bei Wiederwahl prüfen (bereits Teil P36). P40 Ergebnisse initial zuletzt abgeschlossenen Spieltag, Spielplan nächsten offenen Termin; match.js 177 und 292 bestätigen Default Index 0; manuelle Auswahl erhalten. P41 Überschrift Aktuelle Nachrichten ohne unschöne Worttrennung. P42 durchscheinende untere Navigation auf iPhone prüfen, Inhalte und Safe Area sauber trennen. P43 einheitliche Anzeigepräzision je Ansicht ohne Änderung der Berechnung. Ergänzende P36-Quellcodeprüfung: club.js Jugend/Talentsichtung mehrfach, Sponsoren Verhandlungen enthalten Verträge/Angebote, Finanzansichten überschneiden sich; match.js Live-Ticker und Spielverlauf gleiche Ereignisliste; career.js Einstellungen enthalten alte Layoutaktion; team.js Kader-Verträge vs Transfer-Vertragsverwaltung. Funktionale Doppelungen entfernen, sinnvolle Zusammenfassungen und Querverweise erhalten. Keine ungeprüfte Löschung von Funktionen. Vollständige Laufzeitprüfung weiterhin offen; keine Live-Freigabe oder Programmierung.
+
+## KI-Übergabe – unabhängige QA v3.6.2, 23.12.2026 (aktuell)
+
+**Status: keine Live-Freigabe, keine Spielcodeänderung, kein neuer Feature-Auftrag.** Michi hat nur die unabhängige Prüfung und Aktualisierung dieser beiden zentralen Dokumente beauftragt. Nicht automatisch programmieren, keine Veröffentlichung und keine Änderung von Kandidat, ZIP, Pages oder Live-Pfad. Nächsten Auftrag ausdrücklich abstimmen; Vorschlag reines Stabilisierungs-/Regressionspaket 3.6.3, keine großen Erweiterungen.
+
+### Verbindliche Befundquelle
+`FCM_ROADMAP_BIS_4.0.0.md`, Abschnitt „Unabhängige Qualitätsprüfung 3.6.2 – 23.12.2026 (Fortsetzung, keine Live-Freigabe)“, Commit c3735683b957305cc063e25335510ca3576aac25: vollständige priorisierte Liste P28–P54 mit Reproduktion, Dateipfad/Zeilen, Ursachen bzw. Hypothesen, Lösungsrichtung und Abnahmekriterien, P01–P43 Status, Abdeckungsmatrix und offene Prüfungen. Frühere Abschnitte/Historie bleiben gültige historische Belege, neuere Statusangaben gehen bei Widerspruch vor. B = Browser bestätigt, Q = Quellcode, N = Nutzer, H = historisch, O = offen, I = sinnvolle Überschneidung; Prio A vor Live.
+
+- Branch dev/v3.6.2 vor Dokumentation 1634f61236b96cf4017e56a9009a89dda3676fc0; Kandidat `candidates/v3.6.2/`, Test https://rublmc.github.io/FCM-TEST/test-v3602/ (91dbaa496462a32a120851d2996999185e8cda14), Referenz `candidates/v2.3.3-release/`. Kandidaten sind Verzeichnisse, keine Branch-Refs.
+- Isolierter QA 3602, SV Darenhain, fiktive Datenbank alle Länder, Desktop Chrome 1363×936. 17 Hauptbereiche und 62 Untertabs sichtbar geöffnet, nicht jede Aktion/Zustandskombination. Vollständiges erstes Spiel (08.08.2026, 2:1 für Ravelried), Wechsel, Halbzeit, Interview, Bericht, Autosave/Reload und Öffnen. Keine echten/persönlichen Spielstände benutzt. Kein neu durchgeführter realer iPhone-, WebKit-, Offline-, Migrations- oder Langzeittest. Historische Nachweise `reports/v3.6.2/ABNAHME.md` davon unterscheiden. Neue Belege sind reproduzierbare DOM-/Textbefunde plus Quellcode, keine neuen Screenshotdateien.
+
+### Wichtigste Befunde vor Live
+1. P44 (A, B/Q): Vertragsaufgabe aus Zentrale springt in zuvor gewählten Markt-Tab Personal statt Verträge. `career.js:44–46`, `app.js:113`; verbindliche Route+Tab-Ziele für Aufgaben/Querverweise.
+2. P45 (A, B/Q): Suche Seite 2, Spieler Wiranas Sorungrund beobachten; Transfer-Beobachtung leer, Scouting-Merkliste enthält ihn. `club.js:31,50–80,246`, `kernel.js:22592–22602`; getrennte/geklammerte Seitennummern, Grenzwerte 0/1/40/41+.
+3. P46 (A, B/Q): Sponsorenverhandlung erscheint samt Aktionen auch auf Finanzen, potenzielle Formularüberschneidung. `club.js:33–48,196–200,247–253`; ein eindeutiger Zuständigkeitsbereich, Zustand/Abbruch/Angebot und genau-einmal Buchung testen; keine falsche Buchung bisher belegt.
+4. P47 (A, B/Q): Direktvorbereitung zweites Spiel – drei Klicks (Zur Begegnung → Zur Spielvorbereitung → Zur Begegnung) bis zum Live-Ansprachebildschirm. `app.js:76–89`, `kernel.js:22115–22129,16098–16158,22168`, Referenz `navigation.js:121–125`; Zustandsübergänge vereinheitlichen, kein Doppelstart.
+5. P29/P40 (A, B/Q/N): Tabelle, Spielplan, Ergebnisse und Torschützen im Wettbewerbsbereich redundant; nach ST1 Default weiterhin ST1 im Spielplan. `match.js:173–188,292`, `kernel.js:22304–22322`; klare fachliche Trennung, zuletzt beendet vs nächster offener Termin, manuelle Auswahl erhalten.
+6. P32 (A, B/Q/N): altes Zentrale-Layout-Zahnrad tatsächlich wirksam und persistent. `app.js`, `career.js`, `team-actions.js`, `team.js`; nach Michis Wunsch alte individuelle Layoutkonfiguration entfernen, Save-Kompatibilität/übrige Einstellungen schützen.
+7. P33/P35 (A, Q/N bzw. B/Q/N): Stärke auf Aufstellungsbank/Tribüne fehlt; nach Wechsel freie Live-Bankzeile ca.86 statt 44 px, schmale 20,8-px-Spalte. `team.js:116–120`, `match.js`, `design.css`; gleiche Stärkeprojektion und kompakter freier Platz, Wechselregeln unverändert.
+8. P53 (A, Q/O): Referenz `league.js:1262,1404` Vereins-/Spieldetails, Kandidat `match.js:180–182` keine entsprechenden Zelllinks. `actions.js:129–130` Platzhalter. Alte Fan-/Trainer-/Karriere-/Verwaltungswege aus 2.3.3 noch nicht vollständig zugeordnet. Funktionsmatrix je Altaktion einschließlich Alternativweg, absichtlicher Auslassung oder Regression prüfen; keine unautorisierte Neuerfindung.
+9. P30 NLZ ist nicht grundsätzlich kaputt: Start 9 Mio. bei Stufe3 erfolgreich, Fertig 03.12.2026, Kosten 70k monatlich; paralleler Ausbau beabsichtigt gesperrt. Status/Sperrgrund verbessern und Abschluss praktisch testen. P31 Training im frischen Spiel keine Doppelbedienung bestätigt; manuelle Modi offen.
+10. P48 Kalender Übersicht/Monat identisch, P49 Jugend/Talentsichtung mehrfach, P50 Sponsorangebote/Verhandlungen mehrfach, P51 Live-Ticker/Spielverlauf identische Liste; P52 gleichnamige Liga-Staffeln mehrdeutig; P54 Talentsichtung kann im Grenzfall still abbrechen (Code). P28/P34/P37–43 siehe Roadmap. Legitimes Lesen vs Handeln (Kader/Markt, Zentrale/Postfach, Finanzenübersicht) nicht blind entfernen. P39 Kapitän kann nach Wiederwahl legitim in Historie und aktuell stehen.
+11. Performance-Risiko: Konferenz 40 Querbegegnungen, 53 Tabellenzeilen insgesamt, 885 Elemente im Hauptbereich; vollständige Tick-Renderpfade `app.js:28–38,193–208`. Noch kein nachgewiesener Performancefehler auf iPhone. Vor Optimierung messbare Baseline. P17 Grundrauschen von Michi bestätigt, schützen.
+
+### Nächste Schritte und Übergaberegel
+- A-Punkte in Roadmap bestätigen/beheben lassen, B-Punkte planen; erst danach isolierte technische Abnahme und persönliche iPhone-Abnahme. Status und Reproduktionsbelege je P-ID fortschreiben. Keine neue Version erzeugen ohne Auftrag.
+- Noch offen: alle Dialogzweige, manuelles Training, Kapitänsperioden, NLZ-/Stadionfertigstellung, echte Transfers/Leihen/Verlängerungen/Sponsorabschluss/Kredit, Nationalteams, Pokal/Europa/Saisonwechsel/Langzeit, alle Altpfade 2.3.3, Live-Sonderfälle und Genau-einmal-Abrechnung, Import/Export und Migration, Speichertrennung einschließlich Offline/Worker, Grafik-/Soundpakete, tatsächliche mobile Darstellung und belastbare Performance. Keine vollständige unabhängige Funktionsparität behaupten.
+- Persönliche Abnahme plus separate ausdrückliche Live-Freigabe zwingend. Keine automatische Veröffentlichung. Historische P01–P27-Befunde nicht überschreiben oder ungeprüft erneut als bestanden markieren. Die vollständige Roadmap ist maßgebliche Mängelliste; diese Übergabe dient dem schnellen, konsistenten Wiedereinstieg.
+
+
+## Codex-Arbeitsauftrag 3.6.3 – vorbereitet am 23.12.2026
+Michi beauftragt die Erstellung des Arbeitsauftrags für eine reine Stabilitätsversion. Auftrag im Chat erstellt, keine Programmierung durch diese Dokumentation. Ziel dev/v3.6.3, candidates/v3.6.3, Build 3603, separater TEST-Pfad /FCM-TEST/test-v3603/. Pakete A kritische Fehler P44–47; B Wettbewerbe P29/P40/P52 und Funktionsparität P53; C Doppelungen/Alt-UI P32/P31/P37/P48–51/P54/P36; D Darstellung P28/P30/P33–35/P38–39/P41–43; E messbare Performance und gezielte Bereinigung; F technische Abnahme P01–54, neue Befunde ab P55, Funktionsmatrix 2.3.3, Chromium/WebKit, Mehrjahresläufe bis mindestens 2031/32, Spielstandkopien/Migration, isolierte PWA/Offline/Worker/Pakete, Soundregression. Eindeutige Bestandsregressionen beheben, unklare oder bewusst entfernte Funktionen vor Wiedereinführung abstimmen. Design 3.0.0, Stärke, Balance, Audio und persönliche Spielstände schützen. Zwischencommits, beide zentralen Dateien laufend aktualisieren, Berichte reports/v3.6.3, versioniertes ZIP mit SHA und aktueller Übergabe, tatsächliche TEST-Auslieferung verifizieren. Persönliche iPhone-Abnahme und separate Live-Freigabe zwingend; keine automatische Folgeversion oder Live-Änderung. Empfohlen stärkstes verfügbares Codex-Programmiermodell mit hohem Denkaufwand. Programmierstart erst durch ausdrücklichen Auftrag an Codex.

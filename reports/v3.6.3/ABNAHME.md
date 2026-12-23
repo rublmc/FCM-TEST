@@ -1,6 +1,6 @@
 # Technische Abnahme · FC Manager 27 3.6.3 TEST
 
-**Prüfstatus: in Arbeit.** Branch `dev/v3.6.3`, Kandidat `candidates/v3.6.3`, Build 3603. Ausgangsbranch zum Beginn `18a8c84fc47274a1b089afb51302e9cae7c1d2c4`, ausgelieferter 3602-Stand `91dbaa496462a32a120851d2996999185e8cda14`. Vorherige Testversionen und das Live-Repository sind vom Entwicklungsbranch getrennt. Persönliche iPhone-Abnahme ausstehend.
+**Technische Abnahme für den isolierten TEST-Kandidaten bestanden, mit den dokumentierten Beleggrenzen.** Branch `dev/v3.6.3`, Kandidat `candidates/v3.6.3`, Build 3603. Ausgangsbranch zum Beginn `18a8c84fc47274a1b089afb51302e9cae7c1d2c4`, ausgelieferter 3602-Stand `91dbaa496462a32a120851d2996999185e8cda14`. Vorherige Testversionen und das Live-Repository sind vom Entwicklungsbranch getrennt. Persönliche iPhone-Abnahme ausstehend.
 
 ## P01–P54
 
@@ -11,7 +11,7 @@
 | P01 Dynamische Feldstärke | D gleicht sichtbare Stärke mit der vorhandenen Formel ab. Weitere Formationswechsel in Funktionsregression. |
 | P02 Positionen, Nachname, Trikot | Bestehende Anzeige in Browserinventur; historische Abnahme. |
 | P03 Mini-Ligatabelle | Historisch sieben Mannschaften, Anzeige in Zentrale erhalten. |
-| P04 Simulationsdatum | Browserinventur und Kalenderfortschritt; Anzeige verwendet den Simulationsstand. |
+| P04 Simulationsdatum | Browserinventur und Kalenderfortschritt. Die Anzeige verwendet den Simulationsstand. |
 | P05 Trainingswoche / Heute | Historisch geprüft. Trainingsplan meldet weiterhin den aktuellen Simulationswochentag. |
 | P06 Trainingsansichten | C prüft Anzeige ohne Editierfelder, Umschalten manuell/Co und Fortsetzen mit gespeichertem Plan. |
 | P07 Nationalitätsnamen | Historisch getestet, Transfersuche und Länderfilter in Browserinventur erreicht. |
@@ -56,7 +56,7 @@
 | P46 Verhandlungen | A prüft Sponsorentwurf über Navigation hinweg, ohne Finanzformular. Entwurfssperre und Fachzuständigkeit für Spieler-, Personal-, Sponsor- und Kreditverhandlungen. |
 | P47 Spielvorbereitung | A prüft Wochenabschluss, Wechsel in die Managerzentrale und Begegnungsvorbereitung bis Voransprache. Regulärer Co-Trainer-Pfad über Langzeittests. |
 | P48 Kalender | C prüft Übersicht ohne Monatsduplikat, Monatswechsel und Tagesdialog. |
-| P49 Jugend / Scouting | C prüft getrennte Kaderliste und Talentsichtung, bestehende Scouting-Liveprojektion separat. |
+| P49 Jugend / Scouting | C prüft getrennte Kaderliste, Talentsichtung und Scouting. P60 bündelt die vollständige Beobachtungsliste im Transfermarkt. |
 | P50 Sponsoren | C prüft separate Listen und Verhandlungen, Verhandlungstest A. |
 | P51 Live-Ticker / Spielverlauf | Gemeinsames Ereignisprotokoll, acht Einträge im Ticker und separate Chronik. Keine zweite Darstellung des Spielfelds im Ticker. |
 | P52 Gleichnamige Staffeln | B prüft eindeutige Bezeichnungen und Auswahl. IDs bleiben fest. |
@@ -69,7 +69,8 @@
 - **P56** Die Schnellaktion „Transfers“ brach auf schmalen Bildschirmen innerhalb des Wortes um. Die Schnellaktionen bilden bis 430 px zwei Reihen.
 - **P57** Die Managerzentrale und das Vorbereitungsmodul verwenden dieselbe Aktion für den aktuellen Wochen- oder Begegnungszustand. Ein Umweg über die Zentrale löst die aktuelle Vorbereitung aus.
 - **P58** Der Kreditantrag behält gewählten Betrag und Laufzeit beim Wechsel der Finanzansicht und wird nach erfolgreicher Verarbeitung geleert.
-- **P59** Seed 3302 erreichte den letzten Saisonwechsel, an dem die Erzeugung eine vorhandene Spieler-ID wiederverwenden konnte. Der Generator prüft nur neue IDs gegen den aktuellen Spielerbestand. Die IDs vorhandener Spieler werden nie umgeschrieben. Der erzwungene Wiederholungsfall liefert in 3602 zwei gleiche IDs, gefolgt von einem abgewiesenen Wiederöffnen. In 3603 ergeben Chromium und WebKit zwei unterschiedliche IDs bei gleichen Testwerten für Alter und Stärke. Langzeitwiederholung läuft.
+- **P59** Seed 3302 erreichte den letzten Saisonwechsel, an dem die Erzeugung eine vorhandene Spieler-ID wiederverwenden konnte. Der Generator prüft nur neue IDs gegen den aktuellen Spielerbestand. Die IDs vorhandener Spieler werden nie umgeschrieben. Der erzwungene Wiederholungsfall liefert in 3602 zwei gleiche IDs, gefolgt von einem abgewiesenen Wiederöffnen. In 3603 ergeben Chromium und WebKit zwei unterschiedliche IDs bei gleichen Testwerten für Alter und Stärke. Der betroffene Seed 3302 erreichte nach der Korrektur Saison 2031/32 mit eindeutigen IDs und erneut geladenem Spielstand.
+- **P60** Scouting zeigt die Anzahl beobachteter Spieler und verlinkt direkt zur vollständigen Beobachtungsliste. Suchaufträge, Ergebnisse und Scoutberichte bleiben im Scouting. Chromium und WebKit prüften den Link bei zuletzt ausgewähltem Personalreiter.
 - Altes Vorschau-Kommando ohne erreichbaren Bedienpfad entfernt. Nachrichten mit abgelaufenem Angebot bleiben lesbar und zeigen den Status der Aktion.
 
 ### Änderungen an Doppelungen und Zugangspfaden
@@ -88,7 +89,7 @@ Sinnvolle Überschneidungen sind erhalten. Dazu zählen Kurzmeldungen mit Verlin
 
 ## Browser und Screenshots
 
-Chromium und Playwright-WebKit. 320×568, 375×667, 390×844, 430×932, 480×960, 1280×720, 1440×900, 1920×1080 und 844×390. Alle Unterregister bei 320, 390 und 844 im Querformat, an den weiteren Größen je Hauptansicht pro Modul. Die vier Live-Reiter bei allen Größen. Automatische Erfassung überprüfte Dokument, Tabellenzellen, Panels und Schaltflächen auf abgeschnittenen Inhalt. Zustandsbezogene Texte und Bedienelemente wurden zusätzlich in A–D abgefragt. Keine Gleichsetzung mit einem physischen Gerät.
+Chromium und Playwright-WebKit. 320×568, 375×667, 390×844, 430×932, 480×960, 1280×720, 1440×900, 1920×1080 und 844×390. Die Grundinventur prüfte alle Unterregister bei 320, 390 und 844 im Querformat. Der Ergänzungslauf deckte die übrigen 45 Unterregister an sechs weiteren Größen ab. Die vier Live-Reiter wurden bei allen Größen geprüft. Automatische Erfassung überprüfte Dokument, Tabellenzellen, Panels und Schaltflächen auf abgeschnittenen Inhalt. Zustandsbezogene Texte und Bedienelemente wurden zusätzlich in A–D abgefragt. Keine Gleichsetzung mit einem physischen Gerät.
 
 - Managerzentrale und Layoutpräferenz [vorher](screens/P28-P32-vor.jpg) · [nachher](screens/P28-P32-nach.jpg)
 - Wettbewerbe [vorher](screens/P29-vor.jpg) · [nachher](screens/P29-nach.jpg)
@@ -103,10 +104,14 @@ Chromium und Playwright-WebKit. 320×568, 375×667, 390×844, 430×932, 480×960
 - Verträge [vorher](screens/P34-vor.jpg) · [nachher](screens/P34-nach.jpg)
 - Live-Bank nach fünf Wechseln [vorher](screens/P35-vor.jpg) · [nachher](screens/P35-nach.jpg)
 - Live-Ticker [vorher](screens/P51-vor.jpg) · [nachher](screens/P51-nach.jpg)
+- Merkliste im Scouting [vorher](screens/P60-vor.jpg) · [nachher](screens/P60-nach.jpg)
 - Überschrift und Dock [vorher](screens/P41-P42-vor.jpg) · [nachher](screens/P41-P42-nach.jpg)
 
 [Ausführliche Prüfszenarien und Leistungsmessungen](TESTERGEBNISSE.md).
 
-## Freigabe und Rückfall
+## Bewertung und Freigabe
+
+Die belegten Einschränkungen lassen die isolierte TEST-Bereitstellung zu. Sie betreffen die persönliche Geräteprüfung, die Verfügbarkeit historischer Ereignisse und die in der Funktionsmatrix offenen Altwerkzeuge und Sonderdialoge. Für eine Live-Entscheidung werden Michis persönliche Prüfung und ausdrückliche Freigabe benötigt. Das Projekt bleibt bei 3.6.3.
+
 
 [Update-/Rückfallplan und persönliche Abnahmeliste](UPDATE-RUECKFALL.md). Veröffentlichungs- und Archivnachweise folgen nach Abschluss der technischen Prüfungen. Die gesicherte Version 3.6.2 bleibt der Rückfall. Die persönliche iPhone-Prüfung mit dem privaten Originalsound und eine separate Live-Freigabe stehen aus.

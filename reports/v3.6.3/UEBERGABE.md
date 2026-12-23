@@ -20,7 +20,7 @@
 | F Funktionsregression | `8bcd615` | Trainervertrag, Kredit, Transfers, seltene Spielabläufe, Performance, P56 |
 | F Einsatz aus der Zentrale | `78230d6` | P57 und Leih-/Sponsorenregression |
 
-P58 erhält den nicht abgesendeten Kreditantrag bei Navigation im aktiven Testspielstand. P59 sichert neue generierte Spieler-IDs gegen einen bereits existierenden Wert. Der erste Lauf mit Seed 3302 brach beim letzten Wechsel nach 2031/32 mit doppelter ID ab. Seed 3303 erreichte 2031/32. Die erzwungene Wiederholung mit fixierter Testuhr reproduziert die doppelte ID in 3602. Chromium und WebKit bestätigen getrennte IDs und erneutes Laden mit 3603. Der Langzeitlauf mit Seed 3302 wird nach der Korrektur neu geprüft.
+P58 erhält den nicht abgesendeten Kreditantrag bei Navigation im aktiven Testspielstand. P59 sichert neue generierte Spieler-IDs gegen einen bereits existierenden Wert. Der erste Lauf mit Seed 3302 brach beim letzten Wechsel nach 2031/32 mit doppelter ID ab. Seed 3303 erreichte 2031/32. Die erzwungene Wiederholung mit fixierter Testuhr reproduziert die doppelte ID in 3602. Chromium und WebKit bestätigen getrennte IDs und erneutes Laden mit 3603. Der Langzeitlauf mit Seed 3302 erreichte nach der Korrektur ebenfalls 2031/32. Beide JSON-Protokolle liegen unter tests. P60 führt den Zugang zur Beobachtungsliste im Scouting über einen direkten Link.
 
 [Einzelstatus P01–P54 und neue Befunde](ABNAHME.md), [Funktionsmatrix](FUNKTIONSMATRIX.md), [Testergebnisse](TESTERGEBNISSE.md), [Update-/Rückfallplan](UPDATE-RUECKFALL.md), [Bildvergleiche](screens) und [Rohprotokolle](tests).
 
