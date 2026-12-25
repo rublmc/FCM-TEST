@@ -568,3 +568,14 @@ Ausgangspunkt: technisch ausgelieferter 4.0.0-Kandidat `978ced283e8ad1b1e27c54f2
 - `kernel.js`: nur Versions- und Buildkonstante geändert, keine Änderung der Simulation, Audioereignisse, Spielstandstruktur oder Balance. Titel, PWA-ID, getrennte Datenbanken und Worker-Cache auf 4001 gesetzt; bestehende 4000/3603 bleiben unverändert.
 - Abnahme: reale simulierte Spiele in Chromium und WebKit, Torarten und Originaldaten, vollständiger Verlauf und archivierter Bericht, mobile Breiten 320/375/390/430 und Desktop 1280 px. Persönliche iPhone-/Originalsound-Abnahme ausstehend; keine neue Soundprüfung beansprucht.
 - Backup: `backups/FC_Manager_27_v4.0.1.zip` und SHA-256. Testskript und nähere Nachweise: `reports/v4.0.1/`. Erst nach tatsächlichem Pages-Bytevergleich und persönlicher Abnahme zur weiteren Freigabe vorlegen. Keine automatische Live-Veröffentlichung.
+
+
+## 4.0.1 TEST · Auslieferung erfolgreich geprüft · 25.12.2026
+
+[Spielbare TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4001/) · Kandidat `b3a16a74a2a55173bb41325e45f20637664a45ab` · TEST-Pages-Commit `4d86ef5b38219b03157af6371c519cdb8521cbe4` · [Workflow 51829920515](https://github.com/rublmc/FCM-TEST/actions/runs/51829920515) erfolgreich.
+
+Chromium 151 und WebKit 26.5 haben echte eigene und gegnerische Treffer im aktuellen Ticker, vollständigen Verlauf und archivierten Bericht geprüft. Mobile 320/375/390/430 und PC 1280 px bestanden. Beide Browser starteten die öffentliche Adresse mit Build 4001 und legten getrennte Testkarrieren an. 34/34 Kandidatendateien plus Startseite stimmen über HTTPS byteweise überein; 4000 ebenfalls 34/34 unverändert. Chromium offline erfolgreich; WebKit mit echter Server-Nichtverfügbarkeit (503) erfolgreich, Playwright-Offline-Emulation hatte einen internen Navigationsfehler. Keine Änderung der Audio-/Simulationsfunktionen. Persönlicher Originalsound- und iPhone-Test offen. Live-Repository weiterhin `a2deab0c8cd2971b8c1eb5341f933078d1542b42`; keine Live-Freigabe.
+
+Backup [ZIP](backups/FC_Manager_27_v4.0.1.zip) mit SHA-256 `ea31e10146c560ac95f584166942f15a3e50ef1b8bbaa408f9237e8b9437c919`, CRC und vollständiger Byte-Wiederherstellung geprüft. Die im ZIP enthaltene Kandidaten-Dokumentation wurde vor Pages-Veröffentlichung fixiert; das aktuelle Auslieferungsprotokoll steht im Entwicklungsbranch.
+
+[Abnahme](reports/v4.0.1/ABNAHME.md) · [Auslieferung](reports/v4.0.1/AUSLIEFERUNG.md). Nächster Schritt: Michis persönliche Abnahme, kein eigenständiger Folgeauftrag oder Live-Release.
