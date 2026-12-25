@@ -1,0 +1,4 @@
+chromium game 1 score 1 2 goals 3 types opp-goal,goal
+chromium recent goals visible 2
+chromium offline navigation PASS
+chromium 151.0.7922.34 PASS recent ticker, full ticker, archived history, five viewport widths, reload, manifest and cache; no pageerrors
