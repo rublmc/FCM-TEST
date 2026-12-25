@@ -1,5 +1,16 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.0.2 · Codex-Auftrag vorbereitet · 25.12.2026
+
+[Verbindlicher Auftrag mit Prioritäten und Abnahmekriterien](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md). Noch nicht umgesetzt, keine Spielcodeänderung oder Live-Freigabe.
+
+- P1: Backup nach exakt fünf selbst absolvierten Spielen, dauerhafter slotbezogener Reset ausschließlich nach bestätigter Sicherung, nicht bei Abbruch/Fehler; Reload und Wiederherstellung testen.
+- P2: Ansprache-Humor an zulässige Paketvarianten anschließen, Zufall und Soundregressionen prüfen; vorhandenen Vereinsmarkt schützen.
+- Nationaltrainerangebote häufiger und abgestuft nach tatsächlicher Trainerleistung; vorgeschlagene Zielwerte 1–2/Spielzeit bei etablierten und 2–3 bei erfolgreichen Trainern, kein Leistungsbuff der Mannschaft. Kontrollierte statistische und echte Browser-Saisonläufe.
+- Privates Grafikpaket separat erweitert: 671 Altdateien bytegleich, 41 neue Bilder (39 SPFL, 2 kleinere bereitgestellte FootyLogos-PNGs), 712 Bilddateien/776 Zuordnungsschlüssel. Chromium 151 und WebKit 26.5: Import, 42/42 schottische x_/fr_-IDs, Bilddekodierung und Celtic/Bodø/Rangers/Hearts-Aliasse ohne Warnungen. SHA-256 6d15bd4877448b40238ea9d05483d3a04cc4f4081cf8e17fde3d7d60df4a17e2. Keine Bildbytes auf GitHub. Acht fehlende IDs aus synthetischem Amateur-Fallback; keine fremden Originalwappen blind zuordnen. Stabile neutrale Ersatzwappen umsetzen; tatsächliche private Datenbank und Ansichten noch vollständig abgleichen. Keine neue schottische Liga beauftragt.
+- Isolierter Build 4002 und persönliche Abnahme vor jeder Live-Freigabe.
+
+
 ## 4.0.1 TEST · Unabhängige Nachprüfung der vier Punkte · 25.12.2026
 
 [Detailbericht mit reproduzierbaren Browserbefunden, Quellcodepfaden, Ursachen, Prioritäten und Abnahmekriterien](reports/v4.0.1/NACHPRUEFUNG-4-PUNKTE.md). Chromium 151 + WebKit 26.5, isolierte Testspielstände der unveränderten Kandidatenkopie `b3a16a74a2a55173bb41325e45f20637664a45ab`. Kein Spielcode, keine Live-/TEST-Pages-Änderung.
