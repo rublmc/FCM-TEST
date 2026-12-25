@@ -556,4 +556,4 @@ Abschluss der internen Browser- und Langzeittests für den 4000-Quellstand. Beid
 
 ### Geprüfte TEST-Auslieferung 4.0.0
 
-Kandidat 978ced283e8ad1b1e27c54f2fdc0c7fbcc304fe8 ist auf dem separaten TEST-Pfad installiert und offline geprüft worden. Die 34 Kandidatendateien stimmen über HTTPS byteweise überein. Der Rückfall über das geprüfte ZIP ist möglich. Der Live-Ausgangsstand a2deab0 ist unverändert. Persönliche iPhone-/Originalsound-Abnahme und separate Live-Freigabe stehen aus. [Auslieferung und Nachweise](reports/v4.0.0/AUSLIEFERUNG.md)
+Kandidat 978ced283e8ad1b1e27c54f2fdc0c7fbcc304fe8 ist auf dem separaten TEST-Pfad bereitgestellt. Installierbarkeit und Offline-Nutzung wurden technisch geprüft. Die 34 Kandidatendateien stimmen über HTTPS byteweise überein. Der Rückfall über das geprüfte ZIP ist möglich. Der Live-Ausgangsstand a2deab0 ist unverändert. Persönliche iPhone-/Originalsound-Abnahme und separate Live-Freigabe stehen aus. [Auslieferung und Nachweise](reports/v4.0.0/AUSLIEFERUNG.md)
