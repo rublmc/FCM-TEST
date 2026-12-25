@@ -1,0 +1,31 @@
+{
+  "name": "FC MANAGER 27 TEST 4.0.1",
+  "short_name": "FCM 4.0.1",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030d16",
+  "theme_color": "#030d16",
+  "icons": [
+    {
+      "src": "app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./test-4001",
+  "description": "Fußballmanager – auch als installierbare, offline verfügbare Web-App"
+}

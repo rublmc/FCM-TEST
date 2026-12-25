@@ -557,3 +557,14 @@ Abschluss der internen Browser- und Langzeittests für den 4000-Quellstand. Beid
 ### Geprüfte TEST-Auslieferung 4.0.0
 
 Kandidat 978ced283e8ad1b1e27c54f2fdc0c7fbcc304fe8 ist auf dem separaten TEST-Pfad bereitgestellt. Installierbarkeit und Offline-Nutzung wurden technisch geprüft. Die 34 Kandidatendateien stimmen über HTTPS byteweise überein. Der Rückfall über das geprüfte ZIP ist möglich. Der Live-Ausgangsstand a2deab0 ist unverändert. Persönliche iPhone-/Originalsound-Abnahme und separate Live-Freigabe stehen aus. [Auslieferung und Nachweise](reports/v4.0.0/AUSLIEFERUNG.md)
+
+
+## 4.0.1 TEST · 25.12.2026 · Toranzeige (gezielter Auftrag von Michi)
+
+Ausgangspunkt: technisch ausgelieferter 4.0.0-Kandidat `978ced283e8ad1b1e27c54f2fdc0c7fbcc304fe8`, aktueller Entwicklungsstand `86183813dc4f6a6a0516042ae31df70e9e7e6ae4`. Ausschließlich neuer Branch `dev/v4.0.1`, Kandidat `candidates/v4.0.1`, Build 4001. Zielpfad `/FCM-TEST/test-v4001/`; die erfolgreiche HTTPS-Prüfung wird separat im Auslieferungsprotokoll nachgetragen. Keine Live-Freigabe.
+
+- `match.js`: gemeinsame Ereignisdarstellung für Liveticker, Live-Spielverlauf und gespeicherten Spielbericht. Eigene Tore grün, Gegentore rot; zusätzlicher Textmarker, ein Fußballsymbol, tatsächlicher Ereignis-Spielstand und vorhandener Torschützentext (inkl. etwaiger Vorlage). Neutrale Fremdspiele erhalten keine falsche eigene Zuordnung. Fehlende historische Daten werden nicht erfunden. Elfmeterschießen behält Klammern um den Zwischenstand.
+- `design.css`: ausschließlich Zielzeilen im bestehenden Layout hervorgehoben. Andere Ereignisse unverändert; Spielername darf natürlich umbrechen.
+- `kernel.js`: nur Versions- und Buildkonstante geändert, keine Änderung der Simulation, Audioereignisse, Spielstandstruktur oder Balance. Titel, PWA-ID, getrennte Datenbanken und Worker-Cache auf 4001 gesetzt; bestehende 4000/3603 bleiben unverändert.
+- Abnahme: reale simulierte Spiele in Chromium und WebKit, Torarten und Originaldaten, vollständiger Verlauf und archivierter Bericht, mobile Breiten 320/375/390/430 und Desktop 1280 px. Persönliche iPhone-/Originalsound-Abnahme ausstehend; keine neue Soundprüfung beansprucht.
+- Backup: `backups/FC_Manager_27_v4.0.1.zip` und SHA-256. Testskript und nähere Nachweise: `reports/v4.0.1/`. Erst nach tatsächlichem Pages-Bytevergleich und persönlicher Abnahme zur weiteren Freigabe vorlegen. Keine automatische Live-Veröffentlichung.
