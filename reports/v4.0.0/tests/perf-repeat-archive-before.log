@@ -1,0 +1,4 @@
+{"reports":64,"measurements":{"Spielanalyse":{"median":0.6999999999534339,"max":39},"Spielverlauf":{"median":0.39999999990686774,"max":2},"Spielerbewertungen":{"median":0.4000000001396984,"max":4.899999999906868}}}
+chromium perf-archive before OK
+{"reports":64,"measurements":{"Spielanalyse":{"median":0.6999999999534339,"max":37.199999999953434},"Spielverlauf":{"median":0.5,"max":4.599999999860302},"Spielerbewertungen":{"median":3.2999999998137355,"max":139.9000000001397}}}
+chromium perf-archive before OK

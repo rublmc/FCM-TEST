@@ -547,3 +547,5 @@ Ausgang 9ab22ae, Branch dev/v4.0.0, Build 4000. Neue Befunde P61–P64, einschli
 ### Technischer Zwischenstand 4.0.0
 
 P65 ergänzt Regression und Behebung des doppelten Presseaufrufs. Browsermatrix, Spielstandmigration, lokaler Updateversuch mit drei Paketarchiven und 3603/4000-Speichertrennung dokumentiert. Die Mehrjahresläufe und die abschließende Sicherung laufen bis zur technischen Freigabeschranke weiter. [Prüfbericht](reports/v4.0.0/ABNAHME.md)
+
+Neutraler Ton und alle drei Crossfade-Modi einschließlich Reload, Formationen, Vertragsziele und Verlängerung mit anschließendem Elfmeterschießen sind neu geprüft. Testprofile bestätigen je Ereignis eine Ergebnisübernahme, Presseantwort oder Saisonbuchung. Der vollständige Status aller Punkte und die gemessenen Unterschiede zur 3.6.3-Referenz liegen in den [4.0.0-Berichten](reports/v4.0.0/ABNAHME.md).

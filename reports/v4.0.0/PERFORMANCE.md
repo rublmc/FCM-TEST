@@ -9,3 +9,18 @@ Erste Vergleichsmessung in Chromium mit sämtlichen Ländern und demselben synth
 | Spielersuche | 38,3 | 38,1 |
 
 Auf dem Host liefen parallel Langzeittests und Browser-Prüfungen. Diese Zahlen sind keine isolierte Geräte-Benchmark und erlauben keine Aussage über dauerhafte Beschleunigung oder Laufzeiten am iPhone. Live-Projektionen verbleiben weiterhin beim benötigten Reiter. Die neuen Ansichten für Fantermine und Speicherstatistik werden nur im zuständigen Bereich vorbereitet.
+
+In der Dialogmessung blieben nach zwei Aufwärm- und zwölf Öffnungs-/Schließvorgängen jeweils 4.634 DOM-Knoten und 61 registrierte Listener erhalten. Der nach GC erfasste Heap stieg bei beiden Versionen um rund 0,11 MB. Die mediane Zeit für Öffnen und Schließen lag bei 801,4 ms für 3603 und 702,0 ms für 4000. Die Stadion-Frame-Mediane waren 61,5 und 67,7 ms. Das ist eine Kurzprobe mit vergleichbaren Zuständen auf demselben geteilten Host, keine Langzeitmessung des Gerätspeichers. [3603](tests/diagnostics-before.log) · [4000](tests/diagnostics-after.log)
+
+## Archive und Live-Projektion
+
+Erster Lauf unter Last und unmittelbare Wiederholungsmessung. Alle Werte in Millisekunden. In beiden Durchläufen wurden dieselben 64 Archivberichte und 150 Live-Aufrufe je Register verwendet. Der große Ausreißer der Spielanalyse und die hohen Aufstellungszeiten wiederholten sich beim eingegrenzten Vergleich nicht. Das Ausmaß der Hostlast lässt sich aus dieser Messung nicht quantifizieren.
+
+| Fall | Erste Messung 3603 → 4000 | Wiederholung 3603 → 4000 |
+| --- | ---: | ---: |
+| Spielanalyse, Median | 0,6 → 22,9 | 0,7 → 1,0 |
+| Archivierter Spielverlauf, Median | 0,4 → 0,8 | 0,5 → 0,5 |
+| Live-Aufstellung, Median | 69,7 → 99,8 | 10,5 → 8,4 |
+| Live-Aufstellung, p95 | 160,0 → 235,0 | 54,2 → 44,4 |
+
+[Archiv 3603](tests/perf-repeat-archive-before.log) · [Archiv 4000](tests/perf-repeat-archive.log) · [Live 3603](tests/perf-repeat-live-before.log) · [Live 4000](tests/perf-repeat-live.log)

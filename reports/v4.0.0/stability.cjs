@@ -136,6 +136,12 @@ export const probe={
    await run("GameState.meta.phase='season';true");
    await go('calendar',3);
    await shot('P63-Fanveranstaltungen');
+   if(before){
+     await run('getClubPlayers().forEach(p=>{p.age=Math.max(22,p.age)});true');
+     await go('office',3);
+     assert.equal(await page.locator('[data-action="office:board:youth"]').isEnabled(),true);
+     await shot('P64-Praesidium');
+   }
    if(!before){
      const budget=await run('managedClub().budget');
      const book='match-fan:signing:book',cancel='match-fan:signing:cancel';
@@ -156,6 +162,7 @@ export const probe={
      await go('office',3);
      await page.getByText('Für diese Zusage wird ein U21-Spieler im Kader benötigt.').waitFor();
      assert.equal(await page.locator('[data-action="office:board:youth"]').isDisabled(),true);
+     await shot('P64-Praesidium');
      await action('office:board:finance');
      assert.equal(await run('getBoardMeetingState().active.choice'),'finance');
      assert.equal(await run("startBoardMeeting('sport')"),false);
@@ -186,6 +193,12 @@ export const probe={
      await page.locator('[data-route=home]').waitFor();
      assert.equal(await run('core.administration().backup'),stamp);
      await go('start');await action('load');await shot('P62-Speicher','#dialog');
+     await page.locator('#dialog header button').click();
+     await action('import');
+     await page.getByText('Lokale Datenbank und Administration',{exact:true}).click();
+     await page.getByText(/Installierte Paketarchive · 0 KB/).waitFor();
+     await page.getByText(/Dauerhafter Browserspeicher bestätigt · (Ja|Nein|Unbekannt)/).waitFor();
+     await page.locator('#dialog header button').click();
    }else await shot('P62-Speicher','#dialog');
    await run('probe.start()');
    await go('live');await action('match-control:toggle');
@@ -209,6 +222,38 @@ export const probe={
      await page.getByRole('button',{name:'Elfmeterschießen starten'}).waitFor();
      assert.equal(await skip.count(),0);
    }
+ }
+ if(stage==='knockout'){
+   await run(`(()=>{
+     for(let i=0;i<4;i++)advanceBreakWeek();
+     ensureCompetitionsInitialized();coTrainerLineup();
+     const ev=getPendingEvents().find(e=>e.type==='cup'&&e.user&&
+       GameState.cups.comps[e.compId].type==='national'&&isDecisiveRound(GameState.cups.comps[e.compId].rounds[e.roundIdx]));
+     if(!ev)throw Error('Kein nationaler K.-o.-Termin');
+     startLiveSession({mode:'cup',cupEv:ev});liveMatchState.autoPause=false;
+     return true;
+   })()`);
+   await go('live');await action('match-control:toggle');await action('match-control:skip');
+   await run("matchOps.control('half','none')");await action('match-control:toggle');
+   // Seed a tied score at the two decision boundaries and let the match engine handle them.
+   await run("const s=liveMatchState;s.userMatch.homeGoals=s.userMatch.awayGoals=0;s.minute=90;s.stoppageElapsed=s.stoppage2;true");
+   await action('match-control:skip');
+   await page.getByRole('button',{name:'Verlängerung starten'}).waitFor();
+   await action('match-control:toggle');await action('match-control:skip');
+   await page.getByRole('button',{name:'Verlängerung fortsetzen'}).waitFor();
+   assert.equal(await run('liveMatchState.minute'),105);
+   await action('match-control:toggle');
+   await run("const s=liveMatchState;s.userMatch.homeGoals=s.userMatch.awayGoals=0;s.minute=120;true");
+   await action('match-control:skip');await page.getByRole('button',{name:'Elfmeterschießen starten'}).waitFor();
+   await action('match-control:toggle');await action('match-control:skip');
+   const outcome=await run('({phase:liveMatchState.phase, winner:liveMatchState.userMatch.winnerId,pens:liveMatchState.userMatch.pens})');
+   assert.equal(outcome.phase,'FULLTIME');assert.ok(outcome.winner);assert.match(outcome.pens,/^\d+:\d+$/);
+   const reports=await run('GameState.matchReports.length');
+   await page.locator('[data-action="match-control:toggle"]').evaluate(button=>{button.click();button.click()});
+   assert.equal(await run('GameState.matchReports.length'),reports+1);
+   await run('core.save()');await run('core.open(core.current)');
+   assert.equal(await run('GameState.matchReports.length'),reports+1);
+   console.log(outcome);
  }
  if(stage==='followup'){
    await go('finance');
