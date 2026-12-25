@@ -1,4 +1,16 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
+
+## 4.0.1 TEST · Unabhängige Nachprüfung der vier Punkte · 25.12.2026
+
+[Detailbericht mit reproduzierbaren Browserbefunden, Quellcodepfaden, Ursachen, Prioritäten und Abnahmekriterien](reports/v4.0.1/NACHPRUEFUNG-4-PUNKTE.md). Chromium 151 + WebKit 26.5, isolierte Testspielstände der unveränderten Kandidatenkopie `b3a16a74a2a55173bb41325e45f20637664a45ab`. Kein Spielcode, keine Live-/TEST-Pages-Änderung.
+
+- **QA401-03 (P1, bestätigt):** Fünf absolvierte Spiele, nicht fünf Tage. Je Browser vier Nichtspiel-Fortschritte, danach zehn echte Spiele. Bei 0–4 keine Erinnerung, bei 5 sichtbar; simulierter Share-Abbruch korrekt ohne Reset. Tatsächlicher JSON-Download setzt lastBackup, aber nicht roundsSinceBackup; nach Reload weiterhin 5, anschließend 6–10, immer sichtbar. Fehler vor Freigabe beheben; Exportabbruch, Slottrennung, Persistenz, Wiederherstellung und neue Fünf-Spiele-Periode abnehmen. Nativer Desktop-Anchor kann tatsächlichen Downloadabbruch nicht erkennen. Nationalspiele umgehen den Zählpfad laut Code; Umfang mit Michi klären.
+- **QA401-01 (teilweise bestanden):** Paket-RNG/Abwechslung für vier Vor- und vier Halbzeitkategorien mit 69 neutralen Testdateien in beiden Engines belegt, tatsächliche Mediaplay-/ended-Ereignisse beobachtet. „Humor“ ohne zufällige Paketzuordnung, festes Fallback; „keine Ansprache“ absichtlich stumm. Originalsound/IPhone nicht abgenommen.
+- **QA401-02 (funktional bestätigt, natürlicher Langzeitnachweis begrenzt):** sechs Vereinsmarktangebote anfangs sichtbar, Wechsel nur zulässiger Sommer; kontrollierter abgeschlossener Saisonstand und Vereinswechsel in beiden Engines erfolgreich. Nationalangebot Zypern im Postfach und Nationalteam, Annahme mit erhaltenem Vereinsjob praktisch bestätigt. In 42 echten Spielen je Engine noch kein spontanes Nationalangebot (Saison 2026/27). In fünf kontrollierten Sommerübergängen mit synthetischen Karriereergebnissen, aber nicht erzwungenem Zufall, wurden jeweils mehrere Nationalangebote erzeugt; Ablauf der Frist geprüft. Vereinsmarktoptionen ≠ proaktive verbindliche Postfachangebote; keine neue Funktion ohne Zustimmung.
+- **QA401-04 (Teilabdeckung):** Michis Grafik-ZIP 671/671 gültige RGBA-PNGs, Import in beiden Engines ohne Warnungen. Celtic (`celtic_fc`/Alias `x_celtic_glasgow`) und Bodø/Glimt (`x_bod_glimt`) 512², als externe Gegner aufgelöst. Acht externe Amateurvereins-IDs im neutralen Spielstand ohne Wappen (Liste im Detailbericht); 670 fiktive Vereins-IDs sind nicht mit Realwappen abgleichbar. Originaldatenbank/realer Save fehlt – keine Vollständigkeitsgarantie.
+
+**Status:** keine Freigabe. Backup P1 vor Live korrigieren, Originalpakete/realen Save und persönliches iPhone separat abnehmen. Keine Programmierung oder Folgeversion durch diesen Prüfauftrag.
+
 Stand 21.12.2026. Auftraggeber Michi. Projektpartner Dizzy Dot. Diese Datei ist Dokumentation, keine Freigabe zur Programmierung oder Veröffentlichung.
 
 ## Ausgangslage und nächster Schritt
