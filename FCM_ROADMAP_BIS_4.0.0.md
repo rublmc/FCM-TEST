@@ -539,3 +539,7 @@ Nächster Schritt Aktualisiertes Archiv wiederherstellen und die öffentliche TE
 Fester Kandidat 6783be9b82f8c2d325052aaa9f05689bf6ac8374. Ausschließlich die freigegebene Crossfade-Auswahl ergänzt. Einstellungen mit neutralem MP3 in Chromium und WebKit nach Reload als 650 ms Paketvorgabe, 220 ms und 400 ms gemessen. Aktualisiertes ZIP und Offline-Wiederherstellung geprüft. Öffentlicher 3603-Pfad mit 34 Dateien bytegleich und offline in beiden Browsern geprüft. 3602 blieb bytegleich.
 
 Nächster Schritt Persönliche iPhone-Abnahme und Hörtest mit lokalem Originalsound durch Michi abwarten.
+
+## 4.0.0 TEST · Arbeitsbeginn bestätigt
+
+Ausgang 9ab22ae, Branch dev/v4.0.0, Build 4000. Neue Befunde P61–P64, einschließlich abschnittsabhängiger Live-Beschriftung und wieder zugänglicher ursprünglicher Fanbuchungen. Die doppelte Nummerierung aus 3.6.3 ist in [der Befundzuordnung](reports/v4.0.0/STATUS.md) aufgeschlüsselt. Live-Stand a2deab0 rein lesend ermittelt. Nächster Schritt technische Prüfung der Kandidatenfunktionen, Migration und Langzeitstabilität.

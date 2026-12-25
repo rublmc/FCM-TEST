@@ -1,5 +1,12 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller Einstieg · 4.0.0 TEST
+
+Arbeitsbeginn durch Michi bestätigt. Branch dev/v4.0.0, Kandidat candidates/v4.0.0, Build 4000. Ausgangspunkt 9ab22ae auf dev/v3.6.3. Build 3603 bleibt bei 6783be9 veröffentlicht. Live wurde ausschließlich lesend abgeglichen. Der 4.0.0-Testpfad ist noch nicht veröffentlicht.
+
+Technischer Stand, Befundzuordnung und Migrationsdetails liegen unter reports/v4.0.0. Die Korrektur der Live-Beschriftung, Exportzeitpunkt, Fanbuchungen und Präsidium sind umgesetzt. Die Browser-, Migrations-, Offline- und Langzeittests laufen. Persönliche iPhone-/Hörabnahme und separate Live-Freigabe stehen aus.
+
+
 ## Aktueller Einstieg – Version 3.6.3 TEST
 
 rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geprüfte [TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v3603/) und [Nachweise](reports/v3.6.3/NACHPRUEFUNG.md).
