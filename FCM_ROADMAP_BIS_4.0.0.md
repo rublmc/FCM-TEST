@@ -539,3 +539,7 @@ Nächster Schritt Aktualisiertes Archiv wiederherstellen und die öffentliche TE
 Fester Kandidat 6783be9b82f8c2d325052aaa9f05689bf6ac8374. Ausschließlich die freigegebene Crossfade-Auswahl ergänzt. Einstellungen mit neutralem MP3 in Chromium und WebKit nach Reload als 650 ms Paketvorgabe, 220 ms und 400 ms gemessen. Aktualisiertes ZIP und Offline-Wiederherstellung geprüft. Öffentlicher 3603-Pfad mit 34 Dateien bytegleich und offline in beiden Browsern geprüft. 3602 blieb bytegleich.
 
 Nächster Schritt Persönliche iPhone-Abnahme und Hörtest mit lokalem Originalsound durch Michi abwarten.
+
+
+## Ergänzung zum vorbereiteten Auftrag 4.0.0 – 25.12.2026
+Michi fordert deutlich erkennbare Tore im Liveticker. Vorschlag zur Umsetzung: eigene Tore grün, Gegentore rot, zusätzlich eindeutiger Text und Fußballsymbol, Spielminute, aktueller Spielstand, Torschütze und Vorlage soweit vorhanden. Auch bei schmalen iPhone-Ansichten lesbar, nicht ausschließlich über Farbe unterscheiden. Bestehende Ereignisdaten, Soundrouting, Simulation und Design erhalten; keine doppelten Ereignisse erzeugen. Eigene Tore, Gegentore, Konferenzzuordnung, Reload und Spielverlauf regressionsprüfen. Bestandteil des vorbereiteten 4.0.0-Auftrags, keine Programmierung oder Live-Freigabe. Online-Multiplayer vorerst zurückgestellt.
