@@ -24,3 +24,14 @@ Erster Lauf unter Last und unmittelbare Wiederholungsmessung. Alle Werte in Mill
 | Live-Aufstellung, p95 | 160,0 → 235,0 | 54,2 → 44,4 |
 
 [Archiv 3603](tests/perf-repeat-archive-before.log) · [Archiv 4000](tests/perf-repeat-archive.log) · [Live 3603](tests/perf-repeat-live-before.log) · [Live 4000](tests/perf-repeat-live.log)
+
+## Langzeitstabilität
+
+Zwei deterministische Spielkarrieren im Chromium-Kernlauf, Deutschland beziehungsweise Deutschland und Österreich als spielbare Länder, unterschiedliche Vereine und Seeds. Normaler Kalender-, Transfer- und Wettbewerbskern, Live-Partien und Autosave blieben aktiv. Für den Langzeitlauf wurde die laufende Oberflächenprojektion ausgesetzt. Die Prüfungen der Oberfläche wurden separat ausgeführt.
+
+| Seed | Partien | Stichproben | Spieler zu Beginn 2031/32 | Länge des serialisierten Spielstands |
+| --- | ---: | ---: | ---: | ---: |
+| 3302 | 217 | 51 | 17.523 | 6.727.745 Zeichen |
+| 3303 | 244 | 56 | 17.484 | 6.725.702 Zeichen |
+
+Je fünf Saisonübergänge und Wiederaufnahmen, keine doppelte Spieler-ID, kein doppelter Matcharchivschlüssel und konsistente Tabellen- und Finanzfelder in den geprüften Stichproben. Diese Läufe messen den logischen Spielstandumfang. Sie liefern keine iPhone-Heap-Messung und keinen statistischen Nachweis zur Spielbalance. [Lauf 3302](tests/season-1.json) · [Lauf 3303](tests/season-2.json)

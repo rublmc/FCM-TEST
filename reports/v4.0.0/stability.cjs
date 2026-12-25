@@ -267,6 +267,32 @@ export const probe={
    assert.equal(await run('GameState.matchReports.length'),reports+1);
    console.log(outcome);
  }
+ if(stage==='formation-editor'){
+   await go('tactics');await action('formation-edit');
+   const dialog=page.locator('#dialog'), form=dialog.locator('.formation-editor');
+   const goalkeeper=form.locator('.formation-marker[data-slot="0"]');
+   const player=form.locator('.formation-marker[data-slot="9"]');
+   const initial=await player.evaluate(node=>[node.style.left,node.style.top]);
+   const initialKeeper=await goalkeeper.evaluate(node=>[node.style.left,node.style.top]);
+   assert.equal(await goalkeeper.isDisabled(),true);
+   await form.getByLabel('Formationsname').fill('Kontrollformation');
+   await player.press('ArrowLeft');
+   const changed=await player.evaluate(node=>[node.style.left,node.style.top]);
+   assert.notDeepEqual(initial,changed);
+   await form.getByRole('button',{name:'Speichern',exact:true}).click();
+   await dialog.waitFor({state:'hidden'});
+   await run('core.save()');await page.reload();await go('start');await action('continue');
+   await page.waitForSelector('[data-route=home] .club-hero');
+   await go('tactics');await action('formation-edit');
+   assert.equal(await form.getByLabel('Formationsname').inputValue(),'Kontrollformation');
+   assert.deepEqual(await player.evaluate(node=>[node.style.left,node.style.top]),changed);
+   assert.deepEqual(await goalkeeper.evaluate(node=>[node.style.left,node.style.top]),initialKeeper);
+   await form.getByLabel('Formationsname').fill('Verwerfen');
+   await player.press('ArrowUp');await form.getByRole('button',{name:'Abbrechen',exact:true}).click();
+   await action('formation-edit');
+   assert.equal(await form.getByLabel('Formationsname').inputValue(),'Kontrollformation');
+   assert.deepEqual(await player.evaluate(node=>[node.style.left,node.style.top]),changed);
+ }
  if(stage==='followup'){
    await go('finance');
    if(before)await shot('Nachpruefung-Finanzen');

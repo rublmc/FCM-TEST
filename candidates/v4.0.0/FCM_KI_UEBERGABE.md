@@ -1,14 +1,21 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller Einstieg · 4.0.0 TEST
+
+Arbeitsbeginn durch Michi bestätigt. Branch dev/v4.0.0, Kandidat candidates/v4.0.0, Build 4000. Ausgangspunkt 9ab22ae auf dev/v3.6.3. Build 3603 bleibt bei 6783be9 veröffentlicht. Live wurde ausschließlich lesend abgeglichen. Der vorgesehene Pfad ist https://rublmc.github.io/FCM-TEST/test-v4000/. Die öffentliche Prüfung wird beim Abschluss des Pages-Workflows belegt.
+
+Die Aufbereitung unter reports/v4.0.0 enthält Befundzuordnung, Funktionsmatrix, Abnahmecheckliste und Rückfallplan. Zwischenstand 7322666 enthält den isolierten Grundaufbau und P61–P64. P65 trennt Antwort und Fortsetzen der Pressekonferenz. Migration aus Live 2.3.3, Referenz 2.3.3, 3.6.2 und 3.6.3 sowie lokaler Test von Paketdatenhaltung, Cache-Aktualisierung und Offline-Wiederaufnahme sind belegt. Beide Browser prüften 18 Routen und 62 Unterreiter in neun Größen. Die Regression P61 wurde in beiden Browsern bis zum Elfmeterschießen und über die Ergebnisübernahme hinaus ausgeführt. Die aktualisierte Abnahme, Sound- und Leistungsmessung referenzieren Rohprotokolle. Die neuen Protokolle ab 5578554 dokumentieren den technischen Prüfstand, einschließlich der mobilen Präsidiumsanordnung P66 und des bestätigten HTTPS-Live-Referenzstands. Beide unabhängigen Karrieren haben fünf Saisonwechsel bis 2031/32 erreicht und sich erneut laden lassen. Geänderte Dateien, Referenzstände und Testergebnisse stehen in den [Versionsberichten](reports/v4.0.0/ABNAHME.md). Wiederherstellung über backups/FC_Manager_27_v4.0.0.zip nach SHA-256-Abgleich. Nächster Schritt ZIP offline praktisch prüfen, dann den Kandidaten-Commit für Pages festschreiben und öffentliche Dateien und Offline-Start prüfen. Persönliches Protokoll zu 3.6.3 fehlt in den bisher zugänglichen Quellen. Persönliche iPhone-/Hörabnahme und separate Live-Freigabe stehen aus.
+
+
 ## Aktueller Einstieg – Version 3.6.3 TEST
 
-rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geplanter Pfad test-v3603.
+rublmc/FCM-TEST · dev/v3.6.3 · candidates/v3.6.3 · Build 3603. Remote-Ausgangsstand 18a8c84fc47274a1b089afb51302e9cae7c1d2c4. Ausgelieferte Referenz 91dbaa4 in test-v3602 bleibt der Rückfall. Geprüfte [TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v3603/) und [Nachweise](reports/v3.6.3/NACHPRUEFUNG.md).
 
 JavaScript-PWA mit generiertem Kernel aus 2.3.3 und reports/v3.6.3. Extraktion benötigt Acorn und eslint-scope. Tests mit Playwright. Speicher und Cache je Build getrennt. Design 3.0.0, Spiellogik und 242 schützen. Persönliche Abnahme offen.
 
-P59 · Crossfade-Auswahl technisch geprüft. Michi hat ausschließlich die Auswahl der Überblenddauer freigegeben. Einstellungen → Sound bietet Paketangabe, 220 ms und 400 ms. In Chromium und WebKit wurden die Speicherung nach Reload und die tatsächlichen Audiofenster mit neutralem Testton gemessen. Der Worker-Update-Test vom vorherigen 3603-Kandidaten bestätigt erhaltene Spielstände und getrennte Caches neben 3602. Die persönliche iPhone-Abnahme mit Originalsound bleibt offen.
+P59 · öffentliche TEST-PWA verifiziert. Fester Kandidat 6783be9b82f8c2d325052aaa9f05689bf6ac8374. Ausschließlich die freigegebene Crossfade-Auswahl ergänzt. Einstellungen mit neutralem MP3 in Chromium und WebKit nach Reload als 650 ms Paketvorgabe, 220 ms und 400 ms gemessen. Aktualisiertes ZIP und Offline-Wiederherstellung geprüft. Öffentlicher 3603-Pfad mit 34 Dateien bytegleich und offline in beiden Browsern geprüft. 3602 blieb bytegleich.
 
-Nächster Schritt Aktualisiertes Archiv wiederherstellen und die öffentliche TEST-PWA gegen den neuen festen Kandidaten prüfen.
+Nächster Schritt Persönliche iPhone-Abnahme und Hörtest mit lokalem Originalsound durch Michi abwarten.
 
 ### Entwicklungsprotokoll 3.6.3
 
@@ -68,6 +75,10 @@ Fester Kandidat 3de007de6a75bb45328dab2624b7ecf60134ef6e. ZIP und Wiederherstell
 
 Michi hat ausschließlich die Auswahl der Überblenddauer freigegeben. Einstellungen → Sound bietet Paketangabe, 220 ms und 400 ms. In Chromium und WebKit wurden die Speicherung nach Reload und die tatsächlichen Audiofenster mit neutralem Testton gemessen. Der Worker-Update-Test vom vorherigen 3603-Kandidaten bestätigt erhaltene Spielstände und getrennte Caches neben 3602. Die persönliche iPhone-Abnahme mit Originalsound bleibt offen.
 
+#### P59 · öffentliche TEST-PWA verifiziert · nach 6783be9
+
+Fester Kandidat 6783be9b82f8c2d325052aaa9f05689bf6ac8374. Ausschließlich die freigegebene Crossfade-Auswahl ergänzt. Einstellungen mit neutralem MP3 in Chromium und WebKit nach Reload als 650 ms Paketvorgabe, 220 ms und 400 ms gemessen. Aktualisiertes ZIP und Offline-Wiederherstellung geprüft. Öffentlicher 3603-Pfad mit 34 Dateien bytegleich und offline in beiden Browsern geprüft. 3602 blieb bytegleich.
+
 ## Aktueller Einstieg – Version 3.6.2 TEST
 
 rublmc/FCM-TEST · dev/v3.6.2 · candidates/v3.6.2 · Build 3602. Ausgangsbranch dev/v3.6.1 bei 4e004b5ad74fa2e7d1f9b92ff8e2d9304435e57f, ausgelieferte Referenz e2fa210. Das geprüfte Archiv 3.6.1 und /FCM-TEST/test-v3601/ dienen der Wiederherstellung. Ziel /FCM-TEST/test-v3602/.
@@ -124,7 +135,7 @@ Ideen, Priorisierung und Konzept mit Dizzy Dot im Chat, gebündelte kopierfertig
 
 ## Produktregeln
 Eigenständiger Fußballmanager, kein Klon. Smartphone Hochformat primär, PC sekundär. Freigegebenes Design 3.0.0, kein Rückfall ins alte Design, keine Spielerporträts. Lesbare kompakte Tabellen und Kacheln, keine abgeschnittenen Texte. Moderne perspektivische Stadionansicht, datenabhängig. Taktik mit Rückennummer und Name, frei anordenbare Module, Dropdown und eigener Formationseditor. Einheitlich zehn Bankplätze in allen Wettbewerben. Kein zusätzliches Chancenmodell, kein Spielfeld im Liveticker, Statistikbalken und klassische Torschützenstatistik erhalten. Stärkesystem ausdrücklich unverändert, keine neue Max-100-Skala. Standardformationsknopf und Taktikvorlagen-UI entfernen, vorhandene Daten erhalten.
-Drei getrennte importierbare ZIP-Pakete für Sound, Datenbank und Grafik; Spieler/Vereine importierbar. Spielstandexport als Backup-JSON, keine TXT. Keine privaten Originalsounds oder Zugangsdaten in öffentlichen Kandidaten. Sound 242 als Grundstadion, Startsound variieren, Crossfade und Ereignisrouting erhalten, Ticker bei Halbzeitansprache pausieren. Ausgeschlossene Sounddateien: Radio_Eigenwerbung.mp3, Werbung_Lokalwerbung_Hair.mp3, Trixi.mp3, Oma.mp3, Quiz03.mp3. Keine neue TTS-Teststation.
+Drei getrennte importierbare ZIP-Pakete für Sound, Datenbank und Grafik; Spieler/Vereine importierbar. Spielstandexport als Backup-JSON, keine TXT. Keine privaten Originalsounds oder Zugangsdaten in öffentlichen Kandidaten. Sound 242 als Grundstadion, Startsound variieren, Crossfade und Ereignisrouting erhalten, Ticker bei Halbzeitansprache pausieren. Ausgeschlossene Sounddateien: Radio_Eigenwerbung.mp3, Werbung_Lokalwerbung_Hair.mp3, Trixi.mp3, Oma.mp3, Quiz03.mp3. Keine neue TTS-Teststation. 
 Nationalteam gehört vollständig zum ursprünglichen Umfang: Angebote/Verträge, Doppelrolle, Nominierung, Aufstellung/Taktik, Freundschaft, Qualifikation, Turniere EM/WM, Ranglisten, Nachrichten, Rücktritt/Vertragsende, Historie/Statistiken und zusammenhängende Karriere. Keine bloße Menüattrappe. Bestehende Vereinskarriere und Rückkehr schützen.
 
 ## Freigabeschranke 4.0.0

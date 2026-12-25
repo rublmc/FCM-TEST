@@ -48,7 +48,7 @@ Die Tabelle verweist auf neu ausgeführte Nachweise. Wo der verlinkte Test mehre
 | P29 Wettbewerbe entflechten | [Bestanden im dokumentierten Umfang](tests/functional-B.log).  |
 | P30 NLZ | [Bestanden im dokumentierten Umfang](tests/functional-D.log).  |
 | P31 Training trennen | [Bestanden im dokumentierten Umfang](tests/functional-C.log).  |
-| P32 Layouteditor | [Bestanden im dokumentierten Umfang](tests/functional-C.log).  |
+| P32 Layouteditor | [Bestanden im dokumentierten Umfang](tests/functional-C.log). [Formationseditor](tests/formation-chromium.log) separat gespeichert und wieder geladen.  |
 | P33 Bank/Tribüne | [Bestanden im dokumentierten Umfang](tests/functional-D.log).  |
 | P34 Verträge | [Bestanden im dokumentierten Umfang](tests/functional-D.log).  |
 | P35 Freie Bankplätze | [Bestanden im dokumentierten Umfang](tests/functional-D.log).  |
@@ -80,7 +80,7 @@ Die Tabelle verweist auf neu ausgeführte Nachweise. Wo der verlinkte Test mehre
 | P56 | Schnellzugriff „Transfers“ ohne Wortbruch · [Browser](tests/chromium-browser.log) | Kein eigener zusätzlicher Befund definiert |
 | P57 | Vorbereitungsweg über die Zentrale · [Regression A](tests/functional-A.log) | Herkunft importierter Kopien · [Regression](tests/functional-followup.log) |
 | P58 | Kreditentwurf und Einmalverarbeitung · [Finanztest](tests/edge-default.log) | Sichtbare Hinweise zu nicht verwendeten Soundzuordnungen · [Regression](tests/functional-followup.log) |
-| P59 | Eindeutige Spieler-IDs beim Saisonwechsel · Langzeitprotokoll | Crossfade mit Paketangabe, 220 ms und 400 ms · [Soundbericht](SOUND.md) |
+| P59 | Eindeutige Spieler-IDs beim Saisonwechsel · [Lauf 3302](tests/season-1.json) und [Lauf 3303](tests/season-2.json) | Crossfade mit Paketangabe, 220 ms und 400 ms · [Soundbericht](SOUND.md) |
 | P60 | Verweis von Scouting zur Beobachtungsliste · [Chromium](tests/scout-chromium.log) und [WebKit](tests/scout-webkit.log) | Verletzung, Platzverweis und Auto-Pause · [Funktionsprüfung](tests/functional-followup.log) |
 
 ## 4.0.0-Korrekturen

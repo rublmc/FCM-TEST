@@ -11,7 +11,7 @@ Ideen, Priorisierung und Konzept mit Dizzy Dot im Chat, gebündelte kopierfertig
 
 ## Produktregeln
 Eigenständiger Fußballmanager, kein Klon. Smartphone Hochformat primär, PC sekundär. Freigegebenes Design 3.0.0, kein Rückfall ins alte Design, keine Spielerporträts. Lesbare kompakte Tabellen und Kacheln, keine abgeschnittenen Texte. Moderne perspektivische Stadionansicht, datenabhängig. Taktik mit Rückennummer und Name, frei anordenbare Module, Dropdown und eigener Formationseditor. Einheitlich zehn Bankplätze in allen Wettbewerben. Kein zusätzliches Chancenmodell, kein Spielfeld im Liveticker, Statistikbalken und klassische Torschützenstatistik erhalten. Stärkesystem ausdrücklich unverändert, keine neue Max-100-Skala. Standardformationsknopf und Taktikvorlagen-UI entfernen, vorhandene Daten erhalten.
-Drei getrennte importierbare ZIP-Pakete für Sound, Datenbank und Grafik; Spieler/Vereine importierbar. Spielstandexport als Backup-JSON, keine TXT. Keine privaten Originalsounds oder Zugangsdaten in öffentlichen Kandidaten. Sound 242 als Grundstadion, Startsound variieren, Crossfade und Ereignisrouting erhalten, Ticker bei Halbzeitansprache pausieren. Ausgeschlossene Sounddateien: Radio_Eigenwerbung.mp3, Werbung_Lokalwerbung_Hair.mp3, Trixi.mp3, Oma.mp3, Quiz03.mp3. Keine neue TTS-Teststation.
+Drei getrennte importierbare ZIP-Pakete für Sound, Datenbank und Grafik; Spieler/Vereine importierbar. Spielstandexport als Backup-JSON, keine TXT. Keine privaten Originalsounds oder Zugangsdaten in öffentlichen Kandidaten. Sound 242 als Grundstadion, Startsound variieren, Crossfade und Ereignisrouting erhalten, Ticker bei Halbzeitansprache pausieren. Ausgeschlossene Sounddateien: Radio_Eigenwerbung.mp3, Werbung_Lokalwerbung_Hair.mp3, Trixi.mp3, Oma.mp3, Quiz03.mp3. Keine neue TTS-Teststation. 
 Nationalteam gehört vollständig zum ursprünglichen Umfang: Angebote/Verträge, Doppelrolle, Nominierung, Aufstellung/Taktik, Freundschaft, Qualifikation, Turniere EM/WM, Ranglisten, Nachrichten, Rücktritt/Vertragsende, Historie/Statistiken und zusammenhängende Karriere. Keine bloße Menüattrappe. Bestehende Vereinskarriere und Rückkehr schützen.
 
 ## Freigabeschranke 4.0.0
@@ -533,3 +533,23 @@ Nächster Schritt Michis persönliche iPhone-Abnahme einschließlich privatem Or
 Michi hat ausschließlich die Auswahl der Überblenddauer freigegeben. Einstellungen → Sound bietet Paketangabe, 220 ms und 400 ms. In Chromium und WebKit wurden die Speicherung nach Reload und die tatsächlichen Audiofenster mit neutralem Testton gemessen. Der Worker-Update-Test vom vorherigen 3603-Kandidaten bestätigt erhaltene Spielstände und getrennte Caches neben 3602. Die persönliche iPhone-Abnahme mit Originalsound bleibt offen.
 
 Nächster Schritt Aktualisiertes Archiv wiederherstellen und die öffentliche TEST-PWA gegen den neuen festen Kandidaten prüfen.
+
+#### P59 · öffentliche TEST-PWA verifiziert · nach 6783be9
+
+Fester Kandidat 6783be9b82f8c2d325052aaa9f05689bf6ac8374. Ausschließlich die freigegebene Crossfade-Auswahl ergänzt. Einstellungen mit neutralem MP3 in Chromium und WebKit nach Reload als 650 ms Paketvorgabe, 220 ms und 400 ms gemessen. Aktualisiertes ZIP und Offline-Wiederherstellung geprüft. Öffentlicher 3603-Pfad mit 34 Dateien bytegleich und offline in beiden Browsern geprüft. 3602 blieb bytegleich.
+
+Nächster Schritt Persönliche iPhone-Abnahme und Hörtest mit lokalem Originalsound durch Michi abwarten.
+
+## 4.0.0 TEST · Arbeitsbeginn bestätigt
+
+Ausgang 9ab22ae, Branch dev/v4.0.0, Build 4000. Neue Befunde P61–P64, einschließlich abschnittsabhängiger Live-Beschriftung und wieder zugänglicher ursprünglicher Fanbuchungen. Die doppelte Nummerierung aus 3.6.3 ist in [der Befundzuordnung](reports/v4.0.0/STATUS.md) aufgeschlüsselt. Live-Stand a2deab0 rein lesend ermittelt. Nächster Schritt technische Prüfung der Kandidatenfunktionen, Migration und Langzeitstabilität.
+
+### Technischer Zwischenstand 4.0.0
+
+P65 ergänzt Regression und Behebung des doppelten Presseaufrufs. Browsermatrix, Spielstandmigration, lokaler Updateversuch mit drei Paketarchiven und 3603/4000-Speichertrennung dokumentiert. Die Mehrjahresläufe und die abschließende Sicherung laufen bis zur technischen Freigabeschranke weiter. [Prüfbericht](reports/v4.0.0/ABNAHME.md)
+
+Neutraler Ton und alle drei Crossfade-Modi einschließlich Reload, Formationen, Vertragsziele und Verlängerung mit anschließendem Elfmeterschießen sind neu geprüft. Testprofile bestätigen je Ereignis eine Ergebnisübernahme, Presseantwort oder Saisonbuchung. Der vollständige Status aller Punkte und die gemessenen Unterschiede zur 3.6.3-Referenz liegen in den [4.0.0-Berichten](reports/v4.0.0/ABNAHME.md).
+
+P66 ergänzt den mobilen Befund aus der Sichtprüfung des Präsidiums. Auf Mobilbreiten nutzt jede Karte eine Zeile. Chromium und WebKit prüfen die korrigierte Anordnung und die unveränderte PC-Anordnung. Zum 3.6.3-Scoutingpfad liegt ein aktueller Funktionsnachweis in beiden Browsern vor. [Einzelstatus](reports/v4.0.0/STATUS.md)
+
+Abschluss der internen Browser- und Langzeittests für den 4000-Quellstand. Beide unabhängigen Karrieren sind bis 2031/32 gelaufen und wieder zu öffnen. Ein veröffentlichter TEST-Link wird erst nach ZIP-Wiederherstellung und tatsächlicher HTTPS-Prüfung bestätigt. Die persönliche Abnahme und die Live-Freigabe bleiben getrennt. [Abnahme](reports/v4.0.0/ABNAHME.md)

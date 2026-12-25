@@ -35,3 +35,15 @@ Aus den lokalen Fixtures stammen ausschließlich konstruierte Karrieren, neutral
 Im Pokaltest führten echte Bedienelemente in beiden Browsern durch Halbzeit, Verlängerungsbeginn, den Wechsel nach 105 Minuten, Elfmeterschießen, Ergebnisübernahme und Wiederöffnung. Die beiden benötigten Gleichstände wurden zur Reproduzierbarkeit an der jeweiligen Entscheidungsgrenze gesetzt. Der Spielkern entschied das Elfmeterschießen und erzeugte trotz Doppelbetätigung genau einen Bericht. [Chromium](tests/knockout-chromium.log) · [WebKit](tests/knockout-webkit.log)
 
 P66 wurde bei der Sichtprüfung der Vorher-Nachher-Aufnahme entdeckt. Bei 390 px teilte das zweispaltige Raster den Platz für Präsidium und Kabine auf. Wenn die Optionen unterschiedlich lang waren, entstanden schmale Schaltflächen und Leerraum. Bis 610 px nutzt jede Karte die volle verfügbare Breite. Schaltflächen, Einstellungen und PC-Raster verwenden die vorhandene Darstellung. Die Positionsprobe vergleicht 320, 375, 390, 430, 480 und 1280 px in beiden Browsern. [Vorher](screens/P64-Praesidium-vor.jpg) · [Nachher](screens/P64-Praesidium-nach.jpg)
+
+## Abnahme vor TEST-Veröffentlichung
+
+- [x] Zwei unabhängige Karrieren über fünf Saisonwechsel bis zum Beginn von 2031/32. Beide Spielstände nach jedem Wechsel erneut geöffnet. Keine doppelten Spieler-IDs und keine unerwarteten Browserausnahmen in den beiden Läufen.
+- [x] Bestandsfunktionen, UI-Korrekturen und Formationseditor. Im Editor gespeichert, neu geöffnet und einen Folgeentwurf abgebrochen. [Chromium](tests/formation-chromium.log) · [WebKit](tests/formation-webkit.log)
+- [x] Migration aus tatsächlich veröffentlichtem Live-Quellstand, 2.3.3, 3.6.2 und 3.6.3. Getrennte TEST-Karriere- und Paketdatenbanken sowie isolierte Cache-Aktualisierung belegt. [Migration](MIGRATION.md)
+- [x] Offline-Wiederaufnahme bei gestopptem lokalen Server und Installationsprüfung auf temporärem Chromium-Profil. [Offline](tests/local-offline.log) · [Installation](tests/local-install.log)
+- [x] ZIP mit Roadmap und KI-Übergabe, SHA-256 und bytegleicher Wiederherstellung. Chromium und WebKit haben eine Karriere aus der entpackten Kopie ohne Verbindung zum lokalen Server wieder geladen. [Protokoll](tests/backup-offline.log)
+- [ ] Öffentliche Auslieferung und Commit-Pin werden nach der Pages-Bereitstellung dokumentiert.
+- [ ] Persönliche Abnahme und Hörtest durch Michi. Die aktuell zugänglichen Quellen enthalten kein persönliches 3.6.3-Abnahmeprotokoll.
+
+Die Ergebnisse stützen die Freigabe des isolierten TEST-Kandidaten nach bestandener Wiederherstellung und HTTPS-Prüfung. Das echte Live-Update sowie einzelne seltene historische Nationalteam- und Verwaltungsszenarien wurden in ihrem gesamten Umfang nicht nachgestellt. Der spätere Live-Stand erfordert eine eigene Freigabe.
