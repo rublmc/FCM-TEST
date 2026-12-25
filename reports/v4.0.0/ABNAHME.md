@@ -43,7 +43,7 @@ P66 wurde bei der Sichtprüfung der Vorher-Nachher-Aufnahme entdeckt. Bei 390 px
 - [x] Migration aus tatsächlich veröffentlichtem Live-Quellstand, 2.3.3, 3.6.2 und 3.6.3. Getrennte TEST-Karriere- und Paketdatenbanken sowie isolierte Cache-Aktualisierung belegt. [Migration](MIGRATION.md)
 - [x] Offline-Wiederaufnahme bei gestopptem lokalen Server und Installationsprüfung auf temporärem Chromium-Profil. [Offline](tests/local-offline.log) · [Installation](tests/local-install.log)
 - [x] ZIP mit Roadmap und KI-Übergabe, SHA-256 und bytegleicher Wiederherstellung. Chromium und WebKit haben eine Karriere aus der entpackten Kopie ohne Verbindung zum lokalen Server wieder geladen. [Protokoll](tests/backup-offline.log)
-- [ ] Öffentliche Auslieferung und Commit-Pin werden nach der Pages-Bereitstellung dokumentiert.
+- [x] Öffentliche Auslieferung mit festem Commit, bytegleiche 34 Dateien, installierbares Manifest und Offline-Neustart in Chromium und WebKit überprüft. [Auslieferung und SHA-256](AUSLIEFERUNG.md)
 - [ ] Persönliche Abnahme und Hörtest durch Michi. Die aktuell zugänglichen Quellen enthalten kein persönliches 3.6.3-Abnahmeprotokoll.
 
-Die Ergebnisse stützen die Freigabe des isolierten TEST-Kandidaten nach bestandener Wiederherstellung und HTTPS-Prüfung. Das echte Live-Update sowie einzelne seltene historische Nationalteam- und Verwaltungsszenarien wurden in ihrem gesamten Umfang nicht nachgestellt. Der spätere Live-Stand erfordert eine eigene Freigabe.
+Wiederherstellung und HTTPS-Prüfung sind bestanden. Die dokumentierten technischen Nachweise tragen den isolierten TEST-Kandidaten. Das echte Live-Update sowie einzelne seltene historische Nationalteam- und Verwaltungsszenarien wurden in ihrem gesamten Umfang nicht nachgestellt. Der spätere Live-Stand erfordert eine eigene Freigabe.

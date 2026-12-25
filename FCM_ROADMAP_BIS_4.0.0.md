@@ -553,3 +553,7 @@ Neutraler Ton und alle drei Crossfade-Modi einschließlich Reload, Formationen, 
 P66 ergänzt den mobilen Befund aus der Sichtprüfung des Präsidiums. Auf Mobilbreiten nutzt jede Karte eine Zeile. Chromium und WebKit prüfen die korrigierte Anordnung und die unveränderte PC-Anordnung. Zum 3.6.3-Scoutingpfad liegt ein aktueller Funktionsnachweis in beiden Browsern vor. [Einzelstatus](reports/v4.0.0/STATUS.md)
 
 Abschluss der internen Browser- und Langzeittests für den 4000-Quellstand. Beide unabhängigen Karrieren sind bis 2031/32 gelaufen und wieder zu öffnen. Ein veröffentlichter TEST-Link wird erst nach ZIP-Wiederherstellung und tatsächlicher HTTPS-Prüfung bestätigt. Die persönliche Abnahme und die Live-Freigabe bleiben getrennt. [Abnahme](reports/v4.0.0/ABNAHME.md)
+
+### Geprüfte TEST-Auslieferung 4.0.0
+
+Kandidat 978ced283e8ad1b1e27c54f2fdc0c7fbcc304fe8 ist auf dem separaten TEST-Pfad installiert und offline geprüft worden. Die 34 Kandidatendateien stimmen über HTTPS byteweise überein. Der Rückfall über das geprüfte ZIP ist möglich. Der Live-Ausgangsstand a2deab0 ist unverändert. Persönliche iPhone-/Originalsound-Abnahme und separate Live-Freigabe stehen aus. [Auslieferung und Nachweise](reports/v4.0.0/AUSLIEFERUNG.md)
