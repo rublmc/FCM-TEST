@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.0.2 TEST · Arbeitsbeginn bestätigt
+
+Build 4002 auf dev/v4.0.2 aus 51be165. Abnahme von bestätigtem Backup, Humor-Paketrouting, leistungsabhängigen Nationaltrainerangeboten und sicherer Wappenzuordnung läuft. Der 4.0.1-Kandidat bleibt unverändert. [Entwicklungsauftrag](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md)
+
 ## 4.0.2 · Codex-Auftrag vorbereitet · 25.12.2026
 
 [Verbindlicher Auftrag mit Prioritäten und Abnahmekriterien](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md). Noch nicht umgesetzt, keine Spielcodeänderung oder Live-Freigabe.
