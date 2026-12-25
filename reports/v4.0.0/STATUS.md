@@ -9,3 +9,4 @@
 | P62 | Die Speicheransicht zeigte nur eventuell vorhandene historische Backup-Metadaten. Erfolgreicher JSON-Export schreibt jetzt ein Datum in den Index des zugehörigen Platzes. |
 | P63 | Saisongebundene Fanbuchungen aus 2.3.3 waren ohne Bedienelement. Kalender zeigt die vorhandenen Buchungsfenster, Ausgaben, Status und Stornierung an. |
 | P64 | Präsidium bot Nachwuchszusage trotz fehlender U21-Spieler an. Diese Auswahl ist jetzt mit Begründung gesperrt. |
+| P65 | Die Pressekonferenz verwechselte eine weitere Auswahl mit „Weiter“, solange eine Antwort bereits registriert war. Beide Aktionen sind im Adapter getrennt. |

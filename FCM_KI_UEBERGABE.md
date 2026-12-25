@@ -4,7 +4,7 @@
 
 Arbeitsbeginn durch Michi bestätigt. Branch dev/v4.0.0, Kandidat candidates/v4.0.0, Build 4000. Ausgangspunkt 9ab22ae auf dev/v3.6.3. Build 3603 bleibt bei 6783be9 veröffentlicht. Live wurde ausschließlich lesend abgeglichen. Der 4.0.0-Testpfad ist noch nicht veröffentlicht.
 
-Technischer Stand, Befundzuordnung und Migrationsdetails liegen unter reports/v4.0.0. Die Korrektur der Live-Beschriftung, Exportzeitpunkt, Fanbuchungen und Präsidium sind umgesetzt. Die Browser-, Migrations-, Offline- und Langzeittests laufen. Persönliche iPhone-/Hörabnahme und separate Live-Freigabe stehen aus.
+Die Aufbereitung unter reports/v4.0.0 enthält Befundzuordnung, Funktionsmatrix, Abnahmecheckliste und Rückfallplan. Zwischenstand 7322666 enthält den isolierten Grundaufbau und P61–P64. P65 trennt Antwort und Fortsetzen der Pressekonferenz. Migration aus Live 2.3.3, Referenz 2.3.3, 3.6.2 und 3.6.3 sowie lokaler Test von Paketdatenhaltung, Cache-Aktualisierung und Offline-Wiederaufnahme sind belegt. Beide Browser prüften 18 Routen und 62 Unterreiter in neun Größen. Zwei Langzeitläufe bis 2031/32 sind in Arbeit. Danach ZIP-Rückfall prüfen, den Kandidaten-Commit für Pages festschreiben und die öffentliche Testauslieferung byteweise prüfen. Persönliches Protokoll zu 3.6.3 fehlt in den bisher zugänglichen Quellen. Persönliche iPhone-/Hörabnahme und separate Live-Freigabe stehen aus.
 
 
 ## Aktueller Einstieg – Version 3.6.3 TEST

@@ -1,0 +1,2 @@
+{"reports":64,"measurements":{"Spielanalyse":{"median":0.6000000000931323,"max":14.099999999976717},"Spielverlauf":{"median":0.40000000002328306,"max":8},"Spielerbewertungen":{"median":2.900000000023283,"max":33.199999999953434}}}
+chromium perf-archive before OK

@@ -1,0 +1,29 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+Service Worker registration blocked by Playwright
+webkit {
+  duration: 19.72795918367347,
+  fade: 0.65,
+  elapsed: 40.49560090702948,
+  count: 829,
+  gaps: 0,
+  peak: 0.11877095699310303
+}
+pre-pause [ [ false, undefined, 0.65 ] ]
+resume [ [ [ false, 0.65, 'running' ], [ false, 0.65, 'running' ] ], 3 ]
+242 event, crossfade, pause, halftime and restart OK
+AudioContext restart OK
+Event card home [ 'fixture-away-goal', 'fixture-home-card' ]
+Event card away [ 'fixture-away-goal', 'fixture-home-card', 'fixture-away-card' ]
+Event chance home [
+  'fixture-away-goal',
+  'fixture-home-card',
+  'fixture-away-card',
+  'fixture-home-chance'
+]
+Event goal home [
+  'fixture-home-card',
+  'fixture-away-card',
+  'fixture-home-chance',
+  'fixture-home-goal'
+]
+Home/away routes, kickoff variation, half-time cancellation, decoder fallback, large asset routing and mute OK

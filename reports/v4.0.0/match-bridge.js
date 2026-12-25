@@ -495,9 +495,12 @@ export const matchOps={
     interviewAction(n){
         const st=interviewState;
         if(!st)return;
-        if(st.done) finishInterview();
-        else if(st.picked!==null) nextInterviewStep();
-        else if(st.answers[st.idx]?.[n]) chooseInterviewAnswer(n);
+        if(n===undefined){
+            if(st.done)finishInterview();
+            else if(st.picked!==null)nextInterviewStep();
+        }else if(!st.done&&st.picked===null&&st.answers[st.idx]?.[n]){
+            chooseInterviewAnswer(n);
+        }
         queueMatchUpdate();
     },
     rotation(){if(!matchBusy()){applyRotationSuggestions(getRotationSuggestions());saveGame();queueMatchUpdate()}},

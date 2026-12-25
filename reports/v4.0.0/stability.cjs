@@ -101,6 +101,37 @@ export const probe={
    console.log(JSON.stringify({sizes,routes:routesSeen.size,subtabs:views.size,failures,errors}));
    assert.deepEqual(failures,[]);
  }
+ if(stage==='press-conference'||stage==='press-match'){
+   page.setDefaultTimeout(90000);
+   if(stage==='press-match'){
+     await run('probe.start()');await go('live');await action('match-control:toggle');
+     await action('match-control:skip');
+     await run("matchOps.control('half','none')");
+     await action('match-control:toggle');
+     await action('match-control:skip');
+     assert.equal(await run('liveMatchState.phase'),'FULLTIME');
+     await run("shouldTriggerInterview=(kind)=>kind==='post';true");
+     await page.locator('[data-action="match-control:toggle"]').evaluate(button=>button.click());
+   }else{
+     await run("startInterview({kind:'post',result:'win',home:true,narrow:true},()=>switchToView('office'));true");
+   }
+   await page.locator('#content').getByRole('heading',{name:'Pressekonferenz',exact:true}).waitFor();
+   await page.locator('[data-action^="match-interview:"]').first().click();
+   const answered=await run('JSON.stringify([interviewState.idx,interviewState.picked,interviewState.totals])');
+   await run("matchOps.interviewAction('0')");
+   if(before)assert.notEqual(await run('JSON.stringify([interviewState.idx,interviewState.picked,interviewState.totals])'),answered);
+   else assert.equal(await run('JSON.stringify([interviewState.idx,interviewState.picked,interviewState.totals])'),answered);
+   await shot('P65-Pressekonferenz');
+   for(let i=0;i<20&&await run('Boolean(interviewState)');i++){
+     if(await run('interviewState.done||interviewState.picked!==null'))await action('match-interview');
+     else await page.locator('[data-action^="match-interview:"]').first().click();
+   }
+   assert.equal(await run('Boolean(interviewState)'),false);
+   assert.equal(await run('GameState.interviews.count'),1);
+   await run('core.save()');
+   await run('core.open(core.current)');
+   assert.equal(await run('GameState.interviews.count'),1);
+ }
  if(stage==='specials'){
    await run("GameState.meta.phase='season';true");
    await go('calendar',3);

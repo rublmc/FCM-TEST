@@ -9,7 +9,7 @@ const base=process.env.BASE;
  const browser=engine==='webkit'?await webkit.launch():await chromium.launch({executablePath:'/usr/bin/chromium'});
  try{
   const context=await browser.newContext({serviceWorkers:'block'});
-  for(const [kind,file] of [['sound',process.env.AUDIO_FIXTURE],['graphics',process.env.GRAPHICS_FIXTURE]])
+  for(const [kind,file] of [['sound',process.env.AUDIO_FIXTURE],['graphics',process.env.GRAPHICS_FIXTURE],['database',__dirname+'/../../fixtures/v2.3.0/neutral-database.zip']])
     await context.route('**/update-fixture-'+kind+'.zip',route=>route.fulfill({body:fs.readFileSync(file),contentType:'application/zip'}));
   const page=await context.newPage();
   await page.goto(base+'fcm-live-source/start.html');
@@ -22,7 +22,7 @@ const base=process.env.BASE;
     resetCareerFields('fiction-bl1-1');
     const saved=encodeSaveState(GameState);
     if(!await saveSlotAtomic('update-seed',saved,GameState,{activate:true}))throw Error('Speichern fehlgeschlagen');
-    for(const kind of ['sound','graphics']){
+    for(const kind of ['sound','graphics','database']){
       const bytes=await (await fetch('/update-fixture-'+kind+'.zip')).arrayBuffer();
       await PackageStore.install(new File([bytes],kind+'.zip'),kind);
     }
@@ -58,6 +58,6 @@ const base=process.env.BASE;
     if(a[key]!==undefined)assert.deepEqual(b[key],a[key],key);
   assert.equal(b.activeClubId,a.activeClubId);
   assert.equal(b.meta.season,a.meta.season);
-  console.log(engine,'synthetic same-origin live rehearsal: existing save opens and both package archives are byte-identical');
+  console.log(engine,'synthetic same-origin live rehearsal: existing save opens and all three package archives are byte-identical');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

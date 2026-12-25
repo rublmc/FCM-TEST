@@ -1,0 +1,2 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit {"seed":4000,"national":"DE","firstFixture":"2026-09-05","results":[["2026-08-27","F",0,0],["2026-08-30","F",1,1]],"queue":0}

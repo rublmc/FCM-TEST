@@ -16,7 +16,12 @@ export function connect({show,go,render}){
   }
   function packages(note=''){
     const a=core.administration();
-    const stats='<p>'+e(a.storage)+' · '+e(a.used)+' KB'+
+    const installed=core.packages();
+    const packageKB=Math.ceil(installed.reduce((size,p)=>size+(Number(p.size)||0),0)/1024);
+    const persisted=a.persisted===true?'Ja':a.persisted===false?'Nein':'Unbekannt';
+    const stats='<p>'+e(a.storage)+' · Spieldaten '+e(a.used)+' KB'+
+      '<br>Installierte Paketarchive · '+e(packageKB)+' KB'+
+      '<br>Dauerhafter Browserspeicher bestätigt · '+persisted+
       '<br>Karriere: '+e(a.leagues)+' Ligen · '+e(a.clubs)+' Vereine · '+e(a.players)+' Spieler'+
       '<br>Lokale Länderpaket-Datenbank: '+e(a.legacy)+' Spieler'+
       '<br>Letzter Autosave: '+e(metaDate(a.lastSave))+' · Letztes Backup: '+e(metaDate(a.backup))+'</p>';
@@ -24,7 +29,7 @@ export function connect({show,go,render}){
       '<details><summary>Lokale Datenbank und Administration</summary>'+stats+
       pick('Älteres Länderpaket mit Spielern und Vereinen · JSON','league')+
       btn('Lokale TEST-Karrieren und alte Länderpakete löschen','reset-local')+'</details>'+
-      core.packages().map((p,i)=>`<b>${e(p.name)} · ${e(p.version)}</b>${p.warnings.length?'<details><summary>'+e(p.warnings.length)+' nicht automatisch verwendete Zuordnungen</summary><ul>'+p.warnings.map(w=>'<li>'+e(w)+'</li>').join('')+'</ul></details>':''}<div class="toolbar">${btn('Export','zip:'+i)}${btn('Entfernen','remove:'+i)}</div>`).join('')+btn('Neue Karriere','career'));
+      installed.map((p,i)=>`<b>${e(p.name)} · ${e(p.version)}</b>${p.warnings.length?'<details><summary>'+e(p.warnings.length)+' nicht automatisch verwendete Zuordnungen</summary><ul>'+p.warnings.map(w=>'<li>'+e(w)+'</li>').join('')+'</ul></details>':''}<div class="toolbar">${btn('Export','zip:'+i)}${btn('Entfernen','remove:'+i)}</div>`).join('')+btn('Neue Karriere','career'));
   }
   function world(){
     show('Manager & Spielwelt',`<label class="field">Managername<input id="manager" maxlength="24" autocomplete="off" value="${e(manager)}"></label>

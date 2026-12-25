@@ -1,5 +1,5 @@
 const files={
-  "actions.js": "3a063addd6195ee444bbb437ebde2e7d93a0bc766ec3b53b818a42ec2a806e1d",
+  "actions.js": "af21b7c74a3d937b1e74684fb2c129d18f3960cfde20053ca4d2728b12d02fd1",
   "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
@@ -15,7 +15,7 @@ const files={
   "design.css": "d275a5736475c8ec7284ff28bf33629292f23df169b0277d07bb5459281375a9",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "2cbe62600c3b5047d60eb310b34c995146dec43b06fdade98a2935e3831e1456",
-  "kernel.js": "1407023218d7fb64514d6692f710787faaf2b5b4a4014b2740fcbb52cf803c36",
+  "kernel.js": "6ede4806965e3e31ef597ed71555bd9b17b3d32d56071c7074f34f2305a2dac7",
   "manifest.webmanifest": "ed2360d5e8dd5341ef0c474d948e6248d9db9638a6c59073f4036e4bd5be2d9b",
   "match.js": "aabe9a572a6b160866d0f3b888c68b91a0286b51d7728e1938b4c6875cb6e43d",
   "office.js": "2381ef1018392e00a1456ba5d840dead96434be372db8e43dc9fdef97575cd6d",
@@ -31,7 +31,7 @@ const files={
 };
 
 const prefix='fcm-test-4000:'+self.registration.scope+':';
-const version=prefix+'61d04dce8b8757c1';
+const version=prefix+'b285f1c25c65b103';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{
