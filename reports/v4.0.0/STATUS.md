@@ -81,7 +81,7 @@ Die Tabelle verweist auf neu ausgeführte Nachweise. Wo der verlinkte Test mehre
 | P57 | Vorbereitungsweg über die Zentrale · [Regression A](tests/functional-A.log) | Herkunft importierter Kopien · [Regression](tests/functional-followup.log) |
 | P58 | Kreditentwurf und Einmalverarbeitung · [Finanztest](tests/edge-default.log) | Sichtbare Hinweise zu nicht verwendeten Soundzuordnungen · [Regression](tests/functional-followup.log) |
 | P59 | Eindeutige Spieler-IDs beim Saisonwechsel · Langzeitprotokoll | Crossfade mit Paketangabe, 220 ms und 400 ms · [Soundbericht](SOUND.md) |
-| P60 | Verweis von Scouting zur Beobachtungsliste · [3.6.3-Aktionstest](../v3.6.3/ABNAHME.md#neue-befunde), Darstellung in 4000 gesehen | Verletzung, Platzverweis und Auto-Pause · [Funktionsprüfung](tests/functional-followup.log) |
+| P60 | Verweis von Scouting zur Beobachtungsliste · [Chromium](tests/scout-chromium.log) und [WebKit](tests/scout-webkit.log) | Verletzung, Platzverweis und Auto-Pause · [Funktionsprüfung](tests/functional-followup.log) |
 
 ## 4.0.0-Korrekturen
 
@@ -92,3 +92,4 @@ Die Tabelle verweist auf neu ausgeführte Nachweise. Wo der verlinkte Test mehre
 | P63 | Buchung, Doppelaufruf, Rückzahlung, einmalige Ausführung und Wiederaufnahme in beiden Browsern. |
 | P64 | Vorher verfügbarer ungültiger Zugriff, jetzt deaktivierte Nachwuchsaktion und einmaliger zulässiger Präsidiumsbeschluss. |
 | P65 | Unter 3603 reproduziert. Chromium und WebKit prüfen eine einzige Antwortwirkung, Chromium zusätzlich den Übergang ab Spielende. |
+| P66 | Mobile Präsidiumsschaltflächen über die gesamte Breite. Die Anordnung ist in Chromium und WebKit über fünf Mobilbreiten und eine PC-Größe geprüft. |

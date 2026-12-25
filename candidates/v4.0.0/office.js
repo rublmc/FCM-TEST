@@ -20,7 +20,7 @@ export function officeReports(){
     [x.season,x.club||x.clubName,x.league||x.leagueName,x.rank].map(e))):'<p>Keine abgeschlossene Saison.</p>')+
     (titles.length?table(['Saison','Titel'],titles.map(x=>[e(x.season),e(x.name)])):''),
     {symbol:'cup'});
-  return info+grid(board,room)+archive;
+  return info+`<div class="grid office-governance">${board}${room}</div>`+archive;
 }
 
 const entities={'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&#039;':"'"};

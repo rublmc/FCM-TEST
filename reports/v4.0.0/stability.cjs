@@ -140,6 +140,8 @@ export const probe={
      await run('getClubPlayers().forEach(p=>{p.age=Math.max(22,p.age)});true');
      await go('office',3);
      assert.equal(await page.locator('[data-action="office:board:youth"]').isEnabled(),true);
+     const [board,room]=await Promise.all(['Präsidium','Kabine'].map(name=>page.getByRole('heading',{name,exact:true}).boundingBox()));
+     assert.ok(room.x>board.x && Math.abs(room.y-board.y)<2);
      await shot('P64-Praesidium');
    }
    if(!before){
@@ -162,6 +164,15 @@ export const probe={
      await go('office',3);
      await page.getByText('Für diese Zusage wird ein U21-Spieler im Kader benötigt.').waitFor();
      assert.equal(await page.locator('[data-action="office:board:youth"]').isDisabled(),true);
+     for(const width of [320,375,390,430,480,1280]){
+       await page.setViewportSize({width,height:844});
+       const [board,room]=await Promise.all(['Präsidium','Kabine'].map(name=>page.getByRole('heading',{name,exact:true}).boundingBox()));
+       if(width<610){
+         assert.ok(room.y>board.y);
+         assert.ok(Math.abs(room.x-board.x)<2);
+       }else assert.ok(room.x>board.x && Math.abs(room.y-board.y)<2);
+     }
+     await page.setViewportSize({width:390,height:844});
      await shot('P64-Praesidium');
      await action('office:board:finance');
      assert.equal(await run('getBoardMeetingState().active.choice'),'finance');
@@ -211,6 +222,7 @@ export const probe={
      await run("matchOps.control('half','none')");
      await action('match-control:toggle');
      assert.match(await skip.innerText(),/Bis zum Ende der regulären Spielzeit/);
+     await shot('P61-Vorspulen-zweite-Halbzeit');
      await run("liveMatchState.etStage=1;liveMatchState.etBreak='start';liveMatchState.isPaused=true;queueMatchUpdate();true");
      await page.getByRole('button',{name:'Verlängerung starten'}).waitFor();
      assert.equal(await skip.count(),0);

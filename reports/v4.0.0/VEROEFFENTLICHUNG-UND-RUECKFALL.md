@@ -20,3 +20,5 @@ Vor einer später beauftragten Live-Übernahme:
 6. Bei Fehlern den zuvor gesicherten Quellcommit auf dem gleichen Live-Pfad bereitstellen und Worker aktualisieren. Die bestehenden Live-Datenbanken erhalten. Ein Rückimport eines in 4.0.0 weitergespielten Stands in ältere App-Versionen wird vor einer solchen Freigabe separat geprüft.
 
 Der vorliegende Auftrag führt keine Live-Veröffentlichung aus. Ein synthetischer Test des Wiederöffnens mit den Live-Speichernamen belegt Datenkompatibilität. Die spätere Kombination aus realer Origin, altem installierten iOS-Client und Live-Worker bleibt Gegenstand der separaten Freigabe.
+
+Der öffentlich ausgelieferte Live-Stand wurde auch über HTTPS gelesen. Startseite, Einstieg, Storage, Engine, PWA-Code und Manifest stimmen mit der Live-Referenz überein. [Vergleich](tests/live-http-readonly.log)

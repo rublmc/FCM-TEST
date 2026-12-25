@@ -6,3 +6,4 @@
 - P63 · Ursprüngliche saisongebundene Fanveranstaltungen unter Kalender → Termine wieder bedienbar.
 - P64 · Im Präsidium wird die Voraussetzung für eine Nachwuchszusage angezeigt, wenn U21-Spieler fehlen.
 - P65 · Doppelte Antwortaufrufe und explizites Weiterblättern in der Pressekonferenz getrennt.
+- P66 · Präsidium und Kabine stehen auf Mobilbreiten untereinander. Die Auswahltexte nutzen die volle Breite.
