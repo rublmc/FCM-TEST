@@ -1,0 +1,38 @@
+humor [
+  'audio/teamTalk-humor-1.wav',
+  'audio/teamTalk-humor-0.wav',
+  'audio/teamTalk-humor-2.wav',
+  'audio/teamTalk-humor-1.wav'
+]
+motivate [
+  'audio/teamTalk-motivate-0.wav',
+  'audio/teamTalk-motivate-1.wav',
+  'audio/teamTalk-motivate-2.wav',
+  'audio/teamTalk-motivate-0.wav'
+]
+calm [
+  'audio/teamTalk-calm-2.wav',
+  'audio/teamTalk-calm-1.wav',
+  'audio/teamTalk-calm-0.wav',
+  'audio/teamTalk-calm-1.wav'
+]
+tactics [
+  'audio/teamTalk-tactical-2.wav',
+  'audio/teamTalk-tactical-1.wav',
+  'audio/teamTalk-tactical-0.wav',
+  'audio/teamTalk-tactical-1.wav'
+]
+fire [
+  'audio/teamTalk-wakeUp-1.wav',
+  'audio/teamTalk-wakeUp-2.wav',
+  'audio/teamTalk-wakeUp-0.wav',
+  'audio/teamTalk-wakeUp-1.wav'
+]
+praise audio/teamTalk-praise-0.wav
+calm audio/teamTalk-calm-1.wav
+tactical audio/teamTalk-tactical-0.wav
+wake_up audio/teamTalk-wakeUp-2.wav
+242 0 { start: 0.65, end: 14 }
+242 220 { start: 0.22, end: 14 }
+242 400 { start: 0.4, end: 14 }
+chromium 156.0.8078.79 Paketimport, Ansprache, Halbzeit, Wappen und Mobilbreiten PASS

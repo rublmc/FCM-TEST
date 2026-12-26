@@ -34,3 +34,23 @@ Der kontrollierte Wechseltest in Chromium und WebKit erzeugte ein Nationalangebo
 ## Wappen · D
 
 Im neutralen Testpaket prüfen beide Browser die Auflösung unterschiedlicher offizieller ID-Varianten und stabile Ersatzwappen für generierte Gegner. Ein absichtlich gleich benannter Testeintrag im Paket wird dem generierten Gegner nicht als reales Wappen zugeteilt. Ersatzwappen tragen kurze Initialen und eine stabile Farbe. Vereinslose Spieler behalten ihren eigenen Status. Einzelbefunde und Listen aus der privaten Prüfung wurden ausschließlich lokal übergeben.
+
+## Sound · P2
+
+„Humor“ akzeptiert die Paket-Ereignisse `humor`, `humour`, `prematchHumor` und `Humor vor Anpfiff`. Die vorhandene Ersatzansprache wird verwendet, falls keine geeignete Paketdatei vorliegt. Vorher wurde bei der Humor-Auswahl keine Paketdatei abgespielt. Danach haben Chromium und WebKit über reale Auswahlaktionen alle drei neutralen Humor-Varianten abgespielt, ohne direkte Wiederholung. Andere Vor- und Halbzeitansprachen, Ende und Abbruch der Halbzeitaudiodatei und Stummschaltung wurden ebenfalls praktisch geprüft. Sound 242 startete als Wiedergabeschleife. Gemessen wurden 650 ms nach Paketangabe, 220 ms und 400 ms. Ausgeschlossene Originaldateinamen werden weiterhin herausgefiltert. Private Originaltöne und ein physisches iPhone waren kein Testbestandteil. [Chromium](tests/chromium-sound-final.log) · [WebKit](tests/webkit-sound-confirm.log)
+
+## Ausgespielte Karrieren · C
+
+Fünf unabhängige Browserläufe über je zwei abgeschlossene Saisons. Die Auswahl der Startteams unterschied sich nach vorhandener Kaderstärke. Ergebnisse und Tabellenplätze wurden vom Spiel bestimmt. Die Neuauslosung und Wiederaufnahme liefen bis 2028/29. Laufzeitprotokolle enthalten keine privaten Spielstanddaten. Ein Angebot am Beginn der folgenden Saison ist in der letzten Wiederaufnahme separat sichtbar.
+
+| Lauf | Seed | Begegnungen | Tabellenplatz je Saison | Erfasste Angebote je Saison | Nachweis |
+| --- | ---: | ---: | --- | --- | --- |
+| chromium-erfolgreich | 4004 | 97 | 7 und 2 | 0 und 1 | [Protokoll](tests/season-chromium-erfolgreich.json) |
+| chromium-schwach | 4003 | 79 | 19 und 17 | 0 und 0 | [Protokoll](tests/season-chromium-schwach.json) |
+| webkit-erfolgreich-alternative | 4017 | 77 | 2 und 16 | 0 und 2 | [Protokoll](tests/season-webkit-erfolgreich-alternative.json) |
+| webkit-erfolgreich | 4004 | 82 | 13 und 12 | 0 und 0 | [Protokoll](tests/season-webkit-erfolgreich.json) |
+| webkit-schwach | 4003 | 79 | 13 und 15 | 0 und 0 | [Protokoll](tests/season-webkit-schwach.json) |
+
+## Release-Regression
+
+Eigene Treffer und Gegentore behalten ihre Farben und Ereignisdaten im Live-Ticker, im vollständigen Verlauf und im Archiv. Chromium und WebKit prüften an 320, 375, 390, 430 und 1280 px. WebKits Offline-Emulation hatte einen internen Navigationsfehler. Der getrennte Wiederherstellungstest mit gestopptem Server bestätigte Offline-Start und Fortsetzen dagegen in beiden Browsern. Kandidatendateien wurden mit dem entpackten ZIP byteweise verglichen. [Chromium-Tore](tests/chromium-goals-probe.log) · [WebKit-Tore](tests/webkit-goals-retry.log) · [Speicherisolation](tests/isolation.log) · [ZIP-Wiederherstellung](tests/backup-offline.log)

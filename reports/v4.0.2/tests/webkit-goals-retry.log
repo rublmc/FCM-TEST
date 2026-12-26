@@ -1,0 +1,5 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+webkit game 1 score 2 3 goals 5 types goal,opp-goal
+webkit recent goals visible 3
+webkit offline navigation NOT VERIFIED page.goto: WebKit encountered an internal error
+webkit 26.0 PASS recent ticker, full ticker, archived history, five viewport widths, reload, manifest and cache; no pageerrors

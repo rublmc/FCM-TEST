@@ -19,7 +19,7 @@ export const qa={
     return core.current;
   },
   run(fn){return eval(fn)},
-  async advance(){
+  async advance(holdResult=false){
     if(!getLineupStatus().ok)team.tactic('auto');
     lastAdvance=0;
     await matchOps.advance();
@@ -28,6 +28,7 @@ export const qa={
     const mode=st.mode;
     for(let i=0;i<30&&liveMatchState;i++){
       const s=liveMatchState;
+      if(holdResult&&s.phase==='FULLTIME')return mode;
       if(s.etBreak||s.phase==='PREMATCH'||s.phase==='FULLTIME')matchOps.control('toggle');
       else if(s.phase==='HALFTIME'){matchOps.control('half','none');matchOps.control('toggle')}
       else matchOps.control('skip');
@@ -129,6 +130,40 @@ async function main(){
       assert.ok(output[1].meanOffers>=.95&&output[1].meanOffers<=2);
       assert.ok(output[2].meanOffers>=2&&output[2].meanOffers<=3);
       assert.ok(output[0].offerStrength<output[1].offerStrength&&output[1].offerStrength<output[2].offerStrength);
+    }else if(scenario==='goals'){
+      const observed=new Set();
+      let completed=0;
+      const verify=async rows=>{
+        const kinds=rows.filter(row=>['goal','opp-goal'].includes(row.type)).map(row=>row.type);
+        const actual=await page.locator('#content .ticker-goal').evaluateAll(elements=>elements.map(
+          item=>item.classList.contains('ticker-goal--own')?'goal':item.classList.contains('ticker-goal--against')?'opp-goal':'unknown'
+        ));
+        assert.deepEqual(actual,kinds);
+        kinds.forEach(kind=>observed.add(kind));
+      };
+      for(let attempts=0;attempts<18&&observed.size<2;attempts++){
+        const mode=await call('advance',true);
+        if(!mode)continue;
+        await goto('live');await action('tab:0');
+        const rows=await call('run',"matchOps.live('Spielverlauf').events");
+        await verify(rows.slice(0,8));
+        await action('tab:3');await verify(rows);
+        for(const width of [320,375,390,430,1280]){
+          await page.setViewportSize({width,height:844});
+          assert.ok(await page.locator('#content .ticker-goal').evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth+1)));
+        }
+        await call('run',"matchOps.control('toggle');flush()");
+        await page.evaluate(()=>location.hash='report/Spielverlauf');
+        await page.locator('[data-route=report] #content .real-ticker').waitFor();
+        const archive=await call('run','matchOps.reports()[0].events');
+        await verify(archive);
+        assert.deepEqual(archive.filter(row=>row.type==='goal'||row.type==='opp-goal').map(row=>row.text),
+            rows.filter(row=>row.type==='goal'||row.type==='opp-goal').map(row=>row.text).reverse());
+        await goto('home');
+        completed++;
+      }
+      assert.deepEqual([...observed].sort(),['goal','opp-goal']);
+      console.log(JSON.stringify({completed,types:[...observed],archive:true,widths:[320,375,390,430,1280]}));
     }else if(scenario==='market-actions'){
       assert.match(await call('run','matchOps.careerOffers().block'),/ersten? Trainerwechsel|abgeschlossenen Saison/);
       const prepared=await call('run',`(()=>{

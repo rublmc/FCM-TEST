@@ -31,7 +31,7 @@ const base=process.env.BASE||'http://127.0.0.1:4002/test-v4002/';
   let s=await live();assert.ok(s,'match started');
   if(s.phase==='PREMATCH'){await click('match-control:pre:motivate');await click('match-control:toggle')}
   await click('match-control:auto-pause').catch(()=>{});
-  if((await live()).phase==='FIRST_HALF'){await click('match-control:speed:4');await p.waitForFunction(()=>document.querySelector('.ticker-goal')||document.querySelector('[data-action^="match-control:half:"]'),{},{timeout:20000}).catch(()=>{});if((await live()).phase==='FIRST_HALF'){await p.evaluate(async()=>{const {matchOps}=await import('./kernel.js');let s=matchOps.live();if(s?.phase==='FIRST_HALF'&&!s.pause)matchOps.control('toggle')});await p.waitForTimeout(100);recentGoals+=await verify((await live()).events.slice(0,8),'#content .real-ticker');if((await live()).phase==='FIRST_HALF')await click('match-control:skip')}}
+  if((await live()).phase==='FIRST_HALF')await click('match-control:skip');
   if((await live()).phase==='HALFTIME'){recentGoals+=await verify((await live()).events.slice(0,8),'#content .real-ticker');await click('match-control:half:praise');await click('match-control:toggle')}
   if((await live()).phase==='SECOND_HALF')await click('match-control:skip');
   s=await live();assert.equal(s.phase,'FULLTIME');

@@ -1,4 +1,35 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
+
+## 4.0.2 TEST · Arbeitsbeginn bestätigt
+
+Build 4002 auf dev/v4.0.2 aus 51be165. Abnahme von bestätigtem Backup, Humor-Paketrouting, leistungsabhängigen Nationaltrainerangeboten und sicherer Wappenzuordnung läuft. Der 4.0.1-Kandidat bleibt unverändert. [Entwicklungsauftrag](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md)
+
+Der neue Backup-Pfad und die Spieltypen sind in Chromium und WebKit belegt. Nationaltrainerangebote weisen in kontrollierten Tests den vorgesehenen Leistungsgradienten auf. Der Resolver behandelt die zusätzlich geprüften eindeutigen Aliasfälle. [Prüfbericht](reports/v4.0.2/ABNAHME.md)
+
+Fünf Karrieren erreichten nach zwei vollen Spielzeiten 2028/29. Technische Abnahme von Backup, Humor-Paketrouting und Nationaltrainerangeboten in beiden Browsern protokolliert. Persönliche Originalsound- und iPhone-Prüfung sowie separate Live-Freigabe stehen aus. [Technische Übergabe](reports/v4.0.2/UEBERGABE.md)
+
+## 4.0.2 · Codex-Auftrag vorbereitet · 25.12.2026
+
+[Verbindlicher Auftrag mit Prioritäten und Abnahmekriterien](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md). Noch nicht umgesetzt, keine Spielcodeänderung oder Live-Freigabe.
+
+- P1: Backup nach exakt fünf selbst absolvierten Spielen, dauerhafter slotbezogener Reset ausschließlich nach bestätigter Sicherung, nicht bei Abbruch/Fehler; Reload und Wiederherstellung testen.
+- P2: Ansprache-Humor an zulässige Paketvarianten anschließen, Zufall und Soundregressionen prüfen; vorhandenen Vereinsmarkt schützen.
+- Nationaltrainerangebote häufiger und abgestuft nach tatsächlicher Trainerleistung; vorgeschlagene Zielwerte 1–2/Spielzeit bei etablierten und 2–3 bei erfolgreichen Trainern, kein Leistungsbuff der Mannschaft. Kontrollierte statistische und echte Browser-Saisonläufe.
+- Privates Grafikpaket separat erweitert: 671 Altdateien bytegleich, 41 neue Bilder (39 SPFL, 2 kleinere bereitgestellte FootyLogos-PNGs), 712 Bilddateien/776 Zuordnungsschlüssel. Chromium 151 und WebKit 26.5: Import, 42/42 schottische x_/fr_-IDs, Bilddekodierung und Celtic/Bodø/Rangers/Hearts-Aliasse ohne Warnungen. SHA-256 6d15bd4877448b40238ea9d05483d3a04cc4f4081cf8e17fde3d7d60df4a17e2. Keine Bildbytes auf GitHub. Acht fehlende IDs aus synthetischem Amateur-Fallback; keine fremden Originalwappen blind zuordnen. Stabile neutrale Ersatzwappen umsetzen; tatsächliche private Datenbank und Ansichten noch vollständig abgleichen. Keine neue schottische Liga beauftragt.
+- Isolierter Build 4002 und persönliche Abnahme vor jeder Live-Freigabe.
+
+
+## 4.0.1 TEST · Unabhängige Nachprüfung der vier Punkte · 25.12.2026
+
+[Detailbericht mit reproduzierbaren Browserbefunden, Quellcodepfaden, Ursachen, Prioritäten und Abnahmekriterien](reports/v4.0.1/NACHPRUEFUNG-4-PUNKTE.md). Chromium 151 + WebKit 26.5, isolierte Testspielstände der unveränderten Kandidatenkopie `b3a16a74a2a55173bb41325e45f20637664a45ab`. Kein Spielcode, keine Live-/TEST-Pages-Änderung.
+
+- **QA401-03 (P1, bestätigt):** Fünf absolvierte Spiele, nicht fünf Tage. Je Browser vier Nichtspiel-Fortschritte, danach zehn echte Spiele. Bei 0–4 keine Erinnerung, bei 5 sichtbar; simulierter Share-Abbruch korrekt ohne Reset. Tatsächlicher JSON-Download setzt lastBackup, aber nicht roundsSinceBackup; nach Reload weiterhin 5, anschließend 6–10, immer sichtbar. Fehler vor Freigabe beheben; Exportabbruch, Slottrennung, Persistenz, Wiederherstellung und neue Fünf-Spiele-Periode abnehmen. Nativer Desktop-Anchor kann tatsächlichen Downloadabbruch nicht erkennen. Nationalspiele umgehen den Zählpfad laut Code; Umfang mit Michi klären.
+- **QA401-01 (teilweise bestanden):** Paket-RNG/Abwechslung für vier Vor- und vier Halbzeitkategorien mit 69 neutralen Testdateien in beiden Engines belegt, tatsächliche Mediaplay-/ended-Ereignisse beobachtet. „Humor“ ohne zufällige Paketzuordnung, festes Fallback; „keine Ansprache“ absichtlich stumm. Originalsound/IPhone nicht abgenommen.
+- **QA401-02 (funktional bestätigt, natürlicher Langzeitnachweis begrenzt):** sechs Vereinsmarktangebote anfangs sichtbar, Wechsel nur zulässiger Sommer; kontrollierter abgeschlossener Saisonstand und Vereinswechsel in beiden Engines erfolgreich. Nationalangebot Zypern im Postfach und Nationalteam, Annahme mit erhaltenem Vereinsjob praktisch bestätigt. In 42 echten Spielen je Engine noch kein spontanes Nationalangebot (Saison 2026/27). In fünf kontrollierten Sommerübergängen mit synthetischen Karriereergebnissen, aber nicht erzwungenem Zufall, wurden jeweils mehrere Nationalangebote erzeugt; Ablauf der Frist geprüft. Vereinsmarktoptionen ≠ proaktive verbindliche Postfachangebote; keine neue Funktion ohne Zustimmung.
+- **QA401-04 (Teilabdeckung):** Michis Grafik-ZIP 671/671 gültige RGBA-PNGs, Import in beiden Engines ohne Warnungen. Celtic (`celtic_fc`/Alias `x_celtic_glasgow`) und Bodø/Glimt (`x_bod_glimt`) 512², als externe Gegner aufgelöst. Acht externe Amateurvereins-IDs im neutralen Spielstand ohne Wappen (Liste im Detailbericht); 670 fiktive Vereins-IDs sind nicht mit Realwappen abgleichbar. Originaldatenbank/realer Save fehlt – keine Vollständigkeitsgarantie.
+
+**Status:** keine Freigabe. Backup P1 vor Live korrigieren, Originalpakete/realen Save und persönliches iPhone separat abnehmen. Keine Programmierung oder Folgeversion durch diesen Prüfauftrag.
+
 Stand 21.12.2026. Auftraggeber Michi. Projektpartner Dizzy Dot. Diese Datei ist Dokumentation, keine Freigabe zur Programmierung oder Veröffentlichung.
 
 ## Ausgangslage und nächster Schritt
@@ -568,3 +599,14 @@ Ausgangspunkt: technisch ausgelieferter 4.0.0-Kandidat `978ced283e8ad1b1e27c54f2
 - `kernel.js`: nur Versions- und Buildkonstante geändert, keine Änderung der Simulation, Audioereignisse, Spielstandstruktur oder Balance. Titel, PWA-ID, getrennte Datenbanken und Worker-Cache auf 4001 gesetzt; bestehende 4000/3603 bleiben unverändert.
 - Abnahme: reale simulierte Spiele in Chromium und WebKit, Torarten und Originaldaten, vollständiger Verlauf und archivierter Bericht, mobile Breiten 320/375/390/430 und Desktop 1280 px. Persönliche iPhone-/Originalsound-Abnahme ausstehend; keine neue Soundprüfung beansprucht.
 - Backup: `backups/FC_Manager_27_v4.0.1.zip` und SHA-256. Testskript und nähere Nachweise: `reports/v4.0.1/`. Erst nach tatsächlichem Pages-Bytevergleich und persönlicher Abnahme zur weiteren Freigabe vorlegen. Keine automatische Live-Veröffentlichung.
+
+
+## 4.0.1 TEST · Auslieferung erfolgreich geprüft · 25.12.2026
+
+[Spielbare TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4001/) · Kandidat `b3a16a74a2a55173bb41325e45f20637664a45ab` · TEST-Pages-Commit `4d86ef5b38219b03157af6371c519cdb8521cbe4` · [Workflow 51829920515](https://github.com/rublmc/FCM-TEST/actions/runs/51829920515) erfolgreich.
+
+Chromium 151 und WebKit 26.5 haben echte eigene und gegnerische Treffer im aktuellen Ticker, vollständigen Verlauf und archivierten Bericht geprüft. Mobile 320/375/390/430 und PC 1280 px bestanden. Beide Browser starteten die öffentliche Adresse mit Build 4001 und legten getrennte Testkarrieren an. 34/34 Kandidatendateien plus Startseite stimmen über HTTPS byteweise überein; 4000 ebenfalls 34/34 unverändert. Chromium offline erfolgreich; WebKit mit echter Server-Nichtverfügbarkeit (503) erfolgreich, Playwright-Offline-Emulation hatte einen internen Navigationsfehler. Keine Änderung der Audio-/Simulationsfunktionen. Persönlicher Originalsound- und iPhone-Test offen. Live-Repository weiterhin `a2deab0c8cd2971b8c1eb5341f933078d1542b42`; keine Live-Freigabe.
+
+Backup [ZIP](backups/FC_Manager_27_v4.0.1.zip) mit SHA-256 `ea31e10146c560ac95f584166942f15a3e50ef1b8bbaa408f9237e8b9437c919`, CRC und vollständiger Byte-Wiederherstellung geprüft. Die im ZIP enthaltene Kandidaten-Dokumentation wurde vor Pages-Veröffentlichung fixiert; das aktuelle Auslieferungsprotokoll steht im Entwicklungsbranch.
+
+[Abnahme](reports/v4.0.1/ABNAHME.md) · [Auslieferung](reports/v4.0.1/AUSLIEFERUNG.md). Nächster Schritt: Michis persönliche Abnahme, kein eigenständiger Folgeauftrag oder Live-Release.
