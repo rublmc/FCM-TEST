@@ -17,3 +17,10 @@ identity-packages.cjs in Chromium und WebKit bestanden. Testdaten: lokal verfüg
 ## Offen
 
 Originalgrafik v1.4, vorheriges Paket v1.3.1 und aktuelles 4.0.2-Backup sind angefordert. Für die Vollabnahme fehlen die tatsächlichen Originalwappen und 39 Backup-Identitäten, Quellenprüfung aller Kader, Hintergrundsimulation und Transfers, Saisonqualifikation, Nationaleligibilität, Performancevergleich und vorgeschriebene Mehrsaisonläufe. Keine TEST-PWA-Abnahme und kein Live-Stand.
+
+
+## Nächster Arbeitsschritt
+
+Original-ZIPs v1.3.1 und v1.4 sowie ein aktuelles JSON-Backup lokal entgegennehmen und per SHA prüfen. Dann beide Originalpakete mit einer Kopie des Backups testen, die 39 QA-IDs im Browser dekodieren und die Quota-Nachweise vervollständigen. Die Kaderrecherche und die Simulation bleiben eigenständige offene Arbeit. Werkzeug und Abgrenzung stehen in [Kaderstatus](KADERSTATUS.md) und [Funktionsmatrix](FUNKTIONSMATRIX.md).
+
+Für den Simulationsanschluss zuerst die Transfers in `runAiTransferRound`, den bestehenden Spielzugriff `getClubPlayers` und die Nationalitäts-/Eligibility-Logik abgleichen. Vor der Integration dürfen die Rechercheprofile nicht in den aktiven Kaderindex übernommen werden. Spielerprofil-Positionen aus dem Pilot sind teilweise nur als Positionsgruppen belegt. Keine native Liga als Sammelplatz anlegen.

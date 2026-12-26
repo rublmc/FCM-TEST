@@ -1,5 +1,5 @@
 // Generated from FCM-TEST 91237f8 by reports/v4.0.0/extract.cjs
-import {assertPlayableClub,legacyClubIdentity,migrateWorldClubs,resolveClubName} from './world-clubs.js';
+import {assertPlayableClub,clubCompetitionCountry,isUefaClubCountry,legacyClubIdentity,legacyClubSlug as slugify,migrateWorldClubs,resolveClubName} from './world-clubs.js';
 // v4.1.0 changes are maintained against the v4.0.2 candidate.
 const FCM_TEST_MODE=true, FCM_TEST_BUILD='4100';
 function setStatus(message){window.dispatchEvent(new CustomEvent('fcm-status',{detail:message}))}
@@ -2898,7 +2898,6 @@ const WINTER_BREAK_WEEKS = {
 };
 const COUNTRY_LABELS = { DE: "Deutschland", AT: "Österreich", CH: "Schweiz", FR: "Frankreich", NL: "Niederlande", IT: "Italien", ES: "Spanien", EN: "England", PT: "Portugal", BE: "Belgien", TR: "Türkei", SC: "Schottland", GR: "Griechenland", NO: "Norwegen", CZ: "Tschechien", SK: "Slowakei", UA: "Ukraine", RU: "Russland", BR: "Brasilien", SA: "Saudi-Arabien", US: "USA" };
 const COUNTRY_FLAGS = { DE: "🇩🇪", AT: "🇦🇹", CH: "🇨🇭", FR: "🇫🇷", NL: "🇳🇱", IT: "🇮🇹", ES: "🇪🇸", EN: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", PT: "🇵🇹", BE: "🇧🇪", TR: "🇹🇷", GR: "🇬🇷", NO: "🇳🇴", CZ: "🇨🇿", SK: "🇸🇰", UA: "🇺🇦", RU: "🇷🇺" , BR: "🇧🇷", SA: "🇸🇦", US: "🇺🇸" };
-const UEFA_EXCLUDED = ['RU', 'BR', 'SA', 'US'];
 const FRIENDLY_LIVE_KEY = '__FRIENDLY';
 const FRIENDLY_MAX_SUBS = 11;
 const CAMP_DURATIONS = [3, 5, 7, 10, 14, 21];
@@ -3963,34 +3962,34 @@ const PackageStore = (() => {
         requireValue(compatible(manifest.compatibleGameVersions) || compatible(manifest.compatibleGameVersions,'4.0.2') || compatible(manifest.compatibleGameVersions,'4.0.1') || compatible(manifest.compatibleGameVersions,'4.0.0') || compatible(manifest.compatibleGameVersions,'3.6.3') || compatible(manifest.compatibleGameVersions,'3.6.2') || compatible(manifest.compatibleGameVersions,'3.6.1') || compatible(manifest.compatibleGameVersions,'3.6.0') || compatible(manifest.compatibleGameVersions,'3.5.0') || compatible(manifest.compatibleGameVersions,'3.4.0') || compatible(manifest.compatibleGameVersions,'3.3.0') || compatible(manifest.compatibleGameVersions,'3.2.0') || compatible(manifest.compatibleGameVersions,'3.1.0') || compatible(manifest.compatibleGameVersions,'2.3.3') || compatible(manifest.compatibleGameVersions,'2.3.2') || compatible(manifest.compatibleGameVersions,'2.3.1') || compatible(manifest.compatibleGameVersions,'2.3.0') || compatible(manifest.compatibleGameVersions,'2.2.1') || compatible(manifest.compatibleGameVersions,'2.2.0') || compatible(manifest.compatibleGameVersions,'2.1.0'), 'Paket ist mit dieser Spielversion nicht kompatibel.');
         requireValue(manifest.entryPoint === entries[type], 'Unbekannter Einstiegspunkt für dieses Paket.');
         const data = readJson(manifest.entryPoint, type === 'database' ? 40*1024*1024 : 4*1024*1024);
-        const files = Object.create(null), warnings = [];
+        const files = Object.create(null), mediaTypes = Object.create(null), warnings = [];
         const seen = new Set();
         const allowed = new Set(['manifest.json',manifest.entryPoint]);
-        const loadMedia = (path, dir, extensions) => {
+        const loadMedia = async (path, dir, extensions) => {
             requireValue(typeof path==='string' && path.startsWith(dir) && PackageZip.validPath(path), 'Ungültiger Medienpfad.');
             const ext = path.split('.').pop().toLowerCase();
             requireValue(extensions.includes(ext), 'Nicht unterstützter Medientyp: ' + path);
+            if(allowed.has(path))return;
             allowed.add(path);
-            if (!Object.hasOwn(files,path)) {
-                if (dir.startsWith('graphics/')) requireValue(zip.entries.get(path)?.size <= 2*1024*1024, 'Grafik fehlt oder ist größer als 2 MiB.');
-                const bytes=zip.extract(path);
-                requireValue(mediaSignature(ext,bytes), 'Datei hat kein gültiges Medienformat: ' + path);
-                files[path]={bytes,type:mime[ext]};
-            }
+            if(type==='graphics')requireValue(zip.entries.get(path)?.size<=2*1024*1024,'Grafik fehlt oder ist größer als 2 MiB.');
+            const bytes=zip.extract(path), media={bytes,type:mime[ext]};
+            requireValue(mediaSignature(ext,bytes), 'Datei hat kein gültiges Medienformat: ' + path);
+            if(type==='graphics'){
+                if(dir==='graphics/stadiums/')await validateStadiumImage(media);
+                mediaTypes[path]=media.type;
+            }else files[path]=media;
         };
         let count;
         if (type==='database') count=validateDatabase(data);
         else if (type==='graphics') {
             requireValue(record(data) && (data.clubs || data.players || data.stadiums || data.clubColors), 'Grafikzuordnungen fehlen.');
             count=0;
-            const stadiumFiles = new Set();
             for (const [group, dir] of [['clubs','graphics/clubs/'],['players','graphics/players/'],['stadiums','graphics/stadiums/']]) {
                 const mapping=data[group] || {};
                 requireValue(record(mapping), 'Ungültige Grafikzuordnung.');
                 for (const [id,path] of Object.entries(mapping)) {
                     requireValue(validId(id), 'Ungültige Grafik-ID: ' + id);
-                    loadMedia(path,dir,['png','jpg','jpeg','webp']);
-                    if (group === 'stadiums') stadiumFiles.add(path);
+                    await loadMedia(path,dir,['png','jpg','jpeg','webp']);
                     count++;
                 }
             }
@@ -4005,12 +4004,11 @@ const PackageStore = (() => {
             if (data.sources !== undefined) {
                 requireValue(record(data.sources), 'Ungültige Bildquellen.');
                 for (const [path, metadata] of Object.entries(data.sources)) {
-                    requireValue(Object.hasOwn(files,path) && record(metadata) && Object.entries(metadata).every(([key, value]) =>
+                    requireValue(Object.hasOwn(mediaTypes,path) && record(metadata) && Object.entries(metadata).every(([key, value]) =>
                         ['author','license','url'].includes(key) && typeof value === 'string' && value.length <= 2048),
                         'Ungültige Bildquelle: '+path);
                 }
             }
-            for (const path of stadiumFiles) await validateStadiumImage(files[path]);
         } else {
             const list=Array.isArray(data) ? data : data?.sounds;
             requireValue(Array.isArray(list) && list.length <= 2000, 'Soundliste fehlt oder ist zu groß.');
@@ -4022,7 +4020,7 @@ const PackageStore = (() => {
                 for (const [key,min,max] of [['volume',0,1],['priority',0,100],['cooldownMs',0,600000]]) {
                     requireValue(sound[key] === undefined || (Number.isFinite(sound[key]) && sound[key]>=min && sound[key]<=max), 'Ungültiger Soundwert: '+key);
                 }
-                loadMedia(sound.file,'audio/',['mp3','wav']);
+                await loadMedia(sound.file,'audio/',['mp3','wav']);
                 const filename=sound.file.split('/').pop();
                 if (forbiddenAudio.test(filename) || (/^trainer\.mp3$/i.test(filename) && sound.reviewed!==true)) warnings.push(sound.id+': ausgeschlossen');
                 else if (typeof isSupportedPackageSound === 'function' && !isSupportedPackageSound(sound)) warnings.push(sound.id+': Ereignis oder Kategorie wird nicht unterstützt');
@@ -4036,16 +4034,9 @@ const PackageStore = (() => {
             requireValue(extraAudio || original, 'Nicht zugelassene Datei: ' + path);
             zip.extract(path);
         }
-        return { key:type==='database'?type+':'+manifest.packageId:type, manifest, data, files, count, warnings,
+        const media=type==='graphics'?{mediaTypes,storageFormat:2}:{files};
+        return { key:type==='database'?type+':'+manifest.packageId:type, manifest, data, ...media, count, warnings,
             archive:zip.archive, archiveName:file.name || manifest.packageId+'.zip', size:file.size, importedAt:new Date().toISOString() };
-    }
-
-    function persistedPackage(item){
-        if(item.manifest.packageType!=='graphics')return item;
-        if(!item.files)return item;
-        const {files,...metadata}=item;
-        const mediaTypes=Object.fromEntries(Object.entries(files).map(([path,media])=>[path,media.type]));
-        return {...metadata,mediaTypes,storageFormat:2};
     }
 
     function mediaFor(item,path){
@@ -4077,9 +4068,8 @@ const PackageStore = (() => {
         entries['graphicsmap.json']=JSON.stringify(data);
         const item=await inspect(PackageZip.createStored(entries),'graphics');
         item.key=key;
-        const compact=persistedPackage(item);
-        await transaction(store=>store.put(compact));
-        records.set(key,compact);
+        await transaction(store=>store.put(item));
+        records.set(key,item);
         return true;
     }
 
@@ -4093,7 +4083,7 @@ const PackageStore = (() => {
         if (!missing.length) return item;
         const data = {...item.data, clubs:{...item.data.clubs}};
         const entries = {'manifest.json':JSON.stringify(item.manifest)};
-        for (const [path, media] of Object.entries(item.files)) entries[path] = media.bytes;
+        for (const path of Object.keys(item.mediaTypes)) entries[path]=mediaFor(item,path).bytes;
         const relocated = new Map();
         for (const [id, original] of missing) {
             if (!relocated.has(original)) {
@@ -4123,14 +4113,13 @@ const PackageStore = (() => {
             requireValue(await init(), 'Lokaler Paketspeicher ist nicht verfügbar.');
             let item = await inspect(file, expected);
             if (item.key === 'graphics') item = await keepMissingCrests(item, records.get('graphics'));
-            const compact=persistedPackage(item);
             // IndexedDB decides whether the atomic replacement fits. Browser estimates
             // describe origin-wide usage and cannot account for the record replaced here.
-            await transaction(store=>store.put(compact));
-            clearUrls(compact.key);
-            records.set(compact.key,compact);
-            if(compact.key==='sound'&&typeof PackageAudio!=='undefined')PackageAudio.resetPackage();
-            return compact;
+            await transaction(store=>store.put(item));
+            clearUrls(item.key);
+            records.set(item.key,item);
+            if(item.key==='sound'&&typeof PackageAudio!=='undefined')PackageAudio.resetPackage();
+            return item;
         } catch (e) {
             throw Error(e.name==='QuotaExceededError' ? 'Zu wenig Browserspeicher. Das bisherige Paket bleibt erhalten.' : e.message);
         } finally { busy = false; }
@@ -5648,9 +5637,6 @@ function getClubTop11Strength(id) {
     const sq=[...getClubPlayers(id)].sort((a,b)=>b.rating-a.rating).slice(0,11);
     return sq.length ? sq.reduce((sum,p)=>sum+p.rating,0)/sq.length : ext?.strength ?? 6.0;
 }
-function slugify(s) {
-    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').slice(0, 30);
-}
 function shuffleArr(a) {
     const r = [...a];
     for (let i = r.length - 1; i > 0; i--) {
@@ -5731,7 +5717,7 @@ function setupDomesticCup(userCountry, slots, dbNames) {
     // ---------- 1. Nationaler Pokal (Land des eigenen Vereins) ----------
     // v1.26: Zweite Mannschaften (club.reserve) dürfen nicht im Landespokal antreten
     const natClubs = Object.values(GameState.clubs)
-        .filter(c => getLeagueCountry(c.leagueId) === userCountry && !c.reserve)
+        .filter(c => clubCompetitionCountry(c,getLeagueCountry(c.leagueId)) === userCountry && !c.reserve)
         .sort((a, b) => getClubTier(a.id) - getClubTier(b.id) || getClubTop11Strength(b.id) - getClubTop11Strength(a.id))
         .slice(0, 64)
         .map(c => c.id);
@@ -5794,13 +5780,13 @@ function setupSeasonCompetitions() {
     const nat = setupDomesticCup(userCountry, slots, dbNames);
 
     // ---------- 2. Europapokal ----------
-    const tier1Leagues = Object.values(GameState.leagues).filter(l => (l.tier || 1) === 1 && !UEFA_EXCLUDED.includes(l.country || 'DE'));
+    const tier1Leagues = Object.values(GameState.leagues).filter(l => (l.tier || 1) === 1 && isUefaClubCountry(l.country || 'DE'));
     const dbCountries = new Set(tier1Leagues.map(l => l.country || 'DE'));
     const qualified = { cl: [], el: [], ecl: [] };
     const taken = new Set();
     tier1Leagues.forEach(l => {
         const c = l.country || 'DE';
-        const ranking = getLeagueRanking(l.id);
+        const ranking = getLeagueRanking(l.id).filter(id=>clubCompetitionCountry(GameState.clubs[id],c)===c);
         let pos = 0;
         const take = (compKey, n) => {
             for (let i = 0; i < n && pos < ranking.length; i++) {
@@ -5815,7 +5801,7 @@ function setupSeasonCompetitions() {
         // EL: Ligaplätze + Pokalsieger-Platz (geht an den Nächstplatzierten, falls der Sieger schon qualifiziert ist)
         const elSlots = (EURO_ALLOCATION.el[c] ?? EURO_ALLOCATION.el._) + 1;
         const cupWinner = GameState.cupHistory && GameState.cupHistory.nationalWinner;
-        if (c === userCountry && cupWinner && GameState.clubs[cupWinner] && !taken.has(cupWinner)) {
+        if (c === userCountry && cupWinner && GameState.clubs[cupWinner] && clubCompetitionCountry(GameState.clubs[cupWinner],getLeagueCountry(GameState.clubs[cupWinner].leagueId))===c && !taken.has(cupWinner)) {
             qualified.el.push(cupWinner);
             taken.add(cupWinner);
             take('el', elSlots - 1);
@@ -5826,8 +5812,16 @@ function setupSeasonCompetitions() {
     });
 
     const dbAllCountries = new Set(Object.values(GameState.leagues).map(l => l.country || 'DE'));
-    const pool = shuffleArr((GameState.referenceData?.EURO_CLUB_POOL || []).filter(([name, country]) => !dbAllCountries.has(country) && !dbCountries.has(country) && !dbNames.has(name.toLowerCase())))
-        .sort((a, b) => b[2] - a[2]);
+    const poolKeys=new Set();
+    const pool = shuffleArr((GameState.referenceData?.EURO_CLUB_POOL || []).filter(([name,country])=>{
+        if(!isUefaClubCountry(country)||dbAllCountries.has(country)||dbCountries.has(country)||dbNames.has(name.toLowerCase()))return false;
+        const id=resolveClubName(GameState,name,country);
+        if(id&&GameState.clubs[id])return false;
+        const key=id||country+'|'+slugify(name);
+        if(poolKeys.has(key))return false;
+        poolKeys.add(key);
+        return true;
+    })).sort((a,b)=>b[2]-a[2]);
     let poolIdx = 0;
     let genIdx = 1;
     const fillExt = (list, strMin) => {

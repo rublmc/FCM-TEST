@@ -32,12 +32,43 @@ export const worldFixture = {
     return {count:Object.keys(row).length,unchanged,barred,club:initial.name,
       scotland:row.row_sc_celtic.association,africa:row.row_eg_al_ahly_fc.confederation};
   },
+  runCompetition(){
+    const swissLeagueCountry=GameState.leagues[GameState.clubs.ch1_fcvaduz?.leagueId]?.country;
+    const vaduz=GameState.clubs.ch1_fcvaduz;
+    const original=GameState.cups;
+    const previousPool=GameState.referenceData.EURO_CLUB_POOL;
+    GameState.referenceData.EURO_CLUB_POOL=[
+        ['Al Ahly FC','EG',10],['Unbekannter Verband','ZZ',10],['Celtic','SC',8],['Celtic','SC',8]
+    ];
+    try{
+      setupSeasonCompetitions();
+      const ids=Object.values(GameState.cups.comps).filter(c=>c.type==='euro').flatMap(c=>c.teams);
+      const erfurt={id:'x_fc_rot_wei_erfurt',name:'FC Rot-Weiß Erfurt',country:'DE',ext:true};
+      const basque=resolveClubName(GameState,'Athletic Club','ES');
+      const brazil=resolveClubName(GameState,'Athletic Club','BR');
+      const swissCup=setupDomesticCup('CH',allocateCupSlots(),new Set());
+      return {
+        allDistinct:ids.length===new Set(ids).size,celtic:ids.filter(id=>id==='row_sc_celtic').length,
+        foreignClubs:ids.filter(id=>['EG','ZZ'].includes(getClub(id)?.country)),
+        validAlias:legacyClubIdentity(GameState,erfurt),
+        misleadingAlias:legacyClubIdentity(GameState,{...erfurt,id:'x_fake'}),
+        generatedAlias:legacyClubIdentity(GameState,{...erfurt,generatedCrest:true}),
+        barcelona:legacyClubIdentity(GameState,{id:'fr_fc_barcelona',name:'FC Barcelona',country:'DE',ext:true}),
+        basque,brazil,leagueCountry:swissLeagueCountry,association:clubCompetitionCountry(vaduz,swissLeagueCountry),
+        inSwissCup:swissCup.teams.includes('ch1_fcvaduz')
+      };
+    }finally{
+      GameState.referenceData.EURO_CLUB_POOL=previousPool;
+      GameState.cups=original;
+    }
+  },
   install(bytes,kind){return core.install(new File([new Uint8Array(bytes)],kind+'.zip'),kind);},
   async upgrade(bytes,abort){
     const base=await PackageStore.inspect(new File([new Uint8Array(bytes)],'base.zip'),'graphics');
     const manifest={...base.manifest,version:'1.4.0'};
     const files={'manifest.json':JSON.stringify(manifest),'graphicsmap.json':JSON.stringify(base.data)};
-    for(const [path,media] of Object.entries(base.files))files[path]=media.bytes;
+    const reader=PackageZip.readBytes(base.archive);
+    for(const path of Object.keys(base.mediaTypes))files[path]=reader.extract(path);
     const put=IDBObjectStore.prototype.put;
     if(abort)IDBObjectStore.prototype.put=function(value){
         if(value?.key==='graphics')throw new DOMException('Injected package quota','QuotaExceededError');
@@ -51,7 +82,8 @@ export const worldFixture = {
     const pack=PackageStore.get('graphics');
     const key=Object.keys(pack.data.clubs)[0];
     const hasSound=core.packages().some(p=>p.key==='sound');
-    return {version:pack.manifest.version,bytes:pack.archive.byteLength,storageFormat:pack.storageFormat,
+    const mediaBytes=Object.keys(pack.mediaTypes).reduce((sum,path)=>sum+PackageZip.readBytes(pack.archive).entries.get(path).size,0);
+    return {version:pack.manifest.version,archiveBytes:pack.archive.byteLength,mediaBytes,storageFormat:pack.storageFormat,
       redundant:Boolean(pack.files),loaded:Boolean(PackageStore.image('clubs',key)),hasSound,club:core.snapshot()?.name};
   },
 };`;
@@ -77,6 +109,20 @@ export const worldFixture = {
     assert.equal(result.barred.ok,false);
     assert.equal(result.scotland,'SCO');
     assert.equal(result.africa,'CAF');
+    if(process.env.FCM_NATIVE_DB){
+      const c=await test('runCompetition');
+      assert(c.allDistinct);
+      assert.equal(c.celtic,1);
+      assert.deepEqual(c.foreignClubs,[]);
+      assert.equal(c.validAlias,'row_de_fc_rot_wei_erfurt');
+      assert.equal(c.misleadingAlias,null);
+      assert.equal(c.generatedAlias,null);
+      assert.equal(c.barcelona,'es1_fcbarcelona');
+      assert(c.basque&&c.brazil&&c.basque!==c.brazil);
+      assert.equal(c.leagueCountry,'CH');
+      assert.equal(c.association,'LI');
+      assert.equal(c.inSwissCup,false);
+    }
     await test('install',[...graphics],'graphics');
     await test('install',[...sound],'sound');
     const old=await test('info');
@@ -94,6 +140,7 @@ export const worldFixture = {
     assert.equal(after.version,'1.4.0');
     assert(after.loaded&&after.hasSound&&after.club===result.club);
     assert.deepEqual(errors,[]);
+    console.log(JSON.stringify({engine,original:old,upgraded:after}));
     console.log(engine, '211 Identitäten, idempotente Migration, Freundschaft, Trainersperre, Grafikspeicher und atomarer Rollback geprüft');
   }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

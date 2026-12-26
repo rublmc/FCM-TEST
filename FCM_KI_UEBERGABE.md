@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Wettbewerbsgrenzen und Kaderpilot
+
+Chromium und WebKit haben eine kontrollierte Neuauslosung mit eindeutigem Celtic-Teilnehmer, UEFA-Länderprüfung und Vaduz in der Schweizer Liga außerhalb des Schweizer Pokals geprüft. Die offizielle Lech-Kaderliste enthält 29 geprüfte Spielerprofile. Angaben zu Staatsangehörigkeit und Nationaleligibilität sind dort noch nicht belegt. Die technische Endabnahme bleibt offen. [Zwischenprüfung](reports/v4.1.0/ABNAHME.md) · [Funktionsmatrix](reports/v4.1.0/FUNKTIONSMATRIX.md)
+
 ## 4.1.0 · Entwicklung begonnen
 
 Ausgangsbranch 5b3b382, separater Build 4100. Die ersten Schritte A, B und F sind implementiert und mit neutralen Browserfixtures geprüft. Das öffentliche Register enthält alle 211 gelisteten Vereinsidentitäten. Freundschaftsspiel-IDs, atomarer Grafikpaketwechsel und die direkte Trainersperre für nicht spielbare Vereine sind abgedeckt. Originale Privatpakete und privater Spielstand für die Vollabnahme angefordert. Kaderrecherche, Hintergrundsimulation, Qualifikation, Nationaleligibilität und Mehrsaisonprüfung bleiben offen. [Aktueller Stand](reports/v4.1.0/UEbergabe.md)

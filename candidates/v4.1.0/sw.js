@@ -15,7 +15,7 @@ const files={
   "design.css": "b615c2b2c2e432ed736e8f88f263e10f1830b33ccbdab564e8b4d781f0503752",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "0c46232336033afaa9c92ed308451f5aee2f62a034794b94dd44d87131839900",
-  "kernel.js": "2c9bd71c7aae1cb8919a85af3efffc30e9d159344cf394c15d3c66256f772d2f",
+  "kernel.js": "32b257d31ef3abc03efc6f023c9dd5734825686cbebbb4c05b05027b880c5bce",
   "manifest.webmanifest": "17f5ac1f7a11331ed0b68b2ba9d3b6e1625c369813e96219694992b2c89a9f06",
   "match.js": "3b2f2a647b7dd2c9bfc400b3731a63681b4dfd6ead044b54774fe19fea90a0d3",
   "office.js": "f1902ffd05e2fd1c49c2f54be2d3cdc0e10506d3ace59501326843666eefdce4",
@@ -29,11 +29,11 @@ const files={
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
   "world-catalog.js": "d73041f77ad857167ef828e58ecc4a69723a6ba7307a6e3b03d9094464376b57",
-  "world-clubs.js": "e25e379778c142246098fada2e5dd093a0e02fac418dd1bd78bfbe2af043da01"
+  "world-clubs.js": "c43dba58698b706223d496de8d0162cbda9ff820943b81a946ab28553cc21f7c"
 };
 
 const prefix='fcm-test-4100:'+self.registration.scope+':';
-const version=prefix+'481cadf47064bae4';
+const version=prefix+'81ad91387e1a129d';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

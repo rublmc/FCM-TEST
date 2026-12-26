@@ -10,6 +10,11 @@ export function clubIdentityName(name) {
         .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 }
 
+export function legacyClubSlug(name){
+    return String(name).toLowerCase().normalize('NFD')
+        .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').slice(0,30);
+}
+
 function indexName(index,club,country){
     if(!country||!club.name||club.reserve||club.generatedCrest)return;
     const key=country+'|'+clubIdentityName(club.name);
@@ -31,6 +36,19 @@ function byName(state){
     return index;
 }
 
+const nativeUefaCountries=new Set('AT BE CH CZ DE EN ES FR GR IT NL NO PT SK TR UA'.split(' '));
+const catalogUefaCountries=new Set(entries.filter(row=>row[4]==='UEFA').map(row=>row[2]));
+
+export function isUefaClubCountry(country){
+    return country==='LI'||nativeUefaCountries.has(country)||catalogUefaCountries.has(country);
+}
+
+export function clubCompetitionCountry(club,leagueCountry){
+    // FC Vaduz plays in the Swiss league and enters the Liechtenstein Cup.
+    if(club?.id==='ch1_fcvaduz'&&clubIdentityName(club.name)==='fc vaduz'&&leagueCountry==='CH')return 'LI';
+    return leagueCountry||club?.country;
+}
+
 export function assertPlayableClub(club,leagues) {
     return Boolean(club&&!club.reserve&&club.playable!==false&&club.simulationMode!=='background'&&
         !String(club.id).startsWith('NAT_')&&Object.hasOwn(leagues||{},club.leagueId));
@@ -44,6 +62,9 @@ export function resolveClubName(state,name,country) {
 export function migrateWorldClubs(state){
     if((state.worldClubsSchema??0)>schema)throw Error('Das Vereinsregister benötigt eine neuere Testversion.');
     const saved=state.worldClubs||{};
+    for(const id of Object.keys(saved)){
+        if(!canonical.has(id))throw Error('Unbekannte Vereins-ID im Spielstand: '+id);
+    }
     const next={};
     for(const [id,club] of canonical){
         if(Object.hasOwn(state.clubs||{},id))throw Error('Vereins-ID ist bereits in der nativen Datenbank belegt: '+id);
@@ -63,7 +84,9 @@ const legacySpelling=new Map([
 ]);
 
 export function legacyClubIdentity(state,club){
-    if(!club?.ext||club.generatedCrest||! /^(x|fr)_/.test(club.id))return null;
+    if(!club?.ext||club.generatedCrest||!club.name)return null;
+    const slug=legacyClubSlug(club.name);
+    if(club.id!=='x_'+slug&&club.id!=='fr_'+slug)return null;
     const label=clubIdentityName(club.name);
     // Verified obsolete identifier used the manager's league as the opponent's country.
     if(club.id==='fr_fc_barcelona'&&label==='fc barcelona'&&
