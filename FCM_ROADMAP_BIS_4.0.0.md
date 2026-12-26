@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 – Codex-Auftrag vorbereitet (26.12.2026)
+
+Nächster Schritt: [verbindlicher Codex-Auftrag v4.1.0](reports/v4.1.0/CODEX_AUFTRAG_4.1.0.md). Grafikpaket v1.4 vollständig (211/211 ROW), echte Kader und Hintergrundsimulation noch offen. RDW-01/02/03/10 zuerst absichern, danach Kader, Markt, Wettbewerbe, Nationalteams und Trainer-Sperre. Private Eingaben lokal, keine Veröffentlichung. Ausführung erst nach persönlicher 4.0.2-Abnahme und ausdrücklichem Start durch Michi; keine Live-Freigabe. Beide zentralen Dokumente bei jedem relevanten Fortschritt weiterführen.
+
 ## 4.1.0 PLANUNG · Wappenpaket v1.4 vollständig (26.12.2026)
 
 **Grafikbestand 211/211 ROW-Vereine vollständig**; private Grafikdateien bleiben außerhalb GitHubs. 8 fehlende Wappen ergänzt (Víkingur Gøta, Europa FC, St Joseph's FC, FC Ballkani, KF Dukagjini, FK Dečić Tuzi, FK Mornar Bar, OFK Petrovac), 7 historische 70px-Quellen ersetzt (Atlètic Escaldes, HB Tórshavn, KÍ Klaksvík, NSÍ Runavík, Floriana, Marsaxlokk, Valletta). Alle 15 über Bert Kassies' [Vereinsarchiv](https://kassiesa.net/uefa/clubs/index.html) als echte transparente PNG (400×400 bzw. NSÍ 400×399), visuell geprüft und verlustfrei WebP gespeichert. Wikipedia-Dateiseite Víkingur zusätzlich geprüft (nicht frei lizenziert); Quellenangaben je Datei in graphicsmap und [Vereinsliste](reports/v4.1.0/VEREINSLISTE.csv). Keine generelle Rechtefreigabe; nur private Verwendung, kein öffentlicher Vertrieb. Aktuelle offizielle Fassung nicht einzeln bestätigt.
