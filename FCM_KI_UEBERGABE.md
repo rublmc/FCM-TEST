@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Entwicklung begonnen
+
+Ausgangsbranch 5b3b382, separater Build 4100. Die ersten Schritte A, B und F sind implementiert und mit neutralen Browserfixtures geprüft. Das öffentliche Register enthält alle 211 gelisteten Vereinsidentitäten. Freundschaftsspiel-IDs, atomarer Grafikpaketwechsel und die direkte Trainersperre für nicht spielbare Vereine sind abgedeckt. Originale Privatpakete und privater Spielstand für die Vollabnahme angefordert. Kaderrecherche, Hintergrundsimulation, Qualifikation, Nationaleligibilität und Mehrsaisonprüfung bleiben offen. [Aktueller Stand](reports/v4.1.0/UEbergabe.md)
+
 ## 4.1.0 – Codex-Auftrag vorbereitet (26.12.2026)
 
 Nächster Schritt: [verbindlicher Codex-Auftrag v4.1.0](reports/v4.1.0/CODEX_AUFTRAG_4.1.0.md). Grafikpaket v1.4 vollständig (211/211 ROW), echte Kader und Hintergrundsimulation noch offen. RDW-01/02/03/10 zuerst absichern, danach Kader, Markt, Wettbewerbe, Nationalteams und Trainer-Sperre. Private Eingaben lokal, keine Veröffentlichung. Ausführung erst nach persönlicher 4.0.2-Abnahme und ausdrücklichem Start durch Michi; keine Live-Freigabe. Beide zentralen Dokumente bei jedem relevanten Fortschritt weiterführen.
