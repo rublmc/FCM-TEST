@@ -26,3 +26,9 @@ Noch ohne Originaldatei: Víkingur (Färöer, nicht Reykjavík), Europa FC (Gibr
 
 ## Nächster Schritt 4.1.0
 RDW-01, RDW-02, RDW-03 und RDW-10 vor dem Ausbau absichern. Die verbleibenden 9 Wappen und 7 historischen Platzhalter mit verifizierten Originalquellen ersetzen; echte Kader noch offen. Keine Spielcode- oder Live-Freigabe in diesem Audit.
+
+
+## 4.1.0 PLANUNG · Wappenpaket v1.3.1 (26.12.2026)
+
+Fortsetzung des privaten Grafikpakets v1.3: zusätzlich FK Sutjeska Nikšić (Guardian PA-ID 32860, [GitHub-PNG](https://github.com/guardian/football-assets/blob/main/source/crests/32860.png), Blob `1527948f5e1cb7deda42bb09a5f0ded0b79efc29`, sichtgeprüft, 2000×2000 RGBA → 512×512 verlustfreies WebP; aktuelle offizielle Fassung nicht einzeln bestätigt). 852 Bilder, 2.228 ID-/Alias-Zuordnungen, 203/211 ROW-Vereine mit Bild (7 vorläufig); 8 offen: FRO Víkingur, GIB Europa und St Joseph's, KOS Ballkani und Dukagjini, MNE Dečić, Mornar, Petrovac. ZIP 15.274.477 Bytes, geschätzter Bedarf für ZIP plus Bildbytes 30.398.969 Bytes, SHA-256 `1df35386392eadc0ecdf6207b3b5b75378edfae651015c5ad7fd2cc126a0676d`. CRC/Bilddekodierung/Zuordnungen und originale 4.0.2-Importlogik (Node isoliert) bestanden: 670/670 DB-IDs, 39/39 externe Bestandsaudit-IDs, 29/39 echte Grafikquellen; RDW-10 unverändert. Chromium-Frischimport v1.3.0 früher praktisch bestanden; erneuter v1.3.1-Import nicht bestätigt (lokaler Chromium schließt beim Start; Cloud-Browser nur vorherigen isolierten QA-Stand geprüft). WebKit-Binary fehlt. FFK-Verbandsseite zeigte Ballkani/Dukagjini, Bildquellen luden nicht, alternative Quelle zeigte Sicherheitsprüfung. Keine falschen Ersatzwappen. [QA-Bericht](QA_WAPPENPAKET_V1.3.md) · [Vereinsliste](VEREINSLISTE.csv). Privater ZIP und Backup bleiben außerhalb GitHubs. Keine Spielcodeänderung oder Live-Veröffentlichung.
+
