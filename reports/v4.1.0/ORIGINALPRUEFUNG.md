@@ -1,0 +1,5 @@
+# Originalprüfung Grafik und Spielstand
+
+Das bereitgestellte Originalpaket v1.4 stimmt mit dem dokumentierten SHA-256 überein. Chromium und WebKit haben beim lokalen Frischimport jeweils 860 Bilddateien tatsächlich dekodiert und 2.296 Zuordnungen erkannt. Die Abdeckung betrug 211/211 ROW-Vereine, 670/670 native Vereine der Originaldatenbank und des Backups sowie 39/39 externe Gegner als tatsächlich ladbare Bildquellen. Das bereitgestellte 4.0.2-Backup wurde als Kopie geöffnet. Saison und Teilnehmerlisten der bestehenden Pokalwettbewerbe blieben gleich. Nach dem Neuladen waren Kopie und Grafiken weiterhin verfügbar. Die Originaldaten blieben lokal.
+
+Das Original-ZIP v1.3.1 ist in der gesichteten Git-Historie von FCM-TEST, in den Release-Anhängen, in den Namen der aufgelisteten Actions-Artefakte und im lokalen Arbeitsbereich nicht auffindbar. Der frühere QA-Bericht dokumentiert Prüfsumme und Umfang. Der direkte Original-Upgrade-Test v1.3.1 → v1.4 bleibt offen. Der atomare Austausch samt simuliertem Speicherfehler wurde bereits mit neutralen Paketen geprüft.

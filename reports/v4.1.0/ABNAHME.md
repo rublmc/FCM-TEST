@@ -16,6 +16,6 @@
 
 ## Offen
 
-Originalgrafik v1.4, vorheriges Paket v1.3.1 und aktuelles Backup 4.0.2 wurden angefordert. Die Zahlen des früheren privaten Audits sind in [QA Wappenpaket](QA_WAPPENPAKET_V1.3.md) festgehalten. Ein End-to-End-Nachweis mit genau diesen drei Originaleingaben steht aus. Vollständige Kader, Hintergrundsimulation, saisonale UEFA-Kontingente, Nationaleligibilität, Mehrsaisonprüfung und die technische Gesamtfreigabe sind offen. Die TEST-PWA wurde nicht veröffentlicht. Der Live-Stand wurde nicht berührt.
+Der Frischimport von Originalgrafik v1.4 mit dem bereitgestellten 4.0.2-Backup bestand in Chromium und WebKit einschließlich 39/39 ladbarer externer Wappen. Der Upgrade-Test mit dem fehlenden Originalarchiv v1.3.1 bleibt offen. [Originalprüfung](ORIGINALPRUEFUNG.md) Vollständige Kader, Hintergrundsimulation, saisonale UEFA-Kontingente, Nationaleligibilität, Mehrsaisonprüfung und die technische Gesamtfreigabe sind offen. Die TEST-PWA wurde nicht veröffentlicht. Der Live-Stand wurde nicht berührt.
 
 [Funktionsmatrix](FUNKTIONSMATRIX.md) · [Kaderstatus](KADERSTATUS.md) · [Übergabe](UEbergabe.md)

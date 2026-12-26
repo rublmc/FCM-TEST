@@ -2,13 +2,13 @@
 
 ## Spielstand
 
-`migration.cjs` legte in 4.0.2 eine unabhängige Testkarriere an, lud ihr Backup über den normalen Export herunter und importierte es in einem getrennten Browserprofil als Kopie in 4.1.0. Der 4.1.0-Slot wurde zweimal geöffnet. Chromium und WebKit bestätigten den Importstatus `copy`, exakt 211 ergänzte Vereinsidentitäten, unveränderte Liga- und Pokalspielpläne sowie unveränderte Spieler-IDs, Vereinszuordnungen und Stärken. Die Originaldatei diente ausschließlich als Eingabe. Ein aktueller Nutzerspielstand aus einer fortgeschrittenen Saison fehlt für die Originalprüfung.
+`migration.cjs` legte in 4.0.2 eine unabhängige Testkarriere an, lud ihr Backup über den normalen Export herunter und importierte es in einem getrennten Browserprofil als Kopie in 4.1.0. Der 4.1.0-Slot wurde zweimal geöffnet. Chromium und WebKit bestätigten den Importstatus `copy`, exakt 211 ergänzte Vereinsidentitäten, unveränderte Liga- und Pokalspielpläne sowie unveränderte Spieler-IDs, Vereinszuordnungen und Stärken. Die Originaldatei diente ausschließlich als Eingabe. Die spätere Prüfung mit dem bereitgestellten Originalbackup ist separat dokumentiert. [Originalprüfung](ORIGINALPRUEFUNG.md)
 
 ## Pakete
 
 `identity-packages.cjs` verwendete in beiden Browsern das vorhandene neutrale Grafikpaket, ein neutrales Soundpaket und die lokal verfügbare Datenbank 2026/27. Mit injiziertem `QuotaExceededError` blieben Paketversion, Grafikaufruf und Karriere erhalten. Beim nächsten Versuch wurde das neue Archiv atomar übernommen. Nach Reload liefen Grafik, Soundpaket und Karrierezugriff weiter. Die neutrale Probe speicherte zuerst 835 Byte Archiv, nach Austausch 940 Byte. 148 Byte entpackte Testgrafik lagen jeweils nur beim Zugriff vor. Die Zahlen enthalten keinen Verwaltungsaufwand des Browsers.
 
-Der Test mit v1.3.1 und v1.4 sowie der Nachweis der 39 tatsächlichen Bildquellen im Originalbackup stehen aus. Die Rollen von Dateiquota, tatsächlichem Speicherplatz und temporärer Browserlast sind im Originaltest gesondert zu prüfen.
+Der Frischimport von v1.4 und 39/39 tatsächliche Bildquellen sind mit dem Originalbackup geprüft. Der direkte Wechsel von v1.3.1 und die Messung der tatsächlichen Speicherlast bleiben offen. [Originalprüfung](ORIGINALPRUEFUNG.md)
 
 ## Spielzähler und bestätigter Export
 
