@@ -1,12 +1,14 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
-## 4.0.2 TEST · Kandidatenabschluss
+## 4.0.2 TEST · Ausgeliefert und geprüft
 
-Michi hat den Arbeitsbeginn bestätigt. Branch dev/v4.0.2, Build 4002, Kandidat candidates/v4.0.2. Basis 51be165c5f1d658418c524240e8b8bd210449c5d. Referenz 4.0.1 b3a16a74a2a55173bb41325e45f20637664a45ab und TEST-Pages 4d86ef5b38219b03157af6371c519cdb8521cbe4. Ausgangs-ZIP validiert. [Auftrag](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md)
+Michi hat den Arbeitsbeginn bestätigt. Branch dev/v4.0.2, Build 4002, Kandidat candidates/v4.0.2. Basis 51be165c5f1d658418c524240e8b8bd210449c5d. Referenz 4.0.1 b3a16a74a2a55173bb41325e45f20637664a45ab und TEST-Pages-Ausgang 4d86ef5b38219b03157af6371c519cdb8521cbe4. [Auftrag](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md)
 
-Bestätigtes Backup und Wiederherstellung, Ansprache-Humor, Nationaltrainerangebote und neutrale Vereinsembleme sind umgesetzt. Beide Browser prüften das Backup und Sound. Fünf Testkarrieren erreichten 2028/29. Das GitHub-Protokoll verwendet neutrale Daten. Einzelbefunde zur privaten Wappenprüfung bleiben lokal. [Abnahme](reports/v4.0.2/ABNAHME.md)
+Fester Kandidat 2abe28efb46f82c319c6484799e099337ff87d97, TEST-Pages 3afc791b906dd17bd3f3639d0f528d0f2ce24215. Startseite und 34 Dateien stimmen byteweise überein, Chromium und WebKit öffnen Testkarrieren offline. Versionsgebundener Cache und getrennte Spielstand- und Paketdatenbanken bestätigt. [Geprüfte TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4002/) · [Auslieferung](reports/v4.0.2/AUSLIEFERUNG.md)
 
-Wiederherstellung über das versionsgebundene ZIP und SHA-256. Die öffentliche Testadresse ist für https://rublmc.github.io/FCM-TEST/test-v4002/ vorgesehen. Auslieferungsnachweis und endgültige Commit-Referenz werden nach dem HTTPS-Abgleich dokumentiert. Persönliche iPhone-/Originalsound-Abnahme und separate Live-Freigabe stehen aus.
+Bestätigtes Backup und Wiederherstellung, Ansprache-Humor, Nationaltrainerangebote und neutrale Vereinsembleme sind umgesetzt. Beide Browser prüften Backup und Sound. Fünf Testkarrieren erreichten 2028/29. Das GitHub-Protokoll verwendet neutrale Daten. Einzelbefunde zur privaten Wappenprüfung bleiben lokal. [Abnahme](reports/v4.0.2/ABNAHME.md)
+
+Wiederherstellung über backups/FC_Manager_27_v4.0.2.zip und beigefügte SHA-256. Das entpackte ZIP startete in beiden Browsern offline und enthält die Dokumentation der eingefrorenen Kandidatenfassung. 4.0.1 und Live a2deab0 sind weiterhin unverändert. Nächster Schritt ist Michis persönliche iPhone- und Originalsound-Abnahme. Jede Live-Freigabe erfolgt gesondert.
 
 ## 4.0.2 · Codex-Auftrag vorbereitet · 25.12.2026
 

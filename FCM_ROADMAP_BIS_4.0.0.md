@@ -8,6 +8,8 @@ Der neue Backup-Pfad und die Spieltypen sind in Chromium und WebKit belegt. Nati
 
 Fünf Karrieren erreichten nach zwei vollen Spielzeiten 2028/29. Technische Abnahme von Backup, Humor-Paketrouting und Nationaltrainerangeboten in beiden Browsern protokolliert. Persönliche Originalsound- und iPhone-Prüfung sowie separate Live-Freigabe stehen aus. [Technische Übergabe](reports/v4.0.2/UEBERGABE.md)
 
+Kandidat 2abe28e ist auf dem eigenen Pfad test-v4002 veröffentlicht. Der HTTPS-Bytevergleich, die technische Installierbarkeit und die Wiederaufnahme ohne Netzwerk sind belegt. Das geprüfte ZIP ist vollständig rücksicherbar. [Auslieferung](reports/v4.0.2/AUSLIEFERUNG.md)
+
 ## 4.0.2 · Codex-Auftrag vorbereitet · 25.12.2026
 
 [Verbindlicher Auftrag mit Prioritäten und Abnahmekriterien](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md). Noch nicht umgesetzt, keine Spielcodeänderung oder Live-Freigabe.
