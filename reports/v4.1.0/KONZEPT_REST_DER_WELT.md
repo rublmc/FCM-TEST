@@ -1,5 +1,7 @@
 # FC Manager 27 – 4.1.0 Rest der Welt: Bestandsprüfung und Umsetzungskonzept
 
+> **Fortschreibung 26.12.2026:** Die folgenden Bestandszahlen beschreiben den ursprünglichen Stand v1.2. Aktueller Stand v1.3, vollständiger verfügbarer Backup-Abgleich, neun Restlücken und neue Abnahmekriterien RDW-10: [QA Wappenpaket v1.3](QA_WAPPENPAKET_V1.3.md). Die CSV ist aktualisiert.
+
 Stand: 26.12.2026. **Planung/QA, kein Implementierungsauftrag gestartet, keine Freigabe.**
 Basis: dev/v4.0.2 fa5dd530e7c8cc31fffd7c494acf559d89033944, Kandidat 2abe28efb46f82c319c6484799e099337ff87d97, kernel.js Git-Blob 3f9ed4e4479197f3f722d0f1a56a73f74c18e14a. Test-PWA: https://rublmc.github.io/FCM-TEST/test-v4002/.
 Alle folgenden Zeilenverweise beziehen sich auf candidates/v4.0.2/kernel.js. Die frühere 4.0.2-Abnahme bleibt separat bestehen.
