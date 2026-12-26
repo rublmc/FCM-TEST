@@ -38,7 +38,7 @@ export const worldFixture = {
     const original=GameState.cups;
     const previousPool=GameState.referenceData.EURO_CLUB_POOL;
     GameState.referenceData.EURO_CLUB_POOL=[
-        ['Al Ahly FC','EG',10],['Unbekannter Verband','ZZ',10],['Celtic','SC',8],['Celtic','SC',8]
+        ['Al Ahly FC','EG',10],['Unbekannter Verband','ZZ',10],['Celtic','SC',8],['Celtic Glasgow','SC',8]
     ];
     try{
       setupSeasonCompetitions();

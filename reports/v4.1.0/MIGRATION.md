@@ -1,0 +1,21 @@
+# Spielstand- und Paketmigration · 4.1.0
+
+## Spielstand
+
+`migration.cjs` legte in 4.0.2 eine unabhängige Testkarriere an, lud ihr Backup über den normalen Export herunter und importierte es in einem getrennten Browserprofil als Kopie in 4.1.0. Der 4.1.0-Slot wurde zweimal geöffnet. Chromium und WebKit bestätigten den Importstatus `copy`, exakt 211 ergänzte Vereinsidentitäten, unveränderte Liga- und Pokalspielpläne sowie unveränderte Spieler-IDs, Vereinszuordnungen und Stärken. Die Originaldatei diente ausschließlich als Eingabe. Ein aktueller Nutzerspielstand aus einer fortgeschrittenen Saison fehlt für die Originalprüfung.
+
+## Pakete
+
+`identity-packages.cjs` verwendete in beiden Browsern das vorhandene neutrale Grafikpaket, ein neutrales Soundpaket und die lokal verfügbare Datenbank 2026/27. Mit injiziertem `QuotaExceededError` blieben Paketversion, Grafikaufruf und Karriere erhalten. Beim nächsten Versuch wurde das neue Archiv atomar übernommen. Nach Reload liefen Grafik, Soundpaket und Karrierezugriff weiter. Die neutrale Probe speicherte zuerst 835 Byte Archiv, nach Austausch 940 Byte. 148 Byte entpackte Testgrafik lagen jeweils nur beim Zugriff vor. Die Zahlen enthalten keinen Verwaltungsaufwand des Browsers.
+
+Der Test mit v1.3.1 und v1.4 sowie der Nachweis der 39 tatsächlichen Bildquellen im Originalbackup stehen aus. Die Rollen von Dateiquota, tatsächlichem Speicherplatz und temporärer Browserlast sind im Originaltest gesondert zu prüfen.
+
+## Spielzähler und bestätigter Export
+
+Der unveränderte Ablauf aus `reports/v4.0.2/regression.cjs` wurde für den lokalen Kandidaten ausgeführt. Nur die URL wurde in einer temporären Kopie auf den Stamm des Kandidatenservers gesetzt. Chromium 156 und WebKit 26.0 meldeten jeweils `backup PASS`. Die Probe deckt vier Vorbereitungsfortschritte, die Erinnerung nach exakt fünf Begegnungen, Abbruch ohne Reset, bestätigten Download, Persistenz nach Reload und erneute fünf Begegnungen sowie Speicherfehler und doppelten Aufruf ab.
+
+```sh
+sed "s@const entry = base + (old ? 'test-v4001/' : 'test-v4002/');@const entry = base;@" reports/v4.0.2/regression.cjs > /tmp/fcm410-backup.cjs
+BASE=http://127.0.0.1:4100/ node /tmp/fcm410-backup.cjs chromium backup
+BASE=http://127.0.0.1:4100/ node /tmp/fcm410-backup.cjs webkit backup
+```

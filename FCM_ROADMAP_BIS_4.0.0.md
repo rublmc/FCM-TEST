@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Migration und PWA geprüft
+
+Eine separat erzeugte 4.0.2-Testkarriere wurde in Chromium und WebKit exportiert, in 4.1.0 als Kopie importiert und zweimal geöffnet. Der Abgleich bestätigte unveränderte Liga- und Pokalspielpläne sowie Spieler-IDs, Vereinszuordnungen und Stärken. Offline-Start und Wiederaufnahme bei gestopptem Server wurden geprüft. Originalpakete und 4.0.2-Nutzerbackup fehlen weiterhin für die Endabnahme. [Migrationsnachweis](reports/v4.1.0/MIGRATION.md) · [Prüfbericht](reports/v4.1.0/ABNAHME.md)
+
 ## 4.1.0 · Wettbewerbsgrenzen und Kaderpilot
 
 Chromium und WebKit haben eine kontrollierte Neuauslosung mit eindeutigem Celtic-Teilnehmer, UEFA-Länderprüfung und Vaduz in der Schweizer Liga außerhalb des Schweizer Pokals geprüft. Die offizielle Lech-Kaderliste enthält 29 geprüfte Spielerprofile. Angaben zu Staatsangehörigkeit und Nationaleligibilität sind dort noch nicht belegt. Die technische Endabnahme bleibt offen. [Zwischenprüfung](reports/v4.1.0/ABNAHME.md) · [Funktionsmatrix](reports/v4.1.0/FUNKTIONSMATRIX.md)

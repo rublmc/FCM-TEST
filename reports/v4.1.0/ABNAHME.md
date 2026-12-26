@@ -8,6 +8,11 @@
 - Die neutrale Grafikprüfung nutzt ein lokales Testpaket, ein neutrales Soundpaket und die lokal verfügbare Datenbank. Fehlersimulation und Reload prüfen einen atomaren Austausch. Die ausgelieferte Version enthält keine privaten Testdateien.
 
 - Lokaler Start und Offline-Wiederaufnahme bei gestopptem HTTP-Server in Chromium und WebKit, je 390 und 1440 px. Build- und Cache-Namensräume überprüft. [Ausgangsmessung](PERFORMANCE.md)
+- 4.0.2-Spielstand exportiert und als unabhängige Kopie in 4.1.0 zweimal geöffnet, in beiden Browsern. Der Vergleich umfasste Ligaspielplan, Pokalspielplan, Spieler-IDs, Vereinszugehörigkeit und Stärke. [Migrationsnachweis](MIGRATION.md)
+- Bei zehn CSV-Pokalgegnern den erwarteten historischen Schlüssel separat nachgebildet. Zehn reale Identitäten waren auflösbar und zehn ausdrücklich generierte Gegenproben blieben neutral. Die CSV-Prüfung umfasst keine Originalbilddateien.
+- Bestehenden Nationaltrainerpfad mit kontrolliertem Angebot erneut geprüft. Chromium und WebKit bestätigten Annahme, Aufstellung, tatsächliches Länderspiel, Rückkehr zum Vereinsjob und Wiederherstellung nach Reload. Neue Nationaleligibilität war kein Bestandteil dieses Tests.
+- Chromium meldet für das lokale 4.1.0-Manifest im Installierbarkeitstest keine Fehler. Reale Geräteinstallation bleibt offen.
+- Der bestehende Backup-Regressionslauf mit echtem Download, Abbruch, Bestätigung, Reload und erneut fünf Spielen bestand in Chromium 156 und WebKit 26.0. Das Verfahren ist in [Migrationsnachweis](MIGRATION.md) dokumentiert.
 
 ## Offen
 

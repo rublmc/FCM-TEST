@@ -54,8 +54,22 @@ export function assertPlayableClub(club,leagues) {
         !String(club.id).startsWith('NAT_')&&Object.hasOwn(leagues||{},club.leagueId));
 }
 
+const legacySpelling=new Map([
+    ['celtic fc',['SC','Celtic']],['celtic glasgow',['SC','Celtic']],
+    ['aberdeen',['SC','FC Aberdeen']],
+    ['rot weiss erfurt',['DE','FC Rot-Weiß Erfurt']],
+    ['sv atlas',['DE','SV Atlas Delmenhorst']]
+]);
+
+
 export function resolveClubName(state,name,country) {
-    const matches=byName(state).get(country+'|'+clubIdentityName(name));
+    const index=byName(state);
+    const label=clubIdentityName(name);
+    const exact=index.get(country+'|'+label);
+    if(exact)return exact.size===1?[...exact][0]:null;
+    const alias=legacySpelling.get(label);
+    if(!alias||alias[0]!==country)return null;
+    const matches=index.get(country+'|'+clubIdentityName(alias[1]));
     return matches?.size===1?[...matches][0]:null;
 }
 
@@ -76,12 +90,6 @@ export function migrateWorldClubs(state){
     return state;
 }
 
-const legacySpelling=new Map([
-    ['celtic fc',['SC','Celtic']],['celtic glasgow',['SC','Celtic']],
-    ['aberdeen',['SC','FC Aberdeen']],
-    ['rot weiss erfurt',['DE','FC Rot-Weiß Erfurt']],
-    ['sv atlas',['DE','SV Atlas Delmenhorst']]
-]);
 
 export function legacyClubIdentity(state,club){
     if(!club?.ext||club.generatedCrest||!club.name)return null;
@@ -94,8 +102,5 @@ export function legacyClubIdentity(state,club){
         state.leagues?.[state.clubs.es1_fcbarcelona.leagueId]?.country==='ES'){
         return 'es1_fcbarcelona';
     }
-    const inferred=legacySpelling.get(label);
-    const country=club.crestCountry||club.country;
-    return resolveClubName(state,club.name,country)||
-        (inferred&&inferred[0]===country?resolveClubName(state,inferred[1],country):null);
+    return resolveClubName(state,club.name,club.crestCountry||club.country);
 }

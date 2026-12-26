@@ -91,7 +91,7 @@ async function probe(browser,engine,version,viewport,offline){
     }
 }
 
-(async()=>{
+async function main(){
     const engine = process.argv[2]||'chromium';
     const browser = engine==='webkit'?await webkit.launch():await chromium.launch({executablePath:'/usr/bin/chromium'});
     try{
@@ -99,4 +99,7 @@ async function probe(browser,engine,version,viewport,offline){
             for(const version of Object.keys(versions))await probe(browser,engine,version,viewport,version==='4100');
         }
     }finally{await browser.close();}
-})().catch(error=>{console.error(error);process.exitCode=1;});
+}
+
+module.exports={serve};
+if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});

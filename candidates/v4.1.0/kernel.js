@@ -5781,7 +5781,6 @@ function setupSeasonCompetitions() {
 
     // ---------- 2. Europapokal ----------
     const tier1Leagues = Object.values(GameState.leagues).filter(l => (l.tier || 1) === 1 && isUefaClubCountry(l.country || 'DE'));
-    const dbCountries = new Set(tier1Leagues.map(l => l.country || 'DE'));
     const qualified = { cl: [], el: [], ecl: [] };
     const taken = new Set();
     tier1Leagues.forEach(l => {
@@ -5814,7 +5813,7 @@ function setupSeasonCompetitions() {
     const dbAllCountries = new Set(Object.values(GameState.leagues).map(l => l.country || 'DE'));
     const poolKeys=new Set();
     const pool = shuffleArr((GameState.referenceData?.EURO_CLUB_POOL || []).filter(([name,country])=>{
-        if(!isUefaClubCountry(country)||dbAllCountries.has(country)||dbCountries.has(country)||dbNames.has(name.toLowerCase()))return false;
+        if(!isUefaClubCountry(country)||dbAllCountries.has(country)||dbNames.has(name.toLowerCase()))return false;
         const id=resolveClubName(GameState,name,country);
         if(id&&GameState.clubs[id])return false;
         const key=id||country+'|'+slugify(name);
