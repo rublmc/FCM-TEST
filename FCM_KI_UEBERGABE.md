@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 PLANUNG · Rest der Welt (26.12.2026)
+
+**Kein Entwicklungsstart, keine Live-Freigabe.** Nach unabhängiger Bestandsprüfung des 4.0.2-Kandidaten ist das [technische Konzept mit QA-Befunden RDW-01–09](reports/v4.1.0/KONZEPT_REST_DER_WELT.md) und die [Vereinsliste mit 198 externen realen Vereinen](reports/v4.1.0/VEREINSLISTE.csv) vorbereitet. Alle 42 SPFL-Teams berücksichtigt; 108 externe Wappen zugeordnet, 90 offen. Privates Grafikpaket v1.2: 779 Bilder, 1.875 Zuordnungen, alle 670 nativen Club-IDs und alle zehn fehlenden Screenshot-Wappen im Resolver geprüft. ZIP nicht im Repository. Chromium: Zwischenpaket und isolierte Vaduz-Karriere erfolgreich; finaler Austausch wegen Browserquota abgebrochen, bisheriges Paket erhalten. Frischimport des Endpakets und WebKit offen. P0: stabile IDs, fr_-Doppelidentitäten, Speicherbedarf. Weitere P1: echte Kader, Transfers/Verträge/Entwicklung, Nationaleligibilität, Qualifikation, Trainerwahl sperren, vollständige Wappen. Der private Datenbank-ZIP fehlt referenceData; aktuelles Spielstand-Backup zur vollständigen Gegnerinventur noch erforderlich. Keine realen Kader behaupten, bevor Quellen abgeglichen sind. Bestehende 4.0.2-Abnahme bleibt separat verbindlich; 4.1.0 erst nach persönlicher Freigabe auf einem isolierten Kandidaten umsetzen.
+
 ## 4.0.2 TEST · Ausgeliefert und geprüft
 
 Michi hat den Arbeitsbeginn bestätigt. Branch dev/v4.0.2, Build 4002, Kandidat candidates/v4.0.2. Basis 51be165c5f1d658418c524240e8b8bd210449c5d. Referenz 4.0.1 b3a16a74a2a55173bb41325e45f20637664a45ab und TEST-Pages-Ausgang 4d86ef5b38219b03157af6371c519cdb8521cbe4. [Auftrag](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md)
