@@ -6,6 +6,8 @@ Michi hat den Arbeitsbeginn bestätigt. Branch dev/v4.0.2, Build 4002, Kandidat 
 
 Isolierter Kandidat mit Änderungen am Backup, Humor-Paketrouting, Nationaltrainerangeboten und Wappen-Fallback. Technische Abnahme und Kalibrierung laufen. Echte private Datenbank und erweitertes Grafikpaket wurden für die getrennte lokale Prüfung erbeten. Keine persönliche oder Live-Freigabe.
 
+P1 ist mit echten Browser-Downloads, Reloads, Wiederherstellung und simulierter Share-Oberfläche in Chromium und WebKit geprüft. Liga, Pokal, beide Testspielarten und Länderspiele sind abgedeckt. Bei den Nationaltrainerangeboten lieferte die getrennte, kontrollierte Messung bei 240 Seeds je Profil rund 0,07, 1,00 und 2,76 Angebote pro Saison. Die tatsächlich ausgespielten Karrieren werden daneben separat ausgewertet. Ergänzende Wappenprüfung separat lokal protokolliert. Im Repository liegen die neutralen Testnachweise.
+
 ## 4.0.2 · Codex-Auftrag vorbereitet · 25.12.2026
 
 [Verbindlicher Auftrag mit Prioritäten und Abnahmekriterien](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md). Noch nicht umgesetzt, keine Spielcodeänderung oder Live-Freigabe.

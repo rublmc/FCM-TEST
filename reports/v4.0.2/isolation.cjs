@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--no-sandbox']});try{
+ const c=await b.newContext(),p=await c.newPage();let ids={};
+ for(const build of ['4001','4002']){await p.goto('http://127.0.0.1:4002/test-v'+build+'/');await p.waitForSelector('[data-action=career]');let value=await p.evaluate(async(build)=>{const {core}=await import('./kernel.js');if(core.slots().length)throw Error('Unexpected shared career');let d=core.prepare(0);await d.create('Isolation '+build,['DE'],'DE',d.leagues('DE')[0].clubs[0].id);await core.save();return core.last()},build);ids[build]=value;await p.evaluate(async()=>await navigator.serviceWorker.ready);await p.waitForFunction(()=>!!navigator.serviceWorker.controller)}
+ assert.notEqual(ids['4001'],ids['4002']);await p.goto('http://127.0.0.1:4002/test-v4001/');await p.waitForSelector('[data-action=career]');assert.equal(await p.evaluate(async()=>{const {core}=await import('./kernel.js');return core.last()}),ids['4001']);
+ const names=await p.evaluate(async()=>({db:(await indexedDB.databases()).map(x=>x.name),cache:await caches.keys()}));assert.ok(names.db.some(x=>x.includes('4001'))&&names.db.some(x=>x.includes('4002')));assert.ok(names.cache.some(k=>k.startsWith('fcm-test-4001:'))&&names.cache.some(k=>k.startsWith('fcm-test-4002:')));console.log('PASS isolated 4001 and 4002 careers, databases and caches',JSON.stringify(names));
+ }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

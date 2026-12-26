@@ -1,0 +1,3 @@
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+{"friendlies":{"simulated":1,"mode":"friendly","live":2,"after":2},"modes":["league","league","cup"],"shareAbort":true,"unconfirmedShare":true,"confirmedShare":true}
+webkit 26.0 share-and-types PASS

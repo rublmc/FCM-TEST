@@ -520,8 +520,21 @@ function identityCrestAlias(club, label) {
     const names=['celtic','celtic_fc','celtic_glasgow'];
     const country=club.crestCountry||club.country||(club.leagueId?getLeagueCountry(club.leagueId):null);
     let keys=[];
-    if(country==='SC'&&names.includes(label))keys=names.flatMap(key=>[key,'x_'+key,'fr_'+key]);
+    if(country==='SC'&&names.includes(label)){
+        const conflict=Object.values(GameState.clubs).some(entry=>entry.id!==club.id&&
+            !entry.reserve&&names.includes(slugify(entry.name||''))&&
+            (entry.country||getLeagueCountry(entry.leagueId))==='SC');
+        if(conflict)return null;
+        keys=names.flatMap(key=>[key,'x_'+key,'fr_'+key]);
+    }
     else if(country==='NO'&&label==='bod_glimt')keys=['x_bod_glimt','fr_bod_glimt','no1_fkbodglimt'];
+    else if(country==='SC'&&club.ext&&['fc_aberdeen','aberdeen'].includes(label))
+        keys=['x_aberdeen','fr_aberdeen','x_fc_aberdeen','fr_fc_aberdeen'];
+    else if(club.id==='fr_fc_barcelona'&&club.ext&&label==='fc_barcelona'){
+        const barcelona=GameState.clubs.es1_fcbarcelona;
+        if(barcelona&&slugify(barcelona.name||'')==='fc_barcelona'&&getLeagueCountry(barcelona.leagueId)==='ES')
+            return exactClubCrest(barcelona);
+    }
     else if(club.ext&&label&&country&&['x_'+label,'fr_'+label].includes(club.id))keys=['x_'+label,'fr_'+label];
     const matches=new Set(keys.filter(id=>id!==club.id).map(id=>{
         const other=GameState.clubs[id]||getExtClub(id);
@@ -547,7 +560,8 @@ function clubCrestSource(club) {
 }
 function clubCrestById(id,name) {
     if(!id||id==='free')return null;
-    return clubCrestSource(GameState.clubs[id]||getExtClub(id)||{id,name});
+    const club=GameState.clubs[id]||getExtClub(id);
+    return clubCrestSource(club||{id,name:id.replace(/^(x|fr)_/,'').replace(/_/g,' ')||name});
 }
 const SETTINGS_KEY = 'fcm_settings';
 const SETTINGS_DEFAULTS = {
@@ -13081,7 +13095,7 @@ function intlHandleVacancies(silent, window='event') {
     const band=career.seasons&&rep>=45?2:career.seasons&&rep>=16?1:0;
     const limit=band+1;
     const allowedReq=band===0?Math.min(25,rep+8):rep+4;
-    const rates={summer:[.32,1.08,1.55],winter:[.16,.65,.90],event:[.20,.42,.65]};
+    const rates={summer:[.32,1.33,1.55],winter:[.16,.80,.90],event:[.20,.42,.65]};
     const rate=rates[window][band];
     const random=()=>nationalOfferRandom(t);
     const count=Math.floor(rate)+(random()<rate%1?1:0);
@@ -21873,7 +21887,7 @@ function nextMatch(club){
         for(const w of br.data.weeks){
             const b=w.booking;
             if(!w.completed&&b?.category==='friendly'&&!b.played)
-                fixtures.push({date:getBreakFriendlyDateISO(br,w.week,b),opp:b.oppName,oppId:b.oppClubId||b.oppExtId,label:'Testspiel',isHome:true});
+                fixtures.push({date:getBreakFriendlyDateISO(br,w.week,b),opp:b.oppName,oppId:b.oppClubId||b.oppExtId||'fr_'+slugify(b.oppName||'gegner'),label:'Testspiel',isHome:true});
         }
     }
     const f=fixtures.sort((a,b)=>a.date.localeCompare(b.date))[0];

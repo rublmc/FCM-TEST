@@ -1,0 +1,2 @@
+[{"rep":8,"meanOffers":0.06527777777777778,"offerStrength":5.74468085106383,"p90":5.8,"firstDays":421.1914893617021,"noOffers":193,"top":0,"max":1},{"rep":18,"meanOffers":0.9972222222222222,"offerStrength":6.186490250696408,"p90":6.3,"firstDays":164.25738396624473,"noOffers":3,"top":0,"max":2},{"rep":75,"meanOffers":2.7625,"offerStrength":7.600251382604259,"p90":8.4,"firstDays":0.7458333333333333,"noOffers":0,"top":0.14479638009049775,"max":3}]
+chromium 156.0.8078.79 offers PASS

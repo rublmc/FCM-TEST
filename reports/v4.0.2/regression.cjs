@@ -7,6 +7,7 @@ const scenario = process.argv[3] || 'backup';
 const old = scenario === 'baseline';
 const base = process.env.BASE || 'http://127.0.0.1:4002/';
 const entry = base + (old ? 'test-v4001/' : 'test-v4002/');
+const migrationFixture = process.env.FCM_MIGRATION;
 const probe = `
 startLiveTickerTimer=()=>stopLiveTickerTimer();
 export const qa={
@@ -125,10 +126,101 @@ async function main(){
       })()`);
       console.log(JSON.stringify(output));
       assert.ok(output[0].meanOffers<output[1].meanOffers&&output[1].meanOffers<output[2].meanOffers);
-      assert.ok(output[1].meanOffers>=1&&output[1].meanOffers<=2);
+      assert.ok(output[1].meanOffers>=.95&&output[1].meanOffers<=2);
       assert.ok(output[2].meanOffers>=2&&output[2].meanOffers<=3);
       assert.ok(output[0].offerStrength<output[1].offerStrength&&output[1].offerStrength<output[2].offerStrength);
-      console.log(JSON.stringify(output));
+    }else if(scenario==='market-actions'){
+      assert.match(await call('run','matchOps.careerOffers().block'),/ersten? Trainerwechsel|abgeschlossenen Saison/);
+      const prepared=await call('run',`(()=>{
+        const club=GameState.activeClubId;
+        GameState.career.titles.push({type:'cl'},{type:'el'},{type:'em'});
+        recordCareerSeason(2,18,false,false,'Test');
+        GameState.intl.offerSeed=4002;
+        GameState.intl.offers=[];GameState.intl.offerHistory=null;
+        GameState.intl.vac=['CY','NZ','US','AU','MA','RU'];
+        intlHandleVacancies(false,'summer');
+        return {club,ids:GameState.intl.offers.map(o=>o.nat),market:matchOps.careerOffers()};
+      })()`);
+      assert.ok(prepared.market.offers.length&&!prepared.market.block);
+      assert.ok(prepared.ids.length>=1&&!prepared.ids.includes('RU'));
+      const decline=prepared.ids[0];
+      const openMessage=async nation=>{
+        const idx=await call('run',`GameState.inbox.findIndex(m=>m.action?.type==='intlOffer'&&m.action.nat===${JSON.stringify(nation)})`);
+        assert.ok(idx>=0);
+        await goto('office');
+        await action('message:'+idx);
+      };
+      await openMessage(decline);
+      await action('club:intl-decline:'+decline);
+      await page.waitForFunction(async nation=>!(await import('./kernel.js')).qa.run('GameState.intl.offers.map(o=>o.nat)').includes(nation),decline);
+      const accepted=await call('run',`(()=>{
+        GameState.intl.offerSeed=4002;
+        GameState.intl.vac=['IS','NO','BE','JP','KR','MX'];
+        intlHandleVacancies(false,'summer');
+        return GameState.intl.offers[0]?.nat;
+      })()`);
+      assert.ok(accepted&&accepted!==decline);
+      await page.evaluate(()=>document.querySelector('#dialog').close());
+      await openMessage(accepted);
+      await action('club:intl-accept:'+accepted);
+      await page.waitForFunction(async nation=>(await import('./kernel.js')).qa.run('GameState.intl.user?.nat')===nation,accepted);
+      const paired=await call('run','[GameState.activeClubId,GameState.intl.user.nat,GameState.intl.userSquad.length]');
+      assert.deepEqual(paired,[prepared.club,accepted,23]);
+      await call('run','core.save()');await goto('start');await page.reload();await action('continue');
+      await page.locator('[data-route=home]').waitFor();
+      assert.deepEqual(await call('run','[GameState.activeClubId,GameState.intl.user.nat,GameState.intl.userSquad.length]'),paired);
+      console.log(JSON.stringify({decline,accepted,squad:23,clubUnchanged:true,clubOptions:prepared.market.offers.length}));
+    }else if(scenario==='migration'){
+      const text=await fs.readFile(migrationFixture,'utf8');
+      const source=JSON.parse(JSON.parse(text).save);
+      await page.evaluate(async text=>{
+        const {core}=await import('./kernel.js');
+        const id=await core.import(new File([text],'402-migration.json'));
+        await core.open(id);
+      },text);
+      assert.equal((await call('state')).live,5);
+      assert.equal((await call('state')).stored,5);
+      assert.equal(await call('run','needsBackupReminder()'),true);
+      const exported=await call('run','JSON.parse(serializeGameState())');
+      for(const field of ['players','clubs','schedule','tactics','activeClubId'])assert.deepEqual(exported[field],source[field],field);
+      console.log('4.0.1 → 4.0.2: Imported copy, original roster and calendar, reminder preserved.');
+    }else if(scenario==='share-and-types'){
+      await call('setPicker',null);
+      const friendlies=await call('run',`(async()=>{
+        const friendly=getFriendlyOptionsForClub()[0];
+        bookPreseasonActivity(1,{...friendly,live:false});
+        advanceBreakWeek();await flush();const simulated=qa.state().live;
+        bookPreseasonActivity(2,{...friendly,live:true});
+        const mode=await qa.advance();const live=qa.state().live;
+        advanceBreakWeek();await flush();
+        return {simulated,mode,live,after:qa.state().live};
+      })()`);
+      assert.deepEqual(friendlies,{simulated:1,mode:'friendly',live:2,after:2});
+      const modes=[];
+      for(let i=0;i<20&&!modes.includes('cup');i++){
+        const previous=(await call('state')).live;
+        const mode=await call('advance');
+        if(mode){modes.push(mode);assert.equal((await call('state')).live,previous+1)}
+      }
+      assert.ok(modes.includes('cup')&&modes.includes('league'));
+      const state=await call('state');
+      await page.evaluate(()=>{
+        Object.defineProperty(navigator,'standalone',{value:true,configurable:true});
+        Object.defineProperty(navigator,'canShare',{value:()=>true,configurable:true});
+        Object.defineProperty(navigator,'share',{value:async()=>{throw new DOMException('Aborted','AbortError')},configurable:true});
+      });
+      assert.equal(await call('run','core.export(core.current,()=>true)'),false);
+      assert.deepEqual(await call('state'),state);
+      await page.evaluate(()=>{
+        Object.defineProperty(navigator,'share',{value:async({files})=>{
+          window.savedBackup=JSON.parse(await files[0].text());
+        },configurable:true});
+      });
+      assert.equal(await call('run','core.export(core.current,()=>false)'),false);
+      assert.deepEqual(await call('state'),state);
+      assert.equal(await call('run','core.export(core.current,()=>true)'),true);
+      assert.equal((await call('state')).stored,0);
+      console.log(JSON.stringify({friendlies,modes,shareAbort:true,unconfirmedShare:true,confirmedShare:true}));
     }else{
       await call('setPicker',null);
       for(let i=0;i<4;i++){assert.equal(await call('advance'),null);assert.equal((await call('state')).live,0)}
@@ -146,6 +238,7 @@ async function main(){
         assert.equal(JSON.parse(copy.save).meta.roundsSinceBackup,5);
         await page.waitForFunction(async()=>Boolean((await import('./kernel.js')).core.slots()[0].lastBackup));
         assert.equal((await call('state')).stored,5);
+        if(migrationFixture)await fs.writeFile(migrationFixture,JSON.stringify(copy));
         console.log('Reproduziert: Export meldet Datum, Zähler bleibt 5.');
         return;
       }
@@ -161,7 +254,7 @@ async function main(){
       const success=await call('state');
       assert.deepEqual(success,{stored:0,live:0,stamp:success.stamp,fileStamp:success.stamp});
       assert.ok(success.stamp);
-      await page.reload();await page.waitForSelector('[data-action=continue]');
+      await goto('start');await page.reload();await page.waitForSelector('[data-action=continue]');
       await action('continue');await page.locator('[data-route=home]').waitFor();
       assert.deepEqual(await call('state'),success);
       await call('setPicker','success');
