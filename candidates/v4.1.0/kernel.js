@@ -4751,7 +4751,7 @@ function participatingRowClubs() {
 }
 
 function initializeRowClubs() {
-    if (!GameState.meta.rowRosters) return;
+    if (!GameState.meta.rowRosters || GameState.meta.rowSquadsInitialized) return;
     withClubIndex(() => {
         for (const club of participatingRowClubs()) {
             const roster=getClubPlayers(club.id);
@@ -4765,6 +4765,7 @@ function initializeRowClubs() {
             }
         }
     });
+    GameState.meta.rowSquadsInitialized=true;
 }
 
 function rowNationalGroups() {
@@ -5741,7 +5742,12 @@ function getClub(id) {
     return GameState.clubs[id] || getExtClub(id);
 }
 function isExtClub(id) {
-    return Boolean(getExtClub(id)) && (!isWorldClubId(id) || getClubPlayers(id).length===0);
+    return Boolean(getExtClub(id)) && (!isWorldClubId(rowRosterClubId(id)) || getClubPlayers(id).length===0);
+}
+function rowRosterClubId(id) {
+    if (!GameState.meta.rowRosters || isWorldClubId(id) || typeof id!=='string' || !/^(?:x|fr)_/.test(id)) return id;
+    const canonical=legacyClubIdentity(GameState,getExtClub(id));
+    return isWorldClubId(canonical) ? canonical : id;
 }
 function getAnyClubName(id) {
     return getClub(id)?.name || id;
@@ -5756,7 +5762,7 @@ function getClubTier(id) {
 }
 function getClubTop11Strength(id) {
     const ext=getExtClub(id);
-    if(ext&&!GameState.worldClubs?.[id])return ext.strength;
+    if(ext&&isExtClub(id))return ext.strength??6;
     const sq=[...getClubPlayers(id)].sort((a,b)=>b.rating-a.rating).slice(0,11);
     return sq.length ? sq.reduce((sum,p)=>sum+p.rating,0)/sq.length : ext?.strength ?? 6.0;
 }
@@ -21647,6 +21653,7 @@ function buildClubIndex() {
     return { map: m, src: GameState.players, len: GameState.players.length };
 }
 function getClubPlayers(clubId = GameState.activeClubId) {
+    clubId=rowRosterClubId(clubId);
     const ix = CLUB_PLAYER_INDEX;
     if (ix) {
         if (ix.src !== GameState.players || ix.len !== GameState.players.length) CLUB_PLAYER_INDEX = buildClubIndex();
@@ -22283,8 +22290,8 @@ function teamPlayer(p, numbers) {
     const t = GameState.tactics;
     const unavailable = isPlayerUnavailable(p);
     return {
-        id: String(p.id), number: numbers.get(p.id), name: p.name, short: getShortName(p.name),
-        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.age, nation: nationality(p.nat).name, nationCode:p.nat,
+        id: String(p.id), number: numbers.get(p.id), name: p.name, short: getShortName(p.name), generated:p.rowOrigin&&p.generated,
+        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.rowAgeEstimated ? undefined : p.age, nation: nationality(p.nat).name, nationCode:p.nat,
         rating: p.rating, base: getBaseRating(p), potential: getPotential({...p}), talent:p.talent,
         value: calculateMarketValue(p), contract: p.contractUntil, salary: p.salary,
         fitness: getFitness(p), form: p.form || 0, morale: p.motivation ?? 78,
@@ -22324,7 +22331,7 @@ function playerProfile(id) {
         yellows:p.seasonYellows||0, cleanSheets:p.seasonCleanSheets||0,
         grade:p.gradeCount ? gradeAvgLabel(p.gradeSum/p.gradeCount) : '–',
         development:getAgePhaseLabel(p),
-        expectedSalary:calculateExpectedSalary(p), birthday:p.birthday, clubSince:p.clubSince,
+        expectedSalary:calculateExpectedSalary(p), birthday:p.rowBirthdayEstimated ? undefined : p.birthday, clubSince:p.clubSince,
         injuryReason:p.injuryReason, suspensionReason:p.suspensionReason,
         chemistry:getPlayerChem(p), statusTalk:structuredClone(playerTalkStatus(p)),
         choices:getPlayerTalkChoices(p).map(({key,label})=>[key,label])
@@ -23069,8 +23076,8 @@ function clubIdentity(clubId){
     return {club:name,crest:clubCrestById(clubId,name)};
 }
 function projectClubPlayer(p){
-    return {id:p.id,name:p.name,pos:p.pos,age:p.age,rating:p.rating,...clubIdentity(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,
-        fee:calculateTransferFee(p),value:calculateMarketValue(p),salary:p.salary,until:p.contractUntil,nat:p.nat,
+    return {id:p.id,name:p.name,pos:p.pos,age:p.rowAgeEstimated ? undefined : p.age,rating:p.rating,...clubIdentity(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,
+        fee:calculateTransferFee(p),value:calculateMarketValue(p),salary:p.salary,until:p.contractUntil,nat:p.nat,generated:p.rowOrigin&&p.generated,
         listed:p.transferListed,asking:p.askingMult||1,listedForSale:isOnTransferMarket(p),canTransfer:!p.loanFrom&&!p.pendingMove,loanFrom:p.loanFrom,
         loanUntil:p.loanUntil,loanShare:p.loanShare,loanOption:p.loanOption};
 }

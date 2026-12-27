@@ -40,3 +40,5 @@ Der aktuelle Auftrag trennt Spielentwicklung und Kaderrecherche. Entwicklungsbra
 Zwischenstand B/C ergänzt den Kalenderhaken `advanceRowClubs`, Saisonfinanzen und Kaderpflege im Kandidatenkern. Der vorangehende Stand A ist auf GitHub als `9ad81a8e8899f09feeb06927363703dc898ae6ad` bestätigt. Weiter mit D, danach E. Aktuelle Details und Prüflücken stehen in [Fortschritt](FORTSCHRITT.md).
 
 D/E sind angeschlossen und technisch mit kontrollierten Fällen geprüft. Für die Wiederaufnahme zuerst `row-season.cjs` und die Langzeitprotokolle der beiden Seeds prüfen. Bei Abbruch den konkreten Kalender- oder Vertragsblocker dokumentieren und den betroffenen Lauf wiederholen. Keine Veröffentlichung als abgeschlossene TEST-PWA vor erfolgreicher technischer Umsetzung.
+
+Der bestätigte GitHub-Checkpoint D/E ist `e7b51fc4592a8597031bb0e20789f6cfea0bd714`. F/G/I ergänzen die herkunftsgetrennte Anzeige sowie den Schutz gegen erneute Kaderauffüllung bei Wiederaufnahme. Der erste Saisonwechsel im vollständigen Chromium-Lauf ist belegt. Einzelheiten und nächste Prüfungen stehen unter [Fortschritt](FORTSCHRITT.md). Tests mit Originalpaket und Bereitstellung bleiben vorläufig offen.

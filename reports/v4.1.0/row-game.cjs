@@ -17,7 +17,9 @@ export const rowTest={
             'database.json':JSON.stringify(data)
         });
         const first=fixture.worldRosters[row[0].id];
+        const installStart=performance.now();
         const installed=await core.install(archive(fixture),'database');
+        const importMs=Math.round(performance.now()-installStart);
         const id=first[1].id;
         first[1].id=first[0].id;
         let rejected=false;
@@ -29,7 +31,8 @@ export const rowTest={
         await d.create('QA ROW',['DE'],'DE',club);
         const data=this.snapshot();
         return {...data,rejected,nativeClubs:Object.keys(legacy.clubs).length,nativePlayers:legacy.players.length,
-            installedNativePlayers:installed.data.players.length,careerMs:Math.round(performance.now()-poll)};
+            installedNativePlayers:installed.data.players.length,importMs,careerMs:Math.round(performance.now()-poll),
+            saveBytes:new TextEncoder().encode(serializeGameState()).byteLength};
     },
     async background(){
         const from=GameState.meta.currentDate;
@@ -52,6 +55,28 @@ export const rowTest={
         await saveGameNow();
         await flush();
         return result;
+    },
+    async national(){
+        const roster=getClubPlayers(participatingRowClubs()[0].id);
+        const eligible=roster.find(p=>p.rowNationalTeam==='DE');
+        const control=roster.find(p=>p.rowOrigin&&!p.rowNationalTeam);
+        eligible.fit=control.fit=100;
+        eligible.form=control.form=0;
+        const club=GameState.activeClubId;
+        setBaseRating(eligible,9.95);
+        setBaseRating(control,9.95);
+        eligible.injuredMatches=1;
+        const excludedWhileInjured=!natCandidates('DE').some(p=>p.id===eligible.id);
+        eligible.injuredMatches=0;
+        GameState.intl.offers=[{nat:'DE',until:toISODate(addDaysDate(fromISODate(GameState.meta.currentDate),30))}];
+        const accepted=intlAcceptOffer('DE');
+        const nominated=GameState.intl.userSquad.includes(eligible.id);
+        const unproven=GameState.intl.userSquad.includes(control.id);
+        await saveGameNow();
+        return {accepted,nominated,unproven,excludedWhileInjured,club};
+    },
+    nationalState(){
+        return [GameState.intl.user?.nat,GameState.activeClubId,GameState.intl.userSquad.length];
     },
     async transfers(){
         const [x,y]=participatingRowClubs();
@@ -154,6 +179,8 @@ export const rowTest={
         const transfers=await call('transfers');
         assert.equal(transfers.deals.length,4);
         assert(transfers.loan&&transfers.returned);
+        const national=await call('national');
+        assert(national.accepted&&national.nominated&&!national.unproven&&national.excludedWhileInjured,JSON.stringify(national));
         await page.reload();
         await page.locator('[data-action=continue]').click();
         await page.waitForSelector('.club-hero');
@@ -161,8 +188,9 @@ export const rowTest={
         assert.equal(restored.slot,out.slot);
         assert.equal(restored.players,out.players);
         assert.equal(restored.backgroundWeeks,bg.weeks);
+        assert.deepEqual(await call('nationalState'),['DE',national.club,23]);
         assert.deepEqual(await call('playerLocations',transfers.deals.map(d=>d[2])),transfers.deals.map(d=>d[1]));
         assert.deepEqual(errors,[]);
-        console.log(JSON.stringify({engine,...out,background:bg,competitions:cup,transfers:transfers.deals.length,loanReturn:'PASS',reload:'PASS'}));
+        console.log(JSON.stringify({engine,...out,background:bg,competitions:cup,national:'PASS',transfers:transfers.deals.length,loanReturn:'PASS',reload:'PASS'}));
     }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

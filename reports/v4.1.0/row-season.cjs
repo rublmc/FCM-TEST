@@ -7,6 +7,7 @@ const base=process.env.BASE||'http://127.0.0.1:4181/';
 const root=path.join(__dirname,'../../candidates/v4.1.0');
 const variant=Number(process.argv[2]||1);
 const seasons=Number(process.env.FCM_SEASONS||5);
+const small=process.env.FCM_SEASON_NATIVE==='small';
 const retry=process.argv[4]||'';
 const runKey=engine+'-'+(variant===1?'schwach':'erfolgreich')+(retry?'-'+retry:'');
 const result={engine,variant,seed:retry?4017:4002+variant, checkpoints:[], matches:[], clubActions:[], seasons:[], exceptions:[]};
@@ -15,6 +16,12 @@ export async function playSeason(){
     Math.random=(()=>{let x=${result.seed};return ()=>((x=Math.imul(x,1664525)+1013904223>>>0)/4294967296)})();
     Date.now=()=>1783339200000;
     const native=buildFictionalDatabase();
+    if(${small}){
+        const keep=Object.keys(native.leagues).filter(id=>native.leagues[id].country==='DE');
+        native.leagues=Object.fromEntries(keep.map(id=>[id,native.leagues[id]]));
+        native.clubs=Object.fromEntries(Object.entries(native.clubs).filter(([,c])=>keep.includes(c.leagueId)));
+        native.players=native.players.filter(p=>p.clubId==='free'||Object.hasOwn(native.clubs,p.clubId));
+    }
     const db=neutralRowDatabase(native);
     const archive=PackageZip.createStored({
         'manifest.json':JSON.stringify({schemaVersion:1,packageType:'database',packageId:'qa-neutral-season',

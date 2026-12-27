@@ -20,3 +20,10 @@
 - Die UEFA-Ligaphasen verwenden für ROW-Verbände ohne native Liga Vorjahresergebnisse aus der Hintergrundsimulation und die bestehenden Spielkontingente. Der Schweizer Ligaplatz von Vaduz bleibt vom separat modellierten Liechtensteiner Pokalweg getrennt. Internationale Freundschaftsspiele können einen ROW-Verein mit tatsächlicher ID und Kader verwenden.
 - WebKit bestätigte 36 Teilnehmer pro UEFA-Ligaphase, 27 eindeutige ROW-Teilnehmer, den kontrollierten Vaduz-Fall und einen Freundschaftsspielgegner mit kanonischer ROW-ID. Chromium und WebKit bestätigten die Richtungen nativ → ROW, ROW → nativ, ROW → ROW, frei → ROW sowie eine Leihe, deren Rückkehr und das Wiederladen der Kaufwechsel. Keine Browser-Ausnahmen in diesen Proben.
 - Der vorangehende Stand B/C ist auf GitHub als `7febd6bcf535405fc3bf042a3cc10f6924cb75ee` bestätigt. Die Langzeittests für zwei Seeds sind gestartet. Technische Browserabnahme, alle Transfer- und Nationalmannschaftssonderfälle sowie Paketprüfung L bleiben offen.
+
+## Zwischenstand F/G/I
+
+- Initiale ROW-Kaderergänzung wird im Spielstand markiert. Erneutes Öffnen füllt einen inzwischen geänderten Kader nicht erneut auf. Eindeutige Alt-Aliasse greifen auf den kanonischen Kader zu. Spielintern erzeugter ROW-Nachwuchs ist in den Spielerprofilen gekennzeichnet.
+- Die Darstellung unterscheidet unbekannte Angaben von vereinfachten Spielwerten. Ein belegtes Geburtsdatum und die separat hinterlegte Nationalspielberechtigung sind verschiedene Felder.
+- Chromium bestätigte 152 Breiten- und Routenprüfungen in 19 Ansichten, den Start aus dem Service-Worker-Cache bei ausgeschaltetem Server sowie den unabhängigen 4.0.2-Spielstandimport. Die nationale Nominierungsprobe und die WebKit-Gegenprüfung laufen.
+- Erster abgeschlossener Saisonwechsel des vollständigen neutralen Chromium-Laufs von 2026/27 auf 2027/28. 211 ROW-Vereine, 23–26 Spieler je ROW-Kader, 303 generierte Nachwuchsspieler, nach dem Wechsel keine überfälligen Leihen. Speichern und Wiederaufnahme bestanden. Die verbleibenden Saisons und Seeds sind noch nicht abgenommen.

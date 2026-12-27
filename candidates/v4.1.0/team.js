@@ -65,7 +65,7 @@ export function playerDialog(id, notice='') {
   const title=p.name;
   const overview=`<div class="profile-club">${crest(p.crest)}<span>${e(p.club)} · ${flag(p.nationCode)} ${e(p.nation)} · Nr. ${e(p.number)}</span></div>`;
   const state=facts([
-    ['Alter',p.age],['Geburtstag',p.birthday],['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',strength(p.rating)],['Basis',number(p.base)],
+    ['Alter',p.age],['Geburtstag',p.birthday],...(p.generated?[['Herkunft','Generierter Nachwuchs']]:[]),['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',strength(p.rating)],['Basis',number(p.base)],
     ['Potenzial',number(p.potential)],['Talent',p.talent],['Fitness',number(p.fitness,0)+' %'],['Form',number(p.form,2)],
     ['Moral',p.morale+' %'],['Status',[p.status,p.injuryReason,p.suspensionReason].filter(Boolean).join(' · ')],['Nominierung',p.selection+(p.captain?' · Kapitän':p.vice?' · Vize-Kapitän':'')],
     ['Vertrag bis',contractTerm(p.contract,team.date()).end],['Im Verein seit',p.clubSince],['Jahresgehalt',money(p.salary)],['Marktübliches Gehalt',money(p.expectedSalary)],['Marktwert',money(p.value)],['Eingewöhnung',number(p.chemistry,0)+' %']

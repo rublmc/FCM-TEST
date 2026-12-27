@@ -147,10 +147,22 @@ export function validateWorldDatabase(data, usedIds, positions) {
     return '';
 }
 
+function monthDay(date) {
+    if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return undefined;
+    const parsed=new Date(date+'T00:00:00Z');
+    return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date ? date.slice(5) : undefined;
+}
+
 export function importWorldPlayers(rosters) {
-    return Object.values(rosters||{}).flatMap(roster=>roster.map(p=>({
-        id:p.id,clubId:p.clubId,name:p.name,pos:p.pos,pos2:p.pos2||[],
-        age:p.age,rating:p.rating,salary:p.salary,contractUntil:p.contractUntil,nat:p.nat,
-        rowOrigin:true,rowNationalTeam:p.research?.nationalTeam?.code
-    })));
+    return Object.values(rosters||{}).flatMap(roster=>roster.map(p=>{
+        const birthday=monthDay(p.research?.birthDate);
+        const nationality=p.research?.nationality;
+        const sourcedNat=typeof nationality==='string' && /^[A-Z]{2}$/.test(nationality) ? nationality : undefined;
+        return {
+            id:p.id,clubId:p.clubId,name:p.name,pos:p.pos,pos2:p.pos2||[],
+            age:p.age,rating:p.rating,salary:p.salary,contractUntil:p.contractUntil,nat:p.nat??sourcedNat,
+            birthday,rowAgeEstimated:p.age===undefined||undefined,rowBirthdayEstimated:!birthday||undefined,
+            rowOrigin:true,rowNationalTeam:p.research?.nationalTeam?.code
+        };
+    }));
 }

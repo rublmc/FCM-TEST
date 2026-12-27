@@ -193,7 +193,7 @@ function academy(tab){
     link('Zum Jugendkader','academy/Jugend')+' '+link('Zur Talentsichtung','academy/Talente'),{symbol:'team'})+standings;
 }
 function profile(p){
-  const info=items([['Verein',p.club],['Position',p.pos],['Alter',p.age],['Stärke',strength(p.rating)],['Marktwert',money(p.value)],
+  const info=items([['Verein',p.club],...(p.generated?[['Herkunft','Generierter Nachwuchs']]:[]),['Position',p.pos],['Alter',p.age],['Stärke',strength(p.rating)],['Marktwert',money(p.value)],
     ['Ablöse',money(p.fee)],['Vertrag bis',p.until||'–'],...(p.own?[['Gehalt pro Jahr',money(p.salary)]]:[]),
     ['Potenzial',num(p.potential.lo)+' – '+num(p.potential.hi)],...(p.loanFrom?[['Leihe bis',p.loanUntil]]:[])]);
   let actions='';
