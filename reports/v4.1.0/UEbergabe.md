@@ -26,3 +26,13 @@ Der Original-Frischimport und 39/39 dekodierte Wappen sind in der [Originalprüf
 Für den Simulationsanschluss zuerst die Transfers in `runAiTransferRound`, den bestehenden Spielzugriff `getClubPlayers` und die Nationalitäts-/Eligibility-Logik abgleichen. Vor der Integration dürfen die Rechercheprofile nicht in den aktiven Kaderindex übernommen werden. Spielerprofil-Positionen aus dem Pilot sind teilweise nur als Positionsgruppen belegt. Keine native Liga als Sammelplatz anlegen.
 
 Der reproduzierbare [Migrationsnachweis](MIGRATION.md) deckt Export, Kopie und zwei Öffnungen in beiden Browsern ab. Lokaler Offline-Start und Wiederaufnahme liefen an 390 px und 1440 px durch. Das Chromium-Manifest erfüllt die technischen Installationskriterien. Die öffentliche TEST-PWA bleibt der vollständigen Abnahme vorbehalten.
+
+## Fortsetzung Spielentwicklung · Arbeitspakete A–L
+
+Der aktuelle Auftrag trennt Spielentwicklung und Kaderrecherche. Entwicklungsbranch ist `dev/v4.1.0` auf FCM-TEST, Build 4100. GitHub bestätigte als Ausgangspunkt `277f20741343d9cf285f3e21f8ecabe38387572b`. Den aktuellen bestätigten Entwicklungscommit nach jedem Push über `git ls-remote --heads origin dev/v4.1.0` ermitteln.
+
+- Schnittstelle und erster Prüfnachweis stehen unter [Importschema](ROW_IMPORTSCHEMA.md), [Fortschritt](FORTSCHRITT.md) und `row-game.cjs`. Geändert wurden der Kandidatenkern, das Vereinsregister-Modul und der Service-Worker-Cacheindex.
+- Neue Karrieren verwenden eine gemeinsame Spielerliste. Das installierte Paket bleibt davon getrennt. Unbelegte Nationalspielberechtigung wird für importierte ROW-Spieler nicht abgeleitet.
+- Datenbankrecherche, echtes Gesamtpaket und dessen Prüfung sind getrennt. Für laufende technische Prüfungen neutrale Testdaten verwenden und keine Datenbankbranch-Änderungen übernehmen.
+
+**Fortsetzungsauftrag.** Setze FC MANAGER 27 4.1.0 auf `dev/v4.1.0` fort. Lies Fortschritt, Importschema und technische Nachweise. Schließe als Nächstes KI-Kaderpflege und die Hintergrundsimulation an den vorhandenen Saison- und Kalenderablauf an. Danach Transfers, Qualifikation, Migration, Mehrsaisonläufe, Browserprüfungen und nur bei erfolgreicher technischer Umsetzung die isolierte TEST-PWA sowie das Backup. Das endgültige Datenpaket separat prüfen, sobald es vorliegt.

@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Spielentwicklung und Datenbank getrennt
+
+Verbindliches ROW-Importschema und nachprüfbarer Zwischenstand im Spielbranch. Technische Prüfungen verwenden neutrale Kader. [Übergabe](reports/v4.1.0/UEbergabe.md) · [Importschema](reports/v4.1.0/ROW_IMPORTSCHEMA.md)
+
 ## 4.1.0 · Originalgrafik geprüft
 
 Chromium und WebKit bestätigten den Frischimport v1.4, 860 dekodierte Bilder und 39/39 ladbare externe Wappen in einer Kopie des Originalbackups. Der direkte Wechsel vom nicht auffindbaren privaten Paket v1.3.1 bleibt offen. [Originalprüfung](reports/v4.1.0/ORIGINALPRUEFUNG.md)

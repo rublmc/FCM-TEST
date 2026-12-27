@@ -19,3 +19,5 @@ sed "s@const entry = base + (old ? 'test-v4001/' : 'test-v4002/');@const entry =
 BASE=http://127.0.0.1:4100/ node /tmp/fcm410-backup.cjs chromium backup
 BASE=http://127.0.0.1:4100/ node /tmp/fcm410-backup.cjs webkit backup
 ```
+
+Der erweiterte Import verändert bestehende Karrieren nicht. Eine neue Karriere übernimmt die ROW-Spieler einmalig in die gemeinsame, bereits kompakt gespeicherte Spielerliste. `row-game.cjs` hat 5.275 eindeutige Testspieler nach Reload in Chromium und WebKit wieder geladen. Die Prüfung deckt den ersten Import und Spielstandabruf ab. Saisonwechsel, ROW-Transfers und deren Wiederaufnahme werden separat geprüft.

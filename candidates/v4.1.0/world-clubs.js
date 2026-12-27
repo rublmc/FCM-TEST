@@ -104,3 +104,53 @@ export function legacyClubIdentity(state,club){
     }
     return resolveClubName(state,club.name,club.crestCountry||club.country);
 }
+
+export function isWorldClubId(id) {
+    return canonical.has(id);
+}
+
+export function validateWorldDatabase(data, usedIds, positions) {
+    const {worldClubs,worldRosters}=data;
+    if(worldClubs===undefined&&worldRosters===undefined)return '';
+    const record=value=>Boolean(value&&typeof value==='object'&&!Array.isArray(value));
+    if(!record(worldClubs)||!record(worldRosters)||Object.keys(worldClubs).length!==canonical.size||
+        Object.keys(worldRosters).length!==canonical.size)return 'Das Paket benötigt alle 211 ROW-Vereine und ihre Kader.';
+    for(const [id,identity] of canonical){
+        const club=worldClubs[id];
+        const fields=['id','name','country','association','confederation','playable','simulationMode'];
+        if(!record(club)||Object.hasOwn(data.clubs,id)||Object.hasOwn(club,'leagueId')||
+            fields.some(key=>club[key]!==identity[key]))return 'Abweichende ROW-Identität: '+id;
+        const roster=worldRosters[id];
+        if(!Array.isArray(roster)||roster.length<1||roster.length>25)return 'Ungültiger ROW-Kader: '+id;
+        for(const p of roster){
+            if(!record(p)||typeof p.id!=='string'||!/^rowp_[a-z0-9_-]{1,60}$/.test(p.id)||usedIds.has(p.id)||
+                p.clubId!==id||typeof p.name!=='string'||!p.name.trim()||p.name.length>150||/[<>]/.test(p.name)||
+                !positions.has(p.pos)||!Number.isFinite(p.rating)||p.rating<0||p.rating>10||
+                (p.age!==undefined&&(!Number.isInteger(p.age)||p.age<14||p.age>60))||
+                !Number.isSafeInteger(p.salary)||p.salary<0||!Number.isInteger(p.contractUntil)||p.contractUntil<1900||p.contractUntil>2200||
+                (p.nat!==undefined&&(typeof p.nat!=='string'||!/^[A-Z]{2}$/.test(p.nat)))){
+                return 'Ungültiger oder doppelter ROW-Spieler: '+id;
+            }
+            if(p.pos2!==undefined&&(!Array.isArray(p.pos2)||p.pos2.length>2||new Set(p.pos2).size!==p.pos2.length||
+                p.pos2.some(pos=>pos===p.pos||p.pos==='TW'||pos==='TW'||!positions.has(pos)))){
+                return 'Ungültige ROW-Nebenpositionen: '+id;
+            }
+            if(p.research!==undefined&&!record(p.research))return 'Ungültige ROW-Herkunftsdaten: '+id;
+            const eligibility=p.research?.nationalTeam;
+            if(eligibility!==undefined&&(!record(eligibility)||typeof eligibility.code!=='string'||
+                !/^[A-Z]{2}$/.test(eligibility.code)||typeof eligibility.source!=='string'||!/^https:\/\/[^\s]+$/.test(eligibility.source))){
+                return 'Ungültiger Nachweis zur Nationalspielberechtigung: '+id;
+            }
+            usedIds.add(p.id);
+        }
+    }
+    return '';
+}
+
+export function importWorldPlayers(rosters) {
+    return Object.values(rosters||{}).flatMap(roster=>roster.map(p=>({
+        id:p.id,clubId:p.clubId,name:p.name,pos:p.pos,pos2:p.pos2||[],
+        age:p.age,rating:p.rating,salary:p.salary,contractUntil:p.contractUntil,nat:p.nat,
+        rowOrigin:true,rowNationalTeam:p.research?.nationalTeam?.code
+    })));
+}

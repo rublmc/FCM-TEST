@@ -1,5 +1,5 @@
 // Generated from FCM-TEST 91237f8 by reports/v4.0.0/extract.cjs
-import {assertPlayableClub,clubCompetitionCountry,isUefaClubCountry,legacyClubIdentity,legacyClubSlug as slugify,migrateWorldClubs,resolveClubName} from './world-clubs.js';
+import {assertPlayableClub,clubCompetitionCountry,isUefaClubCountry,isWorldClubId,importWorldPlayers,validateWorldDatabase,legacyClubIdentity,legacyClubSlug as slugify,migrateWorldClubs,resolveClubName} from './world-clubs.js';
 // v4.1.0 changes are maintained against the v4.0.2 candidate.
 const FCM_TEST_MODE=true, FCM_TEST_BUILD='4100';
 function setStatus(message){window.dispatchEvent(new CustomEvent('fcm-status',{detail:message}))}
@@ -436,7 +436,7 @@ function validateSaveObject(gs) {
         const rating = packed ? p[5] : p.rating;
         if ((typeof id !== 'string' && typeof id !== 'number') || String(id) === '' || ids.has(String(id)) || typeof name !== 'string' || !name.trim() || !Number.isFinite(rating)) return 'Ungültiger oder doppelter Spieler.';
         const clubId = packed ? p[1] : p.clubId;
-        if (clubId && clubId !== 'free' && !gs.clubs[clubId]) return 'Ein Spieler ist einem unbekannten Verein zugeordnet.';
+        if (clubId && clubId !== 'free' && !Object.hasOwn(gs.clubs,clubId) && !isWorldClubId(clubId)) return 'Ein Spieler ist einem unbekannten Verein zugeordnet.';
         ids.add(String(id));
     }
     if (gs.schedule != null) {
@@ -2883,7 +2883,8 @@ function isPlayableCountry(country) {
 function useCareerDatabase(db, id) {
     GameState.leagues = db.leagues;
     GameState.clubs = db.clubs;
-    GameState.players = db.players;
+    GameState.players = db.worldRosters ? db.players.concat(importWorldPlayers(db.worldRosters)) : db.players;
+    GameState.meta.rowRosters = Boolean(db.worldRosters);
     GameState.referenceData = db.referenceData || {};
     GameState.meta.databaseId = id;
     GameState.meta.installedUpdates = db.updates || [];
@@ -3825,10 +3826,12 @@ const PackageStore = (() => {
                 (player.age === undefined || Number.isFinite(player.age) && player.age >= 14 && player.age <= 60), 'Ungültiger Spieler oder doppelte ID: ' + (player?.id || '–'));
             ids.add(player.id);
         }
+        const worldError=validateWorldDatabase(data,ids,positions);
+        requireValue(!worldError,worldError);
         const report = validateDataPackage(data);
         requireValue(!report.length, report[0]);
         if (data.referenceData !== undefined) validateReference(data.referenceData);
-        return leagues.length + clubs.length + data.players.length;
+        return leagues.length + clubs.length + ids.size + Object.keys(data.worldClubs||{}).length;
     }
 
     function validateReference(data) {
@@ -5618,7 +5621,7 @@ function getClub(id) {
     return GameState.clubs[id] || getExtClub(id);
 }
 function isExtClub(id) {
-    return Boolean(getExtClub(id));
+    return Boolean(getExtClub(id)) && (!isWorldClubId(id) || getClubPlayers(id).length===0);
 }
 function getAnyClubName(id) {
     return getClub(id)?.name || id;
@@ -6176,7 +6179,7 @@ function getAggregate(comp, roundIdx, m) {
     return { hg, ag, leg1 };
 }
 function getMatchStrength(id, isHome, neutral) {
-    let s = isExtClub(id) ? getExtClub(id).strength + (Math.random() * 0.4 - 0.2) : calculateClubMatchStrength(id, false);
+    let s = isExtClub(id) ? (getExtClub(id).strength ?? 6) + (Math.random() * 0.4 - 0.2) : calculateClubMatchStrength(id, false);
     if (isHome && !neutral) s += 0.35;
     return s;
 }
@@ -12226,7 +12229,7 @@ function deriveNationality(p) {
 }
 function getPlayerNat(p) {
     if (!p) return 'DE';
-    if (p.virtual) return p.nat;
+    if (p.virtual || p.rowOrigin) return p.nat;
     if (!p.nat || !NATIONS[p.nat]) {
         const c = natClubCountry(p);
         p.nat = (GameState.meta.natVer === 1 && c && NATIONS[c]) ? c : deriveNationality(p);
@@ -12266,14 +12269,14 @@ function ensureSuperstars() {
 }
 function ensureNationalities() {
     if (GameState.meta.natVer !== 1) {
-        GameState.players.forEach(p => { p.nat = deriveNationality(p); });
+        GameState.players.forEach(p => { if (!p.rowOrigin) p.nat = deriveNationality(p); });
         GameState.meta.natVer = 1;
         return;
     }
     GameState.players.forEach(p => {
         if (p.nat && NATIONS[p.nat]) return;
         const c = natClubCountry(p);
-        p.nat = c && NATIONS[c] ? c : deriveNationality(p);
+        if (!p.rowOrigin) p.nat = c && NATIONS[c] ? c : deriveNationality(p);
     });
 }
 function natGroupOf(pos) { return pos === 'TW' ? 'TW' : (POS_GROUP_OF[pos] || 'MID'); }
@@ -12320,7 +12323,8 @@ function buildNatIndex() {
     GameState.players.forEach(p => {
         byId.set(p.id, p);
         if (!p.clubId || p.clubId === 'free' || p.virtual) return;
-        const n = getPlayerNat(p);
+        const n = p.rowOrigin ? p.rowNationalTeam : getPlayerNat(p);
+        if (!Object.hasOwn(NATIONS,n)) return;
         (byNat[n] = byNat[n] || []).push(p);
     });
     natIndexCache = { byNat, byId, tick: Date.now() };
@@ -14967,7 +14971,7 @@ function getUserTeamStrengthMods(squad) {
 }
 function calculateClubMatchStrength(clubId, isHome) {
     const ext = getExtClub(clubId);
-    if (ext) return Math.max(1.0, ext.strength + (isHome ? 0.25 : 0));
+    if (ext && isExtClub(clubId)) return Math.max(1.0, (ext.strength ?? 6) + (isHome ? 0.25 : 0));
     if (clubId === GameState.activeClubId) {
         ensureValidSquadAssignment();
         let str = parseFloat(calculateTeamStrength()) || 6.5;
@@ -17041,7 +17045,7 @@ function getLiveSideXI(clubId) {
         if (!st.xiCache[clubId]) {
             let list;
             const lu = isExtClub(clubId) ? null : getAiLineup(clubId);
-            if (!lu || lu.xi.filter(x => x.p).length < 7) {
+            if (!lu || (!isWorldClubId(clubId) && lu.xi.filter(x => x.p).length < 7)) {
                 const used = new Set();
                 list = LIVE_FALLBACK_POS.map((pos, i) => {
                     let nm = randomForeignScorerName();
@@ -22399,7 +22403,7 @@ function preparation() {
     const club=GameState.clubs[GameState.activeClubId];
     const ev=getNextUserEvent();
     const other=ev&&getEventOpponentId(ev);
-    const opponent=GameState.clubs[other];
+    const opponent=getClub(other);
     const table=computeLeagueStandings(club.leagueId);
     // The original preview uses the same deterministic opponent lineup helper.
     // Restore both caches to keep opening this view independent of match execution.

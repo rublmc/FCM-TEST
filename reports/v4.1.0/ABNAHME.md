@@ -19,3 +19,7 @@
 Der Frischimport von Originalgrafik v1.4 mit dem bereitgestellten 4.0.2-Backup bestand in Chromium und WebKit einschließlich 39/39 ladbarer externer Wappen. Der Upgrade-Test mit dem fehlenden Originalarchiv v1.3.1 bleibt offen. [Originalprüfung](ORIGINALPRUEFUNG.md) Vollständige Kader, Hintergrundsimulation, saisonale UEFA-Kontingente, Nationaleligibilität, Mehrsaisonprüfung und die technische Gesamtfreigabe sind offen. Die TEST-PWA wurde nicht veröffentlicht. Der Live-Stand wurde nicht berührt.
 
 [Funktionsmatrix](FUNKTIONSMATRIX.md) · [Kaderstatus](KADERSTATUS.md) · [Übergabe](UEbergabe.md)
+
+## Ergänzung · erweiterter Datenbankimport
+
+`row-game.cjs` bestand in Chromium und WebKit. Dieselben 211 Identitäten und 5.275 neutralen Spieler wurden importiert. 37 Ligen, 670 native Vereine und 18.396 native Spieler blieben im Paket erhalten. Je ein ROW-Gegner hatte elf verschiedene Starter und zehn weitere Bankspieler. Import mit doppelter ID scheiterte. Neuanlage, Reload und derselbe gespeicherte Kader funktionierten. Der Nationalitätstest unterschied einen separat belegten Testcode von einem unbelegten Spieler. Der Test mit dem endgültigen Datenbankpaket bleibt offen.

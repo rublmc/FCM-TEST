@@ -9,3 +9,14 @@
 | E · Wettbewerbe | UEFA-Filter, Pool-Deduplizierung, Vaduz-Zugehörigkeit | Teilweise technisch geprüft | Offizielle Kontingente und saisonale Leistung, Liechtensteiner Pokalweg, weitere Ausnahmen und datenbasierte Nationalkader |
 | F · Trainerwahl | ROW außerhalb nativer Liga- und Trainerwahl, direkte Aktion weist ROW zurück | Teilweise technisch geprüft | Weitere Vereinsangebote in laufenden Karrieren überprüfen. Nationaltrainerpfad mit kontrolliertem Angebot in beiden Browsern geprüft. |
 | G · Abnahme | Isolierter Build, lokale Browserprüfungen, erste Baseline | Laufend | Endgültige Integration, Mehrsaisonläufe mit mehreren Seeds, Performance mit vollständigen Kadern, iPhone, TEST-Bereitstellung und finale ZIPs |
+
+## Aktueller Stand zum Folgeauftrag A–L
+
+| Paket | Stand |
+| --- | --- |
+| A · ROW-Import | Erweiterter Import, Dublettenprüfung, Speicherung und bestehende native Paketfelder mit 211 neutralen Kadern in beiden Browsern geprüft. |
+| B–E · Betrieb, Kaderpflege, Transfers und Wettbewerbe | Gemeinsamer Spielerkader und Gegneraufstellung angeschlossen. Saisonale KI-Ergänzungen offen. |
+| F · Nationalmannschaften | Separater Berechtigungsnachweis und Kontrollspieler geprüft. Weitere Auswahlpfade offen. |
+| G · Spielstände | Neu angelegte ROW-Karriere und Reload geprüft. Migrations- und Transfervarianten offen. |
+| H–K · Langzeit, Performance, Regression, Dokumentation | Erste Messung und Übergabe vorhanden. Weitere Prüfungen und Fortschrittsberichte offen. |
+| L · Echtes Gesamtpaket | Ausstehend. Die Datenbankentwicklung läuft separat. |
