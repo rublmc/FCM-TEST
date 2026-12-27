@@ -20,3 +20,5 @@
 | G · Spielstände | Neu angelegte ROW-Karriere und Reload geprüft. Migrations- und Transfervarianten offen. |
 | H–K · Langzeit, Performance, Regression, Dokumentation | Erste Messung und Übergabe vorhanden. Weitere Prüfungen und Fortschrittsberichte offen. |
 | L · Echtes Gesamtpaket | Ausstehend. Die Datenbankentwicklung läuft separat. |
+
+Ergänzung zum Kalender- und Wettbewerbsstand. B/C sind im Vierwochen-Test in Chromium und WebKit geprüft. D umfasst gemeinsame Kauf- und Leihwege mit kontrollierten Transaktionen und Reload. Die freiwillige KI-Leihe im Transferfenster wird im Langzeitlauf beobachtet. E umfasst die vorhandenen UEFA-Wettbewerbe mit Ergebnissen der Vorsaison und den kanonischen Freundschaftsspielgegner. Der kontrollierte WebKit-Test ersetzt keinen Nachweis aller Saisonverläufe.

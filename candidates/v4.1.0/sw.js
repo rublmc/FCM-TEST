@@ -15,7 +15,7 @@ const files={
   "design.css": "b615c2b2c2e432ed736e8f88f263e10f1830b33ccbdab564e8b4d781f0503752",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "0c46232336033afaa9c92ed308451f5aee2f62a034794b94dd44d87131839900",
-  "kernel.js": "e6cb22f7ae18cfe4ebfc9a734547a2d8cf12de2cfc74c33a375b76af6ca93ce8",
+  "kernel.js": "0dfad9e4b3ca44d3aec2ba0ac76bd4388d8c830b87a56b0b7a7f961d931f3c37",
   "manifest.webmanifest": "17f5ac1f7a11331ed0b68b2ba9d3b6e1625c369813e96219694992b2c89a9f06",
   "match.js": "3b2f2a647b7dd2c9bfc400b3731a63681b4dfd6ead044b54774fe19fea90a0d3",
   "office.js": "f1902ffd05e2fd1c49c2f54be2d3cdc0e10506d3ace59501326843666eefdce4",
@@ -33,7 +33,7 @@ const files={
 };
 
 const prefix='fcm-test-4100:'+self.registration.scope+':';
-const version=prefix+'5776ce14002d5a65';
+const version=prefix+'0db0b99f8da8c690';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

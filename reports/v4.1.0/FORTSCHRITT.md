@@ -13,3 +13,10 @@
 - Die Finanzabrechnung verwendet die vorhandene KI-Saldoformel mit geschätztem ROW-Einnahmerahmen. Die außerordentlichen Budgets und Ergebnisse sind Spielsimulation.
 - Chromium bestätigte vier Hintergrundwochen mit 211 aktiven ROW-Teams, Form, Verletzung, endlichen Budgets, erneuter Abrechnung ohne Doppelbuchung und Reload. Die vier Wochen benötigten 710 ms. Mehrsaisonverlauf und Zusammenspiel mit Transfers stehen aus.
 - Nächster Schritt: Die gemeinsamen Kauf-, Leih- und Vertragswege um die kanonischen ROW-Vereine erweitern.
+
+## Zwischenstand D/E
+
+- Bestehende Kauf- und Leihlogik verwendet native und kanonische ROW-Vereine. Die KI berücksichtigt gemeinsam Kaderbedarf, Transferfenster, Gehalt und Liquidität. Geliehene Spieler kehren über denselben Rückkehrpfad zum Besitzer zurück.
+- Die UEFA-Ligaphasen verwenden für ROW-Verbände ohne native Liga Vorjahresergebnisse aus der Hintergrundsimulation und die bestehenden Spielkontingente. Der Schweizer Ligaplatz von Vaduz bleibt vom separat modellierten Liechtensteiner Pokalweg getrennt. Internationale Freundschaftsspiele können einen ROW-Verein mit tatsächlicher ID und Kader verwenden.
+- WebKit bestätigte 36 Teilnehmer pro UEFA-Ligaphase, 27 eindeutige ROW-Teilnehmer, den kontrollierten Vaduz-Fall und einen Freundschaftsspielgegner mit kanonischer ROW-ID. Chromium und WebKit bestätigten die Richtungen nativ → ROW, ROW → nativ, ROW → ROW, frei → ROW sowie eine Leihe, deren Rückkehr und das Wiederladen der Kaufwechsel. Keine Browser-Ausnahmen in diesen Proben.
+- Der vorangehende Stand B/C ist auf GitHub als `7febd6bcf535405fc3bf042a3cc10f6924cb75ee` bestätigt. Die Langzeittests für zwei Seeds sind gestartet. Technische Browserabnahme, alle Transfer- und Nationalmannschaftssonderfälle sowie Paketprüfung L bleiben offen.

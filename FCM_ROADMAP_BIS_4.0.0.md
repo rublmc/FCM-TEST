@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · ROW-Transfers und saisonale Wettbewerbe
+
+Kontrollierte Kauf- und Leihfälle, UEFA-Deduplizierung, Vaduz und internationale Freundschaftsspiele sind technisch geprüft. Die Mehrsaisonläufe laufen. [Fortschritt](reports/v4.1.0/FORTSCHRITT.md)
+
 ## 4.1.0 · ROW-Hintergrundbetrieb im Test
 
 Vier technische Kalenderwochen mit 211 neutralen Teams liefen in Chromium durch. Transfer- und Qualifikationsanschluss folgen. [Fortschritt](reports/v4.1.0/FORTSCHRITT.md)

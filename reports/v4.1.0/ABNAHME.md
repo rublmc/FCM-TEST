@@ -23,3 +23,9 @@ Der Frischimport von Originalgrafik v1.4 mit dem bereitgestellten 4.0.2-Backup b
 ## Ergänzung · erweiterter Datenbankimport
 
 `row-game.cjs` bestand in Chromium und WebKit. Dieselben 211 Identitäten und 5.275 neutralen Spieler wurden importiert. 37 Ligen, 670 native Vereine und 18.396 native Spieler blieben im Paket erhalten. Je ein ROW-Gegner hatte elf verschiedene Starter und zehn weitere Bankspieler. Import mit doppelter ID scheiterte. Neuanlage, Reload und derselbe gespeicherte Kader funktionierten. Der Nationalitätstest unterschied einen separat belegten Testcode von einem unbelegten Spieler. Der Test mit dem endgültigen Datenbankpaket bleibt offen.
+
+## Ergänzung · Hintergrundbetrieb, Transfer und Wettbewerb
+
+Der neutrale Vierwochen-Test erreichte in Chromium und WebKit alle 211 ROW-Vereine und speicherte das Tabellenregister. Form, Verletzung, endliche Etats und Schutz gegen doppelten Kalender- sowie Finanzlauf sind geprüft. Kontrollierte Kaufabschlüsse bestätigen vier Wechselrichtungen und behalten nach Reload die Vereinszuordnung. Eine Leihe belastet den Käufer und schreibt dem Besitzer dieselbe Gebühr gut. Ihr Rückkehrpfad stellt den Stammverein wieder her.
+
+Der kontrollierte Wettbewerbstest in WebKit bestätigt drei Gruppen mit je 36 eindeutigen Teilnehmern, ausschließlich UEFA-ROW-Vereine, den vorgegebenen Liechtensteiner Sieger im Conference-League-Pfad und einen internationalen Freundschaftsspielgegner mit derselben kanonischen ID bei Anzeige und Buchung.

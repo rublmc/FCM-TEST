@@ -5,20 +5,12 @@ const engine = process.argv[2] || 'chromium';
 const base = process.env.BASE || 'http://127.0.0.1:4100/';
 const root = new URL('../../', 'file://' + __filename);
 const kernel = fs.readFileSync(new URL('candidates/v4.1.0/kernel.js', root), 'utf8');
-const fixture = `
+const fixture = require('./neutral-row.cjs') + `
 export const rowTest={
     async database(nativeBytes){
         const legacy=nativeBytes ? (await PackageStore.inspect(new File([new Uint8Array(nativeBytes)],'native.zip'),'database')).data : buildFictionalDatabase();
-        const state={clubs:legacy.clubs,leagues:legacy.leagues};
-        migrateWorldClubs(state);
-        const row=Object.values(state.worldClubs);
-        const positions='TW TW IV IV LV RV DM ZM OM LM RM LA RA ST ST IV LV RV DM ZM OM LM RM LA RA'.split(' ');
-        const fixture={...legacy,worldClubs:state.worldClubs,
-            worldRosters:Object.fromEntries(row.map((club,i)=>[club.id,positions.map((pos,j)=>({
-                id:'rowp_fixture_'+i+'_'+j,clubId:club.id,name:'TEST ROW '+i+' '+j,pos,age:19+j%12,
-                rating:6+j%7/10,contractUntil:2027+j%4,salary:50000,nat:'DE',
-                ...(j===0?{research:{nationalTeam:{code:'DE',source:'https://example.invalid/test-fixture'}}}:{})
-            }))]))};
+        const fixture=neutralRowDatabase(legacy);
+        const row=Object.values(fixture.worldClubs);
         const archive=data=>PackageZip.createStored({
             'manifest.json':JSON.stringify({schemaVersion:1,packageType:'database',packageId:'qa-neutral-row',name:'TEST ROW',version:'1.0.0',
                 compatibleGameVersions:'4.1.0',dependencies:[],entryPoint:'database.json'}),
@@ -61,6 +53,62 @@ export const rowTest={
         await flush();
         return result;
     },
+    async transfers(){
+        const [x,y]=participatingRowClubs();
+        const native=Object.values(GameState.clubs).find(c=>c.id!==GameState.activeClubId&&getClubPlayers(c.id).length<29);
+        const fee=50000;
+        const deals=[];
+        function deal(from,to,p,amount){
+            const before=to.budget;
+            const source=getTransferClub(from);
+            const balance=source?.budget;
+            const offer={clubId:to.id,fee:amount,salary:75000,years:2};
+            if(!executeAiDeal(p,offer,from)||executeAiDeal(p,offer,from)||p.clubId!==to.id||
+                to.budget!==before-amount||(source&&source.budget!==balance+amount))throw Error('Fehlgeschlagener Testtransfer '+from+' → '+to.id);
+            deals.push([from,to.id,p.id]);
+        }
+        const original=getClubPlayers(native.id).find(p=>p.pos!=='TW');
+        deal(native.id,x,original,fee);
+        const row=getClubPlayers(x.id).find(p=>p.rowOrigin&&p.pos!=='TW');
+        deal(x.id,native,row,fee);
+        const xPlayer=getClubPlayers(x.id).find(p=>p.rowOrigin&&p.pos!=='TW');
+        deal(x.id,y,xPlayer,fee);
+        const free=getClubPlayers('free').find(p=>p.pos!=='TW');
+        deal('free',x,free,0);
+        const loanee=getClubPlayers(y.id).find(p=>p.pos!=='TW'&&p.id!==xPlayer.id);
+        const xBefore=x.budget,yBefore=y.budget;
+        const loaned=executeRivalLoan(loanee,{clubId:x.id,fee,share:0.5,salary:loanee.salary},y.id);
+        const loan=loaned&&loanee.clubId===x.id&&loanee.loanFrom===y.id&&x.budget===xBefore-fee&&y.budget===yBefore+fee;
+        returnLoanedPlayers();
+        const returned=loanee.clubId===y.id&&!loanee.loanFrom;
+        await saveGameNow();
+        return {deals,loan,returned};
+    },
+    competitions(){
+        const previous=GameState.cups;
+        const season=GameState.meta.season;
+        const originalWinner=GameState.rowSeason.liechtensteinWinner;
+        try{
+            GameState.meta.season='2027/28';
+            if(GameState.clubs.ch1_fcvaduz)GameState.rowSeason.liechtensteinWinner='ch1_fcvaduz';
+            setupSeasonCompetitions();
+            const groups=Object.values(GameState.cups.comps).filter(c=>c.type==='euro');
+            const euro=groups.flatMap(c=>c.teams);
+            const row=euro.filter(isWorldClubId);
+            const opponent=getFriendlyOptionsForClub()[2];
+            return {sizes:groups.map(c=>c.teams.length),distinct:euro.length===new Set(euro).size,
+                row:row.length,allUefa:row.every(id=>GameState.worldClubs[id].confederation==='UEFA'),
+                vaduz:(!GameState.clubs.ch1_fcvaduz||GameState.cups.comps.ecl.teams.includes('ch1_fcvaduz')),
+                friendly:isWorldClubId(opponent.oppClubId)&&ensureFriendlyOpponent(opponent)===opponent.oppClubId};
+        } finally {
+            GameState.meta.season=season;
+            GameState.cups=previous;
+            GameState.rowSeason.liechtensteinWinner=originalWinner;
+        }
+    },
+    playerLocations(ids){
+        return ids.map(id=>playerById(id)?.clubId);
+    },
     snapshot(){
         const id=Object.keys(GameState.worldClubs)[0];
         const roster=getClubPlayers(id);
@@ -100,6 +148,12 @@ export const rowTest={
         const bg=await call('background');
         assert.deepEqual([bg.weeks,bg.active],[4,211]);
         assert(bg.form&&bg.injury&&bg.allFinite&&bg.financeOnce&&bg.idempotent);
+        const cup=await call('competitions');
+        assert.deepEqual(cup.sizes,[36,36,36]);
+        assert(cup.distinct&&cup.row>0&&cup.allUefa&&cup.vaduz&&cup.friendly);
+        const transfers=await call('transfers');
+        assert.equal(transfers.deals.length,4);
+        assert(transfers.loan&&transfers.returned);
         await page.reload();
         await page.locator('[data-action=continue]').click();
         await page.waitForSelector('.club-hero');
@@ -107,7 +161,8 @@ export const rowTest={
         assert.equal(restored.slot,out.slot);
         assert.equal(restored.players,out.players);
         assert.equal(restored.backgroundWeeks,bg.weeks);
+        assert.deepEqual(await call('playerLocations',transfers.deals.map(d=>d[2])),transfers.deals.map(d=>d[1]));
         assert.deepEqual(errors,[]);
-        console.log(JSON.stringify({engine,...out,background:bg,reload:'PASS'}));
+        console.log(JSON.stringify({engine,...out,background:bg,competitions:cup,transfers:transfers.deals.length,loanReturn:'PASS',reload:'PASS'}));
     }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
