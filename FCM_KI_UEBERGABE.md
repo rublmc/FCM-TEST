@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.1 TEST · Einheitlicher Spielerbestand
+
+Build 4101 migriert alte getrennte Roster in die zentrale Spielerliste. Der bereitgestellte 4.1.0-Spielstand wurde auf einer unabhängigen Kopie in Chromium und WebKit geprüft. Brøndbys 25 Spieler sind mit separat installiertem Paket auch über die im Altspielstand gespeicherte Wettbewerbs-ID erreichbar. Datenbank 2.0.3 wurde privat erzeugt. Der LIVE-Auftrag wurde gestoppt. [Übergabe](reports/v4.1.1/UEbergabe.md)
+
 ## 4.1.0 · Öffentliche TEST-PWA bestätigt
 
 Build 4100 ist mit eigenem Pages-Pfad, Cache und Speicher bestätigt. Der Entwicklungsstand und das Backup sind gepinnt. Folgeaufgabe L ist der Test mit der tatsächlichen Gesamtdatenbank aus dem gesonderten Auftrag. [Übergabe](reports/v4.1.0/UEbergabe.md)

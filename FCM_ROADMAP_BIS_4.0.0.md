@@ -1,5 +1,13 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.1 TEST · Spiel und Datenbank 2.0.3
+
+Die zentrale Spielerliste, die Migration einer echten 4.1.0-Kopie und ein neuer Spielstand mit dem echten Paket sind in Chromium und WebKit geprüft. Persönliche iPhone-Abnahme und die im Bericht markierten Detailfälle stehen aus. LIVE bleibt bis zur ausdrücklichen Freigabe durch Michi gesperrt. [Prüfbericht](reports/v4.1.1/TESTS.md)
+
+## 2.0.4 · Geplanter Datenbankabgleich
+
+Aktualität sämtlicher echten Kader prüfen, fehlende Spieler ergänzen, Vereinswechsel und Abgänge abgleichen, Positionen und Stammdaten überprüfen und für alle Änderungen Quellen sowie Datenstände dokumentieren. Umsetzung steht aus.
+
 ## 4.1.0 · Isolierter TEST-Kandidat 4100 ausgeliefert
 
 Je fünf korrigierte Spielzeiten in Chromium und WebKit, die öffentliche PWA und das Spiel-ZIP sind geprüft. Das echte kombinierte Datenbankpaket sowie die persönliche iPhone-Abnahme bleiben offen. [TEST-Auslieferung](reports/v4.1.0/AUSLIEFERUNG.md)

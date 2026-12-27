@@ -1,0 +1,57 @@
+const files={
+  "actions.js": "8ac22ff8561b524fa95100fec85fe4173054e8d96886359cc4b481a12d9f5a4d",
+  "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
+  "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
+  "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
+  "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
+  "app.js": "93a53464da950575c8bccd9f7af239cc27c0ebafbfefd58401d0f96bcc2b76af",
+  "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
+  "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
+  "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
+  "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
+  "career.js": "88b4d21bd8e8639c89baa129ca698ab12c0dbd3f18643dccbbe768d570a72c83",
+  "club.js": "ad6ad11f2b1d9304667c66f3cbc6d4a22044cf4facf6ebb85a98be4b09310d99",
+  "contracts-display.js": "4153ff9a30b8d549b3927d8960857a349b29091cb8326b28b1fd62c43d5c9574",
+  "design.css": "b615c2b2c2e432ed736e8f88f263e10f1830b33ccbdab564e8b4d781f0503752",
+  "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
+  "index.html": "a71455b8cec6dcca52d1f5521ccf5ee8e7b143302171e1c5be8508189be23a12",
+  "kernel.js": "1b223918f7460cdd9fa53f532725bac1dec79e2b05b57ab38c2d90edaee4ae5f",
+  "manifest.webmanifest": "8621073267c2e259aeec61606799419976b627509ad82cb9b011783b9234cf54",
+  "match.js": "3b2f2a647b7dd2c9bfc400b3731a63681b4dfd6ead044b54774fe19fea90a0d3",
+  "office.js": "f1902ffd05e2fd1c49c2f54be2d3cdc0e10506d3ace59501326843666eefdce4",
+  "routes.js": "9d8583bc3c672fd1f8ead236f44b9dc10daaa361fb5ac6bd113cceaaedda4cc7",
+  "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
+  "stadium-viewer.js": "574191fe230a7b9c6bc52d614a3d0f3587fb09a7b1dd7df7ca7eaa8a026bad89",
+  "statistics.js": "56d614aaa4784703c6e5c2c6ecc606b96a422f7d15b5ff2e19b8afbcd0ffa322",
+  "team-actions.js": "90fb22ca7893f66a167c8ddac09fab82f471efbdfe6088fbab7830cd4abaab46",
+  "team.js": "49086df59dc39fc521f3ecbfbfd32934e4909052f8a2103c60e0d5aedcde484c",
+  "ui.js": "c903e9cdc10ea114843ca90386de3161101f41c709b6a1a81d624d39acee7d0d",
+  "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+  "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
+  "world-catalog.js": "d73041f77ad857167ef828e58ecc4a69723a6ba7307a6e3b03d9094464376b57",
+  "world-clubs.js": "091290bfbbc84ed85923e61af49a15d30b52ed90a4234e35cb16a94975242881"
+};
+
+const prefix='fcm-test-4101:'+self.registration.scope+':';
+const version=prefix+'9783b586f2ff7ab9';
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(version);
+  await Promise.all(Object.entries(files).map(async ([path,digest])=>{
+    const url=new URL(path,self.registration.scope);
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok)throw Error(path);
+    const hash=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());
+    if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error('Integrität: '+path);
+    await cache.put(url,res);
+  }));
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+  const url=new URL(event.request.url);
+  if(event.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return;
+  const path=url.pathname.slice(new URL(self.registration.scope).pathname.length)||'index.html';
+  if(Object.hasOwn(files,path))event.respondWith(caches.open(version).then(cache=>cache.match(new URL(path,self.registration.scope))).then(r=>r||fetch(event.request)));
+});

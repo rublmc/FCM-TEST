@@ -1,0 +1,30 @@
+# Technische Abnahme 4.1.1 TEST · Build 4101
+
+## Geprüft
+
+- Das unveränderte Originalpaket 2.0.2 und das daraus erzeugte private Paket 2.0.3 wurden in Chromium und WebKit importiert. Beide führen im neuen Laufzeitformat zu 23.564 eindeutigen Paketdatensätzen. Ein Paket mit doppelter ID wurde abgewiesen.
+- Chromium bestätigte den ursprünglichen Brøndby-Fehler in 4.1.0 mit der bereitgestellten 4.1.0-Spielstandkopie und dem echten Paket 2.0.2. In 4.1.1 zeigte die Vereinsansicht in beiden Browsern 25 Spieler, auch über die gespeicherte Wettbewerbs-ID. Der KI-Kader besetzte elf Startelf- und zehn Ersatzplätze.
+- Die alte Karriere wuchs beim ersten Öffnen mit installiertem kompatiblem Paket von 18.641 auf 23.809 eindeutige Spieler. Vorhandene native Spielerwerte, Vertragsdaten, Kalender, Wettbewerbsdaten, Taktik und Finanzen blieben beim Abgleich gleich. Ein vollständiger Ligaspieltag war spielbar. Die neue Karriere mit 2.0.3 war ebenfalls start- und speicherbar.
+- Erneutes Laden duplizierte keine Spieler. Herkunftsangaben kamen unverändert aus der Speicherung zurück. Ein absichtlich beschädigter Wörterbuchverweis wurde abgefangen. Die gemeinsame Spielerzuordnung war nach Wechseln zwischen regulären und ROW-Vereinen unmittelbar konsistent.
+- Der Test prüfte alle 37 spielbaren Liga-Projektionen, den nationalen Pokal, die drei UEFA-Wettbewerbe mit 108 unterschiedlichen Teilnehmern und die Nationalmannschaftsprojektion. Er spielte stellvertretend einen Ligaspieltag. Eine vollständige Austragung jeder einzelnen Liga, jedes Pokals und jedes Turniers sowie alle Verhandlungs- und Leihvarianten bleiben offen.
+- Chromium bei 390 px und WebKit bei 1280 px bestanden die geprüfte Seitenbreite. Ein physisches iPhone und weitere Geräte bleiben persönliche Abnahmepunkte.
+- Das Spiel-ZIP wurde entpackt und byteweise mit dem Kandidaten verglichen. Enthalten sind nur Laufzeitdateien und die Bedienhinweise. Die privaten Originalpakete und die Spielstandkopie gehören nicht zum Spiel-ZIP.
+
+## Messwerte auf dem Cloud-Rechner
+
+Einzelmessungen im Browser mit 25.000 wiederholten Vereinsindex-Abfragen. Die Browserläufe überlappten teilweise. Die Zeiten sind keine belastbare Geräte-Benchmark.
+
+| Messung | 4.1.0 Chromium | 4.1.1 Chromium | 4.1.1 WebKit |
+| --- | ---: | ---: | ---: |
+| Altes Paket 2.0.2 importieren | 4.743 ms | 4.030 ms | 4.956 ms |
+| Neues Paket 2.0.3 importieren | – | 1.920 ms | 3.454 ms |
+| Neue Karriere mit vollständigen Kadern öffnen | 7.009 ms | 3.433 ms | 10.575 ms |
+| Ligaspiel in der geprüften Karriere verarbeiten | 31.352 ms | 4.187 ms | 6.593 ms |
+| Vereinsindex-Abfragen | 674,6 ms | 0,3 ms | 1,0 ms |
+| Spielstandgröße neue Karriere | 3.833.266 B | 8.847.335 B | 8.847.731 B |
+
+Der migrierte bestehende Spielstand enthält zusätzliche vollständige Herkunftsdaten und 5.168 zusätzliche Spieler. Er belegt 12.138.387 B gegenüber 6.192.083 B vor der Migration. Das verlustfreie Wörterbuch vermied rund 5,7 MB Mehrbedarf gegenüber der ersten Implementierung. Die Heap-Belegung auf einem iPhone wurde nicht gemessen.
+
+## Wiederholung
+
+`migration.cjs` benötigt Playwright, einen lokalen HTTP-Server an Port 4182 sowie die beiden Originaldateien und das erzeugte Paket. Die drei privaten Dateipfade werden als Argumente übergeben. Die Diagnose-Oberfläche wird durch den Test eingebunden und gehört nicht zur PWA. [Migrations- und Datenbankbericht](MIGRATION.md)
