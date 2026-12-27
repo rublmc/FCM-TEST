@@ -2,7 +2,7 @@
 
 Entwicklungsbranch `dev/v4.1.1` auf Basis von `916805088ac422c3cc177ec47c2279ff1f5ed635` aus `dev/v4.1.0`. Der LIVE-Auftrag wurde gestoppt. Spielcode, Version, Migration und Archiv liegen im Entwicklungsbranch.
 
-- [Geprüfte TEST-Auslieferung](AUSLIEFERUNG.md) unter dem Kandidatencommit `6ebfac039f7d028fe9c70328e6aecf25769b2555` im TEST-Repo.
+- [Geprüfte TEST-Auslieferung](AUSLIEFERUNG.md) unter dem Kandidatencommit `9ee7f8f0cdd38439fc8450574e2d7b73f11e64e0` im TEST-Repo.
 - [Kandidat](../../candidates/v4.1.1/) und [Spiel-ZIP](../../backups/FC_Manager_27_v4.1.1.zip)
 - [Prüfsumme Spiel-ZIP](../../backups/FC_Manager_27_v4.1.1.zip.sha256)
 - [Fehlerursache, Migrationsregeln und Datenbankstatistik](MIGRATION.md)
@@ -12,3 +12,5 @@ Entwicklungsbranch `dev/v4.1.1` auf Basis von `916805088ac422c3cc177ec47c2279ff1
 - 2.0.4 steht nur auf der Roadmap. LIVE setzt eine ausdrückliche Freigabe durch Michi voraus.
 
 Die Flaggenkorrektur zeigt dokumentierte Verbandszuordnungen für 5.122 ROW-Spieler an. Bei 46 fehlt die Angabe. Beide Browser bestätigten im bestehenden Brøndby-Kader 25 Flaggen. Für bereits installierte Datenbanken oder vorhandene 4101-Spielstände ist kein erneuter Datenimport erforderlich.
+
+Die private Folgeausgabe von Datenbank 2.0.3 ergänzt 43 der 46 ursprünglich offenen Flaggen. Für die neu ergänzten Angaben ist der Import des Nachtrags erforderlich. Anschließend die vorhandene Karriere erneut öffnen. Die Quellenliste und die Datenbank werden privat bereitgestellt.
