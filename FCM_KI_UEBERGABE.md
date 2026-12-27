@@ -1,5 +1,10 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.0 TEST · Individuelle Stadien
+
+Das private Originalpaket mit 18 Bildern und ein neutrales Paket mit 96 Vereins-IDs wurden in Chromium und WebKit geprüft. Persönliche iPhone-Abnahme offen. [Übergabe](reports/v4.2.0/UEbergabe.md)
+
+
 ## 4.1.1 TEST · Nachtrag zu ROW-Flaggen
 
 Die private Folgeausgabe 2.0.3 ergänzt 43 offene Anzeigenachweise. TEST übernimmt diese Angaben beim Öffnen gespeicherter Karrieren. Drei Flaggen bleiben offen. [Prüfbericht](reports/v4.1.1/TESTS.md)
