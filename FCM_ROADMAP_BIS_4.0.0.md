@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.1 TEST · ROW-Flaggen
+
+Die Spielanzeige nutzt jetzt die vorhandenen sportlichen Verbandsangaben des Datenbankpakets 2.0.3. Beide Browser bestätigten 25 Flaggen im Brøndby-Kader. [Auslieferung und Prüfbericht](reports/v4.1.1/AUSLIEFERUNG.md)
+
 ## 4.1.1 TEST · Spiel und Datenbank 2.0.3
 
 Die zentrale Spielerliste, die Migration einer echten 4.1.0-Kopie und ein neuer Spielstand mit dem echten Paket sind in Chromium und WebKit geprüft. Persönliche iPhone-Abnahme und die im Bericht markierten Detailfälle stehen aus. LIVE bleibt bis zur ausdrücklichen Freigabe durch Michi gesperrt. [Prüfbericht](reports/v4.1.1/TESTS.md) [Geprüfte TEST-Auslieferung](reports/v4.1.1/AUSLIEFERUNG.md)
