@@ -1,3 +1,30 @@
+# Verbindlicher aktueller Ausgangsstand – 27.12.2026
+
+Diese Fortschreibung hat Vorrang vor älteren Statusangaben weiter unten.
+
+- Spielversion 4.1.0, Build 4100; Nutzer hat das Spiel-ZIP bereitgestellt.
+- Neueste bereitgestellte Datenbank: FCM27_Datenbank_2026-27_v2.0.2.zip. 37 spielbare Ligen, 670 native und 211 ROW-Vereine; laut letzter Paketprüfung 23.564 Spieler insgesamt, davon 5.168 ROW-Spieler. Zahlen beim Integrationstest erneut aus dem Originalpaket verifizieren.
+- Referenzbackup FCM27_Backup_FC_Bayern_Munchen.json: Export aus 4.0.2, Saison 2027/28, Spieltag 22. Nur eine isolierte Kopie für Migrationstests verwenden.
+- Kaderrecherche bleibt getrennt; keine Änderungen am Datenbankbranch und keine Veröffentlichung privater Pakete oder Spielstände.
+- Technische Spielentwicklung und Mehrsaisonprüfungen sind laut bisherigem Auslieferungsnachweis abgeschlossen; tatsächlicher Gesamtpakettest mit 2.0.2 und persönliche Abnahme stehen aus.
+
+## Nächste Aufgaben in verbindlicher Reihenfolge
+
+1. Arbeitspaket L: Originaldatenbank 2.0.2 in isolierter TEST-Karriere importieren; Schema, IDs, 37 Ligen, 211 ROW-Kader und Wappen prüfen.
+2. ROW-Hintergrundsimulation, KI-Kaderpflege, Transfers in alle Richtungen, Leihen, Verträge und Finanzbuchungen mit tatsächlichen Kadern prüfen.
+3. Internationale Qualifikation und Wettbewerbe, Sonderfälle und Nationalmannschaften prüfen; fehlende Spielberechtigung nicht erfinden.
+4. Bayern-Backup als unabhängige Kopie migrieren; Saison, Spieltag, Spieler, Stärken, Finanzen und bestehende Spielpläne erhalten. Keine ungefragte Umstellung bestehender Karriere auf neue Kader.
+5. Mehrsaison- und Performanceprüfung mit realem Paket, Chromium/WebKit, Smartphone-Hochformat, Offline und Speicher/Wiederaufnahme; betroffene Regressionen wiederholen.
+6. Festgestellte Spielfehler beheben, Stärkesystem und Design unverändert lassen. Keine Kaderrecherche.
+7. Bei erforderlichen Korrekturen aktualisierten TEST-Kandidaten, versioniertes ZIP und SHA-256 bereitstellen; tatsächliche Download- und TEST-URL prüfen.
+8. Persönliche Abnahme einschließlich iPhone; Live ausschließlich nach ausdrücklicher Nutzerfreigabe. Keine 4.2.0 ohne gemeinsame Planung.
+
+## Fortsetzung und Sicherung
+
+Nur rublmc/FCM-TEST, dev/v4.1.0. Aktuellen Remote-HEAD vor Beginn prüfen. Bestehende Roadmap und Aufträge bleiben gültig, soweit nicht durch diesen Stand überholt. Nach jedem Arbeitspaket Fortschritt, Funktionsmatrix, Abnahme, Roadmap und Übergabe aktualisieren, committen und pushen. Bei längeren Arbeiten Zwischenstände sichern. Keine privaten Datenbank- oder Backup-Dateien ins öffentliche Repository übernehmen. Nächster konkreter Schritt: Arbeitspaket L mit Datenbank 2.0.2; falls Originaldateien in neuer Sitzung fehlen, privat erneut anfordern. Keine Live-Änderung.
+
+---
+
 # Übergabe 4.1.0 – Entwicklungsstand
 
 Basis: dev/v4.0.2 bei 5b3b38225765341f3e537a7c9a33cd77a1048e24. Der veröffentlichte 4.0.2-Code stammt aus dem unveränderten Kandidaten 2abe28efb46f82c319c6484799e099337ff87d97. Der neue Build 4100 liegt unter candidates/v4.1.0.
