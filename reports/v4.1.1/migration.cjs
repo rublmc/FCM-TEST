@@ -67,7 +67,7 @@ export const qa = {
         return {...this.snapshot(),stableResearch:JSON.stringify(idSet)===JSON.stringify(after)};
     },
     flags(){
-        const row=GameState.players.filter(p=>p.rowOrigin);
+        const row=GameState.players.filter(p=>p.rowOrigin&&p.research);
         return {
             withFlag:row.filter(p=>{const f=nationality(playerFlagCode(p));return f.flag||f.emoji;}).length,
             assignedNat:row.filter(p=>p.nat).length,
