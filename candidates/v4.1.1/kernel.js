@@ -18037,7 +18037,6 @@ function finalizeLiveMatchdayInner() {
     if (mode === 'cup') applyLiveKoDecider();
 
     // 1. Ergebnisse übernehmen
-    const playerById = new Map(GameState.players.map(p => [p.id, p]));
     if (mode === 'cup') {
         const comp = GameState.cups.comps[st.cupCtx.compId];
         const roundIdx = st.cupCtx.roundIdx;
@@ -18090,7 +18089,7 @@ function finalizeLiveMatchdayInner() {
                 origMatch.events = (lid === st.userLeagueId || mode !== 'catchup') ? lm.events.map(ev => ({ minute: ev.minute, side: ev.side, type: ev.type, playerName: ev.playerName })) : [];
                 lm.events.forEach(ev => {
                     if (ev.type === "goal" && ev.scorerId) {
-                        const pl = playerById.get(ev.scorerId);
+                        const pl = playerById(ev.scorerId);
                         if (pl) {
                             pl.seasonGoals = (pl.seasonGoals || 0) + 1;
                             pl.clubGoals = (pl.clubGoals || 0) + 1;
