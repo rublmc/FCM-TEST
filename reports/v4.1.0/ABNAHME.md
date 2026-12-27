@@ -35,3 +35,7 @@ Die Nominierungsprobe mit gleicher Fitness und Stärke beider Testspieler bestä
 Die Breitenprüfungen in Chromium und WebKit umfassten je 19 Ansichten in acht Größen ohne horizontale Dokumentüberbreite. Ein weiterer Browserablauf prüfte den Offline-Neustart aus dem Service-Worker-Cache, ohne aus der Testumgebung heraus einen öffentlichen Pages-Stand zu veröffentlichen.
 
 Die ROW-Jahresabrechnung verteilt das anteilige Leihgehalt zwischen Stamm- und Leihverein. Eine isolierte Prüfung des tatsächlichen Abrechnungspfads bestätigte eine 75/25-Aufteilung und dieselbe Bilanz nach einem zweiten Aufruf für dieselbe Saison. Die vorher begonnenen Langzeitläufe verwenden den jeweils beim Start geladenen Stand.
+
+Der vollständige Chromium-Nationaltrainerpfad mit neutralem ROW-Kader bestätigte Angebotsannahme, Aufstellung, parallel bestehenden Vereinsjob, zwei Freundschaftsspielergebnisse und Wiederaufnahme nach Browserneustart. Die Pflichtentscheidung für die Nominierung enthielt den berechtigten Testspieler. Ein Turnierverlauf mit eigener Nationalmannschaft bleibt separat zu prüfen.
+
+Die Offline-Probe mit einem ausschließlich im Testspeicher erzeugten neutralen Erweiterungspaket bestand in Chromium und WebKit. Nach ausgeschaltetem Server wurden derselbe Verein, das Paket und alle 5.407 Spieler wieder geladen. Die lokale Chromium-Prüfung meldete außerdem keine Installierbarkeits- oder Manifestfehler für Build 4100. Ein physisches iPhone wurde noch nicht geprüft.

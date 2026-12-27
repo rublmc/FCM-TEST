@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Rest der Welt
+
+Build 4100 ist ein isolierter Testkandidat. Reale Kaderpakete laufen über den getrennten Datenbankauftrag. Der [aktuelle Bericht](https://github.com/rublmc/FCM-TEST/blob/dev/v4.1.0/reports/v4.1.0/FORTSCHRITT.md) dokumentiert ausstehende Prüfungen.
+
 ## 4.0.2 TEST · Arbeitsbeginn bestätigt
 
 Build 4002 auf dev/v4.0.2 aus 51be165. Abnahme von bestätigtem Backup, Humor-Paketrouting, leistungsabhängigen Nationaltrainerangeboten und sicherer Wappenzuordnung läuft. Der 4.0.1-Kandidat bleibt unverändert. [Entwicklungsauftrag](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md)

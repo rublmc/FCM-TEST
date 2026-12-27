@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Build 4100
+
+Der Spielbranch hat die gemeinsame ROW-Datenbankschnittstelle, den Hintergrundbetrieb und den regulären Transferanschluss. [Versionsübergabe und aktuelle Prüfergebnisse](https://github.com/rublmc/FCM-TEST/blob/dev/v4.1.0/reports/v4.1.0/UEbergabe.md)
+
 ## 4.0.2 TEST · Kandidatenabschluss
 
 Michi hat den Arbeitsbeginn bestätigt. Branch dev/v4.0.2, Build 4002, Kandidat candidates/v4.0.2. Basis 51be165c5f1d658418c524240e8b8bd210449c5d. Referenz 4.0.1 b3a16a74a2a55173bb41325e45f20637664a45ab und TEST-Pages 4d86ef5b38219b03157af6371c519cdb8521cbe4. Ausgangs-ZIP validiert. [Auftrag](reports/v4.0.2/CODEX_AUFTRAG_4.0.2.md)

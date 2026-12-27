@@ -9,3 +9,9 @@
 | Chromium, Seed 4017, reduzierter nativer Testbestand | Ergänzung auf dem aktualisierten Kandidaten. Alle 211 ROW-Kader. Der verkleinerte native Bestand dient nur dem Test und ist unveröffentlicht. |
 
 Die Browserproben ersetzen das echte zusammengeführte Datenbankpaket nicht. Die endgültige Langzeit- und Performanceabnahme bleibt offen.
+
+Der vollständige neutrale WebKit-Lauf mit Seed 4004 bestätigte inzwischen ebenfalls den ersten Saisonwechsel inklusive Reload. 306/306 aktive Ligaspiele, 211 ROW-Vereine, 23–27 Spieler je Verein nach dem Wechsel und 285 generierte Nachwuchsspieler sind belegt. Der volle Chromium-Lauf mit Seed 4003 wurde nach dem gesicherten ersten Wechsel und weiteren Spielen in 2027/28 beendet, damit die laufenden Mehrjahresprüfungen Browserzeit erhalten.
+
+Der Chromium-Lauf mit reduziertem nativen Bestand (Seed 4017, 56 Vereine und allen 211 neutralen ROW-Kadern) hat zusätzlich 2026/27, 2027/28 und 2028/29 abgeschlossen und wieder geöffnet. Die ROW-Kader lagen bei Saisonende zwischen 22 und 28 Spielern. Der nächste Wechsel und der Vergleichslauf mit dem vorhandenen Sechs-Vereine-Fixture stehen noch aus.
+
+Die bisherigen Browserläufe können abhängig von der Startzeit vor der separat geprüften Korrektur der Leihgehaltsaufteilung liegen. Für die Schlussabnahme den tatsächlich geladenen Kandidaten dokumentieren.

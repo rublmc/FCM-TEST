@@ -8,6 +8,8 @@ const root=path.join(__dirname,'../../candidates/v4.1.0');
 const variant=Number(process.argv[2]||1);
 const seasons=Number(process.env.FCM_SEASONS||5);
 const small=process.env.FCM_SEASON_NATIVE==='small';
+const fixture=process.env.FCM_SEASON_NATIVE==='fixture'
+    ? fs.readFileSync(path.join(__dirname,'../../fixtures/v2.3.0/neutral-database.zip')).toString('base64') : '';
 const retry=process.argv[4]||'';
 const runKey=engine+'-'+(variant===1?'schwach':'erfolgreich')+(retry?'-'+retry:'');
 const result={engine,variant,seed:retry?4017:4002+variant, checkpoints:[], matches:[], clubActions:[], seasons:[], exceptions:[]};
@@ -15,7 +17,9 @@ const runner=require('./neutral-row.cjs')+`
 export async function playSeason(){
     Math.random=(()=>{let x=${result.seed};return ()=>((x=Math.imul(x,1664525)+1013904223>>>0)/4294967296)})();
     Date.now=()=>1783339200000;
-    const native=buildFictionalDatabase();
+    const original=${JSON.stringify(fixture)};
+    const legacy=original && PackageZip.readBytes(Uint8Array.from(atob(original),c=>c.charCodeAt(0)));
+    const native=legacy ? JSON.parse(PackageZip.decoder.decode(legacy.extract('database.json'))) : buildFictionalDatabase();
     if(${small}){
         const keep=Object.keys(native.leagues).filter(id=>native.leagues[id].country==='DE');
         native.leagues=Object.fromEntries(keep.map(id=>[id,native.leagues[id]]));
