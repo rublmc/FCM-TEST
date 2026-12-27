@@ -22179,6 +22179,21 @@ function restoreMissingWorldRoster(){
     // Keep imported rosters exactly as supplied on the migration date.
     GameState.meta.rowImportedIntoCareer=true;
 }
+function restoreMissingWorldFlags(){
+    if(!GameState.meta.rowEnabled||!['legacy-2026-27','fcm27-2026-27'].includes(GameState.meta.databaseId))return;
+    const installed=PackageStore.get('database:fcm27-2026-27')?.data;
+    if(!installed?.worldClubs)return;
+    const byId=new Map(installed.players
+        .filter(p=>p.research?.sportNationality?.displayBackfill===true)
+        .map(p=>[p.id,p]));
+    if(!byId.size)return;
+    for(const player of GameState.players){
+        if(!player.rowOrigin||player.generated||player.research?.sportNationality)continue;
+        const source=byId.get(player.id);
+        if(source?.name!==player.name)continue;
+        player.research={...player.research,sportNationality:structuredClone(source.research.sportNationality)};
+    }
+}
 // Commit the slot and the active pointer together only after successful world initialization.
 async function activate(id, draft){
     if(matchBusy()) throw Error('Bitte die aktuelle Begegnung abschließen.');
@@ -22203,7 +22218,10 @@ async function activate(id, draft){
         natDutyCache.clear();aiStrCache.clear();aiFormationPick.clear();
         if(loadGame(text)===false) throw Error('Spielstand konnte nicht geladen werden.');
         migrateWorldClubs(GameState);
-        if(!draft)restoreMissingWorldRoster();
+        if(!draft){
+            restoreMissingWorldRoster();
+            restoreMissingWorldFlags();
+        }
         initGameWorld();
         const snapshot=dashboard();
         checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true, origin:draft?'local':undefined}));

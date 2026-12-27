@@ -75,6 +75,15 @@ export const qa = {
             northIreland:playerFlagCode({rowOrigin:true,research:{sportNationality:{association:'NIR'}}})
         };
     },
+    flagBackfillState(){
+        const save=JSON.parse(serializeGameState());
+        return {
+            id:sessionSlot, flags:this.flags().withFlag,
+            codes:GameState.players.filter(p=>p.research?.sportNationality?.displayBackfill).length,
+            squad:GameState.players.map(p=>[p.id,p.clubId,p.rating,p.salary,p.rowNationalTeam]),
+            schedule:save.schedule
+        };
+    },
     brondbyCompetition(){
         for(const comp of Object.values(GameState.cups.comps)){
             const id=comp.teams.find(id=>getAnyClubName(id)==='Brøndby IF');
@@ -211,6 +220,18 @@ async function scenario(browser,version,run){
             const fresh=await call('create');
             assert(fresh.players>=23564&&fresh.world===211&&fresh.roster===25&&fresh.research===25);
             assert.deepEqual(await call('flags'),{withFlag:5122,assignedNat:0,nicaragua:'NIC',northIreland:'NI'});
+            if(process.env.FCM_DB_FLAGS){
+                const prior=await call('flagBackfillState');
+                assert.equal(prior.codes,0);
+                assert.equal((await call('database',fs.readFileSync(process.env.FCM_DB_FLAGS).toString('base64'))).players,23564);
+                await call('reopen',prior.id);
+                const after=await call('flagBackfillState');
+                assert.deepEqual([after.flags,after.codes],[5165,43]);
+                assert.deepEqual(after.squad,prior.squad);
+                assert.deepEqual(after.schedule,prior.schedule);
+                await call('reopen',prior.id);
+                assert.deepEqual(await call('flagBackfillState'),after);
+            }
             await page.evaluate(()=>location.hash='home');
             await page.locator('[data-route=home]').waitFor();
             assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

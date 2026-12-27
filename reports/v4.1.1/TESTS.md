@@ -36,3 +36,11 @@ Der migrierte bestehende Spielstand enthält zusätzliche vollständige Herkunft
 Das Paket 2.0.3 enthält veröffentlichte sportliche Verbandsangaben für 5.122 von 5.168 ROW-Spielern. Die Anzeige liest diese Angaben und berücksichtigt den Spielercode für den Nationalitätsfilter im Transfermarkt. Die Quelle bleibt als sportliche Angabe von Staatsangehörigkeit und Aufstellungsberechtigung getrennt. Das Paket, das Spielstandschema, die Ableitung für reguläre Spieler und die Nationalmannschaftslogik bleiben erhalten. Ohne geeignete Quelle erscheint der Platzhalter.
 
 Chromium und WebKit bestanden den erweiterten Migrationstest. Er kontrolliert den tatsächlichen Wettbewerbsdialog mit dem importierten Brøndby-Kader, darunter 13 dänische und eine schottische Flagge. Er prüft die vollständige Flaggenabdeckung der 5.122 verfügbaren Angaben und das weiterhin ungesetzte Laufzeitfeld `nat` bei diesen ROW-Daten.
+
+## Nachrecherche der fehlenden ROW-Flaggen
+
+Die private Paketausgabe 2.0.3 „ROW-Flaggen“ ergänzt 43 von 46 offenen Spielerangaben. Damit liegen für 5.165 von 5.168 ROW-Spielern Anzeigenachweise vor. Verwendet wurden offizielle Vereinsprofile von Qarabağ und Ludogorez, FuPa-Spielerprofile, der veröffentlichte Kader von Hapoel Tel Aviv sowie Einzelprofile und Biografien. Bei fünf FuPa-Profilen mit mehreren Angaben verwendet die einspaltige Ansicht die erste aufgeführte Angabe. Die übrigen Quellencodes werden im privaten Datensatz bewahrt.
+
+Drei Fälle bleiben mangels belegter Flagge offen. Der montenegrinische Verband führt Bogich Milošević, Strahinja Božović und Luka Baštrica in ihren Kadern. Diese Vereinszuordnung reicht für eine Flagge nicht aus.
+
+Der Vergleich des entpackten Pakets fand ausschließlich 43 neue Einträge unter `research.sportNationality`. Spieler-IDs, Kader, Verträge, Stärke und `nationalTeam` blieben erhalten. Das Paket wird separat und privat bereitgestellt. Nach dem Import übernimmt die TEST-Version beim erneuten Öffnen einer passenden Karriere die markierten Angaben anhand von Spieler-ID und Name. Bereits vorhandene Angaben haben Vorrang. Der Test vergleicht den Spielerbestand und Spielplan und prüft das wiederholte Öffnen.
