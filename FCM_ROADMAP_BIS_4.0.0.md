@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.1 · Live veröffentlicht
+
+Live-Commit `f857e0b` und öffentliche Pages-Dateien geprüft. 2.3.3-Karrieren und installierte Pakete werden lokal in den separaten Live-4-Speicher übernommen. Der 2.3.3-Bestand und Rückfallbranch bleiben erhalten. [Live-Bericht](reports/v4.1.1/LIVE.md)
+
 ## 4.1.1 TEST · Nachtrag zu ROW-Flaggen
 
 Die private Folgeausgabe 2.0.3 ergänzt 43 offene Anzeigenachweise. TEST übernimmt diese Angaben beim Öffnen gespeicherter Karrieren. Drei Flaggen bleiben offen. [Prüfbericht](reports/v4.1.1/TESTS.md)
