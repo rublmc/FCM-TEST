@@ -1,5 +1,5 @@
 // Generated from FCM-TEST 91237f8 by reports/v4.0.0/extract.cjs
-import {assertPlayableClub,clubCompetitionCountry,isUefaClubCountry,isWorldClubId,initializeWorldPlayer,readLegacyWorldPlayers,unifyDatabasePlayers,validateWorldDatabase,legacyClubIdentity,legacyClubSlug as slugify,migrateWorldClubs,resolveClubName} from './world-clubs.js';
+import {assertPlayableClub,clubCompetitionCountry,isUefaClubCountry,isWorldClubId,initializeWorldPlayer,playerFlagCode,hasRosterFlagCode,readLegacyWorldPlayers,unifyDatabasePlayers,validateWorldDatabase,legacyClubIdentity,legacyClubSlug as slugify,migrateWorldClubs,resolveClubName} from './world-clubs.js';
 // v4.1.1 changes are maintained against the v4.0.2 candidate.
 const FCM_TEST_MODE=true, FCM_TEST_BUILD='4101';
 function setStatus(message){window.dispatchEvent(new CustomEvent('fcm-status',{detail:message}))}
@@ -19676,7 +19676,7 @@ function getMarketFilteredPlayers(view) {
             if (view.marketLeague === 'free') { if (p.clubId !== 'free') continue; }
             else if (GameState.clubs[p.clubId]?.leagueId !== view.marketLeague) continue;
         }
-        if (view.marketNat && view.marketNat !== 'ALL' && p.nat !== view.marketNat) continue;
+        if (view.marketNat && view.marketNat !== 'ALL' && playerFlagCode(p) !== view.marketNat) continue;
         list.push(p);
     }
     const rows = list.map(p => ({ p, fee: calculateTransferFee(p) }))
@@ -22415,7 +22415,7 @@ function teamPlayer(p, numbers) {
     const unavailable = isPlayerUnavailable(p);
     return {
         id: String(p.id), number: numbers.get(p.id), name: p.name, short: getShortName(p.name), generated:p.rowOrigin&&p.generated,
-        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.rowAgeEstimated ? undefined : p.age, nation: nationality(p.nat).name, nationCode:p.nat,
+        pos: p.pos, posOrder:POS_ORDER[p.pos] || 99, positions: getPlayerPositions(p), age: p.rowAgeEstimated ? undefined : p.age, nation: nationality(playerFlagCode(p)).name, nationCode:playerFlagCode(p),
         rating: p.rating, base: getBaseRating(p), potential: getPotential({...p}), talent:p.talent,
         value: calculateMarketValue(p), contract: p.contractUntil, salary: p.salary,
         fitness: getFitness(p), form: p.form || 0, morale: p.motivation ?? 78,
@@ -22578,7 +22578,7 @@ function trainingView() {
         weekdays:WEEKDAY_LONG.slice(), efficiency:getTrainingEfficiency(), fitness:getTeamFreshness(),
         attributes:TRAIN_ATTR_KEYS.map(k=>[k,TRAIN_ATTRS[k].label,TRAIN_ATTRS[k].short]),
         players:getClubPlayers().map(p=>({
-            id:String(p.id), name:p.name, nationCode:p.nat, pos:p.pos, posOrder:POS_ORDER[p.pos] || 99, fitness:getFitness(p),
+            id:String(p.id), name:p.name, nationCode:playerFlagCode(p), pos:p.pos, posOrder:POS_ORDER[p.pos] || 99, fitness:getFitness(p),
             bonus:getTrainingAttrBonus(p), values:Object.fromEntries(TRAIN_ATTR_KEYS.map(k=>[k,getPlayerAttr(p,k)]))
         }))
     };
@@ -22654,9 +22654,14 @@ export const formationEditor = {
     }
 };
 
+const flagRegionNames = new Intl.DisplayNames('de', {type:'region'});
 export function nationality(code) {
-    const known=typeof code==='string'&&Object.hasOwn(NATIONS,code);
-    return {name:known?natName(code):'Nationalität unbekannt',flag:known&&Object.hasOwn(NAT_FLAGS,code)?natFlagSvg(code,14):''};
+    if (Object.hasOwn(NAT_FLAGS,code)) return {name:natName(code),flag:natFlagSvg(code,14)};
+    if (!hasRosterFlagCode(code)) return {name:Object.hasOwn(NATIONS,code)?natName(code):'Nationalität unbekannt',flag:''};
+    const region=code==='NIC'?'NI':code;
+    const name=code==='NIC'?'Nicaragua':NATIONS[code]?.[0]||flagRegionNames.of(region);
+    const emoji=String.fromCodePoint(...Array.from(region,letter=>0x1f1e6+letter.charCodeAt(0)-65));
+    return {name,flag:'',emoji};
 }
 
 // Display callbacks used by the original core. The rendering module subscribes to their events.
@@ -22924,7 +22929,7 @@ function competitionClub(id){
     const club=GameState.clubs[id]||getExtClub(id);
     if(!club)return null;
     return {name:club.name,crest:clubCrestById(id,club.name),league:competitionChoices().find(([key])=>key===club.leagueId)?.[1],
-        players:getClubPlayers(id).map(p=>({name:p.name,pos:p.pos,age:p.age,nation:p.nat}))};
+        players:getClubPlayers(id).map(p=>({name:p.name,pos:p.pos,age:p.age,nation:playerFlagCode(p)}))};
 }
 function competitionResult(id,key){
     const day=competitionDays(id).find(day=>day.matches.some(fixture=>fixture.key===key));
@@ -23201,7 +23206,7 @@ function clubIdentity(clubId){
 }
 function projectClubPlayer(p){
     return {id:p.id,name:p.name,pos:p.pos,age:p.rowAgeEstimated ? undefined : p.age,rating:p.rating,...clubIdentity(p.clubId),free:p.clubId==='free',own:p.clubId===GameState.activeClubId,
-        fee:calculateTransferFee(p),value:calculateMarketValue(p),salary:p.salary,until:p.contractUntil,nat:p.nat,generated:p.rowOrigin&&p.generated,
+        fee:calculateTransferFee(p),value:calculateMarketValue(p),salary:p.salary,until:p.contractUntil,nat:playerFlagCode(p),generated:p.rowOrigin&&p.generated,
         listed:p.transferListed,asking:p.askingMult||1,listedForSale:isOnTransferMarket(p),canTransfer:!p.loanFrom&&!p.pendingMove,loanFrom:p.loanFrom,
         loanUntil:p.loanUntil,loanShare:p.loanShare,loanOption:p.loanOption};
 }
@@ -23271,7 +23276,7 @@ function marketProjection(criteria){
     const page=Math.max(0,Math.min(Math.floor((list.length-1)/40),Math.floor(Number(view.page)||0)));
     return {total:list.length,page,players:list.slice(page*40,page*40+40).map(p=>projectClubPlayer(p)),window:getTransferWindow(),
         filters:search?{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
-            nations:[...new Set(GameState.players.map(p=>p.nat).filter(code=>typeof code==='string'&&Object.hasOwn(NATIONS,code)))].sort().map(n=>[n,nationality(n).name]),
+            nations:[...new Set(GameState.players.map(playerFlagCode).filter(code=>Object.hasOwn(NATIONS,code)||hasRosterFlagCode(code)))].sort().map(n=>[n,nationality(n).name]),
             years:[0,1,2,3].map(i=>getCurrentSeasonEndYear()+i)}:null,
         today:GameState.meta.currentDate||getCurrentGameDate(),own:(own?getClubPlayers():[]).map(p=>projectClubPlayer(p)),pending:(deals?getPendingTransfers():[]).map(pt=>({...pt,name:playerById(pt.playerId)?.name})),
         offers:(deals?GameState.transferOffers||[]:[]).filter(o=>o.status==='open').map(o=>({...o,buyer:getAnyClubName(o.clubId),player:playerById(o.playerId)?.name})),

@@ -66,6 +66,15 @@ export const qa = {
         const after=getClubPlayers('row_dk_br_ndby_if').map(p=>[p.id,p.nat,p.birthday,p.research]);
         return {...this.snapshot(),stableResearch:JSON.stringify(idSet)===JSON.stringify(after)};
     },
+    flags(){
+        const row=GameState.players.filter(p=>p.rowOrigin);
+        return {
+            withFlag:row.filter(p=>{const f=nationality(playerFlagCode(p));return f.flag||f.emoji;}).length,
+            assignedNat:row.filter(p=>p.nat).length,
+            nicaragua:playerFlagCode({rowOrigin:true,research:{sportNationality:{association:'NCA'}}}),
+            northIreland:playerFlagCode({rowOrigin:true,research:{sportNationality:{association:'NIR'}}})
+        };
+    },
     brondbyCompetition(){
         for(const comp of Object.values(GameState.cups.comps)){
             const id=comp.teams.find(id=>getAnyClubName(id)==='Brøndby IF');
@@ -190,6 +199,9 @@ async function scenario(browser,version,run){
             await page.locator('[data-route=league] select[data-match-change=competition]').selectOption(competition);
             await page.locator('[data-action="match-club:'+clubId+'"]').click();
             assert.equal(await page.locator('#dialog tbody tr').count(),25);
+            assert.equal(await page.locator('#dialog tbody .nat-flag').count(),25);
+            assert.equal(await page.locator('#dialog tbody .nat-flag[aria-label="Dänemark"]').count(),13);
+            assert.equal(await page.locator('#dialog tbody .nat-flag[aria-label="Schottland"]').count(),1);
             await page.evaluate(()=>document.querySelector('#dialog').close());
             const games=await call('football');
             assert(games.domestic&&games.leagues===37&&games.distinct===108&&games.xi===11&&games.bench===10&&games.national>0);
@@ -198,6 +210,7 @@ async function scenario(browser,version,run){
             assert(play.played);
             const fresh=await call('create');
             assert(fresh.players>=23564&&fresh.world===211&&fresh.roster===25&&fresh.research===25);
+            assert.deepEqual(await call('flags'),{withFlag:5122,assignedNat:0,nicaragua:'NIC',northIreland:'NI'});
             await page.evaluate(()=>location.hash='home');
             await page.locator('[data-route=home]').waitFor();
             assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

@@ -15,7 +15,7 @@ const files={
   "design.css": "b615c2b2c2e432ed736e8f88f263e10f1830b33ccbdab564e8b4d781f0503752",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "a71455b8cec6dcca52d1f5521ccf5ee8e7b143302171e1c5be8508189be23a12",
-  "kernel.js": "f53294ee414d9d0a49f27e806ec004d9c5f4d28ba3eb5aaa033996ee735c8ea9",
+  "kernel.js": "cf8e781a5f15578854da835d2a2b982b24a22bb2f67d4ebab050fcf085ce5f3a",
   "manifest.webmanifest": "8621073267c2e259aeec61606799419976b627509ad82cb9b011783b9234cf54",
   "match.js": "3b2f2a647b7dd2c9bfc400b3731a63681b4dfd6ead044b54774fe19fea90a0d3",
   "office.js": "f1902ffd05e2fd1c49c2f54be2d3cdc0e10506d3ace59501326843666eefdce4",
@@ -25,15 +25,15 @@ const files={
   "statistics.js": "56d614aaa4784703c6e5c2c6ecc606b96a422f7d15b5ff2e19b8afbcd0ffa322",
   "team-actions.js": "90fb22ca7893f66a167c8ddac09fab82f471efbdfe6088fbab7830cd4abaab46",
   "team.js": "49086df59dc39fc521f3ecbfbfd32934e4909052f8a2103c60e0d5aedcde484c",
-  "ui.js": "c903e9cdc10ea114843ca90386de3161101f41c709b6a1a81d624d39acee7d0d",
+  "ui.js": "48349f596f0c1f68d52a5bb5055fa0fdaf3fc9d893f0e763fc86d3957a27961b",
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
   "world-catalog.js": "d73041f77ad857167ef828e58ecc4a69723a6ba7307a6e3b03d9094464376b57",
-  "world-clubs.js": "091290bfbbc84ed85923e61af49a15d30b52ed90a4234e35cb16a94975242881"
+  "world-clubs.js": "4a2ffadd7c90b17a2665800aedbb39b4c08f853cba49cb6eb18f0ea26fe48ac7"
 };
 
 const prefix='fcm-test-4101:'+self.registration.scope+':';
-const version=prefix+'9432f7546ad86e6a';
+const version=prefix+'84efdcb80ceba853';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
   await Promise.all(Object.entries(files).map(async ([path,digest])=>{

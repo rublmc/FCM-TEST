@@ -30,3 +30,9 @@ Der migrierte bestehende Spielstand enthält zusätzliche vollständige Herkunft
 ## Wiederholung
 
 `migration.cjs` benötigt Playwright, einen lokalen HTTP-Server an Port 4182 sowie die beiden Originaldateien und das erzeugte Paket. Die drei privaten Dateipfade werden als Argumente übergeben. Die Diagnose-Oberfläche wird durch den Test eingebunden und gehört nicht zur PWA. [Migrations- und Datenbankbericht](MIGRATION.md)
+
+## Korrektur der ROW-Flaggen
+
+Das Paket 2.0.3 enthält veröffentlichte sportliche Verbandsangaben für 5.122 von 5.168 ROW-Spielern. Die Anzeige liest diese Angaben und berücksichtigt den Spielercode für den Nationalitätsfilter im Transfermarkt. Die Quelle bleibt als sportliche Angabe von Staatsangehörigkeit und Aufstellungsberechtigung getrennt. Das Paket, das Spielstandschema, die Ableitung für reguläre Spieler und die Nationalmannschaftslogik bleiben erhalten. Ohne geeignete Quelle erscheint der Platzhalter.
+
+Der erweiterte Migrationstest kontrolliert den tatsächlichen Wettbewerbsdialog mit dem importierten Brøndby-Kader, darunter 13 dänische und eine schottische Flagge. Er prüft die vollständige Flaggenabdeckung der 5.122 verfügbaren Angaben und das weiterhin ungesetzte Laufzeitfeld `nat` bei diesen ROW-Daten.

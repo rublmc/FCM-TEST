@@ -64,7 +64,8 @@ export const grid=(...children)=>`<div class="grid">${children.join('')}</div>`;
 export const tile=(label,value,symbol,route)=>`<a class="tile" href="#${route}">${icon(symbol)}<span>${label}<strong>${value}</strong></span></a>`;
 export const row=(title,desc,action,symbol='file',detail='')=>btn(`<span><b>${title}</b><small>${desc}</small></span><i>${detail||'›'}</i>`,action,{icon:symbol,className:'list-row'});
 export function flag(code) {
-  const {name,flag:graphic}=nationality(code);
+  const {name,flag:graphic,emoji}=nationality(code);
+  if(emoji)return `<span class="nat-flag" role="img" aria-label="${escape(name)}" title="${escape(name)}">${emoji}</span>`;
   return graphic||`<span class="nat-placeholder" role="img" aria-label="${escape(name)}" title="${escape(name)}">–</span>`;
 }
 const strengthFormats=[1,2].map(n=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}));

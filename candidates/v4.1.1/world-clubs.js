@@ -177,6 +177,26 @@ function monthDay(date) {
     return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date ? date.slice(5) : undefined;
 }
 
+// FIFA/association codes in the roster sources, for display only.
+const flagCodes = new Map(`
+ALB:AL ALG:DZ AND:AD ANG:AO ARG:AR ARM:AM AUS:AU AUT:AT AZE:AZ BEL:BE BEN:BJ BFA:BF BIH:BA BLR:BY BOL:BO BRA:BR BUL:BG
+CAN:CA CGO:CG CHI:CL CHN:CN CIV:CI CMR:CM COD:CD COL:CO COM:KM CPV:CV CRC:CR CRO:HR CTA:CF CUB:CU CUW:CW CYP:CY CZE:CZ
+DEN:DK DOM:DO ECU:EC EGY:EG ENG:EN ERI:ER ESP:ES EST:EE FIJ:FJ FIN:FI FRA:FR FRO:FO GAB:GA GAM:GM GEO:GE GER:DE GHA:GH
+GIB:GI GLP:GP GNB:GW GRE:GR GRN:GD GUF:GF GUI:GN HAI:HT HON:HN HUN:HU IRL:IE IRN:IR IRQ:IQ ISL:IS ISR:IL ITA:IT JAM:JM
+JOR:JO JPN:JP KAZ:KZ KEN:KE KGZ:KG KOR:KR KOS:XK LBN:LB LBR:LR LBY:LY LTU:LT LUX:LU LVA:LV MAD:MG MAR:MA MAS:MY MDA:MD
+MEX:MX MKD:MK MLI:ML MLT:MT MNE:ME MOZ:MZ MTN:MR MTQ:MQ MWI:MW NCA:NIC NED:NL NGA:NG NIG:NE NIR:NI NOR:NO NZL:NZ PAK:PK
+PAN:PA PAR:PY PER:PE PHI:PH PLE:PS POL:PL POR:PT ROU:RO RSA:ZA RUS:RU RWA:RW SCO:SC SEN:SN SKN:KN SLE:SL SMR:SM SOM:SO
+SRB:RS SUI:CH SUR:SR SVK:SK SVN:SI SWE:SE SYR:SY TAN:TZ TJK:TJ TOG:TG TUN:TN TUR:TR UAE:AE UGA:UG UKR:UA URU:UY USA:US
+UZB:UZ VEN:VE WAL:WA ZAM:ZM ZIM:ZW
+`.trim().split(/\s+/).map(item => item.split(':')));
+
+// NI is reserved for Northern Ireland in the existing game namespace.
+const rosterFlagCodes = new Set(flagCodes.values());
+export const hasRosterFlagCode = code => rosterFlagCodes.has(code);
+export function playerFlagCode(player) {
+    return player.nat || (player.rowOrigin ? flagCodes.get(player.research?.sportNationality?.association) : undefined);
+}
+
 export function initializeWorldPlayer(p) {
     const birthday=monthDay(p.research?.birthDate);
     const nationality=p.research?.nationality;
