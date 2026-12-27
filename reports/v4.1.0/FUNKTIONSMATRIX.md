@@ -22,3 +22,18 @@
 | L · Echtes Gesamtpaket | Ausstehend. Die Datenbankentwicklung läuft separat. |
 
 Ergänzung zum Kalender- und Wettbewerbsstand. B/C sind im Vierwochen-Test in Chromium und WebKit geprüft. D umfasst gemeinsame Kauf- und Leihwege mit kontrollierten Transaktionen und Reload. Die freiwillige KI-Leihe im Transferfenster wird im Langzeitlauf beobachtet. E umfasst die vorhandenen UEFA-Wettbewerbe mit Ergebnissen der Vorsaison und den kanonischen Freundschaftsspielgegner. Der kontrollierte WebKit-Test ersetzt keinen Nachweis aller Saisonverläufe.
+
+## Auslieferungsstand · Build 4100
+
+| Paket | Tatsächlich belegt | Verbleibende Prüfung |
+| --- | --- | --- |
+| A | 211 kanonische Vereine, erweiterter Import mit 5.275 neutralen ROW-Spielern neben 37 Ligen und 670 nativen Vereinen, Dublettenabwehr, Altalias | Echtes Gesamtpaket in L |
+| B/C | Wochenfortschritt, Saisonabgrenzung, Entwicklung, Verletzungen, Kaderpflege, Nachwuchs, Vertragsstand und zehn Bankspieler bei ausreichender Verfügbarkeit | Datenabhängige Sonderfälle in L |
+| D | Vier kontrollierte Kaufwege, Leihgebühr, Rückkehr, beidseitige Leihgehaltsaufteilung und Kaufwechsel nach Reload | Reale Vertrags- und Leihfälle in L |
+| E | Drei UEFA-Ligaphasen mit je 36 eindeutigen Teilnehmern, ROW-Zulassung nach simulierter Vorjahresleistung, Vaduz-Fall und ROW-Freundschaftsspiel | Ergebnisse mit tatsächlichen Kadern sowie zusätzliche seltene Qualifikationszweige |
+| F | Belegte Berechtigung und neutraler Gegenfall, Verletzung, Nominierung, paralleler Vereinsjob, Freundschaftsspiel und Wiederaufnahme | Persönlich geführte Qualifikations- und Turnierzweige im erweiterten Datenbestand |
+| G | Export und unabhängige 4.0.2-Kopie, identische native Spielpläne, erweiterte Karriere nach Transfer und Saisonwechsel, Offline-Neustart in beiden Browsern | Alte private Pakete im Zusammenspiel mit L |
+| H | Je fünf Spielzeiten in Chromium und WebKit sowie ein zusätzlicher Saisonwechsel nach der Leihgehaltskorrektur | Mehrsaisonverlauf mit tatsächlichen Kadern |
+| I/J | Browserbreiten, Importkapazität, isolierte Speicherbereiche, öffentliche Installierbarkeit und Offlinebetrieb. Repräsentative Regressionen in Karriere, Verein, Spielbetrieb und Nationalteam | Physisches iPhone, Originalsound und das tatsächliche vollständige Datenpaket |
+| K | Entwicklungsstände, Fortsetzungsauftrag und Testnachweise auf FCM-TEST | Fortführung bei L |
+| L | Importvertrag und neutrale Kapazitätsprobe abgeschlossen | Echte Gesamtdatenbank aus dem separaten Auftrag ausstehend |

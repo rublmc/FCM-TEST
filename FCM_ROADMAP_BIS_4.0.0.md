@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Isolierter TEST-Kandidat 4100 ausgeliefert
+
+Je fünf korrigierte Spielzeiten in Chromium und WebKit, die öffentliche PWA und das Spiel-ZIP sind geprüft. Das echte kombinierte Datenbankpaket sowie die persönliche iPhone-Abnahme bleiben offen. [TEST-Auslieferung](reports/v4.1.0/AUSLIEFERUNG.md)
+
 ## 4.1.0 · Erster Saisonwechsel und Browserbreiten geprüft
 
 Der neutrale Chromium-Lauf mit vollem nativen Bestand erreichte die nächste Saison und stellte den Spielstand wieder her. Chromium und WebKit bestanden die Breiten- und Offlineprüfung. [Technischer Zwischenstand](reports/v4.1.0/FORTSCHRITT.md)

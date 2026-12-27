@@ -50,3 +50,7 @@ Aktueller GitHub-Punkt vor Dokumentationsfortschreibung ist `3ce75a2d0e7955f2199
 Aktuelle Priorität für die Wiederaufnahme ist der korrigierte ROW-Jahreswechsel. Beide Prüfläufe stehen in `row-season.cjs`. Setze `FCM_SEASON_NATIVE=fixture` für die kompakte Browserprüfung, Chromium mit Variante 1 und WebKit mit Variante 2. Die letzten lokalen Protokolle heißen `row-season-final-chromium.log` und `row-season-final-webkit.log`. Vor einer Bereitstellung Ergebnisse aus dem korrigierten Kandidaten abgleichen. [Vollständiger Umfang des Folgeauftrags](CODEX_AUFTRAG_4.1.0.md#folgeauftrag--fertigstellung-des-spielbranches)
 
 Der Spielcode für die TEST-Bereitstellung ist als `4b1fecd5203f07ff71c57863292bc7e1358ed178` auf GitHub gesichert. Die technischen Mehrsaison- und ZIP-Wiederherstellungsprüfungen sind abgeschlossen. Der nächste Schritt ist die verifizierte Veröffentlichung ausschließlich im TEST-Pages-Pfad, danach die persönliche Abnahme und separat der Test L mit dem tatsächlichen Paket.
+
+## Gesicherter TEST-Stand
+
+Die öffentliche 4.1.0-TEST-PWA und der ZIP-Download sind überprüft. Gepinnter Entwicklungsstand `3ca56e71ef5f67be0a91b918673a51a7f241d59f`, Pages-Commit `e2dcc05bc6cc622d9718c29173a1e33a20b9fed1`. Nächster konkreter Schritt ist Arbeitspaket L mit dem bereitgestellten Gesamtpaket. Dabei die realen Kader, Wappen, Transfers und Qualifikationszweige prüfen. Die persönliche iPhone-Abnahme erfolgt separat. [Auslieferungsnachweis](AUSLIEFERUNG.md)

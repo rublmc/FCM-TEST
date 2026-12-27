@@ -54,3 +54,5 @@ Die gesonderte Regression `node reports/v4.1.0/row-finance.cjs` bestätigt den g
 - H · Chromium mit Seed 4003 und WebKit mit Seed 4004 bestätigten je fünf Spielzeiten bis 2031/32. Der zusätzliche Saisonwechsel nach der Gehaltskorrektur bestand. [Langzeitbericht](LANGZEIT.md)
 - I/J · Je 152 Breiten- und Routenprüfungen, Offline-Wiederaufnahme bei gestopptem Server und lokale Chromium-Installierbarkeit bestanden. Mit dem echten Originaldatenpaket und dessen Performance bleibt L offen.
 - Das Spielcode-Backup enthält 36 geprüfte Kandidatendateien ohne private Datenpakete. SHA-256 `56e8a5e3016ccc2974fbcab7231c1f8acc9b0ff03b359a98947aa851d17fe901`. Die separat entpackte Kopie öffnete in beiden Browsern eine Karriere mit 5.407 neutralen Spielern online und offline.
+
+Der öffentliche Build 4100 ist erreichbar. Beide Browser haben auf GitHub Pages eine Testkarriere angelegt und dieselbe Karriere offline wieder geöffnet. Das Backup wurde öffentlich heruntergeladen und erneut auf identische Bytes und SHA-256 geprüft. [Auslieferungsnachweis und Download](AUSLIEFERUNG.md)
