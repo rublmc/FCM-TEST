@@ -2,7 +2,7 @@
 
 ## 4.1.1 TEST · Einheitlicher Spielerbestand
 
-Build 4101 migriert alte getrennte Roster in die zentrale Spielerliste. Der bereitgestellte 4.1.0-Spielstand wurde auf einer unabhängigen Kopie in Chromium und WebKit geprüft. Brøndbys 25 Spieler sind mit separat installiertem Paket auch über die im Altspielstand gespeicherte Wettbewerbs-ID erreichbar. Datenbank 2.0.3 wurde privat erzeugt. Der LIVE-Auftrag wurde gestoppt. [Übergabe](reports/v4.1.1/UEbergabe.md)
+Build 4101 migriert alte getrennte Roster in die zentrale Spielerliste. Der bereitgestellte 4.1.0-Spielstand wurde auf einer unabhängigen Kopie in Chromium und WebKit geprüft. Brøndbys 25 Spieler sind mit separat installiertem Paket auch über die im Altspielstand gespeicherte Wettbewerbs-ID erreichbar. Datenbank 2.0.3 wurde privat erzeugt. Der LIVE-Auftrag wurde gestoppt. [Übergabe](reports/v4.1.1/UEbergabe.md) [Geprüfte TEST-Auslieferung](reports/v4.1.1/AUSLIEFERUNG.md)
 
 ## 4.1.0 · Öffentliche TEST-PWA bestätigt
 

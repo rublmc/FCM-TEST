@@ -2,6 +2,7 @@
 
 Entwicklungsbranch `dev/v4.1.1` auf Basis von `916805088ac422c3cc177ec47c2279ff1f5ed635` aus `dev/v4.1.0`. Der LIVE-Auftrag wurde gestoppt. Spielcode, Version, Migration und Archiv liegen im Entwicklungsbranch.
 
+- [Geprüfte TEST-Auslieferung](AUSLIEFERUNG.md) unter dem Kandidatencommit `3b8b18a7d21b7c348a4d160390aa0636048dcc4f` im TEST-Repo.
 - [Kandidat](../../candidates/v4.1.1/) und [Spiel-ZIP](../../backups/FC_Manager_27_v4.1.1.zip)
 - [Prüfsumme Spiel-ZIP](../../backups/FC_Manager_27_v4.1.1.zip.sha256)
 - [Fehlerursache, Migrationsregeln und Datenbankstatistik](MIGRATION.md)

@@ -8,12 +8,13 @@
 - Erneutes Laden duplizierte keine Spieler. Herkunftsangaben kamen unverändert aus der Speicherung zurück. Ein absichtlich beschädigter Wörterbuchverweis wurde abgefangen. Die gemeinsame Spielerzuordnung war nach Wechseln zwischen regulären und ROW-Vereinen unmittelbar konsistent.
 - Der Test prüfte alle 37 spielbaren Liga-Projektionen, den nationalen Pokal, die drei UEFA-Wettbewerbe mit 108 unterschiedlichen Teilnehmern und die Nationalmannschaftsprojektion. Er spielte stellvertretend einen Ligaspieltag. Eine vollständige Austragung jeder einzelnen Liga, jedes Pokals und jedes Turniers sowie alle Verhandlungs- und Leihvarianten bleiben offen.
 - Mit neutralen Testkadern bestand der bisherige ROW-Regressionspfad in Chromium. Geprüft wurden vier Wochen Hintergrundsimulation für 211 Vereine, idempotente Finanzbuchung, UEFA-Kontingente, Vaduz, internationale Freundschaftsspiele, vier Transferrichtungen, Leihe samt Rückkehr, Nominierung und Laden nach den Wechseln.
+- Der Nationalmannschaftstest deckte eine lokale Namenskollision in der Torschützenstatistik auf. Nach der Korrektur bestanden beide Browser Trainerangebot, Nominierung, Taktik, zwei Begegnungen, Rückkehr zum Verein, Speichern und Wiederladen. Der erste TEST-Deploy wurde dafür abgebrochen.
 - Chromium bei 390 px und WebKit bei 1280 px bestanden die geprüfte Seitenbreite. Ein physisches iPhone und weitere Geräte bleiben persönliche Abnahmepunkte.
-- Das Spiel-ZIP wurde entpackt und byteweise mit dem Kandidaten verglichen. Enthalten sind nur Laufzeitdateien und die Bedienhinweise. Die privaten Originalpakete und die Spielstandkopie gehören nicht zum Spiel-ZIP.
+- Das Spiel-ZIP wurde entpackt und byteweise mit dem Kandidaten verglichen. Die separate entpackte Kopie startete in Chromium, legte eine isolierte Karriere an und lud sie ohne Netzverbindung wieder. Enthalten sind nur Laufzeitdateien und die Bedienhinweise. Die privaten Originalpakete und die Spielstandkopie gehören nicht zum Spiel-ZIP.
 
 ## Messwerte auf dem Cloud-Rechner
 
-Einzelmessungen im Browser mit 25.000 wiederholten Vereinsindex-Abfragen. Die Browserläufe überlappten teilweise. Die Zeiten sind keine belastbare Geräte-Benchmark.
+Einzelmessungen im Browser mit 1.000 wiederholten Vereinsabfragen mit je 25 Treffern. Die Browserläufe überlappten teilweise. Die Zeiten sind keine belastbare Geräte-Benchmark.
 
 | Messung | 4.1.0 Chromium | 4.1.1 Chromium | 4.1.1 WebKit |
 | --- | ---: | ---: | ---: |
@@ -24,7 +25,7 @@ Einzelmessungen im Browser mit 25.000 wiederholten Vereinsindex-Abfragen. Die Br
 | Vereinsindex-Abfragen | 674,6 ms | 0,3 ms | 1,0 ms |
 | Spielstandgröße neue Karriere | 3.833.266 B | 8.847.335 B | 8.847.731 B |
 
-Der migrierte bestehende Spielstand enthält zusätzliche vollständige Herkunftsdaten und 5.168 zusätzliche Spieler. Er belegt 12.138.387 B gegenüber 6.192.083 B vor der Migration. Das verlustfreie Wörterbuch vermied rund 5,7 MB Mehrbedarf gegenüber der ersten Implementierung. Die Heap-Belegung auf einem iPhone wurde nicht gemessen.
+Der migrierte bestehende Spielstand enthält zusätzliche vollständige Herkunftsdaten und 5.168 zusätzliche Spieler. Er belegt 12.138.387 B gegenüber 6.192.083 B vor der Migration. Das verlustfreie Wörterbuch vermied rund 5,7 MB Mehrbedarf gegenüber der ersten Implementierung. Bei zwei neuen Chromium-Karrieren mit je 23.577 Spielern belegte der JavaScript-Heap nach Garbage Collection 36,7 MB in 4.1.0 und 55,6 MB in 4.1.1. 4.1.1 hält mehr Herkunftsdaten im Zugriff und einen Spieler-ID-Index. Die Heap-Belegung auf einem iPhone wurde nicht gemessen.
 
 ## Wiederholung
 
