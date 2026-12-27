@@ -39,6 +39,28 @@ export const rowTest={
         return {...data,rejected,nativeClubs:Object.keys(legacy.clubs).length,nativePlayers:legacy.players.length,
             installedNativePlayers:installed.data.players.length,careerMs:Math.round(performance.now()-poll)};
     },
+    async background(){
+        const from=GameState.meta.currentDate;
+        const to=toISODate(addDaysDate(fromISODate(from),28));
+        const start=performance.now();
+        advanceRowClubs(from,to);
+        const ms=Math.round(performance.now()-start);
+        const first=JSON.stringify(GameState.rowSeason);
+        advanceRowClubs(from,to);
+        const idempotent=first===JSON.stringify(GameState.rowSeason);
+        const rows=Object.values(GameState.rowSeason.table);
+        settleRowSeasonFinances();
+        const budgets=participatingRowClubs().map(c=>c.budget);
+        settleRowSeasonFinances();
+        const financeOnce=budgets.every((budget,i)=>budget===participatingRowClubs()[i].budget);
+        const result={weeks:GameState.rowSeason.weeks,active:rows.filter(r=>r.played>0).length,
+            injury:GameState.players.some(p=>p.rowOrigin&&p.injuredMatches>0),
+            form:GameState.players.some(p=>p.rowOrigin&&p.form),
+            allFinite:budgets.every(Number.isFinite),financeOnce,idempotent,ms};
+        await saveGameNow();
+        await flush();
+        return result;
+    },
     snapshot(){
         const id=Object.keys(GameState.worldClubs)[0];
         const roster=getClubPlayers(id);
@@ -49,7 +71,7 @@ export const rowTest={
             players:GameState.players.filter(p=>p.rowOrigin).length,roster:roster.length,
             eligible:eligible.includes(roster[0].id),unproven:eligible.includes(roster[1].id),
             starters:line.xi.filter(x=>x.p).length,bench:line.bench.length,distinct:selected.size,
-            strength:getMatchStrength(id,false,true),slot:sessionSlot};
+            strength:getMatchStrength(id,false,true),slot:sessionSlot,backgroundWeeks:GameState.rowSeason?.weeks||0};
     }
 };`;
 
@@ -75,14 +97,17 @@ export const rowTest={
         assert(out.rejected&&out.eligible&&!out.unproven&&Number.isFinite(out.strength));
         assert.equal(out.nativePlayers,out.installedNativePlayers);
         if(bytes)assert.deepEqual([out.leagues,out.nativeClubs,out.nativePlayers],[37,670,18396]);
+        const bg=await call('background');
+        assert.deepEqual([bg.weeks,bg.active],[4,211]);
+        assert(bg.form&&bg.injury&&bg.allFinite&&bg.financeOnce&&bg.idempotent);
         await page.reload();
         await page.locator('[data-action=continue]').click();
         await page.waitForSelector('.club-hero');
         const restored=await call('snapshot');
         assert.equal(restored.slot,out.slot);
         assert.equal(restored.players,out.players);
-        assert.equal(restored.strength,out.strength);
+        assert.equal(restored.backgroundWeeks,bg.weeks);
         assert.deepEqual(errors,[]);
-        console.log(JSON.stringify({engine,...out,reload:'PASS'}));
+        console.log(JSON.stringify({engine,...out,background:bg,reload:'PASS'}));
     }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

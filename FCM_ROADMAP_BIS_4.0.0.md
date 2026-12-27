@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · ROW-Hintergrundbetrieb im Test
+
+Vier technische Kalenderwochen mit 211 neutralen Teams liefen in Chromium durch. Transfer- und Qualifikationsanschluss folgen. [Fortschritt](reports/v4.1.0/FORTSCHRITT.md)
+
 ## 4.1.0 · Gemeinsame ROW-Datenbankschnittstelle
 
 Der Spielbranch importiert das erweiterte Paket über die vorhandene Datenverwaltung. Chromium prüfte 5.275 neutrale ROW-Datensätze neben 37 Ligen, 670 nativen Vereinen und 18.396 nativen Spielern. KI-Hintergrundbetrieb und Endabnahme bleiben offen. [Fortschritt](reports/v4.1.0/FORTSCHRITT.md)

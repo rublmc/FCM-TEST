@@ -36,3 +36,5 @@ Der aktuelle Auftrag trennt Spielentwicklung und Kaderrecherche. Entwicklungsbra
 - Datenbankrecherche, echtes Gesamtpaket und dessen Prüfung sind getrennt. Für laufende technische Prüfungen neutrale Testdaten verwenden und keine Datenbankbranch-Änderungen übernehmen.
 
 **Fortsetzungsauftrag.** Setze FC MANAGER 27 4.1.0 auf `dev/v4.1.0` fort. Lies Fortschritt, Importschema und technische Nachweise. Schließe als Nächstes KI-Kaderpflege und die Hintergrundsimulation an den vorhandenen Saison- und Kalenderablauf an. Danach Transfers, Qualifikation, Migration, Mehrsaisonläufe, Browserprüfungen und nur bei erfolgreicher technischer Umsetzung die isolierte TEST-PWA sowie das Backup. Das endgültige Datenpaket separat prüfen, sobald es vorliegt.
+
+Zwischenstand B/C ergänzt den Kalenderhaken `advanceRowClubs`, Saisonfinanzen und Kaderpflege im Kandidatenkern. Der vorangehende Stand A ist auf GitHub als `9ad81a8e8899f09feeb06927363703dc898ae6ad` bestätigt. Weiter mit D, danach E. Aktuelle Details und Prüflücken stehen in [Fortschritt](FORTSCHRITT.md).

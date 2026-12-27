@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Hintergrundbetrieb und KI-Kader
+
+Der Kalender nutzt gemeinsam verwaltete ROW-Spieler und speichert Hintergrundtabellen. Nächster Schritt ist der Transferanschluss im Spielbranch. [Übergabe](reports/v4.1.0/UEbergabe.md)
+
 ## 4.1.0 · Spielentwicklung und Datenbank getrennt
 
 Verbindliches ROW-Importschema und nachprüfbarer Zwischenstand im Spielbranch. Technische Prüfungen verwenden neutrale Kader. [Übergabe](reports/v4.1.0/UEbergabe.md) · [Importschema](reports/v4.1.0/ROW_IMPORTSCHEMA.md)

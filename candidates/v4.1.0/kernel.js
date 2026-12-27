@@ -28,19 +28,19 @@ function seededRng(seed) {
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
 }
-function poissonSample(lambda, maxGoals = 8) {
+function poissonSample(lambda, maxGoals = 8, random = Math.random) {
     const L = Math.exp(-Math.max(0.05, Math.min(5, lambda)));
     let k = 0, p = 1;
-    do { k++; p *= Math.random(); } while (p > L && k <= maxGoals);
+    do { k++; p *= random(); } while (p > L && k <= maxGoals);
     return k - 1;
 }
 function clampNum(v, lo, hi) {
     return Math.max(lo, Math.min(hi, v));
 }
-function gaussRandom() {
+function gaussRandom(random = Math.random) {
     let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
+    while (u === 0) u = random();
+    while (v === 0) v = random();
     return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
 }
 function newTableRow(clubId, name) {
@@ -4254,6 +4254,7 @@ function initGameWorld() {
     ensureFreeAgentsInitialized();
     ensureSalaryCalibration();
     ensureWorldInitialized();
+    initializeRowClubs();
     ensureYouthPool();
     advanceYouthLeague(GameState.meta.currentDate);
     getStatisticsSeason();
@@ -4599,6 +4600,7 @@ function syncGameClock() {
     const newISO = getCurrentGameDate();
     const oldISO = GameState.meta.currentDate;
     if (oldISO && newISO > oldISO) processBirthdays(oldISO, newISO);
+    if (oldISO && newISO > oldISO) advanceRowClubs(oldISO, newISO);
     if (oldISO && newISO > oldISO) intlPrepare(newISO);      // Kader für Länderspiele berufen
     if (oldISO && newISO > oldISO) processTrainingDays(oldISO, newISO);
     if (oldISO && newISO > oldISO) finalizeDueCamps(newISO);
@@ -4744,6 +4746,114 @@ function ensureWorldInitialized() {
 function ensureSquadsPlayable() {
     return withClubIndex(fillPlayableSquads);
 }
+function participatingRowClubs() {
+    return GameState.meta.rowRosters ? Object.values(GameState.worldClubs||{}) : [];
+}
+
+function initializeRowClubs() {
+    if (!GameState.meta.rowRosters) return;
+    withClubIndex(() => {
+        for (const club of participatingRowClubs()) {
+            const roster=getClubPlayers(club.id);
+            if (!Number.isFinite(club.budget)) {
+                club.budget=Math.round(roster.reduce((sum,p)=>sum+(p.salary||0),0)*0.55);
+            }
+            if (roster.length < 20 || roster.filter(p=>p.pos==='TW').length < 2) {
+                for (const pos of computeSquadNeeds(roster)) {
+                    appendIndexedPlayer(createGeneratedPlayer(club.id,pos,getClubAverageRating(club.id),getCurrentSeasonEndYear(),true));
+                }
+            }
+        }
+    });
+}
+
+function rowNationalGroups() {
+    const groups=new Map();
+    for (const club of participatingRowClubs()) {
+        if (!groups.has(club.association)) groups.set(club.association,[]);
+        groups.get(club.association).push(club.id);
+    }
+    return groups;
+}
+
+function finishRowFixtureTeam(clubId,forGoals,againstGoals,random) {
+    const starters=getAiLineup(clubId).xi.map(slot=>slot.p).filter(Boolean);
+    creditAiAppearances(clubId,forGoals,againstGoals,random);
+    for (const p of getClubPlayers(clubId)) {
+        if (p.injuredMatches>0 && --p.injuredMatches===0) p.injuryReason='';
+        if (p.suspendedMatches>0 && --p.suspendedMatches===0) p.suspensionReason='';
+    }
+    if (starters.length && random()<1-Math.pow(1-0.002,90)) {
+        const p=starters[Math.floor(random()*starters.length)];
+        const reason=INJURY_REASONS[Math.floor(random()*INJURY_REASONS.length)];
+        p.injuredMatches=reason.min+Math.floor(random()*(reason.max-reason.min+1));
+        p.injuryReason=reason.label;
+        adjustPlayerMotivation(p,-2);
+    }
+    aiStrCache.delete(clubId);
+}
+
+function advanceRowClubs(from,to) {
+    if (!GameState.meta.rowRosters) return;
+    const sim=GameState.rowSeason?.season===GameState.meta.season ? GameState.rowSeason
+        : (GameState.rowSeason={season:GameState.meta.season,lastDate:from,weeks:0,table:{}});
+    const last=sim.lastDate>from ? sim.lastDate : from;
+    const first=fromISODate(last);
+    const saturday=(6-first.getDay()+7)%7 || 7;
+    const groups=rowNationalGroups();
+    withClubIndex(() => {
+        for (let date=addDaysDate(first,saturday);toISODate(date)<=to;date=addDaysDate(date,7)) {
+            const iso=toISODate(date);
+            for (const [association,ids] of groups) {
+                const wheel=ids.length%2?[...ids,null]:[...ids];
+                const size=wheel.length;
+                // The first team is fixed. Other teams advance around a round-robin wheel.
+                const turn=sim.weeks%(size-1);
+                const ordered=[wheel[0],...wheel.slice(1+turn),...wheel.slice(1,1+turn)];
+                for (let i=0;i<size/2;i++) {
+                    let home=ordered[i],away=ordered[size-1-i];
+                    if ((sim.weeks+i)%2) [home,away]=[away,home];
+                    const sides=[home,away].filter(Boolean);
+                    if (sides.length===1 && ids.length>1) continue;
+                    for (const id of sides) {
+                        sim.table[id]??=newTableRow(id,GameState.worldClubs[id].name);
+                        aiStrCache.delete(id);
+                    }
+                    const random=seededRng(hashSeed32(sim.season+':'+iso+':'+association+':'+i));
+                    const h=home?calculateClubMatchStrength(home,true):6.0;
+                    const a=away?calculateClubMatchStrength(away,false):6.0;
+                    const rates=getGoalRates(h-a+gaussRandom(random)*0.38);
+                    const hg=poissonSample(rates.lh,8,random),ag=poissonSample(rates.la,8,random);
+                    // Single represented clubs play the unmodelled domestic field.
+                    const table=home&&away?sim.table:{...Object.fromEntries(sides.map(id=>[id,sim.table[id]])),null:newTableRow(null,'')};
+                    tableAddResult(table,home,away,hg,ag);
+                    if(home)finishRowFixtureTeam(home,hg,ag,random);
+                    if(away)finishRowFixtureTeam(away,ag,hg,random);
+                }
+            }
+            sim.weeks++;
+            sim.lastDate=iso;
+        }
+    });
+}
+
+function settleRowSeasonFinances() {
+    if (!GameState.meta.rowRosters || GameState.rowFinanceSeason===GameState.meta.season) return;
+    withClubIndex(() => {
+        for (const club of participatingRowClubs()) {
+            const payroll=getClubPlayers(club.id).reduce((sum,p)=>sum+(p.salary||0),0);
+            const row=GameState.rowSeason?.table[club.id];
+            const rate=row?.played?row.points/(3*row.played):0.5;
+            const costs=payroll*1.25;
+            const revenue=costs*(0.96+rate*0.18);
+            const {net}=calculateAiSeasonBalance(club.budget,revenue,costs,3);
+            club.budget=Math.round((club.budget||0)+net);
+            club.aiFinanceHistory=[{season:GameState.meta.season,revenue,costs,net},...(club.aiFinanceHistory||[])].slice(0,5);
+        }
+    });
+    GameState.rowFinanceSeason=GameState.meta.season;
+}
+
 function fillPlayableSquads() {
     const seasonEnd = getCurrentSeasonEndYear();
     let userFilled = 0;
@@ -4959,9 +5069,10 @@ function generateRoutineEvents() {
 }
 let generatedPlayerCounter = 0;
 function createGeneratedPlayer(clubId, pos, avgRating, seasonEnd, isYouth = false) {
-    const country = clubId && GameState.clubs[clubId] ? getLeagueCountry(GameState.clubs[clubId].leagueId) : 'DE';
+    const rowClub=GameState.worldClubs?.[clubId];
+    const country = rowClub?.country || (GameState.clubs[clubId] ? getLeagueCountry(GameState.clubs[clubId].leagueId) : 'DE');
     const age = isYouth ? 17 + Math.floor(Math.random() * 3) : 18 + Math.floor(Math.random() * 13);
-    const aiClub = Boolean(GameState.clubs[clubId]) && clubId !== GameState.activeClubId;
+    const aiClub = Boolean(GameState.clubs[clubId] || rowClub) && clubId !== GameState.activeClubId;
     const youthPenalty = isYouth ? (aiClub ? 0.92 : 1.1) : (age <= 21 ? 0.4 : 0);
     const rating = parseFloat(Math.max(3.5, Math.min(9.0, avgRating - (aiClub ? 0.58 : 0.7) + Math.random() * 1.0 - youthPenalty)).toFixed(1));
     const stamp = Date.now().toString(36);
@@ -4982,6 +5093,7 @@ function createGeneratedPlayer(clubId, pos, avgRating, seasonEnd, isYouth = fals
         motivation: 78, campDevBonus: 0, suspendedMatches: 0, suspensionReason: "",
         injuredMatches: 0, injuryReason: ""
     };
+    if(rowClub){ p.rowOrigin=true; p.generated=true; }
     p.salary = calculateExpectedSalary(p);
     p.talent = isYouth ? 4 + (Math.random() < 0.35 ? 1 : 0) : computeDefaultTalent(p);
     if (isYouth) {
@@ -5040,7 +5152,7 @@ function maintainAiSquadsAtSeasonEnd(seasonEnd) {
 }
 function replenishAiSquads(newSeasonEnd, retiredUser, retiredCount) {
     const signings = [];
-    Object.values(GameState.clubs).forEach(club => {
+    [...Object.values(GameState.clubs),...participatingRowClubs()].forEach(club => {
         if (club.id === GameState.activeClubId) return;
         const sq = getClubPlayers(club.id);
         const avg = getClubAverageRating(club.id);
@@ -5062,7 +5174,7 @@ function replenishAiSquads(newSeasonEnd, retiredUser, retiredCount) {
 
     // Nachwuchs: Jeder KI-Verein zieht pro Saison 1–3 Talente aus der eigenen Jugend hoch
     let regenCount = 0;
-    Object.values(GameState.clubs).forEach(club => {
+    [...Object.values(GameState.clubs),...participatingRowClubs()].forEach(club => {
         if (club.id === GameState.activeClubId) return;
         const sq = getClubPlayers(club.id);
         const avg = getClubAverageRating(club.id);
@@ -9784,10 +9896,10 @@ function applyFinalGrades(grades, minMap) {
     report.sort((a, b) => a.grade - b.grade);
     return report;
 }
-function shiftAiForm(players, gf, ga) {
+function shiftAiForm(players, gf, ga, random = Math.random) {
     const team = clampNum((gf - ga) * 0.30, -0.9, 0.9);
     players.forEach(p => {
-        const s = clampNum(team + gaussRandom() * 0.55, -1.5, 1.5);
+        const s = clampNum(team + gaussRandom(random) * 0.55, -1.5, 1.5);
         let f = (p.form || 0) * 0.90 + 0.060 * s;
         f = clampNum(f, -0.35, 0.35);
         f = Math.abs(f) < 0.02 ? 0 : parseFloat(f.toFixed(3));
@@ -11002,7 +11114,7 @@ function aiDevelopPlayers(scale = 1) {
     const uid = GameState.activeClubId;
     let pos = 0, skills = 0;
     GameState.players.forEach(p => {
-        if (!p.clubId || p.clubId === 'free' || p.clubId === uid || !GameState.clubs[p.clubId]) return;
+        if (!p.clubId || p.clubId === 'free' || p.clubId === uid || (!GameState.clubs[p.clubId] && !isWorldClubId(p.clubId))) return;
         const af = skillAgeFactor(p.age || 25);
         if (p.pos !== 'TW' && getPlayerPositions(p).length < MAX_PLAYER_POSITIONS && Math.random() < 0.04 * scale * af) {
             const cands = (POS_GROUPS[p.pos] || []).filter(x => x !== 'TW' && !playsPosition(p, x));
@@ -12257,6 +12369,7 @@ function ensureSuperstars() {
     m.starCheck = GameState.players.length + ':' + m.season;
     GameState.players.forEach(p => {
         if (p.virtual) return;
+        if (p.rowOrigin) return;
         const info = getSuperstarInfo(p);
         if (!info) return;
         if (p.nat !== info.nat) p.nat = info.nat;
@@ -15081,8 +15194,8 @@ function aiRotationPenalty(p) {
     const f = getFitness(p);
     return f < 90 ? (90 - f) * 0.035 : 0;
 }
-function applyAiMatchFatigue(xiPlayers, subs) {
-    xiPlayers.forEach(p => { p.fit = Math.max(50, parseFloat((getFitness(p) - (11 + Math.random() * 5)).toFixed(1))); });
+function applyAiMatchFatigue(xiPlayers, subs, random = Math.random) {
+    xiPlayers.forEach(p => { p.fit = Math.max(50, parseFloat((getFitness(p) - (11 + random() * 5)).toFixed(1))); });
     (subs || []).forEach(p => { p.fit = Math.max(50, parseFloat((getFitness(p) - 3).toFixed(1))); });
 }
 function recoverAiFitness(oldISO, newISO) {
@@ -15099,7 +15212,7 @@ function recoverAiFitness(oldISO, newISO) {
 function getAiFormationStrength(clubId) {
     return getAiLineup(clubId).str - aiNewcomerPenalty(clubId);     // v1.34: Neuzugänge müssen sich einspielen
 }
-function creditAiAppearances(cid, goalsFor, conceded) {
+function creditAiAppearances(cid, goalsFor, conceded, random = Math.random) {
     const lu = getAiLineup(cid);
     const xi = lu.xi.filter(x => x.p);
     xi.forEach(x => {
@@ -15111,8 +15224,8 @@ function creditAiAppearances(cid, goalsFor, conceded) {
         if (conceded === 0 && ['TW', 'IV', 'LV', 'RV', 'DM'].includes(x.pos)) p.seasonCleanSheets = (p.seasonCleanSheets || 0) + 1;
     });
     const subs = lu.bench.filter(p => p.pos !== 'TW').slice(0, 4);
-    shiftAiForm(xi.map(x => x.p).concat(subs.slice(0, 3)), goalsFor, conceded);
-    applyAiMatchFatigue(xi.map(x => x.p), subs);                // v1.31: Belastung → Rotation in Englischen Wochen
+    shiftAiForm(xi.map(x => x.p).concat(subs.slice(0, 3)), goalsFor, conceded, random);
+    applyAiMatchFatigue(xi.map(x => x.p), subs, random);                // v1.31: Belastung → Rotation in Englischen Wochen
     subs.forEach(p => {
         p.seasonApps = (p.seasonApps || 0) + 1;
         p.clubApps = (p.clubApps || 0) + 1;
@@ -15449,6 +15562,7 @@ function finishSeasonAndAdvanceInner() {
     let userRelegated = false;
     // Alte Saison mit alter Liga und altem Kader abrechnen.
     settleAiSeasonFinances();
+    settleRowSeasonFinances();
     archiveSeasonStatistics(plan, finalTables);
     const moves = commitPromotionRelegation(plan);
     moves.playoffs.forEach(po => addInbox('⚔️', po.title, po.lines.join('\n'), 'league'));
