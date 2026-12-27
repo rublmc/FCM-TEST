@@ -15,3 +15,7 @@ Der vollständige neutrale WebKit-Lauf mit Seed 4004 bestätigte inzwischen eben
 Der Chromium-Lauf mit reduziertem nativen Bestand (Seed 4017, 56 Vereine und allen 211 neutralen ROW-Kadern) hat zusätzlich 2026/27, 2027/28 und 2028/29 abgeschlossen und wieder geöffnet. Die ROW-Kader lagen bei Saisonende zwischen 22 und 28 Spielern. Der nächste Wechsel und der Vergleichslauf mit dem vorhandenen Sechs-Vereine-Fixture stehen noch aus.
 
 Die bisherigen Browserläufe können abhängig von der Startzeit vor der separat geprüften Korrektur der Leihgehaltsaufteilung liegen. Für die Schlussabnahme den tatsächlich geladenen Kandidaten dokumentieren.
+
+## Korrektur der Saisonabgrenzung
+
+Der kompakte neutrale Testbestand mit sechs nativen Vereinen machte sichtbar, dass Wochen zwischen frühem nativen Saisonende und dem Juli-Start fälschlich im nächsten ROW-Jahr auftauchten. Die korrigierte Verarbeitung schließt den ROW-Kalender bis zum 30. Juni ab, verwendet diesen Stand für Finanzen und Qualifikation und legt für die Folgesaison einen eigenen Kalender ab 1. Juli an. Die direkte Browserprobe Februar bis 12. Juli erwartet genau die beiden Juli-Samstage. Die beiden Fünfjahresläufe der korrigierten Fassung verwenden Chromium mit Seed 4003 und WebKit mit Seed 4004. Beide nutzen das vorhandene neutrale native Sechs-Vereine-Fixture und alle 211 neutralen ROW-Kader.

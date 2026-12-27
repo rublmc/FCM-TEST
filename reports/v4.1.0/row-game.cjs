@@ -98,7 +98,11 @@ export const rowTest={
         deal(x.id,native,row,fee);
         const xPlayer=getClubPlayers(x.id).find(p=>p.rowOrigin&&p.pos!=='TW');
         deal(x.id,y,xPlayer,fee);
-        const free=getClubPlayers('free').find(p=>p.pos!=='TW');
+        let free=getClubPlayers('free').find(p=>p.pos!=='TW');
+        if(!free){
+            free=createGeneratedPlayer('free','ZM',6,getCurrentSeasonEndYear());
+            appendIndexedPlayer(free);
+        }
         deal('free',x,free,0);
         const loanee=getClubPlayers(y.id).find(p=>p.pos!=='TW'&&p.id!==xPlayer.id);
         const xBefore=x.budget,yBefore=y.budget;
@@ -108,6 +112,20 @@ export const rowTest={
         const returned=loanee.clubId===y.id&&!loanee.loanFrom;
         await saveGameNow();
         return {deals,loan,returned};
+    },
+    async calendarBoundary(){
+        const previous=GameState.rowSeason;
+        const season=GameState.meta.season;
+        try{
+            GameState.meta.season='2027/28';
+            GameState.rowSeason=null;
+            advanceRowClubs('2027-02-01','2027-07-12');
+            const {weeks,lastDate}=GameState.rowSeason;
+            return {weeks,lastDate};
+        } finally {
+            GameState.meta.season=season;
+            GameState.rowSeason=previous;
+        }
     },
     legacyAlias(){
         const alias='fr_celtic';
@@ -183,11 +201,15 @@ export const rowTest={
         assert.equal(out.distinct,21);
         assert(out.rejected&&out.eligible&&!out.unproven&&Number.isFinite(out.strength));
         assert.equal(out.nativePlayers,out.installedNativePlayers);
-        if(bytes)assert.deepEqual([out.leagues,out.nativeClubs,out.nativePlayers],[37,670,18396]);
+        if(bytes){
+            const baseline=process.env.FCM_NATIVE_FIXTURE==='small'?[1,6,132]:[37,670,18396];
+            assert.deepEqual([out.leagues,out.nativeClubs,out.nativePlayers],baseline);
+        }
         const bg=await call('background');
         assert.deepEqual([bg.weeks,bg.active],[4,211]);
         assert(bg.form&&bg.injury&&bg.allFinite&&bg.financeOnce&&bg.idempotent);
         assert(await call('legacyAlias'));
+        assert.deepEqual(await call('calendarBoundary'),{weeks:2,lastDate:'2027-07-10'});
         const cup=await call('competitions');
         assert.deepEqual(cup.sizes,[36,36,36]);
         assert(cup.distinct&&cup.row>0&&cup.allUefa&&cup.vaduz&&cup.friendly);

@@ -4796,6 +4796,11 @@ function finishRowFixtureTeam(clubId,forGoals,againstGoals,random) {
 
 function advanceRowClubs(from,to) {
     if (!GameState.meta.rowRosters) return;
+    const start=getSeasonStartYear()+'-07-01';
+    const end=getCurrentSeasonEndYear()+'-06-30';
+    from=from<start ? start : from;
+    to=to>end ? end : to;
+    if (to<=from) return;
     const sim=GameState.rowSeason?.season===GameState.meta.season ? GameState.rowSeason
         : (GameState.rowSeason={season:GameState.meta.season,lastDate:from,weeks:0,table:{}});
     const last=sim.lastDate>from ? sim.lastDate : from;
@@ -15652,6 +15657,7 @@ function finishSeasonAndAdvanceInner() {
     let userRelegated = false;
     // Alte Saison mit alter Liga und altem Kader abrechnen.
     settleAiSeasonFinances();
+    advanceRowClubs(GameState.meta.currentDate,seasonEnd+'-06-30');
     settleRowSeasonFinances();
     archiveSeasonStatistics(plan, finalTables);
     const moves = commitPromotionRelegation(plan);
@@ -15815,6 +15821,9 @@ function finishSeasonAndAdvanceInner() {
     ensureAllSchedulesInitialized(true);
     ensureValidSquadAssignment();
     setupSeasonCompetitions();
+    if(GameState.meta.rowRosters) {
+        GameState.rowSeason={season:nextSeasonLabel,lastDate:nextStart+'-07-01',weeks:0,table:{}};
+    }
     syncGameClock();
     const w = GameState.cupHistory.winners || {};
     const winnersTxt = Object.keys(w).filter(k => w[k]).map(k => `${k === 'national' ? 'Pokal' : k.toUpperCase()}: ${w[k]}`).join(' • ');

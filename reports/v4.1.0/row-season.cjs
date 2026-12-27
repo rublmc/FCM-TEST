@@ -101,6 +101,7 @@ export async function playSeason(){
         const reloaded=snapshot(true);
         await window.seasonLog('reload',reloaded);
         if(['season','date','matchday','fixtures','processed','clubCount','players','budget','placement'].some(k=>end[k]!==reloaded[k]))throw Error('Spielrelevante Abweichung nach Wiederaufnahme');
+        if(reloaded.row.weeks>2)throw Error('ROW-Saison beginnt mit bereits verbuchten Wochen: '+reloaded.row.weeks);
         await window.seasonLog('season',{finished:currentSeason,opening,closing:previousState,next:reloaded});
         completed++;
         if(completed===${seasons}){await window.seasonLog('end',end);return;}
