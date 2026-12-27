@@ -19,3 +19,22 @@ Die bisherigen Browserläufe können abhängig von der Startzeit vor der separat
 ## Korrektur der Saisonabgrenzung
 
 Der kompakte neutrale Testbestand mit sechs nativen Vereinen machte sichtbar, dass Wochen zwischen frühem nativen Saisonende und dem Juli-Start fälschlich im nächsten ROW-Jahr auftauchten. Die korrigierte Verarbeitung schließt den ROW-Kalender bis zum 30. Juni ab, verwendet diesen Stand für Finanzen und Qualifikation und legt für die Folgesaison einen eigenen Kalender ab 1. Juli an. Die direkte Browserprobe Februar bis 12. Juli erwartet genau die beiden Juli-Samstage. Die beiden Fünfjahresläufe der korrigierten Fassung verwenden Chromium mit Seed 4003 und WebKit mit Seed 4004. Beide nutzen das vorhandene neutrale native Sechs-Vereine-Fixture und alle 211 neutralen ROW-Kader.
+
+## Ergebnis der korrigierten Fünfjahresläufe
+
+Beide Browser haben alle fünf Saisons einschließlich Speichern und Wiederaufnahme abgeschlossen. Die Tests verwendeten sechs neutrale native Vereine und alle 211 ROW-Kader mit 5.275 neutralen Spielern beim Start. Der technische Stand der beiden Läufe enthält die korrigierte Saisonabgrenzung.
+
+| Browser / Seed | Saison | ROW-Kader zum Abschluss | Generierter Nachwuchs im Folgestand | ROW-Wochen bei Wiederaufnahme | Spielstandzeichen nach Reload |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Chromium · 4003 | 2026/27 | 24–26 | 276 | 2 | 1681169 |
+| Chromium · 4003 | 2027/28 | 21–28 | 578 | 1 | 1770537 |
+| Chromium · 4003 | 2028/29 | 22–29 | 923 | 1 | 1854257 |
+| Chromium · 4003 | 2029/30 | 22–30 | 1468 | 1 | 1927141 |
+| Chromium · 4003 | 2030/31 | 20–28 | 1926 | 1 | 1920953 |
+| WebKit · 4004 | 2026/27 | 24–25 | 302 | 2 | 1682664 |
+| WebKit · 4004 | 2027/28 | 22–28 | 597 | 1 | 1781150 |
+| WebKit · 4004 | 2028/29 | 22–30 | 951 | 1 | 1855631 |
+| WebKit · 4004 | 2029/30 | 22–28 | 1485 | 1 | 1925955 |
+| WebKit · 4004 | 2030/31 | 21–28 | 1955 | 1 | 1916891 |
+
+Die danach angepasste gemeinsame Leihgehaltsabrechnung wurde mit einem gezielten Abrechnungstest und einem weiteren vollständigen Chromium-Saisonwechsel mit Seed 4003 auf dem endgültigen Spielcode geprüft. Der frühere reduzierte Vergleichslauf mit 56 nativen Vereinen und Seed 4017 erreichte ebenfalls 2031/32.

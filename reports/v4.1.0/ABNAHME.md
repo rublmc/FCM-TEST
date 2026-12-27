@@ -48,3 +48,9 @@ Die Offline-Probe mit einem ausschließlich im Testspeicher erzeugten neutralen 
 - Flugmodus und Wiederaufnahme in der installierten App sowie das Zusammenspiel der Originalsounds während einer Partie prüfen.
 
 Die gesonderte Regression `node reports/v4.1.0/row-finance.cjs` bestätigt den gleichen gemeinsamen Lohnindex für beide Partner einer Leihe mit ROW-Beteiligung. Eine 75/25-Leihe und zwei grenzüberschreitende Wechselrichtungen ergeben zusammen genau die vereinbarten Gehaltsanteile. Die bestehende Verbuchung bei ausschließlich nativen Vereinen bleibt dieselbe. Das zusätzliche Prüfszenario verwendet `FCM_SEASONS=1` mit regulärem Saisonabschluss.
+
+## Technischer Abschluss des neutralen Testkandidaten
+
+- H · Chromium mit Seed 4003 und WebKit mit Seed 4004 bestätigten je fünf Spielzeiten bis 2031/32. Der zusätzliche Saisonwechsel nach der Gehaltskorrektur bestand. [Langzeitbericht](LANGZEIT.md)
+- I/J · Je 152 Breiten- und Routenprüfungen, Offline-Wiederaufnahme bei gestopptem Server und lokale Chromium-Installierbarkeit bestanden. Mit dem echten Originaldatenpaket und dessen Performance bleibt L offen.
+- Das Spielcode-Backup enthält 36 geprüfte Kandidatendateien ohne private Datenpakete. SHA-256 `56e8a5e3016ccc2974fbcab7231c1f8acc9b0ff03b359a98947aa851d17fe901`. Die separat entpackte Kopie öffnete in beiden Browsern eine Karriere mit 5.407 neutralen Spielern online und offline.
