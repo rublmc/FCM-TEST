@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Langzeit- und Browserabnahme
+
+Der ROW-Prüfstand ist auf dem Spielbranch gesichert. Erste Saisonwechsel, Importkapazität, Nominierung und Offline-Wiederaufnahme sind belegt. Offene Prüfpunkte bleiben in der versionsbezogenen Übergabe. [Übergabe](reports/v4.1.0/UEbergabe.md)
+
 ## 4.1.0 · Transfers und Wettbewerbe
 
 Der Spielbranch hat gemeinsame Transferpfade und eine ergebnisabhängige UEFA-Auswahl für ROW. Die Abnahme verwendet neutrale Kader und reproduzierbare Seeds. [Übergabe](reports/v4.1.0/UEbergabe.md)

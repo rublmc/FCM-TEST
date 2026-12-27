@@ -29,3 +29,9 @@ Der Frischimport von Originalgrafik v1.4 mit dem bereitgestellten 4.0.2-Backup b
 Der neutrale Vierwochen-Test erreichte in Chromium und WebKit alle 211 ROW-Vereine und speicherte das Tabellenregister. Form, Verletzung, endliche Etats und Schutz gegen doppelten Kalender- sowie Finanzlauf sind geprüft. Kontrollierte Kaufabschlüsse bestätigen vier Wechselrichtungen und behalten nach Reload die Vereinszuordnung. Eine Leihe belastet den Käufer und schreibt dem Besitzer dieselbe Gebühr gut. Ihr Rückkehrpfad stellt den Stammverein wieder her.
 
 Der kontrollierte Wettbewerbstest in WebKit bestätigt drei Gruppen mit je 36 eindeutigen Teilnehmern, ausschließlich UEFA-ROW-Vereine, den vorgegebenen Liechtensteiner Sieger im Conference-League-Pfad und einen internationalen Freundschaftsspielgegner mit derselben kanonischen ID bei Anzeige und Buchung.
+
+Die Nominierungsprobe mit gleicher Fitness und Stärke beider Testspieler bestätigte in Chromium die Annahme eines vorhandenen Nationaltrainerangebots, die Nominierung des dokumentiert berechtigten ROW-Spielers und den Ausschluss des unbelegten Kontrollspielers. Bei Verletzung fehlte der berechtigte Spieler in der Auswahl. Vereinsjob und Nationalkader wurden gemeinsam wieder geladen. Die Prüfung eines tatsächlichen Länderspiels verwendet `row-national.cjs` und wird separat bewertet.
+
+Die Breitenprüfungen in Chromium und WebKit umfassten je 19 Ansichten in acht Größen ohne horizontale Dokumentüberbreite. Ein weiterer Browserablauf prüfte den Offline-Neustart aus dem Service-Worker-Cache, ohne aus der Testumgebung heraus einen öffentlichen Pages-Stand zu veröffentlichen.
+
+Die ROW-Jahresabrechnung verteilt das anteilige Leihgehalt zwischen Stamm- und Leihverein. Eine isolierte Prüfung des tatsächlichen Abrechnungspfads bestätigte eine 75/25-Aufteilung und dieselbe Bilanz nach einem zweiten Aufruf für dieselbe Saison. Die vorher begonnenen Langzeitläufe verwenden den jeweils beim Start geladenen Stand.

@@ -109,6 +109,20 @@ export const rowTest={
         await saveGameNow();
         return {deals,loan,returned};
     },
+    legacyAlias(){
+        const alias='fr_celtic';
+        GameState.friendlyExt??={};
+        const original=GameState.friendlyExt[alias];
+        GameState.friendlyExt[alias]={id:alias,name:'Celtic',country:'SC',ext:true};
+        try{
+            const canonical=getClubPlayers('row_sc_celtic');
+            return canonical.length>0&&getClubPlayers(alias).every((p,i)=>p===canonical[i])&&getClubPlayers(alias).length===canonical.length&&
+                !isExtClub(alias)&&Number.isFinite(getMatchStrength(alias,false,true));
+        } finally {
+            if(original)GameState.friendlyExt[alias]=original;
+            else delete GameState.friendlyExt[alias];
+        }
+    },
     competitions(){
         const previous=GameState.cups;
         const season=GameState.meta.season;
@@ -173,6 +187,7 @@ export const rowTest={
         const bg=await call('background');
         assert.deepEqual([bg.weeks,bg.active],[4,211]);
         assert(bg.form&&bg.injury&&bg.allFinite&&bg.financeOnce&&bg.idempotent);
+        assert(await call('legacyAlias'));
         const cup=await call('competitions');
         assert.deepEqual(cup.sizes,[36,36,36]);
         assert(cup.distinct&&cup.row>0&&cup.allUefa&&cup.vaduz&&cup.friendly);

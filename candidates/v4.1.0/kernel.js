@@ -4840,13 +4840,22 @@ function advanceRowClubs(from,to) {
 
 function settleRowSeasonFinances() {
     if (!GameState.meta.rowRosters || GameState.rowFinanceSeason===GameState.meta.season) return;
+    const payroll=new Map();
+    const charge=(clubId,value)=>{
+        if(isWorldClubId(clubId))payroll.set(clubId,(payroll.get(clubId)||0)+value);
+    };
+    for(const p of GameState.players){
+        const salary=p.salary||0;
+        const share=p.loanFrom ? (p.loanShare??1) : 1;
+        charge(p.clubId,salary*share);
+        if(p.loanFrom)charge(p.loanFrom,salary*(1-share));
+    }
     withClubIndex(() => {
         for (const club of participatingRowClubs()) {
-            const payroll=getClubPlayers(club.id).reduce((sum,p)=>sum+(p.salary||0),0);
             const row=GameState.rowSeason?.table[club.id];
             const rate=row?.played?row.points/(3*row.played):0.5;
             club.reputation=Math.round(clampNum((club.reputation??clubReputationInitial(1,getClubAverageRating(club.id)))+(rate-.5)*8,20,85));
-            const costs=payroll*1.25;
+            const costs=(payroll.get(club.id)||0)*1.25;
             const revenue=costs*(0.96+rate*0.18);
             const {net}=calculateAiSeasonBalance(club.budget,revenue,costs,3);
             club.budget=Math.round((club.budget||0)+net);

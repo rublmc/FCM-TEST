@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.1.0 · Erster Saisonwechsel und Browserbreiten geprüft
+
+Der neutrale Chromium-Lauf mit vollem nativen Bestand erreichte die nächste Saison und stellte den Spielstand wieder her. Chromium und WebKit bestanden die Breiten- und Offlineprüfung. [Technischer Zwischenstand](reports/v4.1.0/FORTSCHRITT.md)
+
 ## 4.1.0 · ROW-Transfers und saisonale Wettbewerbe
 
 Kontrollierte Kauf- und Leihfälle, UEFA-Deduplizierung, Vaduz und internationale Freundschaftsspiele sind technisch geprüft. Die Mehrsaisonläufe laufen. [Fortschritt](reports/v4.1.0/FORTSCHRITT.md)
