@@ -39,3 +39,12 @@ Die ROW-Jahresabrechnung verteilt das anteilige Leihgehalt zwischen Stamm- und L
 Der vollständige Chromium-Nationaltrainerpfad mit neutralem ROW-Kader bestätigte Angebotsannahme, Aufstellung, parallel bestehenden Vereinsjob, zwei Freundschaftsspielergebnisse und Wiederaufnahme nach Browserneustart. Die Pflichtentscheidung für die Nominierung enthielt den berechtigten Testspieler. Ein Turnierverlauf mit eigener Nationalmannschaft bleibt separat zu prüfen.
 
 Die Offline-Probe mit einem ausschließlich im Testspeicher erzeugten neutralen Erweiterungspaket bestand in Chromium und WebKit. Nach ausgeschaltetem Server wurden derselbe Verein, das Paket und alle 5.407 Spieler wieder geladen. Die lokale Chromium-Prüfung meldete außerdem keine Installierbarkeits- oder Manifestfehler für Build 4100. Ein physisches iPhone wurde noch nicht geprüft.
+
+## Persönliche Abnahme nach TEST-Bereitstellung
+
+- In Safari auf dem iPhone die Kennung `TEST · 4.1.0` prüfen, zum Home-Bildschirm hinzufügen und die installierte Web-App erneut öffnen.
+- Eine neue Testkarriere mit den eigenen separat importierten Paketen starten. Einen 4.0.2-Spielstand ausschließlich über eine exportierte Kopie prüfen und nach Neustart wieder öffnen.
+- Nach Verfügbarkeit des Gesamtpakets je einen ROW-Gegner in Vorbereitung und Spiel prüfen. Wappen, Aufstellung, Bank und Torschützen mit dem erwarteten Kader abgleichen. Einen Kauf oder eine Leihe samt erneutem Speichern prüfen.
+- Flugmodus und Wiederaufnahme in der installierten App sowie das Zusammenspiel der Originalsounds während einer Partie prüfen.
+
+Die gesonderte Regression `node reports/v4.1.0/row-finance.cjs` bestätigt den gleichen gemeinsamen Lohnindex für beide Partner einer Leihe mit ROW-Beteiligung. Eine 75/25-Leihe und zwei grenzüberschreitende Wechselrichtungen ergeben zusammen genau die vereinbarten Gehaltsanteile. Die bestehende Verbuchung bei ausschließlich nativen Vereinen bleibt dieselbe. Das zusätzliche Prüfszenario verwendet `FCM_SEASONS=1` mit regulärem Saisonabschluss.

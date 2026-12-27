@@ -12,7 +12,8 @@ const root = path.join(__dirname,'..','..','candidates');
 
 async function serve(version){
     const mount = '/test-v'+version+'/';
-    const candidate = path.join(root,'v'+versions[version]);
+    const candidate = version==='4100'&&process.env.FCM_CANDIDATE_DIR
+        ? path.resolve(process.env.FCM_CANDIDATE_DIR) : path.join(root,'v'+versions[version]);
     const server = http.createServer(async(req,res)=>{
         const url = new URL(req.url,'http://127.0.0.1');
         const file = path.resolve(candidate,decodeURIComponent(url.pathname.slice(mount.length))||'index.html');

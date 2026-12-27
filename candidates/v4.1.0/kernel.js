@@ -4843,18 +4843,8 @@ function advanceRowClubs(from,to) {
     });
 }
 
-function settleRowSeasonFinances() {
+function settleRowSeasonFinances(payroll=aiPayrollByClub()) {
     if (!GameState.meta.rowRosters || GameState.rowFinanceSeason===GameState.meta.season) return;
-    const payroll=new Map();
-    const charge=(clubId,value)=>{
-        if(isWorldClubId(clubId))payroll.set(clubId,(payroll.get(clubId)||0)+value);
-    };
-    for(const p of GameState.players){
-        const salary=p.salary||0;
-        const share=p.loanFrom ? (p.loanShare??1) : 1;
-        charge(p.clubId,salary*share);
-        if(p.loanFrom)charge(p.loanFrom,salary*(1-share));
-    }
     withClubIndex(() => {
         for (const club of participatingRowClubs()) {
             const row=GameState.rowSeason?.table[club.id];
@@ -8980,13 +8970,25 @@ function getAiTransferLiquidity(club, squad = getClubPlayers(club.id)) {
     const tier=GameState.leagues[club.leagueId]?.tier||1;
     return aiTransferLiquidity(club.budget,payroll,tier,club.aiFinanceHistory?.[0]?.net);
 }
-function settleAiSeasonFinances() {
+function aiPayrollByClub() {
+    const payroll=new Map();
+    const charge=(clubId,value)=>payroll.set(clubId,(payroll.get(clubId)||0)+value);
+    for(const p of GameState.players){
+        if(!p.clubId||p.clubId==='free')continue;
+        const salary=p.salary||0;
+        const crossesRow=p.loanFrom&&(isWorldClubId(p.clubId)||isWorldClubId(p.loanFrom));
+        if(!crossesRow){
+            charge(p.clubId,salary);
+            continue;
+        }
+        const share=Number.isFinite(p.loanShare)?clampNum(p.loanShare,0,1):1;
+        charge(p.clubId,salary*share);
+        charge(p.loanFrom,salary*(1-share));
+    }
+    return payroll;
+}
+function settleAiSeasonFinances(payrollByClub=aiPayrollByClub()) {
     const uid = GameState.activeClubId;
-    const payrollByClub = new Map();
-    GameState.players.forEach(p => {
-        if (!p.clubId || p.clubId === 'free') return;
-        payrollByClub.set(p.clubId, (payrollByClub.get(p.clubId) || 0) + (p.salary || 0));
-    });
     const stats = { clubs: 0, losses: 0, bailouts: 0, investment: 0, solidarity: 0, bailoutAmount: 0, capReduction: 0, net: 0 };
     Object.values(GameState.leagues).forEach(lg => {
         const order = (GameState.prevStandings && GameState.prevStandings[lg.id]) || [];
@@ -15656,9 +15658,10 @@ function finishSeasonAndAdvanceInner() {
     let userPromoted = false;
     let userRelegated = false;
     // Alte Saison mit alter Liga und altem Kader abrechnen.
-    settleAiSeasonFinances();
+    const payroll=aiPayrollByClub();
+    settleAiSeasonFinances(payroll);
     advanceRowClubs(GameState.meta.currentDate,seasonEnd+'-06-30');
-    settleRowSeasonFinances();
+    settleRowSeasonFinances(payroll);
     archiveSeasonStatistics(plan, finalTables);
     const moves = commitPromotionRelegation(plan);
     moves.playoffs.forEach(po => addInbox('⚔️', po.title, po.lines.join('\n'), 'league'));
