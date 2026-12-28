@@ -97,3 +97,35 @@ if (process.env.FCM_CHECK_CONSERVATION === '1') {
   assert.equal(deficitAdjustment, 4000000);
 }
 console.log(JSON.stringify({surplusAdjustment, deficitAdjustment}));
+
+Object.assign(sandbox, {
+  getIdealTicketPrice: () => 28,
+  getFanOccupancyBonus: () => 0,
+  getClubAverageRating: () => 7,
+  getRevCalib: () => 1,
+  getCurrentSeasonEndYear: () => 2027,
+});
+GameState.leagues.test.tier = 1;
+const venue = {id:'surplus',leagueId:'test',stadium:{capacity:20000,standing:7000,ticketPrice:28}};
+vm.runInContext(
+  section('calculateStadiumForecast', 'gradeLabel')+
+  section('calculateMarketValue', 'rawExpectedSalary')+
+  section('roundTo', 'bookUserMatchCosts'),
+  sandbox
+);
+const typical = sandbox.calculateStadiumForecast(venue);
+venue.stadium.ticketPrice=60;
+const expensive = sandbox.calculateStadiumForecast(venue);
+assert(typical.totalVisitors<=venue.stadium.capacity);
+assert(expensive.totalVisitors<typical.totalVisitors);
+assert(expensive.totalMatchRevenue<typical.totalMatchRevenue);
+venue.stadium.capacity=0;
+const vacant=sandbox.calculateStadiumForecast(venue);
+assert.equal(vacant.totalVisitors,0);
+assert.equal(vacant.totalMatchRevenue,0);
+const player={clubId:'surplus',rating:8,age:25,contractUntil:2030};
+const market=sandbox.calculateMarketValue(player);
+assert.equal(sandbox.calculateTransferFee(player),market);
+assert(sandbox.calculateTransferFee({...player,contractUntil:2027})<market);
+assert.equal(sandbox.calculateTransferFee({...player,clubId:'free'}),0);
+console.log('Kapazität, Preisnachfrage und ablösefreie bzw. auslaufende Verträge geprüft.');
