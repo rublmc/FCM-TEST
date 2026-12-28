@@ -2,7 +2,7 @@
 
 ## Aktueller Arbeitsstand · 28.12.2026 · 4.2.3 TEST / 4203
 
-Erinnerungssystem für sieben vorhandene Vereinsbereiche im Kandidaten implementiert. Aufgaben und Nachrichten teilen fällige Einträge, Datumslogik und Referenzen. Speichern und Laden nutzen die additive Erweiterung `managerReminders`. Spielcode für Updates und Backupregel bleibt erhalten. Zuletzt gesicherte Bestandsaufnahme `2ad8574`, Ausgangsbasis `6a94608`. Logiktests bestanden. Browserabnahme, Mehrsaisonlauf und Veröffentlichung stehen aus. Wiedereinstieg und Tests stehen im [Fortschritt](reports/v4.2.3/FORTSCHRITT.md) und in der [Versionsübergabe](reports/v4.2.3/UEbergabe.md).
+Branch `dev/v4.2.3`. Bei der Wiederaufnahme war `ccd00b493faf036e6e5727671fc9331eed248b42` auf GitHub gesichert. Sieben Erinnerungsarten sind implementiert. Die Prüfung deckte einen fehlerhaften Zugriff auf Winterpausenbuchungen und die automatische Ausdünnung aktiver Erinnerungsnachrichten auf. Beide Stellen wurden korrigiert. Logiktests und Updateprüfung in beiden Browsern bestanden. Die abschließende Browser-, Mehrsaison- und Pages-Abnahme läuft noch. Wiedereinstieg im [Fortschritt](reports/v4.2.3/FORTSCHRITT.md) und in der [Versionsübergabe](reports/v4.2.3/UEbergabe.md).
 
 ## Freigegebene Entwicklungsroadmap · 28.12.2026
 

@@ -16,3 +16,9 @@ Nächster Schritt: additive, vereinsbezogene Erinnerungsdaten im Karrierespielst
 - Geänderte Programmteile: `manager-reminders.js`, `kernel.js`, `contracts-display.js`, `career.js`, `actions.js`, `match.js`, `team.js`, `club.js`, `design.css` sowie Kennzeichnungen, Manifest und Service Worker des neuen Kandidaten. `app-update.js` bytegleich zu 4.2.2.
 - Bestanden: `node reports/v4.2.3/reminders.cjs`. Browser- und Mehrsaisontests siehe Testbericht. Zwischenstand basiert auf `2ad8574`; der Implementierungscommit liegt auf `dev/v4.2.3`.
 - Nächster Schritt: praktische Browserläufe abarbeiten, Ergebnisse prüfen, erst danach Kandidat und Archiv abnehmen. LIVE bleibt 4.2.2.
+
+## 28.12.2026 · Wiederaufnahme und erste Abnahme
+
+Remote-Startpunkt `ccd00b493faf036e6e5727671fc9331eed248b42` auf `dev/v4.2.3`. Der vorgesehene TEST-Pfad lieferte HTTP 404. Import-, Spielstand- und Updateverfahren wurden mit den Berichten zu 4.2.2 abgeglichen.
+
+Im Kernel wurden der Zugriff auf geplante Winterpausen-Fan-Termine und das automatische Aussortieren aktiver Erinnerungsnachrichten korrigiert. Der Updatecode wurde aus 4.2.2 übernommen. Die Updateprüfung bestand mit Chromium und WebKit, darunter vier Pakettypen, Offline-Reparatur, beschädigter Download, simulierter Schreibfehler und Sperre bei einem weiteren Fenster. Der erste Dreisaisonlauf bestand in beiden Engines, vor den gezielten Korrekturen am Erinnerungscode. Wiederholung am endgültigen Kandidaten und Abschluss der UI-/Migrationstests stehen aus.

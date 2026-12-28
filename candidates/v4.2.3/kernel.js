@@ -4848,7 +4848,7 @@ function pruneInbox() {
     const inbox = GameState.inbox;
     if (inbox.length <= INBOX_LIMIT) return;
     const drop = (pred) => {
-        for (let i = inbox.length - 1; i >= 0 && inbox.length > INBOX_LIMIT; i--) if (pred(inbox[i])) inbox.splice(i, 1);
+        for (let i = inbox.length - 1; i >= 0 && inbox.length > INBOX_LIMIT; i--) if (!reminderIsDue(inbox[i].reminder?.status) && pred(inbox[i])) inbox.splice(i, 1);
     };
     drop(m => m.read && !isInboxImportant(m));
     drop(m => m.read);
@@ -22133,10 +22133,10 @@ function refreshManagerReminders(){
     if(managerReminderCache?.game===g&&managerReminderCache.today===today
         &&managerReminderCache.clubId===clubId&&managerReminderCache.revision===saveRevision)return managerReminderCache.tasks;
     const agenda=g.agenda||[];
-    const breakEvents=['preseason','winter'].includes(g.meta.phase)?g[g.meta.phase]?.weeks||[]:[];
+    const breakEvents=g.meta.phase==='preseason'?g.preseason?.weeks:g.meta.phase==='winter'?g.winterBreak?.weeks:null;
     const booked=agenda.some(a=>a.iso>=today&&!a.done&&AGENDA_TYPES[a.type]?.group==='fans')||
         g.seasonEvents?.booked?.some(b=>b.status==='booked')||
-        breakEvents.some(w=>!w.completed&&!w.booking?.played&&w.booking?.category==='event');
+        breakEvents?.some(w=>!w.completed&&!w.booking?.played&&w.booking?.category==='event');
     const fanLast=agenda.filter(a=>a.done&&a.iso<=today&&AGENDA_TYPES[a.type]?.group==='fans'&&a.result?.includes('Fan-Stimmung'))
         .map(a=>a.iso).sort().at(-1);
     const scout=g.scouting||{};
