@@ -22916,6 +22916,9 @@ function preparation() {
         nextAction:careerAdvanceLabel()
     };
 }
+function liveConferenceMatches(state) {
+    return (state.leaguesMatches[state.confKey] || []).filter(match => match !== state.userMatch);
+}
 function currentLive(section='') {
     const st=liveMatchState;
     if(!st)return null;
@@ -22954,7 +22957,7 @@ function currentLive(section='') {
         stats:classicMatchStatisticsHtml(stats,begun?st.metrics:null),
         scorers:match?matchReportScorersHtml(match,st.tickerLog):'',
         decision:match?matchReportDecisionHtml(match):'',
-        conference:(tactics?Object.values(st.leaguesMatches).flat().filter(m=>m!==match).slice(0,40):[]).map(m=>{
+        conference:(tactics?liveConferenceMatches(st):[]).map(m=>{
             const score=getConfScore(m,getConfCurrentMinute(st));
             return [m.homeName,m.awayName,score.h,score.a];
         }),
