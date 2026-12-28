@@ -1,0 +1,10 @@
+# 4.3.0 · Finanzbalance und Liveticker · Fortschritt
+
+Entwicklung auf `dev/v4.3.0` ausschließlich in FCM-TEST. Remote-Stand vor Arbeitsbeginn: TEST-Branch 4.2.3 `79d246a`, TEST-Pages `e84cbdd`, LIVE `3ebce06`. Es gab noch keinen Remote-Branch `dev/v4.3.0`.
+
+- A läuft. Bestehende Buchungswege und konkrete Prüfansätze stehen in [FINANZANALYSE.md](FINANZANALYSE.md).
+- B läuft auf dem unveränderten Kandidaten 4.2.3. Der Runner ist `finance-season.cjs`. Ein anfänglicher Syntaxfehler der Messinstrumentierung wurde behoben. Ergebnisdateien und Protokolle stehen privat unter `../v430-private/`. Keine privaten Daten importieren oder kopieren, wenn sie nicht bereits lokal autorisiert vorliegen.
+- Nächster Schritt: Referenzläufe verifizieren, fehlgeschlagene Läufe gezielt wiederholen und je Profil die Saisonbilanzen sowie KI-Auffälligkeiten auswerten. Finanzformeln erst nach der Referenzmessung ändern.
+- C–L und M1–M8, Sandbox-Regression, TEST-Build 4300, ZIP, Pages und persönliche Abnahme sind offen. Keine LIVE-Änderung.
+
+Fortsetzung: Entwicklungsbranch auschecken, diesen Bericht und die Analyse lesen, vorhandene private Ergebnisdateien prüfen. Mit `FCM_DATABASE`, `BASE`, `FCM_SEASON_RESULT` und `node reports/v4.3.0/finance-season.cjs <1–8> chromium` einzelne Profile reproduzieren. Der HTTP-Server muss den gewünschten Kandidaten ausliefern. Für die spätere Gegenprobe zusätzlich `FCM_CANDIDATE` setzen.

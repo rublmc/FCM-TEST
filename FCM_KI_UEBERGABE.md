@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.3.0 TEST · Finanzbalance und Liveticker
+
+Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die erste Finanzanalyse und die unveränderte Referenzmessung laufen auf `dev/v4.3.0`. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
+
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 
 Freigegeben von Michi. LIVE-Commit `3ebce06343165785121df31ec5dd409daf975da7`, TEST-Kandidat `219814cd0dc12617dd8dcc7c9b802f617ea51753`. 4.2.2 ist auf `backup/live-v4.2.2-before-v4.2.3` gesichert. Lokale Updateprobe in Chromium und WebKit mit Karriere und vier Pakettypen bestanden. Keine Folgeentwicklung begonnen. [LIVE-Bericht](reports/v4.2.3/LIVE.md)
