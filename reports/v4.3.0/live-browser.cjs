@@ -32,7 +32,8 @@ export const qa = {
     Object.assign(liveMatchState.userMatch,{homeGoals:home,awayGoals:away});
     queueMatchUpdate();
   },
-  phase(value) {liveMatchState.phase=value;queueMatchUpdate();}
+  phase(value) {liveMatchState.phase=value;queueMatchUpdate();},
+  limit() {liveMatchState.subsUsed=liveMatchState.maxSubs;queueMatchUpdate();}
 };
 `;
 
@@ -102,8 +103,22 @@ export const qa = {
     const repeat=(await read()).bench.findIndex((id,i)=>id&&i!==bench);
     assert(repeat>=0);
     await action('match-pick:pitch:2').click();
-    await action('match-pick:bench:'+repeat).click();
+    await action('match-pick:bench:'+repeat).evaluate(button=>{button.click();button.click();});
     assert.equal((await read()).substitutions,made.substitutions+1);
+    await page.evaluate(async()=>(await import('./kernel.js')).qa.limit());
+    const limit=await read();
+    const available=limit.bench.findIndex(Boolean);
+    assert(available>=0);
+    await action('match-pick:pitch:3').click();
+    assert(await action('match-pick:bench:'+available).isDisabled());
+    assert.deepEqual((await read()).slots,limit.slots);
+    await page.goto(base);
+    await page.locator('[data-action=career]').waitFor();
+    const preferences=await page.evaluate(async()=>{
+      const {core}=await import('./kernel.js');
+      return [core.profile().liveConferenceOpen,core.profile().liveTableOpen];
+    });
+    assert.deepEqual(preferences,[false,false]);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({engine,table:true,officialTableStable:true,collapse:true,subs:2,widths:5}));
   }finally{await browser.close();}

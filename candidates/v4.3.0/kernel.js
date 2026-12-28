@@ -8488,14 +8488,19 @@ function getLoanedInPlayers() {
 function getLoanedOutPlayers() {
     return GameState.players.filter(isLoanedOut);
 }
+function loanBorrowerShare(player) {
+    return player.loanFrom && Number.isFinite(player.loanShare)
+        ? clampNum(player.loanShare,0,1) : 1;
+}
 function getUserPayroll() {
     const uid = GameState.activeClubId;
     let total = 0;
-    GameState.players.forEach(p => {
-        const sal = p.salary || 0;
-        if (p.clubId === uid) total += p.loanFrom ? sal * (typeof p.loanShare === 'number' ? p.loanShare : 1) : sal;
-        else if (p.loanFrom === uid) total += sal * (1 - (typeof p.loanShare === 'number' ? p.loanShare : 0));
-    });
+    for(const player of GameState.players){
+        const salary=player.salary||0;
+        const share=loanBorrowerShare(player);
+        if(player.clubId===uid)total+=salary*share;
+        else if(player.loanFrom===uid)total+=salary*(1-share);
+    }
     return total;
 }
 function loanBaseFee(p) {
@@ -9115,26 +9120,23 @@ function aiPayrollByClub() {
     for(const p of GameState.players){
         if(!p.clubId||p.clubId==='free')continue;
         const salary=p.salary||0;
-        const crossesRow=p.loanFrom&&(isWorldClubId(p.clubId)||isWorldClubId(p.loanFrom));
-        if(!crossesRow){
-            charge(p.clubId,salary);
-            continue;
-        }
-        const share=Number.isFinite(p.loanShare)?clampNum(p.loanShare,0,1):1;
+        const share=loanBorrowerShare(p);
         charge(p.clubId,salary*share);
-        charge(p.loanFrom,salary*(1-share));
+        if(p.loanFrom)charge(p.loanFrom,salary*(1-share));
     }
     return payroll;
 }
 function settleAiSeasonFinances(payrollByClub=aiPayrollByClub()) {
     const uid = GameState.activeClubId;
-    const stats = { clubs: 0, losses: 0, bailouts: 0, investment: 0, solidarity: 0, bailoutAmount: 0, capReduction: 0, net: 0 };
+    const stats = { clubs: 0, losses: 0, investment: 0, solidarity: 0, net: 0 };
     Object.values(GameState.leagues).forEach(lg => {
         const order = (GameState.prevStandings && GameState.prevStandings[lg.id]) || [];
         order.forEach((cid, i) => {
             if (cid === uid) return;
             const c = GameState.clubs[cid];
             if (!c) return;
+            const history=Array.isArray(c.aiFinanceHistory)?c.aiFinanceHistory:[];
+            if(history.some(entry=>entry.season===GameState.meta.season))return;
             const revenue = estimateClubSeasonRevenue(c, i + 1);
             const costs = estimateClubSeasonCosts(c, payrollByClub.get(cid) || 0);
             const noise = 1 + (Math.random() * 0.10 - 0.05);
@@ -9147,23 +9149,11 @@ function settleAiSeasonFinances(payrollByClub=aiPayrollByClub()) {
             stats.investment += Math.round(capitalInvestment);
             stats.solidarity += Math.round(solidarity);
             if (net < 0) stats.losses++;
-            // Bestehende Sicherungsgrenzen bleiben erhalten, Eingriffe werden messbar.
-            const floor = tier === 1 ? -45000000 : -9000000;
-            if (c.budget < floor) {
-                stats.bailoutAmount += floor - c.budget;
-                c.budget = floor;
-                stats.bailouts++;
-            }
-            if (c.budget > 400000000) {
-                stats.capReduction += c.budget - 400000000;
-                c.budget = 400000000;
-            }
-            // Saisonrechnung mit begrenzter Historie; alte Spielstände erhalten sie bei der nächsten Abrechnung.
-            const history=Array.isArray(c.aiFinanceHistory)?c.aiFinanceHistory:[];
+            // Record the actual season result; explicit solidarity remains part of net.
             c.aiFinanceHistory=[{season:GameState.meta.season,leagueId:lg.id,rank:i+1,
                 opening,revenue:Math.round(revenue*noise),costs:Math.round(costs),
                 development:Math.round(developmentCosts),investment:Math.round(capitalInvestment),
-                solidarity:Math.round(solidarity),net,closing:c.budget,adjustment:c.budget-opening-net},
+                solidarity:Math.round(solidarity),net,closing:c.budget,adjustment:0},
                 ...history.filter(x=>x.season!==GameState.meta.season)].slice(0,6);
         });
     });
@@ -9208,11 +9198,7 @@ function computeRevenueCalibration() {
 function computeRevenueCalibrationInner() {
     GameState.meta.revCalib = {}; // währenddessen ist der Faktor überall 1
     const result = {};
-    const payrollByClub = new Map();
-    GameState.players.forEach(p => {
-        if (!p.clubId || p.clubId === 'free') return;
-        payrollByClub.set(p.clubId, (payrollByClub.get(p.clubId) || 0) + (p.salary || 0));
-    });
+    const payrollByClub = aiPayrollByClub();
     Object.values(GameState.leagues).forEach(lg => {
         const clubs = Object.values(GameState.clubs).filter(c => c.leagueId === lg.id);
         if (clubs.length < 4) return;

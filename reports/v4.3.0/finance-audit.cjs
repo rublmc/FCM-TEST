@@ -28,8 +28,10 @@ const sandbox = {
   clampNum: (value, min, max) => Math.min(Math.max(value, min), max),
 };
 vm.createContext(sandbox);
+const loanShare = kernel.includes('function loanBorrowerShare(')
+  ? section('loanBorrowerShare', 'getUserPayroll') : '';
 vm.runInContext(
-  section('getUserPayroll', 'loanBaseFee') + section('aiPayrollByClub', 'settleAiSeasonFinances') +
+  loanShare + section('getUserPayroll', 'loanBaseFee') + section('aiPayrollByClub', 'settleAiSeasonFinances') +
     section('bookMoney', 'getAnnualTvMoney'),
   sandbox
 );
@@ -87,6 +89,9 @@ const deficitAdjustment = GameState.clubs.deficit.aiFinanceHistory[0].adjustment
 if (process.env.FCM_CHECK_CONSERVATION === '1') {
   assert.equal(surplusAdjustment, 0);
   assert.equal(deficitAdjustment, 0);
+  const closed = Object.values(GameState.clubs).map(club => club.budget);
+  sandbox.settleAiSeasonFinances(new Map());
+  assert.deepEqual(Object.values(GameState.clubs).map(club => club.budget), closed);
 } else {
   assert.equal(surplusAdjustment, -25000000);
   assert.equal(deficitAdjustment, 4000000);

@@ -35,3 +35,9 @@ Historische Referenz: Der Finanztest aus 4.0.0 prüfte vorgemerkte Transfers, Sp
 ## Vermögensgrenzen der KI
 
 `settleAiSeasonFinances` wendet nach der regulären Saisonrechnung eine harte Obergrenze von 400 Mio. € an. Die Untergrenze beträgt −45 Mio. € in Erstligen und −9 Mio. € in unteren Ligen. Die Differenz ist in `aiFinanceHistory.adjustment` erkennbar, besitzt aber keinen eigenen wirtschaftlichen Vorgang. Eine neutrale Prüfung des bestehenden Abrechnungspfads belegt beide Effekte. Diese Eingriffe sind von den separaten, bereits begrenzten Solidarmitteln und nach Liquidität berechneten Investitionsausgaben zu unterscheiden. Die genaue Wirkung einer Korrektur ist im Mehrjahresvergleich zu ermitteln. Bereits gebuchte Beträge in bestehenden Karrieren bleiben unangetastet.
+
+## Erste Korrekturen im Entwicklungsbuild
+
+Die Abrechnung verteilt Leihgehälter jetzt in allen Ligen mit derselben Funktion auf beide Vereine. Bei fehlender Quote trägt der entleihende Verein das volle Gehalt. Die bestehende Einkommenskalibrierung greift bei regulärer Neuberechnung auf dieselbe Gehaltsverteilung zu. Unterschriebene Gehaltswerte und vorhandene Buchungen werden nicht verändert. Die Rücklagenberechnung beim KI-Transfer bleibt separat zu prüfen.
+
+Die KI-Saisonabrechnung ersetzt den resultierenden Kontostand nicht mehr durch pauschale Höchst- und Tiefstbeträge. Die bereits bestehenden, im Nettoergebnis kalkulierten Investitionen und Solidarmittel bleiben erhalten. Ein bereits für diese Saison in der Vereinshistorie erfasster nativer KI-Verein wird bei erneuter Ausführung nicht doppelt belastet. Der neutrale Test bestätigt die Vertragsquote und den Wegfall der unbegründeten Kassenanpassungen. Vergleich der realen Referenzprofile und Auswirkungen auf langfristige Handlungsfähigkeit sind noch offen.
