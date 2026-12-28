@@ -13,19 +13,24 @@ function section(first, next) {
 }
 const GameState = {
   activeClubId: 'native-lender',
+  clubs: {'native-lender': {budget: 5000}},
   players: [
     {clubId: 'native-borrower', loanFrom: 'native-lender', loanShare: 0.6, salary: 1000},
     {clubId: 'row-borrower', loanFrom: 'other-native-lender', loanShare: 0.6, salary: 1000},
   ],
 };
+const ledger = {items: {}, incomeItems: {}, expenseItems: {}};
 const sandbox = {
   GameState,
+  FINANCE_CATEGORIES: {tickets: {}, salaries: {}},
+  ensureFinanceLedger: () => ledger,
   isWorldClubId: id => id.startsWith('row-'),
   clampNum: (value, min, max) => Math.min(Math.max(value, min), max),
 };
 vm.createContext(sandbox);
 vm.runInContext(
-  section('getUserPayroll', 'loanBaseFee') + section('aiPayrollByClub', 'settleAiSeasonFinances'),
+  section('getUserPayroll', 'loanBaseFee') + section('aiPayrollByClub', 'settleAiSeasonFinances') +
+    section('bookMoney', 'getAnnualTvMoney'),
   sandbox
 );
 function charges(activeClubId) {
@@ -44,3 +49,16 @@ if (process.env.FCM_CHECK_CONSERVATION === '1') {
   assert.deepEqual(documented, {native: 1400, crossWorld: 1000}, 'Referenzbefund 4.2.3');
 }
 console.log(JSON.stringify({candidate, contractualSalary: 1000, ...documented}));
+
+GameState.activeClubId = 'native-lender';
+const club = GameState.clubs[GameState.activeClubId];
+const key = 'fixture:bl1:1:0';
+assert(sandbox.bookMoney('tickets', 1000, undefined, key));
+assert(sandbox.bookMoney('tickets', 1000, undefined, key));
+assert(sandbox.bookMoney('salaries', -500, undefined, key));
+assert(sandbox.bookMoney('salaries', -500, undefined, key));
+assert.equal(club.budget, 5500);
+assert.deepEqual(ledger.incomeItems, {tickets: 1000});
+assert.deepEqual(ledger.expenseItems, {salaries: -500});
+assert.equal(Object.keys(ledger.bookedEvents).length, 2);
+console.log('Einmalbuchung pro Kategorie und Spielereignis bestätigt.');
