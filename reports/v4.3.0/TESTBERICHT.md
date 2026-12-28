@@ -15,3 +15,5 @@
 Die vollständige Finanzabnahme steht aus. Noch benötigt werden die acht abgeschlossenen Referenz- und Gegenprofile, die geforderten Fünf- und Zehnsaisonläufe sowie die Gesamtregression anhand der Liste im Auftrag. Für die Livetabelle fehlen die vollständigen Browser-Spielpfade für alle Sportwettbewerbe. Physisches iPhone und öffentliche TEST-Bereitstellung stehen aus. Keine LIVE-Änderung.
 
 Private Referenzpakete und Einzelergebnisse bleiben im lokalen, nicht versionierten Prüfverzeichnis. Dieser Bericht enthält ausschließlich Ergebnisse neutraler Prüfungen und allgemeine Teststatus.
+
+Zusatzprüfung in beiden Browsern: Über die vorhandene Verhandlung wurden Haupt- und Namenssponsor in der neutralen Karriere abgeschlossen. Die Antrittsprämien entsprachen dem Kontozuwachs und der Bruttobuchung. Ein zweiter Aufruf verbuchte keine weitere Prämie. Der Stadionname war nach Speichern und erneutem Öffnen weiterhin der Vertragsname. Die Probe ändert die Gestaltung oder Berechnung der Stadionpakete nicht.

@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
-Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die Quellanalyse und die ersten zwei Dreisaison-Referenzläufe sind gesichert. Sechs Profile laufen noch beziehungsweise sind eingereiht. Letzter gesicherter Technikstand `48e9b48` auf `dev/v4.3.0`. Die Tests belegen inkonsistente Leihgehaltsanteile und pauschale KI-Kassenkorrekturen. Build 4300 ist als isolierter Entwicklungsbaum vorhanden. Der isolierte Build enthält inzwischen den wettbewerbsspezifischen Konferenzfilter, die Livetabelle und direkte Wechsel. Erste neutrale Browserprüfungen liegen vor. Die offenen Szenarien und die Referenzmessung sind im Fortschrittsbericht vermerkt. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
+Der Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate Branch `dev/v4.3.0` basiert auf 4.2.3. Gesicherter Technikstand `78fa07d`. Sechs Referenzprofile mit je drei Spielzeiten sind fertig, zwei laufen. Im Kandidaten sind Leihkosten und KI-Saisonabrechnung korrigiert, die Budgetanzeige trennt Kasse und Präsidiumsvorgaben. Der Liveticker enthält Konferenzfilter, Livetabelle und direkte Wechsel. Beide Browser bestanden die gezielten neutralen Prüfungen. Die noch nötigen Langzeit-, Vergleichs- und Releaseprüfungen stehen im Fortschrittsbericht. Keine Auslieferung für 4.3.0. [Fortschritt und Wiedereinstieg](reports/v4.3.0/FORTSCHRITT.md) · [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
 
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 

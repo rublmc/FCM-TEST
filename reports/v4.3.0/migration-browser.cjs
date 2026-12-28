@@ -29,6 +29,30 @@ export const qa={
     return fan;
   },
   backupCount(){for(let i=0;i<5;i++)recordOwnMatchForBackup();},
+  async sponsorship(){
+    const gs=GameState, club=gs.clubs[gs.activeClubId];
+    sponsorProjection();
+    const before=club.budget;
+    let signOn=0;
+    for(const slot of ['main','naming']){
+      const offer=gs.sponsors[sponsorPoolKey(slot)][0];
+      if(!offer)throw Error('Kein neutrales Angebot für '+slot);
+      clubOps.decide('sponsor',slot,offer.id);
+      const values=Object.fromEntries(dealForm().form.map(field=>[field.key,String(field.initial)]));
+      signOn += Math.round((offer.signOnBonus*Number(values['nego-sp-demand'])*
+        sponsorYearsMult(Number(values['nego-sp-years']))*getSponsorSeasonShare())/5000)*5000;
+      clubOps.submit(values);
+      if(!gs.sponsors[slot])throw Error('Vertrag fehlt für '+slot);
+      clubOps.submit(values);
+    }
+    if(club.budget-before!==signOn||ensureFinanceLedger().incomeItems.sponsors!==signOn)
+      throw Error('Sponsorenantrittsprämie fehlt oder wurde doppelt verbucht');
+    if(!gs.sponsors.naming.stadiumName||getStadiumDisplayName(club)!==gs.sponsors.naming.stadiumName)throw Error('Namensponsor wurde nicht angezeigt');
+    await core.save();
+    const id=core.current, name=getStadiumDisplayName(club);
+    await core.open(id);
+    return getStadiumDisplayName(GameState.clubs[GameState.activeClubId])===name;
+  },
   async switchClub(){
     const gs=GameState, id=gs.activeClubId;
     gs.meta.season='2027/28';
@@ -236,6 +260,7 @@ async function main(){
     await route(page,'finance');
     await page.getByRole('heading',{name:'Vorgaben des Präsidiums',exact:true}).waitFor();
     assert.equal(await page.getByText('Verbleibendes Transferbudget',{exact:true}).count(),1);
+    assert(await evalCode(({qa})=>qa.sponsorship()));
     const transfer=await evalCode(({qa})=>qa.switchClub());
     assert.notEqual(transfer.from,transfer.to);
     assert.equal(transfer.current,transfer.to);
