@@ -16,3 +16,5 @@ Die Baseline-Rohdaten und Einzelbilanzen sind private Ergebnisse und bleiben in 
 Der isolierte Entwicklungsbuild 4300 ist seit `c3b8fcf` vorbereitet. Finanz- und Spielmechanik entsprechen dabei noch 4.2.3. Pakete, die ausdrücklich für 4.2.3 markiert wurden, bleiben beim Reimport zulässig. Keine privaten Pakete im Kandidaten. Der Ausgangslauf nutzt weiterhin ausschließlich den separaten 4.2.3-Dateibaum.
 
 Zwei Referenzprofile haben jeweils drei Spielzeiten bis zum Start 2029/30 abgeschlossen und die Wiederaufnahme nach jedem Saisonwechsel bestanden. Weitere sechs Profile sind eingeplant. Die neutralen Tests für Leihgehalt, KI-Kassenkorrekturen und die Einmalbuchung pro Spielereignis wurden ausgeführt. Die privaten Einzelergebnisse bleiben im lokalen Arbeitsverzeichnis.
+
+M1–M3 und M6–M7 sind im isolierten Entwicklungsbuild umgesetzt. Die erste Browserabnahme sowie neutrale Detailtests zu Konferenz, Rangwechseln und wettbewerbsspezifischen Tabellen sind dokumentiert. [Liveticker-Prüfung](LIVETICKER-TESTS.md) Die Referenzsimulation nutzt weiterhin die unveränderte 4.2.3. C–L und die vollständige Abnahme sind offen.
