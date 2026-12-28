@@ -70,3 +70,5 @@ Das nachgereichte Paket 2.0.3 wurde über Manifest, ZIP-Integrität und SHA-256 
 - Beide ersten Prozesse gestartet. Als nächstes erfolgreiche Saisonabschlüsse und etwaige Fehler prüfen. Nach Abschluss Vergleich und Auswertung ausschließlich privat, anschließend freigabefähigen Befund dokumentieren. Veröffentlichung und offizielles Release-Archiv hängen von dieser Abnahme ab.
 
 Originalpaket 2.0.3 im lokalen LIVE-Updatepfad und nach Offline-Neustart in beiden Browsern geprüft. Für die spätere Gesamtauswertung `node reports/v4.3.0/compare-finances.cjs <privater Ergebnisordner> <privater Ergebnisordner> --require-complete` verwenden. Der normale Teilvergleich bleibt für Zwischenberichte nutzbar.
+
+Der lokale Dateiabgleich für `/test-v4300/` ist vorbereitet und hat Startseite und die 37 Dateien des gepinnten Kandidaten bestätigt. Der öffentliche HTTPS-Abgleich bleibt bis zur freigegebenen TEST-Auslieferung ausstehend. Die Originaldatenbank-Matrix läuft weiter. Erste Referenzprofile und Kandidaten-Saisonwechsel sind abgeschlossen. Maßgeblich für die Prüfung aller acht Profile sind die vollständigen JSON-Dateien sowie Paket- und Kandidatenpin.
