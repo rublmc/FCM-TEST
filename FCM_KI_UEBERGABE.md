@@ -8,6 +8,10 @@ Der aktuelle Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate B
 
 Das nachgereichte 4.2.3-ZIP entspricht dem gesicherten LIVE-Archiv. Der nachgereichte private 4.2.3-Spielstand ließ sich in beiden Browsern in Build 4300 importieren und offline öffnen. Auch der lokale LIVE-Updatepfad mit demselben Spielstand ist bestätigt. Die ursprüngliche private Gegenmatrix war nicht enthalten. Die Zusatzmessung mit DB 2.0.0 für Profil 4 ist mit drei Referenz- und fünf Kandidatensaisons abgeschlossen. Der Kandidat erreichte 2031/32. Sie bleibt getrennt von der ursprünglichen Matrix. Das Original-Datenbankpaket 2.0.3 ist inzwischen lokal vorhanden. Die vollständige Paarmessung für alle acht Profile läuft auf fest gepinnten Bäumen. Paket und Rohdaten bleiben außerhalb von GitHub. Arbeitsstand und Auslieferungsschritte stehen im [Fortschritt](reports/v4.3.0/FORTSCHRITT.md) und im [Veröffentlichungsplan](reports/v4.3.0/VEROEFFENTLICHUNG.md).
 
+### Technische TEST-Abnahme · Build 4300
+
+Die mit der nachgereichten Originaldatenbank 2.0.3 neu erstellte Finanzmatrix ist vollständig. Acht Referenz- und Kandidatenprofile mit zusammen 59 Saisonabschlüssen wurden gepaart ausgewertet. Das geprüfte Spiel entspricht den Kandidatendateien aus `546be26`. Das Programm-ZIP ist lokal gegen den Kandidaten überprüft. Als letzter Auslieferungsschritt sind TEST-Pages und anschließende HTTPS- und Browserprüfung erforderlich. Die persönliche iPhone-Abnahme und LIVE-Freigabe erfolgen separat. [Abnahme](reports/v4.3.0/TESTBERICHT.md) · [Fortschritt](reports/v4.3.0/FORTSCHRITT.md)
+
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 
 Freigegeben von Michi. LIVE-Commit `3ebce06343165785121df31ec5dd409daf975da7`, TEST-Kandidat `219814cd0dc12617dd8dcc7c9b802f617ea51753`. 4.2.2 ist auf `backup/live-v4.2.2-before-v4.2.3` gesichert. Lokale Updateprobe in Chromium und WebKit mit Karriere und vier Pakettypen bestanden. Keine Folgeentwicklung begonnen. [LIVE-Bericht](reports/v4.2.3/LIVE.md)

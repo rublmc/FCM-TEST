@@ -3,7 +3,9 @@ const engine=process.argv[2]||'chromium';
 const { chromium,webkit } = require('playwright');
 
 (async () => {
-  const app = process.env.FCM_TEST_URL||'https://rublmc.github.io/FCM-TEST/test-v4203/';
+  const release=process.env.FCM_RELEASE||'4.2.3';
+  const build=process.env.FCM_BUILD||'4203';
+  const app=process.env.FCM_TEST_URL||'https://rublmc.github.io/FCM-TEST/test-v'+build+'/';
   // The headless WebKit offline flag can abort the navigation before SW delivery.
   // Stop a loopback-only connection to this single HTTPS origin instead.
   const sockets=new Set();
@@ -46,10 +48,10 @@ const { chromium,webkit } = require('playwright');
     assert.equal(document.status(), 200);
     assert.equal(page.url(), app);
     const action = id => page.locator(`[data-action="${id}"]`).first().click();
-    await page.locator('.start-brand').getByText('TEST · 4.2.3',{exact:true}).waitFor();
+    await page.locator('.start-brand').getByText('TEST · '+release,{exact:true}).waitFor();
     const manifest=await page.evaluate(async()=>await (await fetch(document.querySelector('link[rel=manifest]').href)).json());
     assert.equal(new URL(manifest.start_url,app).href,app+'start.html');
-    assert.equal(new URL(manifest.id,app).href,app+'test-4203');
+    assert.equal(new URL(manifest.id,app).href,app+'test-'+build);
     assert.equal(new URL(manifest.scope,app).href,app);
     assert.equal(manifest.display,'standalone');
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
@@ -61,7 +63,7 @@ const { chromium,webkit } = require('playwright');
     }
     await action('career');
     await action('database:0');
-    await page.locator('#manager').fill('Pages Test 4203');
+    await page.locator('#manager').fill('Pages Test '+build);
     await action('countries');
     await action('country:0');
     await action('create:0');
@@ -75,8 +77,8 @@ const { chromium,webkit } = require('playwright');
         caches:await caches.keys() };
     });
     assert.equal(storage.scope, app);
-    if(engine==='chromium'||storage.databases)assert.deepEqual(storage.databases,['fcm27-test-4203','fcm27-test-4203-packages']);
-    assert.ok(storage.caches.some(k=>k.startsWith('fcm-test-4203:'+app)));
+    if(engine==='chromium'||storage.databases)assert.deepEqual(storage.databases,['fcm27-test-'+build,'fcm27-test-'+build+'-packages']);
+    assert.ok(storage.caches.some(k=>k.startsWith('fcm-test-'+build+':'+app)));
     await page.evaluate(()=>location.hash='office/Aufgaben');
     await page.locator('[data-route=office]').getByRole('heading',{name:'Aufgaben',exact:true}).waitFor();
     await page.evaluate(()=>location.hash='office/Nachrichten');
