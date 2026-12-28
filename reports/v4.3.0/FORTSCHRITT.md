@@ -12,3 +12,5 @@ Fortsetzung: Entwicklungsbranch auschecken, diesen Bericht und die Analyse lesen
 Weitere Bestandsbefunde: Der [Leihgehaltstest](finance-audit.cjs) weist 1.400 € statt der vertraglichen 1.000 € bei einer regulären Leihe mit eigenem Verleiher nach. Der vergleichbare ROW-Fall ergibt 1.000 €. Historische Finanztests aus 4.0.0 wurden zugeordnet. Die [Liveticker-Analyse](LIVETICKER-ANALYSE.md) erfasst Ursachen und wiederverwendbare Teile für M1–M8.
 
 Die Baseline-Rohdaten und Einzelbilanzen sind private Ergebnisse und bleiben in `../v430-private/`. Der öffentliche Branch enthält den Runner sowie ausschließlich neutrale Fixtures und die technische Analyse. Für die spätere öffentliche Auslieferungsdokumentation separate neutrale Vergleichsläufe einplanen.
+
+Der isolierte Entwicklungsbuild 4300 ist seit `c3b8fcf` vorbereitet. Finanz- und Spielmechanik entsprechen dabei noch 4.2.3. Pakete, die ausdrücklich für 4.2.3 markiert wurden, bleiben beim Reimport zulässig. Keine privaten Pakete im Kandidaten. Der Ausgangslauf nutzt weiterhin ausschließlich den separaten 4.2.3-Dateibaum.
