@@ -98,7 +98,14 @@ function finances(tab){
   if(tab==='Ausgaben')return balance+panel('Ausgaben',ledger(f.ledger.expenseItems),{symbol:'coins'});
   if(tab==='Gehälter')return balance+panel('Jährliche Kosten',items([['Spielergehälter',money(f.payroll)],['Stab',money(f.staff)],['Betrieb',money(f.costs)]]),{symbol:'team'});
   if(tab==='Transfers')return balance+panel('Transferbuchungen',ledger(Object.fromEntries(Object.entries(f.ledger.items).filter(([k])=>['transfersIn','transfersOut','agents'].includes(k)))),{symbol:'arrows'});
-  return balance+grid(panel('Saisonbilanz',ledger(f.ledger.items),{symbol:'chart'}),panel('Bankkredit',credits,{symbol:'coins'}))+
+  const budget=f.boardBudget;
+  const budgetPanel=budget?panel('Vorgaben des Präsidiums',items([
+    ['Transferbudget der Saison',money(budget.transfer)],
+    ['Verbleibendes Transferbudget',money(budget.left)],
+    ['Gehaltsobergrenze pro Jahr',money(budget.payrollCap)],
+    ['Laufende Kadergehälter pro Jahr',money(budget.payroll)]
+  ]),{symbol:'coins'}):'';
+  return balance+budgetPanel+grid(panel('Saisonbilanz',ledger(f.ledger.items),{symbol:'chart'}),panel('Bankkredit',credits,{symbol:'coins'}))+
     panel('Finanzplanung',f.plan.map((scenario,i)=>'<h3>'+['Basis','Vorsichtig'][i]+'</h3>'+
       scenario.map(y=>'<details><summary>'+e(y.end)+' · Saldo '+moneyCell(y.net)+' · Kontostand '+moneyCell(y.cash)+'</summary>'+
         items([['Ligaspiele',y.games],['Heimspiele',y.home],['Angenommener Tabellenplatz',y.seasonRank],

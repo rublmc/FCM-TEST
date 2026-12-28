@@ -23444,7 +23444,8 @@ function projectClubPlayer(p){
 }
 function financeProjection(){
     const f=ensureFinanceLedger();
-    return {budget:managedClub().budget,labels:Object.fromEntries(Object.entries(FINANCE_CATEGORIES).map(([k,v])=>[k,v.label])),ledger:structuredClone(f),plan:buildClubFinancePlan(),status:getFinanceStatus(),
+    const boardBudget=GameState.boardBudget?.clubId===GameState.activeClubId?getBoardBudgetStatus():null;
+    return {budget:managedClub().budget,boardBudget,labels:Object.fromEntries(Object.entries(FINANCE_CATEGORIES).map(([k,v])=>[k,v.label])),ledger:structuredClone(f),plan:buildClubFinancePlan(),status:getFinanceStatus(),
         prior:structuredClone(f.lastSeason),staff:getStaffAnnualCost(),payroll:getUserPayroll(),
         costs:getAnnualOperatingCosts(GameState.activeClubId),credit:structuredClone(ensureCredit()),limit:getCreditLimit(),
         rate:getCreditRate(),embargo:isTransferEmbargo(),history:structuredClone(GameState.transferHistory||[])};

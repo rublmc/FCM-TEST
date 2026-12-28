@@ -11,12 +11,12 @@ const files={
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
   "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
   "career.js": "e23ed5fa9951bca3920a17bee54ba307a32d46302a3783448ab86ae749bbfd83",
-  "club.js": "a3d806ba6b6243377ad0df651e422524d18a3b307039c685e71dce8e79abce6c",
+  "club.js": "71c765a55fc49b28d852fd8481c4f26bcfe75301a4cf167bf7fb1a0be5469d0f",
   "contracts-display.js": "13de6c5f3dfeee532e397cb5976ff9956be1f7ae637035d04498630959ee2526",
   "design.css": "3bfef514bde55ec1fae6d62228b44d5b04cf37e01f3c75ede3f5c8bb6f3ade03",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "0816773f7c7fbb8f4d500d153c2e0e3bf90a2fc91115a3567d080bf2f036c361",
-  "kernel.js": "cd41f3f9c97ebb8c478c68f5d057e1b104a4219631c9d8b826c76c1396a8a81a",
+  "kernel.js": "528c1dca2d80dc7c4cf49697aea0cef35077e150d05a77a40f0661b73ece32f1",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
   "manifest.webmanifest": "29fb2f3de7ac159c0c49bcd7d072af0be23ca455df2125ded7168c8b68b1e827",
@@ -36,7 +36,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4300:"+self.registration.scope+":";
-const version=prefix+"919e198a1cc9fa48";
+const version=prefix+"ffa54624907cdddb";
 const APP_VERSION='4.3.0';
 const scope=self.registration.scope;
 
