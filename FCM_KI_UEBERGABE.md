@@ -6,7 +6,7 @@ Der aktuelle Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate B
 
 ### Nachgereichte 4.2.3-Dateien
 
-Das nachgereichte 4.2.3-ZIP entspricht dem gesicherten LIVE-Archiv. Der nachgereichte private 4.2.3-Spielstand ließ sich in beiden Browsern in Build 4300 importieren und offline öffnen. Auch der lokale LIVE-Updatepfad mit demselben Spielstand ist bestätigt. Die ursprüngliche private Gegenmatrix war nicht enthalten. Die Zusatzmessung mit DB 2.0.0 für Profil 4 ist mit drei Referenz- und fünf Kandidatensaisons abgeschlossen. Der Kandidat erreichte 2031/32. Sie bleibt getrennt von der ursprünglichen Matrix. Arbeitsstand und Auslieferungsschritte stehen im [Fortschritt](reports/v4.3.0/FORTSCHRITT.md) und im [Veröffentlichungsplan](reports/v4.3.0/VEROEFFENTLICHUNG.md).
+Das nachgereichte 4.2.3-ZIP entspricht dem gesicherten LIVE-Archiv. Der nachgereichte private 4.2.3-Spielstand ließ sich in beiden Browsern in Build 4300 importieren und offline öffnen. Auch der lokale LIVE-Updatepfad mit demselben Spielstand ist bestätigt. Die ursprüngliche private Gegenmatrix war nicht enthalten. Die Zusatzmessung mit DB 2.0.0 für Profil 4 ist mit drei Referenz- und fünf Kandidatensaisons abgeschlossen. Der Kandidat erreichte 2031/32. Sie bleibt getrennt von der ursprünglichen Matrix. Das Original-Datenbankpaket 2.0.3 ist inzwischen lokal vorhanden. Die vollständige Paarmessung für alle acht Profile läuft auf fest gepinnten Bäumen. Paket und Rohdaten bleiben außerhalb von GitHub. Arbeitsstand und Auslieferungsschritte stehen im [Fortschritt](reports/v4.3.0/FORTSCHRITT.md) und im [Veröffentlichungsplan](reports/v4.3.0/VEROEFFENTLICHUNG.md).
 
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 
