@@ -16,3 +16,7 @@ Die gezielte Updateprobe `update.cjs` bestand in Chromium und WebKit mit 390 CSS
 Das TEST-ZIP wurde entpackt und jede Datei mit dem Kandidaten verglichen. CRC und SHA-256 stimmen. Keine privaten Datenpakete, Spielstände, Stadionbilder oder Sounds enthalten. Der Spielcode der Vereinsauswahl und die dazugehörigen Styles stammen aus dem Live-Stand 4.2.1. Die vollständige Vereinsauswahlprüfung wurde nicht wiederholt.
 
 Physisches iPhone und Upgrade im tatsächlichen LIVE-Speicher waren kein Teil dieses TEST-Laufs. Die vier Pakettypen wurden mit neutralen Fixtures geprüft. Der öffentliche TEST-Pfad ist von LIVE und bestehenden TEST-Pfaden getrennt.
+
+## Öffentliche Bereitstellung
+
+Die öffentliche Startseite und alle 36 Kandidatendateien stimmen über HTTPS bytegenau mit `017228f4e59e353b9a2b2853ccdd546a223531ab` überein. Chromium bestätigte den isolierten Worker-Scope, die Anzeige „Offline verfügbar“ und die Updatesuche auf der öffentlichen Seite. Das heruntergeladene ZIP entspricht dem entpackten und geprüften Backup. Live-Commit `a52c67084654731f224a7f83a49802cdee633a00` und die öffentliche Live-Version 4.2.1 blieben unverändert. [TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4202/) · [Pages-Lauf](https://github.com/rublmc/FCM-TEST/actions/runs/52288897832)
