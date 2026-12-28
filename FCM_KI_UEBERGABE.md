@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.2 TEST · Updatefunktion wiederhergestellt
+
+Basis ist LIVE 4.2.1 bei `a52c670`. Manuelle Updates und Offline-Reparatur sind in Chromium und WebKit geprüft. Der 4.2.1-Bestand und alle vier Pakettypen bleiben beim Testupdate erhalten. Die Nutzerfreigabe für LIVE steht aus. [Übergabe](reports/v4.2.2/UEbergabe.md) · [Prüfbericht](reports/v4.2.2/TESTBERICHT.md)
+
 ## 4.2.1 LIVE · Vereinswappen
 
 Version 4.2.1, Build 4201, ist auf FCM LIVE. Chromium und WebKit bestätigten die Übernahme des Spielstands, aller vier Paketbestände und den Worker-Wechsel. [Release und Rückfall](reports/v4.2.1/LIVE.md)

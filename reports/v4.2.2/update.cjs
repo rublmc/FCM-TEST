@@ -1,0 +1,188 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const http=require('node:http');
+const path=require('node:path');
+const {createHash}=require('node:crypto');
+const {chromium,webkit}=require('playwright');
+
+const [engine,oldRoot,stadiumZip]=process.argv.slice(2);
+const candidate=path.resolve('candidates/v4.2.2');
+const mount='/test-v4202/';
+const types={'.html':'text/html','.js':'application/javascript','.css':'text/css',
+  '.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const cachePrefix='fcm-test-4202:';
+const inputFiles=[['database','fixtures/v2.3.0/neutral-database.zip'],['graphics','fixtures/v2.3.0/neutral-graphics.zip'],
+                  ['sound','fixtures/v2.3.0/neutral-sound.zip'],['stadiums',stadiumZip]];
+const unrelated='fcm-test-independent:preserve';
+let current=oldRoot, later=false, bad=false, offline=false;
+
+async function responseFor(name) {
+  const data=await fs.readFile(path.join(current,name));
+  if(!later){
+    if(current===oldRoot&&name==='app.js')
+      return Buffer.from(data.toString().replace(/^if\('serviceWorker' in navigator\).*$/m,''));
+    return data;
+  }
+  if(['start.html','index.html'].includes(name))
+    return Buffer.from(data.toString().replace('</head>','<meta name="qa-revision" content="next"></head>'));
+  if(name==='sw.js'){
+    const original=data.toString(), files=JSON.parse(original.split('const files=')[1].split(';',1)[0]);
+    for(const html of ['start.html','index.html'])files[html]=bad?'0'.repeat(64):hash(await responseFor(html));
+    return Buffer.from(original.replace(/const files=[\s\S]*?;/,'const files='+JSON.stringify(files)+';')
+      .replace(/const version=prefix\+"[^"]+"/,'const version=prefix+"'+(bad?'qa-corrupt':'qa-next')+'"'));
+  }
+  return data;
+}
+
+const server=http.createServer(async(req,res)=>{
+  if(offline){res.destroy();return;}
+  const url=new URL(req.url,'http://localhost'), name=url.pathname.slice(mount.length)||'index.html';
+  if(!url.pathname.startsWith(mount)||name.includes('..'))return res.writeHead(404).end();
+  try{
+    res.writeHead(200,{'Content-Type':types[path.extname(name)]||'application/octet-stream','Cache-Control':'no-store'})
+       .end(await responseFor(name));
+  }catch{res.destroy();}
+});
+
+async function currentCache(page) {
+  return page.evaluate(async prefix=>(await caches.keys()).filter(key=>key.startsWith(prefix)),cachePrefix);
+}
+async function persisted(page,id) {
+  return page.evaluate(async ({id})=>{
+    async function read(name,store,key){
+      const db=await new Promise((ok,fail)=>{
+        const req=indexedDB.open(name);
+        req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error);
+      });
+      try{
+        return await new Promise((ok,fail)=>{
+          const s=db.transaction(store).objectStore(store),r=key?s.get(key):s.getAll();
+          r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error);
+        });
+      }finally{db.close();}
+    }
+    const save=JSON.parse(await read('fcm27-test-4202','kv','fcm_save_'+id));
+    const packages=await read('fcm27-test-4202-packages','packages');
+    async function digest(value){
+      if(value instanceof Blob)value=await value.arrayBuffer();
+      return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',value)),n=>n.toString(16).padStart(2,'0')).join('');
+    }
+    const important=Object.fromEntries(['activeClubId','players','clubs','schedule','finance','stadiumProject']
+      .map(k=>[k,save[k]]));
+    const pack=[];
+    for(const item of packages)pack.push([item.key,item.manifest.version,
+      await digest(new TextEncoder().encode(JSON.stringify(item.data))),item.archive?await digest(item.archive):null]);
+    return [await digest(new TextEncoder().encode(JSON.stringify(important))),pack];
+  },{id});
+}
+async function neutralCareer(page) {
+  await page.evaluate(()=>document.body.insertAdjacentHTML('beforeend','<input id="qa-package" type="file" hidden>'));
+  for(const [type,file] of inputFiles){
+    await page.locator('#qa-package').setInputFiles(file);
+    await page.evaluate(async type=>{
+      const {core}=await import('./kernel.js');
+      await core.install(document.querySelector('#qa-package').files[0],type);
+    },type);
+  }
+  return page.evaluate(async()=>{
+    const {core}=await import('./kernel.js');
+    const d=core.prepare(0);
+    await d.create('Updateprobe',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);
+    await core.save();
+    return core.current;
+  });
+}
+async function showPanel(page){
+  await page.evaluate(()=>location.hash='settings');
+  await page.locator('[data-action=offline]').click();
+  await page.locator('[data-action=app-check]').waitFor();
+}
+const notice=(page,pattern)=>page.locator('#app-update-status').getByText(pattern)
+  .waitFor({timeout:24000}).catch(async error=>{
+    const current=await page.locator('#app-update-status').textContent({timeout:1000}).catch(()=>null);
+    throw Error(error.message+' Status: '+current);
+  });
+
+async function main(){
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const base='http://127.0.0.1:'+server.address().port+mount;
+  const browser=engine==='webkit'?await webkit.launch():await chromium.launch({executablePath:'/usr/bin/chromium'});
+  try{
+    const context=await browser.newContext({viewport:{width:390,height:844}});
+    const page=await context.newPage();
+    page.on('dialog',d=>d.dismiss());
+    await page.goto(base+'start.html');
+    await page.locator('.start-brand').getByText('4.2.1',{exact:true}).waitFor();
+    assert.equal(await page.evaluate(()=>navigator.serviceWorker.controller),null);
+    await page.evaluate(name=>caches.open(name),unrelated);
+    console.log(engine,'Isolierter 4.2.1-Datenbestand wird angelegt.');
+    const id=await neutralCareer(page);
+    const before=await persisted(page,id);
+    assert.equal(before[1].length,4);
+    current=candidate;
+    await page.goto(base+'start.html');
+    await page.locator('.start-brand').getByText('TEST · 4.2.2',{exact:true}).waitFor();
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    await page.locator('[data-action=continue]').click();
+    await page.locator('.club-hero').waitFor();
+    assert.deepEqual(await persisted(page,id),before);
+    console.log(engine,'Karriere und Pakete nach Wechsel auf 4.2.2 identisch.');
+    await showPanel(page);
+    await page.locator('[data-action=app-check]').click();
+    await notice(page,/installierte Version ist aktuell/);
+    const active=(await currentCache(page))[0];
+    assert(active);
+
+    // Confirm an incomplete cache can be repaired and a broken update
+    // cannot activate or replace the current one.
+    await page.evaluate(async ({active,base})=>(await caches.open(active)).delete(base+'stadium-viewer.js'),{active,base});
+    await page.locator('[data-action=app-offline]').click();
+    await notice(page,/App ist offline verfügbar/);
+    assert(await page.evaluate(async ({active,base})=>!!(await(await caches.open(active)).match(base+'stadium-viewer.js')),{active,base}));
+    console.log(engine,'Kein Update und Offline-Reparatur geprüft.');
+    later=true;bad=true;
+    await page.locator('[data-action=app-check]').click();
+    await notice(page,/nicht vollständig geladen|konnten nicht geprüft/);
+    assert.equal(await page.locator('[data-action=app-install]').count(),0);
+    bad=false;
+
+    await page.locator('[data-action=app-check]').click();
+    await notice(page,/steht zur Installation bereit/);
+    await page.evaluate(()=>{
+      const put=IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put=function(value,key){
+        if(typeof key==='string'&&key.startsWith('fcm_save_'))throw Error('QA-Schreibfehler');
+        return put.call(this,value,key);
+      };
+      window.restoreQaWrite=()=>{IDBObjectStore.prototype.put=put;};
+    });
+    await page.locator('[data-action=app-install]').click();
+    await notice(page,/Speichern fehlgeschlagen/);
+    await page.evaluate(()=>window.restoreQaWrite());
+
+    console.log(engine,'Defekter Download und Speicherfehler abgefangen.');
+    const other=await context.newPage();
+    await other.goto(base+'start.html');
+    await page.locator('[data-action=app-install]').click();
+    await notice(page,/andere geöffnete FC-Manager-Fenster/);
+    await other.close();
+    await page.locator('[data-action=app-install]').click();
+    await page.locator('meta[name="qa-revision"]').waitFor({state:'attached'});
+    assert.deepEqual(await currentCache(page),[cachePrefix+base+':qa-next']);
+    assert(await page.evaluate(async name=>(await caches.keys()).includes(name),unrelated));
+    assert.deepEqual(await persisted(page,id),before);
+
+    offline=true;
+    assert(await page.evaluate(()=>fetch('./missing-offline-probe',{cache:'no-store'}).then(()=>false,()=>true)));
+    await page.close();
+    const cached=await context.newPage();
+    await cached.goto(base+'start.html');
+    await cached.locator('[data-action=continue]').click();
+    await cached.locator('.club-hero').waitFor();
+    assert.deepEqual(await persisted(cached,id),before);
+    console.log(JSON.stringify({engine,previousCareer:true,packages:4,updateCheck:true,corruptionRejected:true,
+      saveFailureRejected:true,otherTabRejected:true,successfulReload:true,offline:true}));
+  }finally{await browser.close();server.close();server.closeAllConnections();}
+}
+main().catch(error=>{console.error(error);process.exit(1);});

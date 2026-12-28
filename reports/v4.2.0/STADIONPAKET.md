@@ -54,3 +54,5 @@ Die Schlüssel sind die genauen stabilen Werte aus dem Vereinsregister der Daten
 | 1.2 | La Liga `es1` | 58 |
 | 1.3 | Serie A `it1` | 78 |
 | 1.4 | Ligue 1 `fr1` | 96 |
+
+Verbindlicher Grafikstil für künftige private Stadionpakete ist **Variante 2**. Die Bilder zeigen realistische KI-Interpretationen der Stadien mit Vereinsfarben, Abendstimmung und Flutlicht. Stadionnamen und Sponsorenlogos werden im Bild ausgespart. Die Anzeige des dynamischen Namens bleibt Aufgabe des Spiels.
