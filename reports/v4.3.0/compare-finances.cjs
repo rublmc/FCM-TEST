@@ -16,7 +16,8 @@ function compare(before, after) {
   if (!after) return;
   assert.deepEqual(after.profile, before.profile);
   assert.equal(after.seed, before.seed);
-  assert.deepEqual(after.finance.map(s => s.season), before.finance.map(s => s.season));
+  assert.equal(after.engine, before.engine);
+  assert.deepEqual(after.finance.slice(0,before.finance.length).map(s => s.season), before.finance.map(s => s.season));
   assert.equal(after.finance[0].club, before.finance[0].club);
   assert.equal(after.finance[0].opening, before.finance[0].opening);
 }
@@ -38,7 +39,7 @@ for (let profile = 1; profile <= 8; profile++) {
     if (!result) continue;
     for (const [index, season] of result.finance.entries()) {
       const income = season.incomes, expense = season.expenses;
-      const closing = result.seasons[index].closing;
+      const closing = result.seasons[index]?.closing;
       const row = [profile, season.season, label, season.club, season.league, money(season.opening), money(season.closing),
         money(season.summary.income), money(-season.summary.expense), money(income.transfersIn ?? 0),
         money(-(expense.transfersOut ?? 0)), money(-(expense.salaries ?? 0)), money(income.sponsors ?? 0),
