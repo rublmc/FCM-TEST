@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
+
+Freigegeben von Michi. LIVE-Commit `3ebce06343165785121df31ec5dd409daf975da7`, TEST-Kandidat `219814cd0dc12617dd8dcc7c9b802f617ea51753`. 4.2.2 ist auf `backup/live-v4.2.2-before-v4.2.3` gesichert. Lokale Updateprobe in Chromium und WebKit mit Karriere und vier Pakettypen bestanden. Keine Folgeentwicklung begonnen. [LIVE-Bericht](reports/v4.2.3/LIVE.md)
+
 ## Aktueller Arbeitsstand · 28.12.2026 · 4.2.3 TEST / 4203
 
 Branch `dev/v4.2.3`. Kandidat und ZIP liegen bei `219814cd0dc12617dd8dcc7c9b802f617ea51753`. TEST-Pages-Commit `e84cbdd79cf2c8ee168c608fadc6888755cd0af5`, Workflow [52317656590](https://github.com/rublmc/FCM-TEST/actions/runs/52317656590). Technisch geprüft in Chromium und WebKit, darunter Altspielstände 4.2.0 und 4.2.2, Trainerwechsel, sechs Breiten, Update und Offline sowie jeweils drei Spielzeiten bis 2029/30. Die öffentliche Auslieferung ist über HTTPS dateigenau geprüft. In beiden Browsern funktionierten Start, Karriere, Aufgaben, Nachrichten, Einstellungen, manuelle Updatesuche und Offline-Wiederaufnahme. [TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4203/) Persönliche iPhone-Abnahme offen. LIVE bleibt 4.2.2. [Prüfbericht](reports/v4.2.3/TESTBERICHT.md) · [Fortschritt](reports/v4.2.3/FORTSCHRITT.md) · [Versionsübergabe](reports/v4.2.3/UEbergabe.md)
