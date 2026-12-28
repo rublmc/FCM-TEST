@@ -49,3 +49,13 @@ Unabhängige Regressionen: Kauf, Verkauf, Vertragsverlängerung, Leihe, Doppelkl
 ### Gesicherter Prüfstand
 
 Der Code-Kandidat `546be2666d63a91a0ec01368b581258dece1c44b` ist auf GitHub gesichert. Neu bestätigt sind Migration einer neutralen 4.2.3-Kopie, JSON-Rundlauf, Offline, Updates, zwölf Liveticker-Wettbewerbspfade und der Saisonabschluss mit Auf-/Abstieg in beiden Browsern. Der Kandidatenbaum ist gegenüber diesem Code-Kandidaten bytegleich. Die private Gegenmatrix samt Auswertung und die persönliche iPhone-Prüfung stehen aus. Die TEST-Auslieferung bleibt bis nach der technischen Abnahme offen.
+
+## Nachgereichte Dateien · 28.12.2026
+
+Das gelieferte 4.2.3-Programm-ZIP ist genau das in FCM-TEST dokumentierte LIVE-Archiv. SHA-256 `21fef126960c96c20d380e288118eb077b7c2c92f8009cd47fc7fcb73b0f8935`. Die Integritätsprüfung bestätigt alle ZIP-Einträge. Es enthält keine Finanzmatrix und kein Datenbankpaket.
+
+Das neue private 4.2.3-JSON wurde in Chromium und WebKit getrennt in Build 4300 geladen und offline wieder geöffnet. Spieler, Verträge, Kontostände, Finanzledger, Verein, Saison, Spielplan und Taktik stimmten. Die Originaldatei blieb bytegleich. Die Daten aus dem Anhang bleiben außerhalb von GitHub.
+
+Eine zusätzliche Paarmessung mit Profil 4 und Seed 4300 verwendet in beiden Varianten dieselbe lokal vorhandene Datenbank 2.0.0. Nur die Kompatibilitätsangabe ihrer privaten Testkopie wurde für beide Versionen erweitert. Alle Datenbytes des Pakets blieben gleich. Referenz ist der geprüfte TEST-Baum 4.2.3, Gegenlauf der Kandidat `546be26`. Ziel sind drei Referenz- und fünf Kandidatensaisons. Private Protokolle, Prüfsummen und Baum-IDs liegen unter `/workspace/fcm-work/v430-resume/`. Dieser zusätzliche Vergleich ersetzt die ursprünglich gepinnte Matrix nicht. Das ursprüngliche Paket und die private Matrix sind in den Nachreichungen nicht enthalten.
+
+Die lokale LIVE-Updateprobe von 4.2.3 auf 4.3.0 mit manuell bestätigtem Service-Worker-Wechsel und Offline-Neustart ist in beiden Browsern bestanden. Das bestehende [Verfahren für Auslieferung und Rückfall](VEROEFFENTLICHUNG.md) setzt die bestandene Finanzabnahme und separate LIVE-Freigabe voraus.

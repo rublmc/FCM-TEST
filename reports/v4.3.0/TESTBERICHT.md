@@ -49,3 +49,14 @@ Bei IndexedDB liest die Speicherkontrolle den bisherigen Rohstand in derselben T
 
 
 Die neuen Browserläufe beziehen sich auf die Kandidatendateien aus `546be2666d63a91a0ec01368b581258dece1c44b`. Die vor diesem Kandidaten geprüften 194 privaten Stadionzuordnungen sind im ursprünglichen Bericht belegt. Die dazugehörigen Dateien wurden in dieser Umgebung weder wieder geöffnet noch veröffentlicht.
+
+## Nachgereichte 4.2.3-Dateien · 28.12.2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Programm-ZIP | Archivintegrität und SHA-256 stimmen mit der versionierten LIVE-Sicherung 4.2.3 überein. Das Archiv enthält keine Simulationsdaten. |
+| Privater Import in TEST 4300 | Chromium und WebKit bestanden. Geprüft sind u. a. Simulationsdatum, Spieler und Verträge, Kontostände und Finanzledger, Verein, Taktik, Spielplan und bytegleiche Übernahme der enthaltenen Datenbank. Offline-Neustart geprüft. Ein erster WebKit-Versuch mit erzwungenem Browser-Offline-Modus meldete einen internen Navigationsfehler. Der Offline-Neustart nach echter Serverunterbrechung bestand in beiden Browsern. |
+| Lokaler LIVE-Updatepfad | Chromium und WebKit bestanden. Genaues LIVE-Archiv 4.2.3 über denselben lokalen Scope auf einen Probe-Dateibaum aus `546be26` mit LIVE-Kennungen aktualisiert. User-Bestätigung, Service-Worker-Wechsel, Karrierefortsetzung, gleicher Kontostand, gleiche Vertragsdaten und Offline-Neustart geprüft. Das öffentliche LIVE-Repository war nicht Teil des Testaufbaus. |
+| Ursprüngliche Finanzabnahme | Weiterhin ausstehend. Die nachgereichten Dateien enthalten weder den gepinnten Ergebnisordner noch die ursprünglichen Vergleichsdaten. Die zusätzliche Paarmessung mit lokal vorhandener DB 2.0.0 wird separat ausgewertet. |
+
+Reproduktion mit autorisierter Kopie: `FCM_PRIVATE_SAVE=<private JSON-Datei> node reports/v4.3.0/private-save.cjs <chromium|webkit>`. Für den lokalen LIVE-Updatepfad zusätzlich `FCM_PREVIOUS_ROOT` (verifiziertes LIVE-Archiv entpackt) und `FCM_LIVE_REHEARSAL_ROOT` (lokaler Kandidat mit LIVE-Kennungen) setzen. Kein persönliches JSON und kein privates Datenpaket befindet sich in den veröffentlichten Prüfdateien.

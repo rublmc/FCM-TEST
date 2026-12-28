@@ -4,6 +4,10 @@
 
 Der aktuelle Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate Branch `dev/v4.3.0` basiert auf 4.2.3. Geprüfter Ausgangscommit dieser Fortsetzung ist `81d24ad642296f573c1e7f7727e1a637e852b545`. Acht Referenzprofile mit je drei Spielzeiten sind historisch dokumentiert. Die privaten Rohdaten und der Pin der endgültigen Gegenmatrix fehlen in der aktuellen Umgebung. Die Sicherung ist bei Michi angefragt. Die neue Speicherkontrolle schützt bereits gesicherte Vertragsabschlüsse vor einem veralteten zweiten Karrierefenster. Beide Browser bestätigen den Schutz, einmalige Finanzbuchungen, Migration, Offline, Updates, Auf-/Abstieg und zwölf Wettbewerbspfade für den Code-Kandidaten `546be2666d63a91a0ec01368b581258dece1c44b`. Private Matrixdaten zuerst wiederherstellen und prüfen. Anschließend die Finanzabnahme und die übrigen Releaseprüfungen abschließen. [Fortschritt und Wiedereinstieg](reports/v4.3.0/FORTSCHRITT.md) · [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
 
+### Nachgereichte 4.2.3-Dateien
+
+Das nachgereichte 4.2.3-ZIP entspricht dem gesicherten LIVE-Archiv. Der nachgereichte private 4.2.3-Spielstand ließ sich in beiden Browsern in Build 4300 importieren und offline öffnen. Auch der lokale LIVE-Updatepfad mit demselben Spielstand ist bestätigt. Die ursprüngliche private Gegenmatrix war nicht enthalten. Eine Zusatzmessung für Profil 4 läuft mit derselben lokal vorhandenen Datenbank auf beiden Versionsständen. Sie bleibt getrennt von der ursprünglichen Matrix. Arbeitsstand und Auslieferungsschritte stehen im [Fortschritt](reports/v4.3.0/FORTSCHRITT.md) und im [Veröffentlichungsplan](reports/v4.3.0/VEROEFFENTLICHUNG.md).
+
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 
 Freigegeben von Michi. LIVE-Commit `3ebce06343165785121df31ec5dd409daf975da7`, TEST-Kandidat `219814cd0dc12617dd8dcc7c9b802f617ea51753`. 4.2.2 ist auf `backup/live-v4.2.2-before-v4.2.3` gesichert. Lokale Updateprobe in Chromium und WebKit mit Karriere und vier Pakettypen bestanden. Keine Folgeentwicklung begonnen. [LIVE-Bericht](reports/v4.2.3/LIVE.md)
