@@ -62,3 +62,33 @@ assert.deepEqual(ledger.incomeItems, {tickets: 1000});
 assert.deepEqual(ledger.expenseItems, {salaries: -500});
 assert.equal(Object.keys(ledger.bookedEvents).length, 2);
 console.log('Einmalbuchung pro Kategorie und Spielereignis bestätigt.');
+
+Object.assign(GameState, {
+  meta: {season: '2026/27'},
+  leagues: {test: {id: 'test', tier: 1}},
+  prevStandings: {test: ['surplus', 'deficit']},
+  clubs: {
+    surplus: {budget: 420000000},
+    deficit: {budget: -44000000},
+  },
+});
+sandbox.estimateClubSeasonRevenue = () => 10000000;
+sandbox.estimateClubSeasonCosts = () => 10000000;
+sandbox.calculateAiSeasonBalance = budget => ({
+  net: budget > 0 ? 5000000 : -5000000,
+  capitalInvestment: 0,
+  solidarity: 0,
+  developmentCosts: 0,
+});
+vm.runInContext(section('settleAiSeasonFinances', 'buildSeasonFinanceSummary'), sandbox);
+sandbox.settleAiSeasonFinances(new Map());
+const surplusAdjustment = GameState.clubs.surplus.aiFinanceHistory[0].adjustment;
+const deficitAdjustment = GameState.clubs.deficit.aiFinanceHistory[0].adjustment;
+if (process.env.FCM_CHECK_CONSERVATION === '1') {
+  assert.equal(surplusAdjustment, 0);
+  assert.equal(deficitAdjustment, 0);
+} else {
+  assert.equal(surplusAdjustment, -25000000);
+  assert.equal(deficitAdjustment, 4000000);
+}
+console.log(JSON.stringify({surplusAdjustment, deficitAdjustment}));
