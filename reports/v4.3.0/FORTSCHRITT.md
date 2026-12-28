@@ -8,3 +8,5 @@ Entwicklung auf `dev/v4.3.0` ausschließlich in FCM-TEST. Remote-Stand vor Arbei
 - C–L und M1–M8, Sandbox-Regression, TEST-Build 4300, ZIP, Pages und persönliche Abnahme sind offen. Keine LIVE-Änderung.
 
 Fortsetzung: Entwicklungsbranch auschecken, diesen Bericht und die Analyse lesen, vorhandene private Ergebnisdateien prüfen. Mit `FCM_DATABASE`, `BASE`, `FCM_SEASON_RESULT` und `node reports/v4.3.0/finance-season.cjs <1–8> chromium` einzelne Profile reproduzieren. Der HTTP-Server muss den gewünschten Kandidaten ausliefern. Für die spätere Gegenprobe zusätzlich `FCM_CANDIDATE` setzen.
+
+Weitere Bestandsbefunde: Der [Leihgehaltstest](finance-audit.cjs) weist 1.400 € statt der vertraglichen 1.000 € bei einer regulären Leihe mit eigenem Verleiher nach. Der vergleichbare ROW-Fall ergibt 1.000 €. Historische Finanztests aus 4.0.0 wurden zugeordnet. Die [Liveticker-Analyse](LIVETICKER-ANALYSE.md) erfasst Ursachen und wiederverwendbare Teile für M1–M8.
