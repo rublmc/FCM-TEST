@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.1 LIVE · Vereinswappen
+
+Die Wappenkorrektur ist auf LIVE veröffentlicht. Datenbank 2.0.3 und das unabhängige Stadionpaket 2.0 bleiben kompatibel. [Releasebericht](reports/v4.2.1/LIVE.md)
+
 ## 4.2.1 TEST · Vereinswappen
 
 Darstellungskorrektur für Vereinswappen in 4.2.1 TEST. Stadionpaket 2.0 mit 194 Vereinszuordnungen ist weiterhin separat importierbar. [Testbericht](reports/v4.2.1/TESTBERICHT.md)
