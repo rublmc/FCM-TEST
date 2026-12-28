@@ -1,5 +1,7 @@
 # Übergabe · FC MANAGER 27 TEST 4.2.2 · Build 4202
 
+4.2.2 wurde nach ausdrücklicher Freigabe auf LIVE veröffentlicht. Der [Live-Bericht](LIVE.md) enthält Commit, geprüfte Auslieferung, Sicherung und Rückfall. Die folgenden Abschnitte halten den TEST-Stand fest.
+
 Entwicklungsbranch `dev/v4.2.2`, Arbeitsbasis `a52c67084654731f224a7f83a49802cdee633a00` aus `rublmc/FCM:main` (LIVE 4.2.1). Spielgrundlage und Vereinsauswahl-Fix stammen aus diesem Live-Dateibaum.
 
 Unter **Einstellungen → App & Offline** lassen sich Updates suchen, vorbereitete Updates installieren und fehlende Offline-Dateien ergänzen. Wiederverwendet werden die Reihenfolge aus `pwa.js` des alten Live-Commits `a2deab0` sowie die vorhandenen Worker-Nachrichten `FCM_OFFLINE_STATUS`, `FCM_PREPARE_OFFLINE` und `FCM_ACTIVATE_UPDATE`. Die App wartet auf bestätigtes Speichern und auf den neuen Controller. Weitere offene Spielfenster oder ein unvollständiger Cache blockieren die Aktivierung.

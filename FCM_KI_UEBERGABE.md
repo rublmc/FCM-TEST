@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.2 · Live veröffentlicht
+
+Der öffentliche Live-Stand `979223d` wurde über HTTPS geprüft. Die Updatefunktion ist unter Einstellungen → App & Offline verfügbar. Live-Speicher, Paketbestände und der Rückfall auf 4.2.1 sind abgesichert. [Live-Bericht und Archiv](reports/v4.2.2/LIVE.md)
+
 ## 4.2.2 TEST · Updatefunktion wiederhergestellt
 
 Basis ist LIVE 4.2.1 bei `a52c670`. Manuelle Updates und Offline-Reparatur sind in Chromium und WebKit geprüft. Der 4.2.1-Bestand und alle vier Pakettypen bleiben beim Testupdate erhalten. Die Nutzerfreigabe für LIVE steht aus. [Übergabe](reports/v4.2.2/UEbergabe.md) · [Prüfbericht](reports/v4.2.2/TESTBERICHT.md)
