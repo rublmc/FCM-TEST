@@ -6,7 +6,8 @@ const http = require('node:http');
 const path = require('node:path');
 const engine = process.argv[2] || 'chromium';
 const source = process.env.FCM_PRIVATE_SAVE;
-if (!source) throw Error('FCM_PRIVATE_SAVE erforderlich.');
+const packageFile = process.env.FCM_PRIVATE_DATABASE;
+if (Boolean(source)===Boolean(packageFile))throw Error('Genau FCM_PRIVATE_SAVE oder FCM_PRIVATE_DATABASE angeben.');
 const previous = process.env.FCM_PREVIOUS_ROOT;
 const rehearsal = process.env.FCM_LIVE_REHEARSAL_ROOT;
 if(Boolean(previous)!==Boolean(rehearsal))throw Error('Für die lokale Updateprobe beide Dateibäume angeben.');
@@ -67,10 +68,28 @@ async function stored(page,id) {
   return JSON.parse(value);
 }
 
+async function databaseDigest(page) {
+  return page.evaluate(async dbName=>{
+    const db=await new Promise((ok,fail)=>{
+      const req=indexedDB.open(dbName+'-packages');
+      req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error);
+    });
+    try {
+      const row=await new Promise((ok,fail)=>{
+        const req=db.transaction('packages').objectStore('packages').get('database:fcm27-2026-27');
+        req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error);
+      });
+      if(row?.manifest?.version!=='2.0.3'||!row.data.worldClubs)throw Error('Datenbankpaket 2.0.3 fehlt');
+      const bytes=new TextEncoder().encode(JSON.stringify(row.data));
+      return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));
+    } finally {db.close();}
+  },dbName);
+}
+
 (async()=>{
-  const text=await fs.readFile(source,'utf8');
-  const backup=JSON.parse(text);
-  const expected=typeof backup.save==='string'?JSON.parse(backup.save):backup;
+  const sourceBytes=await fs.readFile(source||packageFile);
+  const backup=source?JSON.parse(sourceBytes):null;
+  const expected=typeof backup?.save==='string'?JSON.parse(backup.save):backup;
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base='http://127.0.0.1:'+server.address().port+mount;
   const browser=await (engine==='webkit'?webkit.launch():chromium.launch({executablePath:'/usr/bin/chromium'}));
@@ -87,19 +106,29 @@ async function stored(page,id) {
     assert.equal(await page.evaluate(async ()=>(await navigator.serviceWorker.getRegistration()).scope),base);
     assert.equal(await page.locator('[data-action=continue]').count(),0);
     await page.evaluate(()=>document.body.insertAdjacentHTML('beforeend','<input id="qa-save" type="file" hidden>'));
-    await page.locator('#qa-save').setInputFiles(source);
-    const id=await page.evaluate(async()=>{
+    await page.locator('#qa-save').setInputFiles(source||packageFile);
+    const id=await page.evaluate(async withDatabase=>{
       const {core}=await import('./kernel.js');
       const file=document.querySelector('#qa-save').files[0];
+      if(withDatabase){
+        await core.install(file,'database');
+        const draft=core.prepare(1);
+        await draft.create('Paketprüfung',['DE'],'DE','fcb');
+        if(!core.current)throw Error('Karriere mit Datenbankpaket fehlt');
+        await core.save();
+        return core.current;
+      }
       const id=await core.import(file);
       if(!id)throw Error('Spielstandimport fehlgeschlagen');
       await core.open(id);
       await core.save();
       return id;
-    });
+    },Boolean(packageFile));
     const first=await stored(page,id);
-    comparePayload(expected, first);
-    if(backup.db)assert((await storedValue(page,'fcm_database_v1'))===backup.db,'Datenbank aus dem Backup abweichend');
+    if(expected)comparePayload(expected, first);
+    if(backup?.db)assert((await storedValue(page,'fcm_database_v1'))===backup.db,'Datenbank aus dem Backup abweichend');
+    const beforePackage=packageFile?await databaseDigest(page):null;
+    if(packageFile)assert(first.meta.rowEnabled,'ROW-Bestand fehlt in der Karriere');
     if(liveProbe){
       root=path.resolve(rehearsal);
       await page.evaluate(()=>location.hash='settings');
@@ -123,10 +152,12 @@ async function stored(page,id) {
     await reopened.locator('[data-action=continue]').click();
     await reopened.locator('.club-hero').waitFor();
     comparePayload(first,await stored(reopened,id));
-    if(backup.db)assert((await storedValue(reopened,'fcm_database_v1'))===backup.db,'Datenbank nach Offline-Neustart abweichend');
+    if(backup?.db)assert((await storedValue(reopened,'fcm_database_v1'))===backup.db,'Datenbank nach Offline-Neustart abweichend');
     assert.deepEqual(errors,[]);
     assert.deepEqual(dialogs,[]);
-    assert.equal(await fs.readFile(source,'utf8'),text);
-    console.log(JSON.stringify({engine,privateImport:true,liveRehearsal:liveProbe,financeAndContractsPreserved:true,offlineRestart:true,originalUnchanged:true}));
+    if(packageFile)assert.deepEqual(await databaseDigest(reopened),beforePackage,'Paketbestand nach Update oder Offline-Neustart abweichend');
+    assert((await fs.readFile(source||packageFile)).equals(sourceBytes),'Originaldatei verändert');
+    console.log(JSON.stringify({engine,privateImport:Boolean(source),privateDatabase:packageFile?'2.0.3':null,
+      liveRehearsal:liveProbe,financeAndContractsPreserved:true,offlineRestart:true,originalUnchanged:true}));
   }finally{await browser.close();server.close();server.closeAllConnections();}
 })().catch(error=>{console.error(error.message);process.exit(1);});

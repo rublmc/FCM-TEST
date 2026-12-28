@@ -68,3 +68,5 @@ Das nachgereichte Paket 2.0.3 wurde über Manifest, ZIP-Integrität und SHA-256 
 - Chromium, Seed 4300, die acht bestehenden Profile und die bisherigen Managementvorgaben. Referenz je drei Saisons. Kandidat Profil 1 mit zehn, Profile 4 und 6 mit je fünf, übrige mit je drei Saisons.
 - Privater Arbeitsordner `/workspace/fcm-work/v430-db203`. Dort liegen `run.sh`, `pins.txt`, die Paketprüfsumme, private Protokolle und `results/`. Vor Wiederaufnahme Prozesse und Ergebnisdateien prüfen. `run.sh` überspringt vollständige Profile im selben gepinnten Ordner.
 - Beide ersten Prozesse gestartet. Als nächstes erfolgreiche Saisonabschlüsse und etwaige Fehler prüfen. Nach Abschluss Vergleich und Auswertung ausschließlich privat, anschließend freigabefähigen Befund dokumentieren. Veröffentlichung und offizielles Release-Archiv hängen von dieser Abnahme ab.
+
+Originalpaket 2.0.3 im lokalen LIVE-Updatepfad und nach Offline-Neustart in beiden Browsern geprüft. Für die spätere Gesamtauswertung `node reports/v4.3.0/compare-finances.cjs <privater Ergebnisordner> <privater Ergebnisordner> --require-complete` verwenden. Der normale Teilvergleich bleibt für Zwischenberichte nutzbar.
