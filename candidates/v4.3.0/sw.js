@@ -16,7 +16,7 @@ const files={
   "design.css": "3bfef514bde55ec1fae6d62228b44d5b04cf37e01f3c75ede3f5c8bb6f3ade03",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "0816773f7c7fbb8f4d500d153c2e0e3bf90a2fc91115a3567d080bf2f036c361",
-  "kernel.js": "528c1dca2d80dc7c4cf49697aea0cef35077e150d05a77a40f0661b73ece32f1",
+  "kernel.js": "2ebf2ad5d72859be1eb20e5566a4415a7541b948aad44b21cbb495ccb4790149",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
   "manifest.webmanifest": "29fb2f3de7ac159c0c49bcd7d072af0be23ca455df2125ded7168c8b68b1e827",
@@ -36,7 +36,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4300:"+self.registration.scope+":";
-const version=prefix+"ffa54624907cdddb";
+const version=prefix+"854b03bd8a77418e";
 const APP_VERSION='4.3.0';
 const scope=self.registration.scope;
 

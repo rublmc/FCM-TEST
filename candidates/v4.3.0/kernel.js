@@ -8496,6 +8496,7 @@ function getUserPayroll() {
     const uid = GameState.activeClubId;
     let total = 0;
     for(const player of GameState.players){
+        if(player.clubId!==uid&&player.loanFrom!==uid)continue;
         const salary=player.salary||0;
         const share=loanBorrowerShare(player);
         if(player.clubId===uid)total+=salary*share;
@@ -9028,7 +9029,7 @@ function bookUserMatchCosts(ctx) {
     const club = GameState.clubs[GameState.activeClubId];
     if (!club) return { bonuses: 0, matchops: 0, travel: 0, interest: 0 };
     const tier = GameState.leagues[club.leagueId]?.tier || 1;
-    const payroll = getClubPlayers().reduce((s, p) => s + (p.salary || 0), 0);
+    const payroll = getUserPayroll();
     const euro = ctx.compType === 'euro';
     let bonuses = 0, matchops = 0, travel = 0, interest = 0;
     if (ctx.won) bonuses = payroll * 0.0085 * (euro ? 1.2 : 1);
@@ -20807,11 +20808,11 @@ function setBoardBudgetForSeason(force = false) {
     addInbox('📋', `Budgetvorgabe ${GameState.meta.season}`, `Das Präsidium gibt für die Saison vor:\n• Transferbudget (Einkäufe minus Verkäufe): ${formatMoneyShort(transfer)}\n• Gehaltsobergrenze Kader: ${formatMoneyShort(cap)}/Jahr (aktuell ${formatMoneyShort(payroll)})\nWer sich daran hält, gewinnt Vertrauen – Überschreitungen kosten Rückhalt. Verkäufe erhöhen den Spielraum.`, 'board');
     return GameState.boardBudget;
 }
-function getBoardBudgetStatus() {
+function getBoardBudgetStatus(currentPayroll = null) {
     const b = GameState.boardBudget;
     if (!b || b.season !== GameState.meta.season) return null;
     const spent = getSeasonNetTransferSpend();
-    const payroll = getUserPayroll();
+    const payroll = currentPayroll ?? getUserPayroll();
     return { ...b, spent, left: b.transfer - spent, payroll, overT: spent > b.transfer, overP: payroll > b.payrollCap };
 }
 function processBoardBudget(newISO) {
@@ -23444,9 +23445,10 @@ function projectClubPlayer(p){
 }
 function financeProjection(){
     const f=ensureFinanceLedger();
-    const boardBudget=GameState.boardBudget?.clubId===GameState.activeClubId?getBoardBudgetStatus():null;
+    const payroll=getUserPayroll();
+    const boardBudget=GameState.boardBudget?.clubId===GameState.activeClubId?getBoardBudgetStatus(payroll):null;
     return {budget:managedClub().budget,boardBudget,labels:Object.fromEntries(Object.entries(FINANCE_CATEGORIES).map(([k,v])=>[k,v.label])),ledger:structuredClone(f),plan:buildClubFinancePlan(),status:getFinanceStatus(),
-        prior:structuredClone(f.lastSeason),staff:getStaffAnnualCost(),payroll:getUserPayroll(),
+        prior:structuredClone(f.lastSeason),staff:getStaffAnnualCost(),payroll,
         costs:getAnnualOperatingCosts(GameState.activeClubId),credit:structuredClone(ensureCredit()),limit:getCreditLimit(),
         rate:getCreditRate(),embargo:isTransferEmbargo(),history:structuredClone(GameState.transferHistory||[])};
 }
