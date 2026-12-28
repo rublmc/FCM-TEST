@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller Arbeitsstand · 28.12.2026 · 4.2.3 TEST / 4203
+
+Bestandsaufnahme abgeschlossen. Branch `dev/v4.2.3` auf `6a94608`. Bestehende Aufgaben, Posteingang und Kalendersystem werden für einen gemeinsamen Erinnerungszustand verwendet. Noch keine neuen Spieltests oder Veröffentlichung. Nächster Schritt ist die additive Implementierung mit Vereins- und Karrierebezug. [Fortschritt](reports/v4.2.3/FORTSCHRITT.md) · [Übergabe](reports/v4.2.3/UEbergabe.md)
+
 ## Freigegebene Entwicklungsroadmap · 28.12.2026
 
 Michi bestätigt die Reihenfolge: Qualität, Fairness und Stabilität statt weiterer großer Funktionen. Planung freigegeben; keine automatische LIVE-Freigabe.
