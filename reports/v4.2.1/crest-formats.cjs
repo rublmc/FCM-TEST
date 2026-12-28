@@ -14,6 +14,7 @@ const base=process.env.BASE||'http://127.0.0.1:4215/';
     try{
       const page=await browser.newPage({viewport:{width:320,height:680}});
       await page.goto(base+'candidates/v4.2.1/');
+      await page.locator('[data-action=career]').waitFor();
       const outcome=await page.evaluate(async images=>{
         const {crest,btn}=await import('./ui.js');
         const name='Sportgemeinschaft für Leibesübungen und internationale Begegnungen am Stadtrand von Frankfurt';
@@ -38,7 +39,22 @@ const base=process.env.BASE||'http://127.0.0.1:4215/';
         assert.deepEqual([row.width,row.height,row.fit,row.inside,row.arrow],[38,38,'contain',true,true]);
         assert(row.labelLines>1);
       }
-      console.log(engine,'PNG 1600×240, JPEG 220×1800, WebP 1200×1100 und Ersatzsymbol passen in den 38-Pixel-Rahmen. Langer Name umgebrochen.');
+      const inScoreboard=await page.evaluate(async images=>{
+        const {liveScore}=await import('./match.js');
+        const dialog=document.querySelector('#dialog');
+        dialog.querySelector('#dialog-body').innerHTML=liveScore({
+          label:'Testspiel',minute:12,scorers:'',decision:'',
+          match:{homeName:'Verein mit langem Namen',awayName:'Testverein',homeCrest:images[0],awayCrest:images[1],homeGoals:0,awayGoals:0}
+        });
+        const badges=[...dialog.querySelectorAll('.scoreboard .crest img')];
+        return await Promise.all(badges.map(async img=>{
+          await img.decode();
+          const a=img.getBoundingClientRect(), b=img.parentElement.getBoundingClientRect();
+          return a.width<=b.width+.6&&a.height<=b.height+.6;
+        }));
+      },images);
+      assert.deepEqual(inScoreboard,[true,true]);
+      console.log(engine,'PNG 1600×240, JPEG 220×1800, WebP 1200×1100 und Ersatzsymbol passen in den 38-Pixel-Rahmen. Langer Name umgebrochen. Liveticker-Anzeige mit zwei neutralen Wappen geprüft.');
     }finally{await browser.close();}
   }
 })().catch(err=>{console.error(err);process.exitCode=1;});

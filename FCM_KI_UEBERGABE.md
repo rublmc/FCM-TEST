@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.1 TEST · Vereinswappen
+
+Die Vereinsauswahl nutzt einheitliche 38-Pixel-Wappen. Beide Browser prüften 647 Vereine über 37 Ligen und das private Stadionpaket 2.0. Die persönliche iPhone-Prüfung bleibt offen. [Übergabe](reports/v4.2.1/UEbergabe.md)
+
 ## 4.2.0 TEST · Individuelle Stadien
 
 Das private Originalpaket mit 18 Bildern und ein neutrales Paket mit 96 Vereins-IDs wurden in Chromium und WebKit geprüft. Persönliche iPhone-Abnahme offen. [Übergabe](reports/v4.2.0/UEbergabe.md)

@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.1 TEST · Vereinswappen
+
+Darstellungskorrektur für Vereinswappen in 4.2.1 TEST. Stadionpaket 2.0 mit 194 Vereinszuordnungen ist weiterhin separat importierbar. [Testbericht](reports/v4.2.1/TESTBERICHT.md)
+
 ## 4.2.0 TEST · Individuelle Stadien
 
 Separates Stadionpaket für 4.2.0 TEST. Die kumulativen Erweiterungen 1.1 Premier League, 1.2 La Liga, 1.3 Serie A und 1.4 Ligue 1 sind als eigenständige Datenpakete vorgesehen. [Format und Erweiterungsanleitung](reports/v4.2.0/STADIONPAKET.md)
