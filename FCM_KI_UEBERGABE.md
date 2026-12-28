@@ -1,5 +1,16 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Freigegebene Entwicklungsroadmap · 28.12.2026
+
+Michi bestätigt die Reihenfolge: Qualität, Fairness und Stabilität statt weiterer großer Funktionen. Planung freigegeben; keine automatische LIVE-Freigabe.
+
+- **4.2.3 Manager-Erinnerungen:** bestehende Aufgaben/Posteingang erweitern, Fan-Termine und Mannschaftstrainingsplan sowie weitere bestehende Aufgaben bedarfsgerecht erinnern; konfigurierbare Spielzeitintervalle, keine Duplikate, Erledigung nach tatsächlicher Aktion bzw. bewusster Überprüfung, pro Karriere persistent. Kein individuelles Spielertraining neu einführen, keine Erinnerung daran. Bestehende Fünf-Spiele-Backupregel schützen.
+- **4.2.4 Finanzbalance:** Ist-Code und Mehrjahresdaten zuerst analysieren. TV, Sponsoren, Gehälter, Transfers, Zuschauer, Ausbau, Auf-/Abstieg, Prämien, KI-Finanzen und Inflation prüfen. Seltene Fan-/Förderangebote über bestehenden Posteingang, bedarfsabhängig, begrenzt und möglichst zweckgebunden; sehr reiche Vereine ausschließen, Missbrauch durch absichtliche Geldverschwendung verhindern, KI fair berücksichtigen. Keine separate Investorenverwaltung. Konkrete Schwellen und Beträge erst anhand Simulation kalibrieren.
+- **4.2.5 Sportliche Balance:** Transfer-KI, Spieler-/Jugendentwicklung, Reputation, Simulation und langfristige Aufstiegschancen prüfen und gezielt optimieren.
+- **4.3.0 Stabilität:** Regression, Performance, Spielstandmigration und Langzeitläufe bis 20 Spielzeiten mit mehreren Seeds, kleinen und großen Vereinen sowie unterschiedlichen Managementstrategien. Kleine Vereine sollen durch gutes Management langfristig aufsteigen können, ohne Erfolgsgarantie oder künstliche Vorteile; große Vereine dürfen bei Missmanagement abstürzen.
+
+Vor jeder Version tatsächlichen GitHub-Stand prüfen, nur nachgewiesenen Verbesserungsbedarf bearbeiten, ausschließlich isoliert in FCM-TEST entwickeln. Bei jedem relevanten Zwischenstand diese zentrale Übergabe mit Commit, erledigten/offenen Aufgaben, Testergebnissen, Einschränkungen und exaktem Wiedereinstieg aktualisieren; versioniertes ZIP samt SHA und Übergabe sichern. Private Referenzpakete (DB 2.0.3, Grafik 1.4, Sound 2, Stadion 2.0) und persönlicher JSON-Spielstand bleiben privat. LIVE nur nach ausdrücklicher separater Freigabe. Keine Spielcodeänderung durch diesen Planungseintrag.
+
 ## Aktueller verbindlicher Stand · 28.12.2026 · 4.2.2 (Build 4202)
 
 - LIVE: [Spiel](https://rublmc.github.io/FCM/start.html), Commit `979223dff8a452671f98f2d3419e945af25832d2`, Release 13:10 MEZ. TEST: [Spiel](https://rublmc.github.io/FCM-TEST/test-v4202/), Pages-Commit `b001cde533942487553302d03572eb5f8058fe12`, 12:50 MEZ; Kandidat `017228f4e59e353b9a2b2853ccdd546a223531ab`.
