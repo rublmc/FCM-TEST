@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
-Der Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate Branch `dev/v4.3.0` basiert auf 4.2.3. Gesicherter Technikstand `78fa07d`. Sechs Referenzprofile mit je drei Spielzeiten sind fertig, zwei laufen. Im Kandidaten sind Leihkosten und KI-Saisonabrechnung korrigiert, die Budgetanzeige trennt Kasse und Präsidiumsvorgaben. Der Liveticker enthält Konferenzfilter, Livetabelle und direkte Wechsel. Beide Browser bestanden die gezielten neutralen Prüfungen. Die noch nötigen Langzeit-, Vergleichs- und Releaseprüfungen stehen im Fortschrittsbericht. Keine Auslieferung für 4.3.0. [Fortschritt und Wiedereinstieg](reports/v4.3.0/FORTSCHRITT.md) · [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
+Der Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate Branch `dev/v4.3.0` basiert auf 4.2.3. Gesicherter Teststand `78440bd`. Alle acht Referenzprofile mit je drei Spielzeiten sind fertig. Die endgültige Gegen- und Langzeitmatrix läuft aus einem separaten, fest gesicherten Kandidatenbaum. Im Kandidaten sind Leihkosten und KI-Saisonabrechnung korrigiert, die Budgetanzeige trennt Kasse und Präsidiumsvorgaben. Der Liveticker enthält Konferenzfilter, Livetabelle und direkte Wechsel. Beide Browser bestanden die gezielten neutralen Prüfungen. Die noch nötigen Langzeit-, Vergleichs- und Releaseprüfungen stehen im Fortschrittsbericht. Keine Auslieferung für 4.3.0. [Fortschritt und Wiedereinstieg](reports/v4.3.0/FORTSCHRITT.md) · [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
 
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 

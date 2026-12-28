@@ -12,7 +12,7 @@
 
 ## Offen
 
-Die vollständige Finanzabnahme steht aus. Noch benötigt werden die acht abgeschlossenen Referenz- und Gegenprofile, die geforderten Fünf- und Zehnsaisonläufe sowie die Gesamtregression anhand der Liste im Auftrag. Für die Livetabelle fehlen die vollständigen Browser-Spielpfade für alle Sportwettbewerbe. Physisches iPhone und öffentliche TEST-Bereitstellung stehen aus. Keine LIVE-Änderung.
+Die vollständige Finanzabnahme steht aus. Noch benötigt werden die acht Gegenprofile zur abgeschlossenen Referenz, die geforderten Fünf- und Zehnsaisonläufe sowie die Gesamtregression anhand der Liste im Auftrag. Für die Livetabelle fehlen die vollständigen Browser-Spielpfade für alle Sportwettbewerbe. Physisches iPhone und öffentliche TEST-Bereitstellung stehen aus. Keine LIVE-Änderung.
 
 Private Referenzpakete und Einzelergebnisse bleiben im lokalen, nicht versionierten Prüfverzeichnis. Dieser Bericht enthält ausschließlich Ergebnisse neutraler Prüfungen und allgemeine Teststatus.
 
@@ -21,3 +21,5 @@ Zusatzprüfung in beiden Browsern: Über die vorhandene Verhandlung wurden Haupt
 Wiederverwendete 4.0.0-Fälle `edge-cases.cjs` gegen den 4.3.0-Build bestanden in Chromium und WebKit: Sponsor- und Personalbeendigung mit Vertragsstrafe und Abfindung, geeignete und zu teure Konkurrenzgebote, Kalenderabsage bei fehlenden Mitteln, NLZ-Ausbau und genau eine Monatszahlung. Die automatisierten EM- und WM-Turnierpfade schlossen in beiden Engines sämtliche Gruppen- und K.-o.-Runden ab. Die gesonderten neuen Livetabellenprojektionen dieser Wettbewerbe sind neutral geprüft.
 
 Für die endgültige Abnahme sind insbesondere aktive Transferkauf- und -verkaufsabschlüsse, neue Vertragsverlängerung, regulärer Leihabschluss, UI-Spielpfade für Auf- und Abstieg und sämtliche Wettbewerbskonferenzen, konkrete Bauaufträge im Stadionmodul und die Doppelbuchungsprüfung mit mehreren Fenstern nachzutragen. Bestehende Enginepfade und historische Prüfungen dienen als Ausgangspunkt. Die vorläufige Prüfung ersetzt diese Fälle nicht.
+
+Die Referenz umfasst acht vollständige Profile mit insgesamt 24 Saisonabschlüssen und ohne ungefangene Browserfehler. Bei allen wurde nach dem Saisonwechsel gespeichert und erneut geöffnet. Der erste vorläufige Gegenlauf mit drei Spielzeiten ist lokal ausgewertet. Für die endgültige Matrix gilt der Codebaum, der im privaten Langzeitverzeichnis unverändert gesichert wurde.
