@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
-Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die erste Finanzanalyse und die unveränderte Referenzmessung laufen auf `dev/v4.3.0`. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
+Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die Quellanalyse und die ersten zwei Dreisaison-Referenzläufe sind gesichert. Sechs Profile laufen noch beziehungsweise sind eingereiht. Letzter gesicherter Technikstand `48e9b48` auf `dev/v4.3.0`. Die Tests belegen inkonsistente Leihgehaltsanteile und pauschale KI-Kassenkorrekturen. Build 4300 ist als isolierter Entwicklungsbaum vorhanden. Leih- und Finanzformeln sowie M1–M8 warten auf die weitere Umsetzung. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
 
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 

@@ -2,7 +2,7 @@
 
 Entwicklung auf `dev/v4.3.0` ausschließlich in FCM-TEST. Remote-Stand vor Arbeitsbeginn: TEST-Branch 4.2.3 `79d246a`, TEST-Pages `e84cbdd`, LIVE `3ebce06`. Es gab noch keinen Remote-Branch `dev/v4.3.0`.
 
-- A läuft. Bestehende Buchungswege und konkrete Prüfansätze stehen in [FINANZANALYSE.md](FINANZANALYSE.md).
+- A: Quell- und Berichtsanalyse gesichert. Bestehende Buchungswege und konkrete Prüfansätze stehen in [FINANZANALYSE.md](FINANZANALYSE.md).
 - B läuft auf dem unveränderten Kandidaten 4.2.3. Der Runner ist `finance-season.cjs`. Ein anfänglicher Syntaxfehler der Messinstrumentierung wurde behoben. Ergebnisdateien und Protokolle stehen privat unter `../v430-private/`. Keine privaten Daten importieren oder kopieren, wenn sie nicht bereits lokal autorisiert vorliegen.
 - Nächster Schritt: Referenzläufe verifizieren, fehlgeschlagene Läufe gezielt wiederholen und je Profil die Saisonbilanzen sowie KI-Auffälligkeiten auswerten. Finanzformeln erst nach der Referenzmessung ändern.
 - C–L und M1–M8, Sandbox-Regression, TEST-Build 4300, ZIP, Pages und persönliche Abnahme sind offen. Keine LIVE-Änderung.
@@ -14,3 +14,5 @@ Weitere Bestandsbefunde: Der [Leihgehaltstest](finance-audit.cjs) weist 1.400 �
 Die Baseline-Rohdaten und Einzelbilanzen sind private Ergebnisse und bleiben in `../v430-private/`. Der öffentliche Branch enthält den Runner sowie ausschließlich neutrale Fixtures und die technische Analyse. Für die spätere öffentliche Auslieferungsdokumentation separate neutrale Vergleichsläufe einplanen.
 
 Der isolierte Entwicklungsbuild 4300 ist seit `c3b8fcf` vorbereitet. Finanz- und Spielmechanik entsprechen dabei noch 4.2.3. Pakete, die ausdrücklich für 4.2.3 markiert wurden, bleiben beim Reimport zulässig. Keine privaten Pakete im Kandidaten. Der Ausgangslauf nutzt weiterhin ausschließlich den separaten 4.2.3-Dateibaum.
+
+Zwei Referenzprofile haben jeweils drei Spielzeiten bis zum Start 2029/30 abgeschlossen und die Wiederaufnahme nach jedem Saisonwechsel bestanden. Weitere sechs Profile sind eingeplant. Die neutralen Tests für Leihgehalt, KI-Kassenkorrekturen und die Einmalbuchung pro Spielereignis wurden ausgeführt. Die privaten Einzelergebnisse bleiben im lokalen Arbeitsverzeichnis.
