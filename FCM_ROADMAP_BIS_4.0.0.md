@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
-Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die Referenzläufe sind historisch dokumentiert. Die Auswertung der privaten Gegenmatrix und technischen Abnahme bleiben offen. Chromium und WebKit bestätigen auf `546be26` den Schutz gespeicherter Vertragsabschlüsse, Migration, Offline, Updates und zwölf Wettbewerbspfade. Nachgereichte 4.2.3-Dateien bestätigen auch den privaten Import und den lokal nachgestellten LIVE-Updatepfad in beiden Browsern. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
+Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die Referenzläufe sind historisch dokumentiert. Die Auswertung der privaten Gegenmatrix und technischen Abnahme bleiben offen. Chromium und WebKit bestätigen auf `546be26` den Schutz gespeicherter Vertragsabschlüsse, Migration, Offline, Updates und zwölf Wettbewerbspfade. Nachgereichte 4.2.3-Dateien bestätigen auch den privaten Import und den lokal nachgestellten LIVE-Updatepfad in beiden Browsern. Ein zusätzlicher Vergleich für Profil 4 über drei beziehungsweise fünf Saisons ist mit DB 2.0.0 abgeschlossen. Die ursprüngliche Finanzmatrix bleibt Freigabebedingung. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
 
 ## 4.2.3 LIVE · Manager-Assistent
 
