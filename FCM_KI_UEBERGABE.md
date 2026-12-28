@@ -2,7 +2,7 @@
 
 ## Aktueller Arbeitsstand · 28.12.2026 · 4.2.3 TEST / 4203
 
-Branch `dev/v4.2.3`. Bei der Wiederaufnahme war `ccd00b493faf036e6e5727671fc9331eed248b42` auf GitHub gesichert. Sieben Erinnerungsarten sind implementiert. Die Prüfung deckte einen fehlerhaften Zugriff auf Winterpausenbuchungen und die automatische Ausdünnung aktiver Erinnerungsnachrichten auf. Beide Stellen wurden korrigiert. Logiktests und Updateprüfung in beiden Browsern bestanden. Die abschließende Browser-, Mehrsaison- und Pages-Abnahme läuft noch. Wiedereinstieg im [Fortschritt](reports/v4.2.3/FORTSCHRITT.md) und in der [Versionsübergabe](reports/v4.2.3/UEbergabe.md).
+Branch `dev/v4.2.3`. Kandidat und ZIP liegen bei `219814cd0dc12617dd8dcc7c9b802f617ea51753`. TEST-Pages-Commit `e84cbdd79cf2c8ee168c608fadc6888755cd0af5`, Workflow [52317656590](https://github.com/rublmc/FCM-TEST/actions/runs/52317656590). Technisch geprüft in Chromium und WebKit, darunter Altspielstände 4.2.0 und 4.2.2, Trainerwechsel, sechs Breiten, Update und Offline sowie jeweils drei Spielzeiten bis 2029/30. Die öffentliche Auslieferung ist über HTTPS dateigenau geprüft. In beiden Browsern funktionierten Start, Karriere, Aufgaben, Nachrichten, Einstellungen, manuelle Updatesuche und Offline-Wiederaufnahme. [TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4203/) Persönliche iPhone-Abnahme offen. LIVE bleibt 4.2.2. [Prüfbericht](reports/v4.2.3/TESTBERICHT.md) · [Fortschritt](reports/v4.2.3/FORTSCHRITT.md) · [Versionsübergabe](reports/v4.2.3/UEbergabe.md)
 
 ## Freigegebene Entwicklungsroadmap · 28.12.2026
 

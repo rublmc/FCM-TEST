@@ -33,9 +33,12 @@ const { chromium,webkit } = require('playwright');
     await new Promise(resolve=>gate.listen(0,'127.0.0.1',resolve));
     proxy={server:'http://127.0.0.1:'+gate.address().port};
   }
-  const browser = engine==="webkit"?await webkit.launch({proxy}):await chromium.launch({executablePath: '/usr/bin/chromium'});
+  const settings={viewport:{width:390,height:844},hasTouch:true};
+  const browser=engine==='webkit'?await webkit.launch({proxy}):null;
+  const context=browser?await browser.newContext(settings):await chromium.launchPersistentContext('',{
+    ...settings,executablePath:'/usr/bin/chromium'
+  });
   try {
-    const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
     let page = await context.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -53,6 +56,7 @@ const { chromium,webkit } = require('playwright');
     if(engine==='chromium'){
       const cdp=await context.newCDPSession(page);
       const result=await cdp.send('Page.getInstallabilityErrors');
+      assert.deepEqual(result.installabilityErrors,[]);
       console.log('Chromium installability',JSON.stringify(result));
     }
     await action('career');
@@ -74,9 +78,9 @@ const { chromium,webkit } = require('playwright');
     if(engine==='chromium'||storage.databases)assert.deepEqual(storage.databases,['fcm27-test-4203','fcm27-test-4203-packages']);
     assert.ok(storage.caches.some(k=>k.startsWith('fcm-test-4203:'+app)));
     await page.evaluate(()=>location.hash='office/Aufgaben');
-    await page.locator('[data-route=office]').getByRole('heading',{name:'Aufgaben'}).waitFor();
+    await page.locator('[data-route=office]').getByRole('heading',{name:'Aufgaben',exact:true}).waitFor();
     await page.evaluate(()=>location.hash='office/Nachrichten');
-    await page.locator('[data-route=office]').getByRole('heading',{name:'Nachrichten'}).waitFor();
+    await page.locator('[data-route=office]').getByRole('heading',{name:'Nachrichten',exact:true}).waitFor();
     await page.evaluate(()=>location.hash='settings');
     await page.locator('[data-option="reminder:enabled"]').waitFor();
     await action('offline');
@@ -103,6 +107,6 @@ const { chromium,webkit } = require('playwright');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({engine,url:app,status:200,offline:true,...storage}));
   } finally {
-    disconnect();await browser.close();
+    disconnect();await context.close();await browser?.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

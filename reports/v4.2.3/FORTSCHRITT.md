@@ -26,3 +26,11 @@ Im Kernel wurden der Zugriff auf geplante Winterpausen-Fan-Termine und das autom
 ## 28.12.2026 · Browserabnahme
 
 Zwischencommit `c050c91f6a24e6ca5bab0e08721536a62890fd2d` wurde auf GitHub bestätigt. Die UI-Probe deckte auf, dass der vorhandene Nachrichtenadapter die neue Aktionsart noch nicht freigab. Er gibt jetzt ausschließlich die aktive, zum aktuellen Verein gehörende Erinnerungsaktion frei. Chromium und WebKit bestätigten den Direktlink und die übrigen UI- und Migrationsprüfungen. ZIP wurde gepackt, entpackt und bytegenau mit dem Kandidaten verglichen. Der endgültige Mehrsaisonlauf und das öffentliche TEST-Deployment stehen noch aus.
+
+## 28.12.2026 · Technische Abnahme und TEST-Pages
+
+Kandidat `219814cd0dc12617dd8dcc7c9b802f617ea51753` gesichert. Beide Engines bestanden den finalen Dreisaisonlauf, die separate Vereinswechselprobe und die Browserprüfung des Archivs. Der WebKit-Schreibfehler wurde nach einem zunächst nicht reproduzierbaren Prüfschritt im einzelnen Lauf am entpackten ZIP ausgelöst und abgefangen. ZIP-Download bytegenau bestätigt. Pages-Pin `e84cbdd79cf2c8ee168c608fadc6888755cd0af5` ändert ausschließlich den TEST-Workflow. Auslieferungsprüfung und iPhone-Abnahme bleiben zu diesem Zeitpunkt offen.
+
+## 28.12.2026 · Öffentliche TEST-Abnahme
+
+Startseite und 37 Dateien über HTTPS bytegenau bestätigt. Öffentliche Chromium- und WebKit-Probe mit isolierten Browserkarrieren inklusive Aufgaben, Nachrichten, Erinnerungseinstellungen, manuellem Updatecheck und Offline-Neustart bestanden. Das Chromium-Profil meldete keine Installierbarkeitsfehler. LIVE-Branch und öffentliche LIVE-Titelanzeige bestätigten weiterhin 4.2.2. Nächster Schritt ist Michis iPhone-Abnahme mit einer Spielstandkopie. [TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4203/)

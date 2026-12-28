@@ -137,16 +137,23 @@ async function main(){
 
     await page.locator('[data-action=app-check]').click();
     await notice(page,/steht zur Installation bereit/);
-    await page.evaluate(()=>{
+    await page.evaluate(async()=>{
+      const {core}=await import('./kernel.js');
+      if(!core.current)throw Error('Kein Spielstand für die Schreibfehlerprüfung geöffnet.');
       const put=IDBObjectStore.prototype.put;
+      window.qaWrites=0;
       IDBObjectStore.prototype.put=function(value,key){
-        if(typeof key==='string'&&key.startsWith('fcm_save_'))throw Error('QA-Schreibfehler');
+        if(typeof key==='string'&&key.startsWith('fcm_save_')){
+          window.qaWrites++;
+          throw Error('QA-Schreibfehler');
+        }
         return put.call(this,value,key);
       };
       window.restoreQaWrite=()=>{IDBObjectStore.prototype.put=put;};
     });
     await page.locator('[data-action=app-install]').click();
     await notice(page,/Speichern fehlgeschlagen/);
+    assert(await page.evaluate(()=>window.qaWrites>0));
     await page.evaluate(()=>window.restoreQaWrite());
 
     console.log(engine,'Defekter Download und Speicherfehler abgefangen.');

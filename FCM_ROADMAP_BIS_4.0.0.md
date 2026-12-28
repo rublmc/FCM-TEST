@@ -1,8 +1,8 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
-## 4.2.3 TEST · Manager-Assistent in Entwicklung
+## 4.2.3 TEST · Manager-Assistent
 
-Die Erinnerungen verwenden den Kalender der Karriere und die vorhandenen Aufgaben und Nachrichten. Der Umfang umfasst Fan-Termine, Mannschaftstraining, Jugend, Scouting und bestehende Vertragsfristen. Die Fünf-Spiele-Backupregel bleibt bestehen. Für 4.2.4 Finanzbalance, 4.2.5 sportliche Balance und 4.3.0 Stabilität und Performance gilt die später gesondert beauftragte Entwicklung. [Fortschritt](reports/v4.2.3/FORTSCHRITT.md)
+Der TEST-Kandidat 4.2.3 ist ausgeliefert und wartet auf die persönliche iPhone-Abnahme. Die Erinnerungen verwenden den Kalender der Karriere und die vorhandenen Aufgaben und Nachrichten. Der Umfang umfasst Fan-Termine, Mannschaftstraining, Jugend, Scouting und bestehende Vertragsfristen. Die Fünf-Spiele-Backupregel bleibt bestehen. Für 4.2.4 Finanzbalance, 4.2.5 sportliche Balance und 4.3.0 Stabilität und Performance gilt die später gesondert beauftragte Entwicklung. [Fortschritt](reports/v4.2.3/FORTSCHRITT.md)
 
 ## 4.2.2 · Live veröffentlicht
 
@@ -10,7 +10,7 @@ Der öffentliche Live-Stand `979223d` wurde über HTTPS geprüft. Die Updatefunk
 
 ## 4.2.2 TEST · Updatefunktion wiederhergestellt
 
-Basis ist LIVE 4.2.1 bei `a52c670`. Manuelle Updates und Offline-Reparatur sind in Chromium und WebKit geprüft. Der 4.2.1-Bestand und alle vier Pakettypen bleiben beim Testupdate erhalten. Die Nutzerfreigabe für LIVE steht aus. [Übergabe](reports/v4.2.2/UEbergabe.md) · [Prüfbericht](reports/v4.2.2/TESTBERICHT.md)
+Basis ist LIVE 4.2.1 bei `a52c670`. Manuelle Updates und Offline-Reparatur sind in Chromium und WebKit geprüft. Der 4.2.1-Bestand und alle vier Pakettypen bleiben beim Testupdate erhalten. Der anschließende LIVE-Stand ist im Releasebericht dokumentiert. [Übergabe](reports/v4.2.2/UEbergabe.md) · [Prüfbericht](reports/v4.2.2/TESTBERICHT.md)
 
 ## 4.2.1 LIVE · Vereinswappen
 
