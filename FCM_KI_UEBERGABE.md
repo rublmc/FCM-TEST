@@ -1,12 +1,22 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktueller verbindlicher Stand · 28.12.2026 · 4.2.2 (Build 4202)
+
+- LIVE: [Spiel](https://rublmc.github.io/FCM/start.html), Commit `979223dff8a452671f98f2d3419e945af25832d2`, Release 13:10 MEZ. TEST: [Spiel](https://rublmc.github.io/FCM-TEST/test-v4202/), Pages-Commit `b001cde533942487553302d03572eb5f8058fe12`, 12:50 MEZ; Kandidat `017228f4e59e353b9a2b2853ccdd546a223531ab`.
+- LIVE-Freigabe erfolgt; LIVE und TEST auf 4.2.2. Historische Angaben zur noch ausstehenden Freigabe sind überholt.
+- App & Offline: Updatesuche, sichere Aktivierung nach bestätigtem Speichern, Offline-Reparatur; Sperre bei defekten Dateien, Schreibfehlern oder weiteren offenen Fenstern. Vereinsauswahl-Fix 4.2.1 erhalten.
+- Laut LIVE-Bericht Chromium/WebKit: Upgrade 4.2.1 mit neutraler Karriere und vier Pakettypen, Offline-Neustart und Updateprotokoll bestanden. 36 HTTPS-Antworten bytegleich geprüft; LIVE-Speicher und PWA-Identität unverändert. Persönliche iPhone-Abnahme und persönliche Spielstände nicht geprüft.
+- LIVE-ZIP und SHA-256 unter backups/live/v4.2.2; TEST-ZIP unter backups/FC_Manager_27_v4.2.2.zip. Rückfallsicherung: backup/live-v4.2.1-before-v4.2.2; regulärer Revert, kein Force-Push. Keine privaten Pakete oder persönlichen Spielstände in den geprüften ZIPs.
+- Nächster Schritt: persönliche iPhone-Abnahme, JSON-Export vor persönlichen Tests; keine Folgeversion ohne Auftrag. Entwicklung ausschließlich TEST, LIVE nur nach neuer ausdrücklicher Freigabe. Vor Folgearbeiten tatsächlichen GitHub-Stand prüfen.
+- Quellen: [LIVE-Bericht](reports/v4.2.2/LIVE.md), [TEST-Bericht](reports/v4.2.2/TESTBERICHT.md), [Versionsübergabe](reports/v4.2.2/UEbergabe.md). Dokumentationsabgleich, keine neuen Laufzeittests oder Spielcodeänderungen.
+
 ## 4.2.2 · Live veröffentlicht
 
 Der öffentliche Live-Stand `979223d` wurde über HTTPS geprüft. Die Updatefunktion ist unter Einstellungen → App & Offline verfügbar. Live-Speicher, Paketbestände und der Rückfall auf 4.2.1 sind abgesichert. [Live-Bericht und Archiv](reports/v4.2.2/LIVE.md)
 
 ## 4.2.2 TEST · Updatefunktion wiederhergestellt
 
-Basis ist LIVE 4.2.1 bei `a52c670`. Manuelle Updates und Offline-Reparatur sind in Chromium und WebKit geprüft. Der 4.2.1-Bestand und alle vier Pakettypen bleiben beim Testupdate erhalten. Die Nutzerfreigabe für LIVE steht aus. [Übergabe](reports/v4.2.2/UEbergabe.md) · [Prüfbericht](reports/v4.2.2/TESTBERICHT.md)
+Basis ist LIVE 4.2.1 bei `a52c670`. Manuelle Updates und Offline-Reparatur sind in Chromium und WebKit geprüft. Der 4.2.1-Bestand und alle vier Pakettypen bleiben beim Testupdate erhalten. Die damalige ausstehende Nutzerfreigabe wurde inzwischen erteilt. [Übergabe](reports/v4.2.2/UEbergabe.md) · [Prüfbericht](reports/v4.2.2/TESTBERICHT.md)
 
 ## 4.2.1 LIVE · Vereinswappen
 
