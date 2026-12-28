@@ -1,0 +1,17 @@
+# Prüfbericht · 4.3.0 · Entwicklungszwischenstand
+
+## Bestanden
+
+- Neutraler Soll-Ist-Test zum Leihgehalt. Vorher 1.400 € statt 1.000 € bei einer regulären Leihe mit 60 % Kostenanteil des Entleihers. Jetzt ergeben Eigen- und Fremdanteil zusammen 1.000 €. ROW-Leihen bleiben bei 1.000 €.
+- Neutrale KI-Saisonabrechnung: Die bisherigen pauschalen Kassenkorrekturen entfallen für neue Abrechnungen. Wiederholte Abrechnung derselben Saison verändert die geprüften Kontostände nicht erneut.
+- Neutrale Prüfungen zu bereits bestehenden Regeln: Einmalbuchung pro Kategorie und Spielereignis, Kapazitätsgrenze, fallende Ticket-Nachfrage bei hohem Preis, Vertragsrestlaufzeit und ablösefreie Verpflichtung.
+- Die Finanzübersicht zeigt Kontostand sowie getrennt die bestehende Transfer- und Gehaltsvorgabe des Präsidiums. Der Kontostand bleibt der vorhandene tatsächliche Kassenwert.
+- Eine isolierte neutrale 4.2.3-Spielstandkopie öffnet in Chromium und WebKit. Der Prüflauf verglich Spieler, Vereine, Spielplan, Finanzledger und Taktik bei Migration und bestätigte JSON-Rundlauf, Fünf-Spiele-Backupregel, Manager-Erinnerungen und Vereinswechsel. Darstellung in sechs Breiten geprüft.
+- Der vorbereitete Build 4300 bestand in Chromium und WebKit die Update-, Paket- und Offline-Prüfung mit drei neutralen Pakettypen und dem privat bereitgestellten Stadionpaket. Diese Prüfung erfolgte vor den späteren Spielcode-Änderungen und ist nach deren Abschluss gezielt zu wiederholen.
+- Der [Liveticker-Bericht](LIVETICKER-TESTS.md) umfasst die gezielten Chromium-, WebKit- und Logikprüfungen. Auch die geöffneten Tabellen, das Spielfeld und die Ersatzbank wurden auf horizontale Überbreite geprüft.
+
+## Offen
+
+Die vollständige Finanzabnahme steht aus. Noch benötigt werden die acht abgeschlossenen Referenz- und Gegenprofile, die geforderten Fünf- und Zehnsaisonläufe sowie die Gesamtregression anhand der Liste im Auftrag. Für die Livetabelle fehlen die vollständigen Browser-Spielpfade für alle Sportwettbewerbe. Physisches iPhone und öffentliche TEST-Bereitstellung stehen aus. Keine LIVE-Änderung.
+
+Private Referenzpakete und Einzelergebnisse bleiben im lokalen, nicht versionierten Prüfverzeichnis. Dieser Bericht enthält ausschließlich Ergebnisse neutraler Prüfungen und allgemeine Teststatus.

@@ -82,8 +82,14 @@ export const qa = {
     await action('match-pick:pitch:1').waitFor();
     assert.equal(await action('match-sub').count(),0);
     assert.match(await action('match-pick:pitch:1').textContent(),/DM/);
+    await action('match-section:conference').click();
+    await action('match-section:table').click();
+    await page.locator('.live-section-content .data-table').first().waitFor();
     for(const width of [320,375,390,430,1280]){
       await page.setViewportSize({width,height:844});
+      const overflowing=await page.evaluate(()=>[...document.querySelectorAll('.live-pitch,.live-reserves,.live-section-content .data-table')]
+        .filter(node=>node.scrollWidth>node.clientWidth+1).map(node=>node.className));
+      assert.deepEqual(overflowing,[],'Horizontale Überbreite bei '+width);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite bei '+width);
     }
     const original=await read();
@@ -112,6 +118,9 @@ export const qa = {
     await action('match-pick:pitch:3').click();
     assert(await action('match-pick:bench:'+available).isDisabled());
     assert.deepEqual((await read()).slots,limit.slots);
+    await action('match-section:conference').click();
+    await action('match-section:table').click();
+    await page.waitForFunction(()=>[...document.querySelectorAll('.live-section h2 button')].every(b=>b.getAttribute('aria-expanded')==='false'));
     await page.goto(base);
     await page.locator('[data-action=career]').waitFor();
     const preferences=await page.evaluate(async()=>{
