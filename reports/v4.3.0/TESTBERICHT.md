@@ -25,3 +25,21 @@ Für die endgültige Abnahme sind insbesondere aktive Transferkauf- und -verkauf
 Die Referenz umfasst acht vollständige Profile mit insgesamt 24 Saisonabschlüssen und ohne ungefangene Browserfehler. Bei allen wurde nach dem Saisonwechsel gespeichert und erneut geöffnet. Der erste vorläufige Gegenlauf mit drei Spielzeiten ist lokal ausgewertet. Für die endgültige Matrix gilt der Codebaum, der im privaten Langzeitverzeichnis unverändert gesichert wurde.
 
 Stadionpaket 2.0: Der bestehende Stadion-Prüfpfad wurde in Chromium und WebKit mit den lokal autorisierten Paketen erneut ausgeführt. Alle 194 Bilder wurden dekodiert. Vereinswechsel, dynamischer Name, ein abgeschlossener Ausbau und die anschließende 3D-Darstellung bestanden. Der Test lässt die private Datei unverändert. Die zuvor als offen markierten Bauaufträge sind damit für diesen vorhandenen Ausbaupfad geprüft.
+
+## Fortsetzung · Browserregressionen ab `81d24ad`
+
+Geprüft mit realen Verhandlungs- und Speicherpfaden einer fiktiven Karriere. Die Prüfungen setzen gezielt reproduzierbare Bedingungen wie Angebot, Datum und Vertrag. Persönliche Spielstände wurden weder bearbeitet noch veröffentlicht.
+
+| Fall | Ergebnis |
+| --- | --- |
+| Kauf über Spieler- und Vereinsverhandlung | Chromium und WebKit bestanden. Vereinswechsel, Verkäufererlös, Handgeld und Beraterkosten stimmten. |
+| Verkauf, laufender Vertrag, Leihe | Chromium und WebKit bestanden. Käuferkonto, Erlös, Laufzeit, Handgeld, Leihgebühr, vereinbarter Gehaltsanteil und Saldenabgleich geprüft. Wiederholung des Angebots verbuchte keine zweite Zahlung. Vertrags- und Kontodaten stimmten nach Wiederöffnung. |
+| Finanzbuchung in zwei Fenstern | In beiden Browsern reproduziert. Im Ausgangsstand überschrieb ein späterer Speichervorgang aus einer älteren Karrierekopie den ersten Vertragsabschluss und dessen Handgeld. Mit der Speicherkontrolle wies der Browser den veralteten Schreibvorgang ab. Der erste Abschluss blieb einmal gespeichert. Nach Neuladen wurde auch der zweite Abschluss genau einmal gespeichert. |
+| Saisonwechsel, Auf- und Abstieg | Der historische Browserfall `stability.cjs season-boundary` wurde gegen Build 4300 in beiden Browsern ausgeführt. Erzwungene Ab-/Aufstiegsplätze gingen beim regulären Saisonabschluss korrekt in die neue Saison über. Vertragsablauf, Historie und Wiederholungswächter bestanden. |
+| Offline, Updates, vier neutrale Pakettypen | Vor dem Speicherschutz auf `81d24ad` in Chromium und WebKit erneut bestanden. Mit dem Speicherschutz ist Chromium bestätigt. Der letzte WebKit-Lauf erreichte Offline-Reparatur und Downloadprüfung, blieb aber beim absichtlich erzwungenen Schreibfehler ohne erwartete Statusmeldung. Die abschließende WebKit-Auswertung steht aus. |
+| Drei- bis zehnsaisonige Finanzmatrix | Kein neuer Befund. Private Dateien und Pin fehlen in dieser Umgebung. Der frühere Bericht bleibt als historischer Nachweis über den Abschluss der Referenzläufe erhalten. |
+| Physisches iPhone, endgültige Freigabe und HTTPS-Auslieferung | Ausstehend. |
+
+Reproduktion: `node reports/v4.3.0/finance-transactions.cjs <chromium|webkit> [--multiple-windows]` gegen den lokal ausgelieferten Build mit `BASE`. Versionsübergreifender Update-Test: `FCM_RELEASE=4.3.0 FCM_BUILD=4300 node reports/v4.2.3/update.cjs <chromium|webkit> <neutrales Stadion-ZIP>`.
+
+Bei IndexedDB liest die Speicherkontrolle den bisherigen Rohstand in derselben Transaktion, bevor der Spielstand geschrieben wird. Bei der localStorage-Ersatzlösung ist der Vergleich vor den vorhandenen synchronen Schreiboperationen umgesetzt. Diese Ersatzlösung wurde hier nicht mit konkurrierenden Browserfenstern geprüft. Die zusätzliche IndexedDB-Lesezeit auf einem physischen iPhone wurde noch nicht gemessen. Keine Änderung des JSON-Spielformats.

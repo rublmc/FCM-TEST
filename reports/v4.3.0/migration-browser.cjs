@@ -232,6 +232,10 @@ async function main(){
     const localIDs=await evalCode(({qa})=>qa.reminders().map(m=>m.id));
     assert.deepEqual(remote,localIDs);assert.equal(new Set(remote).size,remote.length);
     await other.close();
+    // The other window saved the career. Reopen its current snapshot before exporting.
+    await page.goto(base+'v4.3.0/');
+    await page.locator('[data-action=continue]').click();
+    await page.locator('.club-hero').waitFor();
 
     await page.evaluate(()=>{window.showSaveFilePicker=undefined;});
     const downloaded=page.waitForEvent('download');

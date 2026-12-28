@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
-Der Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate Branch `dev/v4.3.0` basiert auf 4.2.3. Gesicherter Teststand `78440bd`. Alle acht Referenzprofile mit je drei Spielzeiten sind fertig. Die endgültige Gegen- und Langzeitmatrix läuft aus einem separaten, fest gesicherten Kandidatenbaum. Im Kandidaten sind Leihkosten und KI-Saisonabrechnung korrigiert, die Budgetanzeige trennt Kasse und Präsidiumsvorgaben. Der Liveticker enthält Konferenzfilter, Livetabelle und direkte Wechsel. Beide Browser bestanden die gezielten neutralen Prüfungen. Die noch nötigen Langzeit-, Vergleichs- und Releaseprüfungen stehen im Fortschrittsbericht. Keine Auslieferung für 4.3.0. [Fortschritt und Wiedereinstieg](reports/v4.3.0/FORTSCHRITT.md) · [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
+Der aktuelle Auftrag bündelt Finanzbalance und M1–M8 in 4.3.0. Der separate Branch `dev/v4.3.0` basiert auf 4.2.3. Geprüfter Ausgangscommit dieser Fortsetzung ist `81d24ad642296f573c1e7f7727e1a637e852b545`. Acht Referenzprofile mit je drei Spielzeiten sind historisch dokumentiert. Die privaten Rohdaten und der Pin der endgültigen Gegenmatrix fehlen in der aktuellen Umgebung. Die Sicherung ist bei Michi angefragt. Die neue Speicherkontrolle schützt bereits gesicherte Vertragsabschlüsse vor einem veralteten zweiten Karrierefenster. Beide Browser bestätigen den Schutz und getrennte, einmalige Finanzbuchungen nach Neuladen. Private Matrixdaten zuerst wiederherstellen und prüfen. Anschließend die offenen Browser- und Releaseprüfungen abschließen. [Fortschritt und Wiedereinstieg](reports/v4.3.0/FORTSCHRITT.md) · [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
 
 ## Aktueller verbindlicher Stand · 4.2.3 LIVE · Build 4203
 

@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
-Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die erste Finanzanalyse und die unveränderte Referenzmessung laufen auf `dev/v4.3.0`. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
+Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die Referenzläufe sind historisch dokumentiert. Die Auswertung der privaten Gegenmatrix und technischen Abnahme bleiben offen. Beide Browser bestätigen den Schutz gespeicherter Vertragsabschlüsse vor veralteten Karrierefenstern. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
 
 ## 4.2.3 LIVE · Manager-Assistent
 

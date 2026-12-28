@@ -172,11 +172,19 @@ function storeGet(key) {
 function storeSet(key, value) {
     return storeSetMany([[key, value]]);
 }
-function storeSetMany(entries) {
+const conflictingSlotKeys = new Set();
+const slotConflictMessage = 'Dieser Spielstand wurde in einem anderen Fenster geändert. Dort ist der gespeicherte Stand sicher. Bitte lade diese Seite neu, bevor du weiterspielst.';
+function storeSetMany(entries, expectedSlot = null) {
+    const isCurrent = value => {
+        if (value === expectedSlot.value) return true;
+        conflictingSlotKeys.add(expectedSlot.key);
+        return false;
+    };
     // null is an internal deletion marker; all stored values are strings.
     if (FCMStore.mode !== 'idb') {
         let backup;
         try {
+            if (expectedSlot && !isCurrent(localStorage.getItem(fallbackKey(expectedSlot.key)))) return Promise.resolve(false);
             backup = entries.map(([k]) => [k, localStorage.getItem(fallbackKey(k))]);
             entries.forEach(([k, v]) => v === null ? localStorage.removeItem(fallbackKey(k)) : localStorage.setItem(fallbackKey(k), v));
             return Promise.resolve(true);
@@ -194,10 +202,10 @@ function storeSetMany(entries) {
     const p = new Promise(resolve => {
         let tx;
         let settled = false;
-        const finish = ok => {
+        const finish = (ok, conflict = false) => {
             if (settled) return;
             settled = true;
-            if (!ok) FCMStore.failed = true;
+            if (!ok && !conflict) FCMStore.failed = true;
             entries.forEach(([k, v]) => {
                 if (ok) {
                     if (v === null) delete FCMStore.committed[k]; else FCMStore.committed[k] = v;
@@ -208,7 +216,7 @@ function storeSetMany(entries) {
                     else delete FCMStore.cache[k];
                 }
             });
-            if (!ok && !FCMStore.warned) {
+            if (!ok && !conflict && !FCMStore.warned) {
                 FCMStore.warned = true;
                 try { alert('⚠️ Speichervorgang fehlgeschlagen. Bitte erneut versuchen.'); } catch (e) {}
             }
@@ -219,7 +227,19 @@ function storeSetMany(entries) {
             tx.oncomplete = () => finish(true);
             tx.onabort = () => finish(false);
             const os = tx.objectStore(FCM_IDB_STORE);
-            entries.forEach(([k, v]) => v === null ? os.delete(k) : os.put(v, k));
+            const write = () => entries.forEach(([k, v]) => v === null ? os.delete(k) : os.put(v, k));
+            if (expectedSlot) {
+                // Check the persisted career inside the same transaction that writes it.
+                const read = os.get(expectedSlot.key);
+                read.onsuccess = () => {
+                    if (isCurrent(read.result ?? null)) {
+                        try { write(); } catch (_) { tx.abort(); }
+                    } else {
+                        finish(false, true);
+                        tx.abort();
+                    }
+                };
+            } else write();
         } catch (e) {
             if (tx) { try { tx.abort(); return; } catch (x) {} }
             finish(false);
@@ -313,7 +333,9 @@ function saveSlotAtomic(id, saveText, gs, opts = {}) {
         const entries = [[slotKey(id), saveText], [SLOT_INDEX_KEY, JSON.stringify(buildSlotIndexWithMeta(meta))]];
         if (opts.activate) entries.push([ACTIVE_SLOT_KEY, id]);
         if (opts.db && !storeGet(DB_KEY_NAME)) entries.push([DB_KEY_NAME, opts.db]);
-        return storeSetMany(entries);
+        const key = slotKey(id);
+        const value = Object.hasOwn(opts, 'expected') ? opts.expected : storeGet(key);
+        return storeSetMany(entries, {key, value});
     });
 }
 function deleteSlot(id) {
@@ -4486,7 +4508,7 @@ function saveGameNow() {
         saveTimer = null;
     }
     const id = sessionSlot;
-    if (!id) return Promise.resolve(false);
+    if (!id || conflictingSlotKeys.has(slotKey(id))) return Promise.resolve(false);
     const revision = saveRevision;
     saveDirty = false;
     let p;
@@ -4497,6 +4519,12 @@ function saveGameNow() {
     }
     const promise = p.then(ok => {
         if (!ok) {
+            if (conflictingSlotKeys.has(slotKey(id))) {
+                saveDirty = false;
+                setStatus(slotConflictMessage);
+                alert(slotConflictMessage);
+                return false;
+            }
             if (revision === saveRevision) saveDirty = true;
             setStatus("⚠️ Speichern fehlgeschlagen – bitte Datei-Backup erstellen!");
             if (!saveWarnedFull) {
@@ -22258,8 +22286,8 @@ function initialize(){
         });
     });
 }
-function checked(ok){
-    if(!ok) throw Error('Speichern fehlgeschlagen. Bitte freien Speicher prüfen.');
+function checked(ok,id=sessionSlot){
+    if(!ok)throw Error(id&&conflictingSlotKeys.has(slotKey(id))?slotConflictMessage:'Speichern fehlgeschlagen. Bitte freien Speicher prüfen.');
 }
 async function flush(){
     if(saveInFlight) await saveInFlight.promise;
@@ -22330,7 +22358,10 @@ async function activate(id, draft){
         initGameWorld();
         managerReminderCache=null;
         const snapshot=dashboard();
-        checked(await saveSlotAtomic(id,serializeGameState(),GameState,{activate:true, origin:draft?'local':undefined}));
+        const current=serializeGameState();
+        checked(await saveSlotAtomic(id,current,GameState,{
+            activate:true, origin:draft?'local':undefined, expected:draft?null:text
+        }),id);
         sessionSlot=id;
         activeNegotiation=null;
         calendarFriendlyOffers=[];
@@ -22459,11 +22490,11 @@ export const core={
                 slot.lastBackup=lastBackup;
                 const ok=await storeSetMany([
                     [slotKey(id),backupSaveText(text,lastBackup)], [SLOT_INDEX_KEY,JSON.stringify(list)]
-                ]);
+                ], {key:slotKey(id),value:current});
                 if(ok&&active)Object.assign(GameState.meta,{roundsSinceBackup:0,lastFileBackup:lastBackup});
                 return ok;
             });
-            checked(await backupCommit);
+            checked(await backupCommit,id);
             return true;
         }finally{
             backupCommit=null;
@@ -22834,6 +22865,7 @@ function preparationIsCurrent(){
     return getEventKey(UI.prepEv)===getEventKey(getNextUserEvent());
 }
 async function advanceCareer() {
+    if(sessionSlot&&conflictingSlotKeys.has(slotKey(sessionSlot)))throw Error(slotConflictMessage);
     requireCareer();
     const now=performance.now();
     if(advancing||backupExportPending||now-lastAdvance<400||liveMatchState||interviewState) {
@@ -23431,6 +23463,7 @@ function playerById(id){return currentPlayerIndex().byId.get(String(id));}
 const saveClubChange=()=>{saveGame();queueMatchUpdate()};
 function requireClubAction(){
     requireCareer();
+    if(conflictingSlotKeys.has(slotKey(sessionSlot)))throw Error(slotConflictMessage);
     if(matchBusy())throw Error('Diese Vereinsaktion ist erst nach der Begegnung möglich.');
 }
 function clubIdentity(clubId){

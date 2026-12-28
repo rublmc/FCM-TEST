@@ -6,12 +6,14 @@ const {createHash}=require('node:crypto');
 const {chromium,webkit}=require('playwright');
 
 const [engine,stadiumZip]=process.argv.slice(2);
-const candidate=path.resolve(process.env.FCM_CANDIDATE_ROOT||'candidates/v4.2.3');
-const mount='/test-v4203/';
+const release=process.env.FCM_RELEASE||'4.2.3';
+const build=process.env.FCM_BUILD||'4203';
+const candidate=path.resolve(process.env.FCM_CANDIDATE_ROOT||'candidates/v'+release);
+const mount='/test-v'+build+'/';
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css',
   '.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const cachePrefix='fcm-test-4203:';
+const cachePrefix='fcm-test-'+build+':';
 const inputFiles=[['database',process.env.FCM_DATABASE||'fixtures/v2.3.0/neutral-database.zip'],
                   ['graphics',process.env.FCM_GRAPHICS||'fixtures/v2.3.0/neutral-graphics.zip'],
                   ['sound','fixtures/v2.3.0/neutral-sound.zip'],['stadiums',stadiumZip]];
@@ -46,7 +48,7 @@ async function currentCache(page) {
   return page.evaluate(async prefix=>(await caches.keys()).filter(key=>key.startsWith(prefix)),cachePrefix);
 }
 async function persisted(page,id) {
-  return page.evaluate(async ({id})=>{
+  return page.evaluate(async ({id,build})=>{
     async function read(name,store,key){
       const db=await new Promise((ok,fail)=>{
         const req=indexedDB.open(name);
@@ -59,8 +61,8 @@ async function persisted(page,id) {
         });
       }finally{db.close();}
     }
-    const save=JSON.parse(await read('fcm27-test-4203','kv','fcm_save_'+id));
-    const packages=await read('fcm27-test-4203-packages','packages');
+    const save=JSON.parse(await read('fcm27-test-'+build,'kv','fcm_save_'+id));
+    const packages=await read('fcm27-test-'+build+'-packages','packages');
     async function digest(value){
       if(value instanceof Blob)value=await value.arrayBuffer();
       return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',value)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -71,7 +73,7 @@ async function persisted(page,id) {
     for(const item of packages)pack.push([item.key,item.manifest.version,
       await digest(new TextEncoder().encode(JSON.stringify(item.data))),item.archive?await digest(item.archive):null]);
     return [await digest(new TextEncoder().encode(JSON.stringify(important))),pack];
-  },{id});
+  },{id,build});
 }
 async function neutralCareer(page) {
   await page.evaluate(()=>document.body.insertAdjacentHTML('beforeend','<input id="qa-package" type="file" hidden>'));
@@ -97,8 +99,12 @@ async function showPanel(page){
 }
 const notice=(page,pattern)=>page.locator('#app-update-status').getByText(pattern)
   .waitFor({timeout:24000}).catch(async error=>{
-    const current=await page.locator('#app-update-status').textContent({timeout:1000}).catch(()=>null);
-    throw Error(error.message+' Status: '+current);
+    const current=await page.evaluate(()=>({
+      status:document.querySelector('#app-update-status')?.textContent,
+      dialog:document.querySelector('#dialog')?.textContent?.trim().slice(0,200),
+      writes:window.qaWrites, revision:document.querySelector('meta[name=qa-revision]')?.content
+    })).catch(()=>null);
+    throw Error(error.message+' Status: '+JSON.stringify(current));
   });
 
 async function main(){
@@ -110,7 +116,7 @@ async function main(){
     const page=await context.newPage();
     page.on('dialog',d=>d.dismiss());
     await page.goto(base+'start.html');
-    await page.locator('.start-brand').getByText('TEST · 4.2.3',{exact:true}).waitFor();
+    await page.locator('.start-brand').getByText('TEST · '+release,{exact:true}).waitFor();
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
     await page.evaluate(name=>caches.open(name),unrelated);
     const id=await neutralCareer(page);
