@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.3 TEST · Manager-Assistent in Entwicklung
+
+Die Erinnerungen verwenden den Kalender der Karriere und die vorhandenen Aufgaben und Nachrichten. Der Umfang umfasst Fan-Termine, Mannschaftstraining, Jugend, Scouting und bestehende Vertragsfristen. Die Fünf-Spiele-Backupregel bleibt bestehen. Für 4.2.4 Finanzbalance, 4.2.5 sportliche Balance und 4.3.0 Stabilität und Performance gilt die später gesondert beauftragte Entwicklung. [Fortschritt](reports/v4.2.3/FORTSCHRITT.md)
+
 ## 4.2.2 · Live veröffentlicht
 
 Der öffentliche Live-Stand `979223d` wurde über HTTPS geprüft. Die Updatefunktion ist unter Einstellungen → App & Offline verfügbar. Live-Speicher, Paketbestände und der Rückfall auf 4.2.1 sind abgesichert. [Live-Bericht und Archiv](reports/v4.2.2/LIVE.md)
