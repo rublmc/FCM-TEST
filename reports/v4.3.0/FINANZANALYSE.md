@@ -25,3 +25,9 @@ Referenz ist der geprüfte TEST-Baum `219814cd0dc12617dd8dcc7c9b802f617ea51753`,
 ## Reproduzierbare Referenzmessung
 
 `finance-season.cjs` übernimmt den Saisonablauf aus 4.2.3 und instrumentiert den Saisonabschluss im Browser. Der Spielekernel im Repository wird dazu nicht verändert. Der Runner lädt das unveränderte DB-Paket über eine nur im Testbrowser abgefangene lokale Route. Die acht Profile werden aus der Datenbank über Liga-ID und Startbudget ausgewählt. Zufallsseed 4300, drei Spielzeiten, identische Managementvorgaben. Ausgabe ausschließlich lokal außerhalb des Repositorys. Der zunächst gemessene Ablösedurchschnitt betrifft die im bestehenden Transfernachrichtenpuffer dokumentierten Fälle.
+
+## Erster bestätigter Rechenfehler
+
+`node reports/v4.3.0/finance-audit.cjs` führt die tatsächlichen Gehaltsfunktionen aus 4.2.3 mit einem neutralen Fall aus. Bei 1.000 € Gehalt und 60 % Anteil des entleihenden Vereins werden in einer regulären Leihe 1.400 € berücksichtigt (400 € beim eigenen verleihenden Verein, 1.000 € beim KI-Entleiher). Bei einer ROW-Leihe ergibt derselbe Fall korrekt 1.000 €. Die Feststellung ist ein Mechaniknachweis, keine Schätzung ihrer Häufigkeit im Saisonlauf.
+
+Historische Referenz: Der Finanztest aus 4.0.0 prüfte vorgemerkte Transfers, Sponsor- und Personalzahlungen, Kredit, Verhandlung, Kalenderbudget, Talentsichtung, Fanbuchung und Präsidiumsreaktion. Diese damaligen Einmaltests bleiben Vergleichsmaterial, decken aber den nachgewiesenen Unterschied bei gewöhnlichen Leihen nicht ab. [Abnahme 4.0.0](../v4.0.0/ABNAHME.md)
