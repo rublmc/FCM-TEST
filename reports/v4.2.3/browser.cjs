@@ -29,7 +29,21 @@ export const qa={
     return fan;
   },
   backupCount(){for(let i=0;i<5;i++)recordOwnMatchForBackup();},
-  activeClub(){return GameState.activeClubId;},
+  async switchClub(){
+    const gs=GameState, id=gs.activeClubId;
+    gs.meta.season='2027/28';
+    gs.meta.currentDate=getPreseasonWeekDate(1);
+    gs.cups.season=gs.meta.season;
+    gs.career={stations:[{clubId:id,club:gs.clubs[id].name,from:'2026/27',to:null,games:34,w:20,d:8,l:6,
+      gf:65,ga:30,seasons:[{season:'2026/27',rank:3,size:18}],titles:[]}],titles:[],dismissal:{clubId:id}};
+    refreshManagerReminders();
+    const offer=getCareerContractOffers()[0];
+    if(!offer)throw Error('Keine Angebote für die Vereinswechselprobe');
+    const result=await acceptCareerOffer(offer.clubId);
+    if(!result.ok)throw Error(result.error);
+    return {from:id,to:GameState.activeClubId,current:GameState.managerReminders.currentClub,
+      foreignActive:GameState.inbox.some(m=>m.reminder?.clubId===id&&m.action)};
+  },
   payload(){return JSON.parse(encodeSaveState(GameState,compactPlayerTuple));},
   periods(){return GameState.managerReminders;},
   contracts(){
@@ -67,12 +81,14 @@ async function main(){
     const context=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844},acceptDownloads:true});
     const errors=[];
     const page=await context.newPage();
-    page.on('pageerror',error=>errors.push(error.message));
+    page.on('response',response=>{if(response.status()>=400&&!response.url().endsWith('favicon.ico'))console.error(response.status(),response.url());});
+    page.on('pageerror',error=>{errors.push(error.message);console.error(error.message);});
     const evalCode=(run,arg)=>page.evaluate(async({source,arg})=>{
       const mod=await import('./kernel.js');
       return Function('mod','arg','return ('+source+')(mod,arg)')(mod,arg);
     },{source:String(run),arg});
     async function create(version){
+      console.log('Quellversion',version);
       await page.goto(base+version+'/');
       await page.locator('[data-action=career]').waitFor();
       return evalCode(async({core,qa})=>{
@@ -217,8 +233,12 @@ async function main(){
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' '+slug);
       }
     }
+    const transfer=await evalCode(({qa})=>qa.switchClub());
+    assert.notEqual(transfer.from,transfer.to);
+    assert.equal(transfer.current,transfer.to);
+    assert.equal(transfer.foreignActive,false);
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({engine,migration:['4.2.0','4.2.2'],widths:6,views:10,backup:true,reminders:true,tabs:true}));
+    console.log(JSON.stringify({engine,migration:['4.2.0','4.2.2'],widths:6,views:10,backup:true,reminders:true,tabs:true,clubSwitch:true}));
   }finally{await browser.close();local.close();local.closeAllConnections();}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

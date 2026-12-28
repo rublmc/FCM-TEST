@@ -6,13 +6,14 @@ const {createHash}=require('node:crypto');
 const {chromium,webkit}=require('playwright');
 
 const [engine,stadiumZip]=process.argv.slice(2);
-const candidate=path.resolve('candidates/v4.2.3');
+const candidate=path.resolve(process.env.FCM_CANDIDATE_ROOT||'candidates/v4.2.3');
 const mount='/test-v4203/';
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css',
   '.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const cachePrefix='fcm-test-4203:';
-const inputFiles=[['database','fixtures/v2.3.0/neutral-database.zip'],['graphics','fixtures/v2.3.0/neutral-graphics.zip'],
+const inputFiles=[['database',process.env.FCM_DATABASE||'fixtures/v2.3.0/neutral-database.zip'],
+                  ['graphics',process.env.FCM_GRAPHICS||'fixtures/v2.3.0/neutral-graphics.zip'],
                   ['sound','fixtures/v2.3.0/neutral-sound.zip'],['stadiums',stadiumZip]];
 const unrelated='fcm-test-independent:preserve';
 let current=candidate, later=false, bad=false, offline=false;

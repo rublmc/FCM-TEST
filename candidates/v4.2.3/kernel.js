@@ -23753,7 +23753,13 @@ Object.assign(clubOps,{
     },
     inboxAction(index){
         if(!sessionSlot)return null;
-        const a=GameState.inbox[index]?.action;
+        const message=GameState.inbox[index];
+        const a=message?.action;
+        if(a?.type==='managerReminder'){
+            const item=GameState.managerReminders?.clubs?.[GameState.activeClubId]?.items?.[a.kind];
+            return message.reminder?.clubId===GameState.activeClubId&&item?.ref===a.ref&&reminderIsDue(item.status)
+                ?{type:a.type,kind:a.kind,ref:a.ref}:null;
+        }
         if(a?.type==='transferOffer')return (GameState.transferOffers||[]).some(o=>o.id===a.offerId&&o.status==='open')?a:null;
         if(a?.type==='intlOffer')return GameState.intl.offers.some(o=>o.nat===a.nat)?a:null;
         if(a?.type==='newspaper')return structuredClone(a);
