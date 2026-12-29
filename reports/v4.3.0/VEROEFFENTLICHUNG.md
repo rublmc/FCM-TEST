@@ -24,3 +24,7 @@
 Kandidatencommit `10d757d2e489504287958206f83887493a46c045`. Start und Browserprobe über [TEST 4300](https://rublmc.github.io/FCM-TEST/test-v4300/) bestanden. [Prüfbericht](TESTBERICHT.md)
 
 Für die persönliche Prüfung am iPhone den TEST-Link in Safari öffnen, zum Home-Bildschirm hinzufügen und einen eigenen JSON-Export als Kopie importieren. Anschließend den Liveticker mit Konferenz, Tabelle und Wechsel prüfen. In der Testkarriere speichern, die App beenden und ohne Verbindung wieder öffnen. Die persönlichen Originaldatenpakete werden lokal importiert. Die LIVE-Freigabe folgt als eigener Schritt nach dieser Prüfung.
+
+## Nachbesserung 4300
+
+Das aktualisierte Archiv enthält 37 bytegleich wiederhergestellte Programmdateien. SHA-256 `2006eb903f59547c43b4dd9715586ebafc809682d78dea6040c46d937e8b0912`. Build, Manifest-Identität, Datenbanken und Worker-Scope bleiben 4300. Der neue Worker nutzt eine aktualisierte Cache-Revision. Der vorherige TEST-Stand bleibt über Kandidatencommit `10d757d` reproduzierbar.

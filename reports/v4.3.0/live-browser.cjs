@@ -134,6 +134,16 @@ export const qa = {
         .filter(node=>node.scrollWidth>node.clientWidth+1).map(node=>node.className));
       assert.deepEqual(overflowing,[],'Horizontale Überbreite bei '+width);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite bei '+width);
+      const geometry=await page.locator('.live-pitch').evaluate(pitch=>{
+        const box=pitch.getBoundingClientRect();
+        const slots=[...pitch.querySelectorAll('.shirt-player')].map(node=>node.getBoundingClientRect());
+        const outside=slots.some(r=>r.left<box.left-1||r.right>box.right+1||r.top<box.top-1||r.bottom>box.bottom+1);
+        const overlap=slots.some((a,i)=>slots.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&
+          Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1));
+        return {outside,overlap};
+      });
+      assert.deepEqual(geometry,{outside:false,overlap:false},'Spielfeldgeometrie bei '+width);
+
     }
     const original=await read();
     const bench=original.bench.findIndex(Boolean);
