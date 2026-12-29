@@ -26,7 +26,12 @@ seed_extension() {
   local prefix=$1 profile=$2 root=$3
   local compact=$FCM_COMPACT_RESULTS_DIR/$prefix-$profile
   local checkpoint=$FCM_RESULTS_DIR/$prefix-$profile.checkpoint
-  [[ ! -e "$checkpoint" && ! -e "$FCM_RESULTS_DIR/$prefix-$profile.json" ]] || return 0
+  local result=$FCM_RESULTS_DIR/$prefix-$profile.json
+  [[ ! -e "$checkpoint" ]] || return 0
+  if [[ -f "$result" ]] && FCM_CANDIDATE="$root" FCM_SEASON_RESULT="$result" \
+      node reports/v4.3.0/finance-season.cjs "$profile" "${FCM_ENGINE:-chromium}" --reuse; then
+    return 0
+  fi
   FCM_CANDIDATE="$root" FCM_SEASONS=3 FCM_MATRIX_RESTART_EACH_SEASON=0 FCM_SEASON_RESULT="$compact.json" \
     node reports/v4.3.0/finance-season.cjs "$profile" "${FCM_ENGINE:-chromium}" --reuse || return 1
   node - "$compact" "$checkpoint" <<'JS'
