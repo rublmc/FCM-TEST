@@ -3,3 +3,9 @@
 29.12.2026. Branch `dev/v4.3.1` auf `c57fb90` angelegt. [Soll-Ist-Matrix](SOLL-IST.md) liegt vor. Getrennte Folgebranches sind erst nach den jeweiligen Abnahmen vorgesehen.
 
 Als Nächstes vorhandene 4300-Messdaten nach Liga und Einnahmentyp auswerten, die Gehaltsreserve bei Leihverträgen anhand eines gezielten Falls verifizieren und die Projekt-Förderung mit bestehenden Buchungswegen verbinden. LIVE bleibt 4203.
+
+Der isolierte Kandidat und erste gezielte Prüfungen sind umgesetzt. Die Transferreserve verwendet die Vertragsquote eingehender und ausgehender Leihen. Ein Index für verleihende Vereine vermeidet einen Weltkaderdurchlauf pro Transferanfrage. Das Fan-Angebot erscheint im vorhandenen Posteingang. Der Zuschuss wird als direkte Beteiligung an einem tatsächlich gestarteten NLZ-Ausbau verrechnet. Die KI-Abrechnung berücksichtigt vergleichbare Zuschüsse ausschließlich bei bestehenden Entwicklungsausgaben, einschließlich der vorhandenen ROW-Abrechnung. Gegenleistungen und Förderstatus müssen in der breiteren Matrix noch geprüft werden.
+
+Die Originaldatenbank-Stichprobe auf 4.3.0 untersuchte 21 Erstligen und 350 Vereine bei mittlerem Ligaplatz. Der Kalibrierungsmedian liegt in 17 Erstligen auf der Untergrenze 0,5. England, Italien, Spanien und Saudi-Arabien lagen darüber. Die Untergrenze nivelliert einen Teil der Unterschiede. Eine Änderung der Geldformel erfolgt erst nach Bewertung von Gehältern, Einnahmen und Liquidität gemeinsam. Der rohe Tarif und die aktuelle Kalibrierung bleiben für den ersten Vergleich unverändert.
+
+Der gepaarte Runner übernimmt Seed und Managementstrategie als Parameter. Optionale Prüfstände enthalten nach jedem vollständig abgeschlossenen Zwischenjahr den Spielstand, den Zufallsgeneratorzustand und die bisherige Messung. Die Dateizuordnung prüft Engine, Profil, Strategie sowie Kernel- und Paketsumme. Der Prüfstand wird lokal atomar ersetzt. Eine praktische Wiederaufnahmeprobe steht aus.

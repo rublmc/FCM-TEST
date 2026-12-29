@@ -1,22 +1,39 @@
 const {chromium,webkit}=require('playwright');
-// Use neutral ROW data and the existing full season runner.
+// Run the existing full season simulation with authorized local data.
 const engine=process.argv[3]||'chromium';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const {createHash}=require('node:crypto');
 const base=process.env.BASE||'http://127.0.0.1:4181/';
 const root=path.resolve(process.env.FCM_CANDIDATE||'candidates/v4.2.3');
 const seasons=Number(process.env.FCM_SEASONS||3);
+const seed=Number(process.env.FCM_SEED||4300);
+const strategy=process.env.FCM_STRATEGY||'passive';
+if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(seasons)||seasons<1||
+   !['passive','sustainable','balanced','ambitious'].includes(strategy))throw Error('Ungültige Testparameter');
 const profiles=[['DE','bl1','fcb'],['EN','en1','rich'],['DE','bl1','middle'],['DE','bl1','small'],
   ['DE','bl2','middle'],['DE','de3','middle'],['NO','no1','middle'],['BR','br1','middle']];
 const profile=profiles[Number(process.argv[2]||1)-1];
 if(!profile||!process.env.FCM_DATABASE)throw Error('Profil 1–8 und FCM_DATABASE erforderlich.');
 const packageBytes=fs.readFileSync(process.env.FCM_DATABASE);
-const result={engine,profile,seed:4300,checkpoints:[],matches:[],clubActions:[],seasons:[],exceptions:[],finance:[]};
+const kernel=fs.readFileSync(root+'/kernel.js','utf8');
+const hash=value=>createHash('sha256').update(value).digest('hex');
+const identity={engine,profile,seed,strategy,kernel:hash(kernel),database:hash(packageBytes)};
+const checkpointFile=process.env.FCM_MATRIX_CHECKPOINT;
+const checkpoint=checkpointFile&&fs.existsSync(checkpointFile)?JSON.parse(fs.readFileSync(checkpointFile,'utf8')):null;
+if(checkpoint){
+  assert.deepEqual(checkpoint.identity,identity,'Prüfstand gehört zu einem anderen Paar');
+  assert(checkpoint.result.seasons.length<seasons,'Prüfstand hat das Testziel bereits erreicht');
+  assert.equal(checkpoint.result.exceptions.length,0);
+}
+const result=checkpoint?.result??{engine,profile,seed,strategy,identity,checkpoints:[],matches:[],clubActions:[],seasons:[],exceptions:[],finance:[]};
 const runner=`
 let qaFinance=[];
-export async function playSeason(){
-    Math.random=(()=>{let x=${result.seed};return ()=>((x=Math.imul(x,1664525)+1013904223>>>0)/4294967296)})();
+export async function playSeason(resume){
+    const strategy=${JSON.stringify(strategy)};
+    let rng=${seed};
+    Math.random=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
     Date.now=()=>1783339200000;
     await core.install(await (await fetch('/qa-database.zip')).blob(),'database');
     const [country,league,pick]=${JSON.stringify(profile)};
@@ -25,17 +42,52 @@ export async function playSeason(){
     await core.preference('preTalk',false);
     await core.preference('matchPrep','co');
     await core.preference('weekPlan','co');
-    const d=core.prepare(1), db=PackageStore.all().find(p=>p.manifest.packageType==='database').data;
-    const clubs=Object.values(db.clubs).filter(c=>c.leagueId===league&&assertPlayableClub(c,db.leagues))
-      .sort((a,b)=>a.budget-b.budget||a.id.localeCompare(b.id));
-    const club=pick==='small'?clubs[0]:pick==='rich'?clubs.at(-1):pick==='middle'?clubs[Math.floor(clubs.length/2)]:clubs.find(c=>c.id===pick);
-    if(!club)throw Error('Kein Verein für Profil');
-    await d.create('Finanzreferenz',[country],country,club.id);
-    GameState.intl.offerSeed=${result.seed};
+    if(resume){
+      const id=await core.import(new File([resume.save],'Fortsetzbarer Prüfstand.json'));
+      await core.open(id);
+      rng=resume.rng;
+    }else{
+      const d=core.prepare(1), db=PackageStore.all().find(p=>p.manifest.packageType==='database').data;
+      const clubs=Object.values(db.clubs).filter(c=>c.leagueId===league&&assertPlayableClub(c,db.leagues))
+        .sort((a,b)=>a.budget-b.budget||a.id.localeCompare(b.id));
+      const club=pick==='small'?clubs[0]:pick==='rich'?clubs.at(-1):pick==='middle'?clubs[Math.floor(clubs.length/2)]:clubs.find(c=>c.id===pick);
+      if(!club)throw Error('Kein Verein für Profil');
+      await d.create('Finanzreferenz',[country],country,club.id);
+      GameState.intl.offerSeed=${seed};
+    }
     await core.preference('coLineup',true);
     let currentSeason=GameState.meta.season;
-    let completed=0;
+    let completed=resume?.completed||0;
     let opening=null;
+    let managementSeason;
+    function manage() {
+      if(strategy==='passive')return;
+      if(managementSeason!==GameState.meta.season){
+        managementSeason=GameState.meta.season;
+        clubOps.action('ticket',strategy==='ambitious'?'43':strategy==='balanced'?'29':'23');
+        for(const entry of clubOps.sponsors().slots){
+          if(entry.deal||!entry.offers.length)continue;
+          const offer=entry.offers.slice().sort((a,b)=>b.perMatch-a.perMatch)[0];
+          clubOps.decide('sponsor',entry.id,offer.id);
+          const deal=clubOps.negotiation();
+          if(deal?.status==='open'){
+            const values=Object.fromEntries(deal.form.map(f=>[f.key,String(f.initial)]));
+            clubOps.submit(values);
+          }
+        }
+      }
+      const club=GameState.clubs[GameState.activeClubId];
+      const offer=club.fanFunding?.offer;
+      if(strategy==='sustainable'&&offer?.status==='offered'){
+        clubOps.action('fan-funding-accept',offer.id);
+      }
+      const facility=clubOps.academy().facility;
+      if(!facility.build&&facility.next&&!facility.blocked){
+        const share=strategy==='ambitious'?.45:strategy==='balanced'?.22:.12;
+        if(facility.contribution||facility.next.cost<club.budget*share)
+          clubOps.action('nlz','');
+      }
+    }
     const snapshot=(measureSize=false)=>{
       const club=GameState.clubs[GameState.activeClubId];
       const lid=club.leagueId;
@@ -67,13 +119,19 @@ export async function playSeason(){
       if(!reminderPreferences(GameState.managerReminders).enabled)throw Error('Erinnerungen sind deaktiviert');
       const report=GameState.matchReports||[];
       if(new Set(report.map(r=>r.key)).size!==report.length)throw Error('Doppelte Archivbuchung');
-      return {season:GameState.meta.season,date:GameState.meta.currentDate,matchday:GameState.meta.matchday,row,
+      const funding=measureSize?{
+        offer:club.fanFunding?.offer?.status||null,
+        managerPaid:GameState.fanFundingManager?.paid||0,
+        nativePaid:peers.reduce((sum,c)=>sum+(c.fanFunding?.paid||0),0),
+        rowPaid:participatingRowClubs().reduce((sum,c)=>sum+(c.fanFunding?.paid||0),0)
+      }:undefined;
+      return {season:GameState.meta.season,date:GameState.meta.currentDate,matchday:GameState.meta.matchday,row,funding,
         fixtures:matches.length,processed:results.length,clubCount:Object.keys(GameState.clubs).length,players:ids.size,budget:club.budget, reputation:intlReputation(), activeOffers:GameState.intl.offers.map(o=>o.nat), offered:GameState.intl.offerHistory?.offered||[],
         reminders:keys.length,openReminders:tasks.length,placement:standings.findIndex(r=>r.clubId===club.id)+1, news:GameState.inbox.length,bytes:measureSize?serializeGameState().length:undefined,
         competitions:Object.values(GameState.cups.comps).map(c=>[c.name,c.rounds.filter(r=>r.played).length])};
     };
     let previousState;
-    for(let n=0;n<3000;n++){
+    for(let n=0;n<Math.max(3000,350*${seasons});n++){
       if(interviewState||GameState.natCtx)throw Error('Pflichtentscheidung offen: '+UI.currentView);
       if(GameState.meta.season!==currentSeason){
         const end=snapshot(true);
@@ -88,6 +146,7 @@ export async function playSeason(){
         if(completed===${seasons}){await window.seasonLog('end',end);return;}
         currentSeason=GameState.meta.season;
         opening=reloaded;
+        if(${Boolean(checkpointFile)})await window.seasonLog('checkpointState',{save:serializeGameState(),rng,completed});
       }
       if(UI.currentView==='trainer'){
         const offers=matchOps.careerOffers();
@@ -97,6 +156,7 @@ export async function playSeason(){
         await window.seasonLog('club',{action:'Vorhandenes Trainerangebot angenommen',club:offer.name});
       }
       if(GameState.pendingCelebrations?.length)matchOps.dismissCelebration();
+      manage();
       const elapsed=GameState.meta.tick||0;
       if(!getLineupStatus().ok)team.tactic('auto');
       previousState=snapshot();
@@ -128,6 +188,12 @@ export async function playSeason(){
   try{
     const context=await browser.newContext({serviceWorkers:'block'});
     await context.exposeBinding('seasonLog',(_,kind,data)=>{
+      if(kind==='checkpointState'){
+        const temp=checkpointFile+'.tmp';
+        fs.writeFileSync(temp,JSON.stringify({identity,result,resume:data}),{mode:0o600});
+        fs.renameSync(temp,checkpointFile);
+        return;
+      }
       console.log(kind,JSON.stringify(data));
       if(kind==='match')result.matches.push(data);
       else if(kind==='club')result.clubActions.push(data);
@@ -138,11 +204,11 @@ export async function playSeason(){
       else result.checkpoints.push(data);
     });
     await context.route('**/qa-database.zip',route=>route.fulfill({contentType:'application/zip',body:packageBytes}));
-    const kernel=fs.readFileSync(root+'/kernel.js','utf8');
     const hook=`function postSeasonFinanceReport() {
         const f=ensureFinanceLedger(), qaClub=GameState.clubs[GameState.activeClubId], squad=getClubPlayers();
         const fees=(GameState.transferNews||[]).filter(t=>t.season===GameState.meta.season&&Number.isFinite(t.fee)&&t.fee>0).map(t=>t.fee);
         qaFinance.push({season:f.season,club:qaClub.id,league:qaClub.leagueId,opening:f.openingBalance,closing:qaClub.budget,
+          debt:GameState.credit?.active?.remaining||0,grant:qaClub.fanFunding?.paid||0,
           incomes:{...f.incomeItems},expenses:{...f.expenseItems},summary:buildSeasonFinanceSummary(),
           squadValue:squad.reduce((sum,p)=>sum+calculateMarketValue(p),0),
           meanSalary:squad.reduce((sum,p)=>sum+(p.salary||0),0)/Math.max(1,squad.length),
@@ -155,11 +221,11 @@ export async function playSeason(){
     page.on('dialog',d=>{console.log('decision',d.message());d.type()==='confirm'?d.accept():d.dismiss()});
     await page.goto(base);await page.waitForSelector('[data-action=career]');
     // During the long loop the adapter still dispatches events; only the UI projection is disabled.
-    await page.evaluate(async()=>{
+    await page.evaluate(async resume=>{
       window.addEventListener('fcm-match',e=>e.stopImmediatePropagation(),true);
       window.addEventListener('fcm-inbox',e=>e.stopImmediatePropagation(),true);
-      const {playSeason}=await import('./kernel.js');await playSeason();
-    });
+      const {playSeason}=await import('./kernel.js');await playSeason(resume);
+    },checkpoint?.resume??null);
     assert(result.end);
     assert.equal(result.seasons.length,seasons);
     assert.equal(result.finance.length,seasons);

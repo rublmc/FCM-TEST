@@ -2,7 +2,7 @@
 
 ## Aktuelle Entwicklung · 4.3.1 TEST / 4301 · 29.12.2026
 
-GitHub-Stand bestätigt. Branch `dev/v4.3.1` auf `c57fb90`. LIVE 4.2.3 bei `3ebce06`, veröffentlichter TEST 4.3.0 bei Pages `41b7024`. Die Soll-Ist-Matrix ist erstellt. Keine neue technische Abnahme. Nächster Schritt ist der gezielte Finanzbefund und die Förderung über bestehende Projekt- und Buchungspfade. Reihenfolge 4.3.1, 4.3.2, 4.3.3 mit separater technischer Abnahme. [Soll-Ist](reports/v4.3.1/SOLL-IST.md) · [Fortschritt](reports/v4.3.1/FORTSCHRITT.md)
+GitHub-Stand bestätigt. Branch `dev/v4.3.1` auf `c57fb90`. LIVE 4.2.3 bei `3ebce06`, veröffentlichter TEST 4.3.0 bei Pages `41b7024`. Die Soll-Ist-Matrix ist erstellt. Der isolierte Kandidat korrigiert die Zuordnung der Leihanteile zur KI-Transferreserve und bietet zweckgebundene Fan-Förderung über den Posteingang. Erste Browserprüfungen in Chromium und WebKit bestanden. Die neue Paket- und Spielstandprobe, Förderkalibrierung, reproduzierbare Wiederaufnahme sowie vollständige Vergleichsmatrix stehen aus. Reihenfolge 4.3.1, 4.3.2, 4.3.3 mit separater technischer Abnahme. [Soll-Ist](reports/v4.3.1/SOLL-IST.md) · [Fortschritt](reports/v4.3.1/FORTSCHRITT.md)
 
 ## Aktueller TEST-Stand · 4.3.0 · Build 4300
 
