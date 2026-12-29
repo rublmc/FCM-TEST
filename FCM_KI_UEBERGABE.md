@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuell · 4.3.2 TEST · Build 4302 · 29.12.2026
+
+`dev/v4.3.2` baut auf dem technisch abgenommenen TEST 4.3.1 auf. Archivierter Referenzcommit `b43b5a887c38c494099d99bc56d300c587b63b5a`, letzter gesicherter 4.3.1-Auslieferungsbericht `8143538`. Belegte Korrekturen betreffen die nötige Positionsbesetzung beim Verkäufer und die Bewertung bezahlbarer ROW-Leihen. Der gezielte Vergleichstest ist bestanden. Nächster Schritt sind sportliche Vergleichsläufe mit drei Seeds, danach Auswertung, Browserregression und Migration. [Soll-Ist](reports/v4.3.2/SOLL-IST.md) · [Fortschritt](reports/v4.3.2/FORTSCHRITT.md) · [Übergabe](reports/v4.3.2/UEbergabe.md)
+
 ## Aktuell · 4.3.1 TEST · Build 4301
 
 Die komplette Finanzmatrix ist technisch abgeschlossen. Acht Dreisaisonpaare und drei verlängerte Paare mit 10, 5 und 5 Saisons wurden mit Originaldatenbank 2.0.3 geprüft. Der Code-Pin ist `8d271c56ac2f6b20804eff644fd05b32c9f7876f`. Das Programmarchiv `backups/FC_Manager_27_v4.3.1.zip` wurde vollständig entpackt und dateigenau geprüft. SHA-256 `7f2e6f3f26e45787fafc6c604fe9f75bd7d3eac62c1e68524a1e6e14cd1908e0`. Der isolierte Pages-Pfad `test-v4301/` ist unter `b978ef7` ausgeliefert. HTTPS-Dateiabgleich, ZIP-Download und Offline-Wiederaufnahme sind in Chromium und WebKit bestätigt. Nächster Schritt ist die sportliche Bestandsanalyse auf `dev/v4.3.2`. LIVE bleibt 4.2.3. [Finanzprüfung](reports/v4.3.1/FINANZANALYSE.md) · [Auslieferung](reports/v4.3.1/VEROEFFENTLICHUNG.md)

@@ -12,6 +12,7 @@ const seed=Number(process.env.FCM_SEED||4300);
 const strategy=process.env.FCM_STRATEGY||'passive';
 const restartEachSeason=process.env.FCM_MATRIX_RESTART_EACH_SEASON==='1';
 const seedInitialNational=process.env.FCM_MATRIX_SEED_INITIAL_NATIONAL==='1';
+const sportsAudit=process.env.FCM_SPORTS_AUDIT==='1';
 if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(seasons)||seasons<1||
    !['passive','sustainable','balanced','ambitious'].includes(strategy))throw Error('Ungültige Testparameter');
 const profiles=[['DE','bl1','fcb'],['EN','en1','rich'],['DE','bl1','middle'],['DE','bl1','small'],
@@ -22,7 +23,7 @@ const packageBytes=fs.readFileSync(process.env.FCM_DATABASE);
 const kernel=fs.readFileSync(root+'/kernel.js','utf8');
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const identity={engine,profile,seed,strategy,kernel:hash(kernel),database:hash(packageBytes),
-  ...(seedInitialNational?{initialNationalSeed:seed}:{})};
+  ...(seedInitialNational?{initialNationalSeed:seed}:{}),...(sportsAudit?{sportsAudit:true}:{})};
 const randomNationalStart='t.offerSeed ?? crypto.getRandomValues(new Uint32Array(1))[0]';
 if(seedInitialNational)assert(kernel.includes(randomNationalStart),'Start der Nationaltrainerfolge nicht gefunden');
 const testKernel=seedInitialNational?kernel.replace(randomNationalStart,'t.offerSeed ?? '+seed):kernel;
@@ -71,6 +72,45 @@ let resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??c
 delete result.end;
 const runner=`
 let qaFinance=[];
+function qaSportSnapshot() {
+    const table = Object.fromEntries(Object.keys(GameState.schedule).map(leagueId=>[leagueId,
+      computeLeagueStandings(leagueId).map(row=>[row.clubId,row.points,row.gf,row.ga])]));
+    let matches=0, goals=0, draws=0, rankedDecisions=0, outsiderWins=0;
+    const expected=GameState.aiWorld?.expect||{};
+    for (const [leagueId,schedule] of Object.entries(GameState.schedule)) {
+      const gap=Math.ceil((table[leagueId]?.length||0)/3);
+      for (const day of schedule.matchdays||[]) for (const match of day.matches||[]) {
+        const {homeId,awayId,homeGoals,awayGoals}=match;
+        if (!Number.isFinite(homeGoals)||!Number.isFinite(awayGoals)) continue;
+        matches++; goals+=homeGoals+awayGoals;
+        if (homeGoals===awayGoals) {draws++;continue;}
+        const homeRank=expected[homeId]?.rank, awayRank=expected[awayId]?.rank;
+        if (!Number.isInteger(homeRank)||!Number.isInteger(awayRank)||Math.abs(homeRank-awayRank)<gap) continue;
+        rankedDecisions++;
+        if (homeGoals>awayGoals ? homeRank>awayRank : awayRank>homeRank) outsiderWins++;
+      }
+    }
+    const clubs=new Set([...Object.keys(GameState.clubs),...Object.keys(GameState.worldClubs||{})]);
+    const squads=new Map([...clubs].map(id=>[id,0]));
+    const ages={}, ratings={}, potentialByAge={};
+    let generatedYouth=0;
+    for (const p of GameState.players) {
+      if (!clubs.has(p.clubId)) continue;
+      squads.set(p.clubId,squads.get(p.clubId)+1);
+      const age=Math.floor(p.age),rating=Math.round(p.rating*10);
+      if (!Number.isFinite(age)||!Number.isFinite(rating)) throw Error('Ungültiger Spieler im Saisonaudit');
+      ages[age]=(ages[age]||0)+1;ratings[rating]=(ratings[rating]||0)+1;
+      if (p.isRegen&&age<=21) generatedYouth++;
+      if (age<=21&&Number.isFinite(p.pot)){
+        const key=Math.round(p.pot*10);potentialByAge[key]=(potentialByAge[key]||0)+1;
+      }
+    }
+    return {table,matches,goals,draws,rankedDecisions,outsiderWins,ages,ratings,potentialByAge,generatedYouth,
+      squadSizes:[...squads],reputation:Object.fromEntries([...clubs].map(id=>[id,getClubReputation(id)])),
+      cups:Object.values(GameState.cups?.comps||{}).map(c=>[c.id,c.winner??null]),
+      academy:(GameState.youthAcademy?.players||[]).map(p=>[p.age,p.rating,p.pot]),
+      recentTransfers:(GameState.transferNews||[]).filter(t=>t.season===GameState.meta.season).map(t=>[t.fromId,t.toId,t.age,t.pos,t.fee])};
+}
 export async function playSeason(resume){
     const strategy=${JSON.stringify(strategy)};
     let rng=${seed};
@@ -258,7 +298,8 @@ export async function playSeason(resume){
             incomes:{...f.incomeItems},expenses:{...f.expenseItems},summary:buildSeasonFinanceSummary(),
             squadValue:squad.reduce((sum,p)=>sum+calculateMarketValue(p),0),
             meanSalary:squad.reduce((sum,p)=>sum+(p.salary||0),0)/Math.max(1,squad.length),
-            meanRecordedFee:fees.length?fees.reduce((sum,f)=>sum+f,0)/fees.length:null,recordedFeeCount:fees.length});
+            meanRecordedFee:fees.length?fees.reduce((sum,f)=>sum+f,0)/fees.length:null,recordedFeeCount:fees.length,
+            ${sportsAudit?'sports:qaSportSnapshot()':''}});
       `;
       assert(kernel.includes('function postSeasonFinanceReport() {'));
       await context.route('**/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:testKernel.replace('function postSeasonFinanceReport() {',hook)+runner}));
