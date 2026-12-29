@@ -2,6 +2,10 @@
 
 ## Aktuell · 4.3.2 TEST · Build 4302 · 29.12.2026
 
+### Technischer Prüfstand · 29.12.2026
+
+Alle drei Sportpaare und die passive 4302-Kontrolle sind ausgewertet. Das wiederhergestellte Profil 4 verwendet in beiden Varianten dieselbe verifizierte Startkopie. Der Finanzprüfer für beide 4302-Läufe bestätigte gültige Vereinsstände bei 881 Vereinen. Die validierte Browserregression aus dem vorherigen Stand gilt für den unveränderten Kandidaten `d75d6cab897d07321b6f882e8894955e87cd8d8c`. Das Programm-ZIP ist geprüft. Die HTTPS-Auslieferung über den separaten Pfad und die öffentliche Browserprobe folgen. LIVE bleibt 4.2.3. [Prüfbericht](reports/v4.3.2/TESTBERICHT.md) · [Auslieferung](reports/v4.3.2/VEROEFFENTLICHUNG.md)
+
 ### Wiederaufnahme · 29.12.2026
 
 Remote-Ausgangspunkt `f8861fa0b8ebe952e918587298fc6d96b6911907`. Die bestätigten Sportvergleiche für Profile 1 und 6 bleiben gültig. Im aktuellen Arbeitsbereich fehlen die privaten 4302-Ergebnisse und der frühere 4301-Saison-3-Prüfstand für Profil 4. Datenbank 2.0.3 ist lokal vorhanden und SHA-256-geprüft. Der fehlende 4301-Startstand für Profil 4 ist mit Seed 4319 auf dem archivierten Kandidaten `b43b5a8` nach drei fehlerfreien Spielzeiten wiederhergestellt und lokal mit SHA-256 gesichert. Das nachhaltige 4301/4302-Paar ist aus derselben Kopie vollständig ausgewertet. Der Finanzprüfer für 4302 bestätigte 881 gültige Vereinsstände. Die passive Kontrolle läuft aus derselben Kopie. Der Produktionskandidat bleibt `d75d6ca`. Aktive Pfade und nächste Prüfungen stehen im [Fortschritt](reports/v4.3.2/FORTSCHRITT.md). Technische Abnahme und TEST-Auslieferung stehen aus.
