@@ -1,6 +1,6 @@
 # Finanzvergleich 4300/4301 · aktiver Prüfstand
 
-Der erste Vergleich verwendet den veröffentlichten Referenzbaum aus `10d757d` und den 4301-Codebaum aus `dfd410e3a37b9760284530cd8b61e1cc97c15fd3`. Der erste Pin `d34cd00` wurde vor dem ersten Kandidatenlauf ersetzt. Die bereits gestarteten 4300-Referenzen und ihre Prüfsummen blieben unverändert. Beide Varianten verwenden die unveränderte Originaldatenbank 2.0.3. Die Startvereine werden mit den bestehenden Profilregeln im Runner gewählt. Die ROW-Vereine laufen im Hintergrund in allen acht Profilen mit. Die vorhandenen passiven 4300-Läufe mit Seed 4300 sind historische Vergleichsdaten und bleiben erhalten.
+Der erste Vergleich verwendet den veröffentlichten Referenzbaum aus `10d757d` und den 4301-Codebaum aus `8d271c56ac2f6b20804eff644fd05b32c9f7876f`. Die Vorstände `d34cd00` und `dfd410e` wurden vor dem ersten Kandidatenlauf ersetzt. Die bereits gestarteten 4300-Referenzen und ihre Prüfsummen blieben unverändert. Beide Varianten verwenden die unveränderte Originaldatenbank 2.0.3. Die Startvereine werden mit den bestehenden Profilregeln im Runner gewählt. Die ROW-Vereine laufen im Hintergrund in allen acht Profilen mit. Die vorhandenen passiven 4300-Läufe mit Seed 4300 sind historische Vergleichsdaten und bleiben erhalten.
 
 | Profil | Startkonstellation | Seed | Management |
 | --- | --- | --- | --- |

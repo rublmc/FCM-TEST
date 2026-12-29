@@ -6,6 +6,7 @@ const {createHash}=require('node:crypto');
 const {chromium,webkit}=require('playwright');
 
 const [engine,stadiumZip]=process.argv.slice(2);
+const missingAbortEvent=process.argv.includes('--missing-abort-event');
 const release=process.env.FCM_RELEASE||'4.2.3';
 const build=process.env.FCM_BUILD||'4203';
 const candidate=path.resolve(process.env.FCM_CANDIDATE_ROOT||'candidates/v'+release);
@@ -110,7 +111,7 @@ const notice=(page,pattern)=>page.locator('#app-update-status').getByText(patter
     const current=await page.evaluate(()=>({
       status:document.querySelector('#app-update-status')?.textContent,
       dialog:document.querySelector('#dialog')?.textContent?.trim().slice(0,200),
-      writes:window.qaWrites, revision:document.querySelector('meta[name=qa-revision]')?.content
+      writes:window.qaWrites, warnings:window.qaSaveWarnings, revision:document.querySelector('meta[name=qa-revision]')?.content
     })).catch(()=>null);
     throw Error(error.message+' Status: '+JSON.stringify(current));
   });
@@ -152,7 +153,7 @@ async function main(){
 
     await page.locator('[data-action=app-check]').click();
     await notice(page,/steht zur Installation bereit/);
-    await page.evaluate(async()=>{
+    await page.evaluate(async suppressEvent=>{
       const {core}=await import('./kernel.js');
       if(!core.current)throw Error('Kein Spielstand für die Schreibfehlerprüfung geöffnet.');
       const put=IDBObjectStore.prototype.put;
@@ -167,12 +168,13 @@ async function main(){
       IDBObjectStore.prototype.put=function(value,key){
         if(typeof key==='string'&&key.startsWith('fcm_save_')){
           window.qaWrites++;
+          if(suppressEvent)this.transaction.onabort=null;
           throw Error('QA-Schreibfehler');
         }
         return put.call(this,value,key);
       };
       window.restoreQaWrite=()=>{IDBObjectStore.prototype.put=put;window.alert=alert;};
-    });
+    },missingAbortEvent);
     await page.locator('[data-action=app-install]').click();
     await notice(page,/Speichern fehlgeschlagen/);
     assert(await page.evaluate(()=>window.qaWrites>0&&window.qaSaveWarnings>0));
@@ -199,7 +201,7 @@ async function main(){
     await cached.locator('[data-action=continue]').click();
     await cached.locator('.club-hero').waitFor();
     assert.deepEqual(await persisted(cached,id),before);
-    console.log(JSON.stringify({engine,previousCareer:true,packages:4,updateCheck:true,corruptionRejected:true,
+    console.log(JSON.stringify({engine,previousCareer:true,packages:4,updateCheck:true,corruptionRejected:true,missingAbortEvent,
       saveFailureRejected:true,otherTabRejected:true,successfulReload:true,offline:true}));
   }finally{await browser.close();server.close();server.closeAllConnections();}
 }
