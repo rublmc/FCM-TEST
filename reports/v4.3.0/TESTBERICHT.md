@@ -99,3 +99,7 @@ Die technische TEST-Abnahme stützt sich auf die vollständige Matrix, die lokal
 | LIVE und iPhone | LIVE-Head separat bei `3ebce06343165785121df31ec5dd409daf975da7` bestätigt. Die persönliche Abnahme am physischen iPhone steht aus. |
 
 Getesteter Kandidatencommit `10d757d2e489504287958206f83887493a46c045`. Pages-Commit `41b702421ade222ff9f44dc0903ef250d40f06c8`. Die Finanzbeobachtungen im Langzeitlauf und die Grenzen der Stichprobe stehen im Abschnitt zur vollständigen Originalmatrix.
+
+## Nachbesserung nach persönlicher iPhone-Abnahme
+
+Referenz ist der veröffentlichte Kandidat `10d757d`. Die normale Aufstellung benutzte die gemeinsame Positionsprojektion. Im ausgelieferten Liveticker ersetzte eine zweite Liste diese Daten und berücksichtigte nur direkt vorhandene Positionsfelder. Dadurch fehlten Positionen, die die vorhandene Aufstellung aus anderen bestehenden Datenquellen erhält. Die Live-Ansicht verwendete außerdem den ausgeschriebenen Namen statt der Kurzform. Der Kandidat liest dieselbe Aufstellungsprojektion für Namen und Positionen. Die bestehenden Spieler- und Simulationsdaten werden dadurch nicht neu berechnet. Die Browser-Nachprüfung läuft.

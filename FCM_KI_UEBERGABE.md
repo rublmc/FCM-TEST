@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.3.0 TEST · Nachbesserung nach iPhone-Abnahme
+
+Michi meldete 11 bestandene ursprüngliche Prüfpunkte und vier nötige Darstellungskorrekturen. Der 4300-Kandidat vereinheitlicht Spielerpositionen und Namen, verwendet die Ergebniszellen in der Konferenz und zeigt die Vereine der Livetabelle über Wappen. Build und Speicherkennungen bleiben 4300. Die gezielten Browserprüfungen laufen. Anschließend erst das aktualisierte ZIP und den TEST-Pfad bereitstellen. LIVE-Freigabe steht aus. [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
+
 ## Aktueller TEST-Stand · 4.3.0 · Build 4300
 
 Technisch abgenommen und über FCM-TEST ausgeliefert. Der [öffentliche TEST-Kandidat](https://rublmc.github.io/FCM-TEST/test-v4300/) entspricht dem geprüften Code-Baum `546be26` und dem archivierten Kandidatencommit `10d757d2e489504287958206f83887493a46c045`. TEST-Pages-Commit `41b702421ade222ff9f44dc0903ef250d40f06c8`. [GitHub-Actions-Lauf 52400963849](https://github.com/rublmc/FCM-TEST/actions/runs/52400963849)

@@ -7,3 +7,9 @@
 - Ein veraltetes Karrierefenster kann einen inzwischen gesicherten Spielstand nicht überschreiben. Die beiden Browserprüfungen bestätigen den Hinweis und die Möglichkeit, nach Neuladen weiterzumachen.
 
 Die vollständige Finanzmatrix und die technische TEST-Abnahme sind abgeschlossen. Die persönliche iPhone-Abnahme und LIVE-Freigabe stehen aus. [Prüfbericht](TESTBERICHT.md)
+
+## Nachbesserung nach der persönlichen iPhone-Abnahme
+
+- Aufstellung und Liveticker verwenden dieselben Kurzformen und Positionsdaten. Haupt- und Nebenpositionen sind auf dem Platz und auf der Bank sichtbar.
+- Die Konferenz verwendet die Ergebniszellen der Wettbewerbsansicht mit Wappen und mittigem Ergebnis.
+- Die Livetabelle nutzt Vereinswappen mit zugänglichen Vereinsnamen. Tabellenwerte, Rangpfeile und Hervorhebung bleiben erhalten.

@@ -4,6 +4,8 @@ const {chromium,webkit} = require('playwright');
 
 const engine = process.argv[2] || 'chromium';
 const base = process.env.BASE || 'http://127.0.0.1:4301/';
+const database=process.env.FCM_DATABASE;
+const graphics=process.env.FCM_GRAPHICS;
 const source = 'candidates/v4.3.0/kernel.js';
 const helper = `
 export const qa = {
@@ -32,6 +34,12 @@ export const qa = {
     Object.assign(liveMatchState.userMatch,{homeGoals:home,awayGoals:away});
     queueMatchUpdate();
   },
+  conferenceGoal() {
+    const m=liveConferenceMatches(liveMatchState)[0];
+    m.instant=true;
+    m.events=[{type:'goal',side:'away',minute:1},{type:'goal',side:'away',minute:2},{type:'goal',side:'home',minute:3}];
+    queueMatchUpdate();
+  },
   phase(value) {liveMatchState.phase=value;queueMatchUpdate();},
   limit() {liveMatchState.subsUsed=liveMatchState.maxSubs;queueMatchUpdate();}
 };
@@ -49,14 +57,24 @@ export const qa = {
     page.on('dialog',dialog=>dialog.dismiss());
     await page.goto(base);
     await page.locator('[data-action=career]').waitFor();
-    await page.evaluate(async()=>{
+    for(const [type,file] of [['database',database],['graphics',graphics]]){
+      if(!file)continue;
+      await page.evaluate(()=>document.body.insertAdjacentHTML('beforeend','<input id="qa-package" type="file" hidden>'));
+      await page.locator('#qa-package').setInputFiles(file);
+      await page.evaluate(async type=>{
+        const input=document.querySelector('#qa-package');
+        await (await import('./kernel.js')).core.install(input.files[0],type);
+        input.remove();
+      },type);
+    }
+    await page.evaluate(async withDatabase=>{
       const {core,qa}=await import('./kernel.js');
       await core.preference('sound',false);
       await core.preference('preTalk',false);
-      const db=core.prepare(0);
+      const db=core.prepare(withDatabase?1:0);
       await db.create('Tickerprobe',['DE'],'DE',db.leagues('DE')[0].clubs[0].id);
       qa.start();
-    });
+    },Boolean(database));
     const read=()=>page.evaluate(async()=>{const {qa}=await import('./kernel.js');return qa.state();});
     const action=name=>page.locator('[data-action="'+name+'"]').first();
     await action('match-section:conference').waitFor();
@@ -82,9 +100,34 @@ export const qa = {
     await action('match-pick:pitch:1').waitFor();
     assert.equal(await action('match-sub').count(),0);
     assert.match(await action('match-pick:pitch:1').textContent(),/DM/);
+    const rendered=async()=>page.evaluate(async()=>{
+      const {team}=await import('./kernel.js');
+      const t=team.tactics();
+      const p=t.squad.find(p=>p.id===t.lineup[1]);
+      return {name:p.short,positions:p.positions};
+    });
+    const checkPlayer=async()=>{
+      const p=await rendered(), slot=action('match-pick:pitch:1');
+      assert.equal(await slot.locator('.shirt-name').textContent(),p.name);
+      const positions=await slot.locator('.player-positions').textContent();
+      assert.deepEqual(positions.split('/').map(x=>x.trim()),p.positions);
+    };
+    await checkPlayer();
+    assert.equal(await page.locator('.live-reserves > *').count(),10);
+
     await action('match-section:conference').click();
     await action('match-section:table').click();
     await page.locator('.live-section-content .data-table').first().waitFor();
+    const conference=page.locator('.live-section').filter({has:page.locator('[data-action="match-section:conference"]')});
+    assert.deepEqual(await conference.locator('th').allTextContents(),['Heim','Ergebnis','Gast']);
+    assert(await conference.locator('td:nth-child(2) .cell-value').first().textContent().then(s=>/^\d+:\d+$/.test(s)));
+    await page.evaluate(async()=>(await import('./kernel.js')).qa.conferenceGoal());
+    await conference.getByText('1:2',{exact:true}).first().waitFor();
+
+    const liveTable=page.locator('.live-section').filter({has:page.locator('[data-action="match-section:table"]')});
+    assert(await liveTable.locator('td:nth-child(2) .cell-value').evaluateAll(cells=>cells.every(cell=>cell.childElementCount===1&&cell.firstElementChild.matches('[role=img]'))));
+    assert(await liveTable.locator('td:nth-child(2) .crest[aria-label]').count()>1);
+
     for(const width of [320,375,390,430,1280]){
       await page.setViewportSize({width,height:844});
       const overflowing=await page.evaluate(()=>[...document.querySelectorAll('.live-pitch,.live-reserves,.live-section-content .data-table')]
@@ -102,6 +145,7 @@ export const qa = {
     await action('match-pick:pitch:1').click();
     const made=await read();
     assert.equal(made.slots[1],original.bench[bench]);
+    await checkPlayer();
     assert.equal(made.substitutions,original.substitutions+1);
     assert.equal(made.ticker,original.ticker+1);
     assert.equal(await action('match-pick:bench:'+bench).count(),0);

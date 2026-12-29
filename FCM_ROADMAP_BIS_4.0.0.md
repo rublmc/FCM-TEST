@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.3.0 TEST · Nachbesserung nach iPhone-Abnahme
+
+Michi meldete 11 bestandene ursprüngliche Prüfpunkte und vier nötige Darstellungskorrekturen. Der 4300-Kandidat vereinheitlicht Spielerpositionen und Namen, verwendet die Ergebniszellen in der Konferenz und zeigt die Vereine der Livetabelle über Wappen. Build und Speicherkennungen bleiben 4300. Die gezielten Browserprüfungen laufen. Anschließend erst das aktualisierte ZIP und den TEST-Pfad bereitstellen. LIVE-Freigabe steht aus. [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
+
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
 Build 4300 ist technisch geprüft und separat auf [FCM-TEST Pages](https://rublmc.github.io/FCM-TEST/test-v4300/) verfügbar. Die Finanzmatrix mit Originaldatenbank 2.0.3 umfasst acht Vergleichspaare und 59 Saisonabschlüsse. Chromium und WebKit bestätigen Mehrfensterschutz, Migration, Offlinebetrieb, Updates und zwölf Wettbewerbspfade. Das 4.3.0-ZIP ist entpackt und mit dem ausgelieferten Kandidaten verglichen. Persönliche iPhone-Abnahme und separate LIVE-Freigabe stehen aus. [Prüfbericht](reports/v4.3.0/TESTBERICHT.md) · [Auslieferung und Rückfall](reports/v4.3.0/VEROEFFENTLICHUNG.md)

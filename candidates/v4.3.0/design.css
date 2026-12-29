@@ -493,3 +493,14 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .live-section-content{min-width:0;padding:8px}
 .live-rank-up{color:#9df245}
 .live-rank-down{color:#ff8585}
+
+/* Shared result cells keep the score centered beside the two club labels. */
+.live-section-content .table-flow th:nth-child(2),
+.live-section-content .table-flow td:nth-child(2){text-align:center}
+.live-section-content .table-flow td:nth-child(2){white-space:nowrap;width:1%}
+.live-section-content td .crest{width:24px;height:27px;margin-inline:auto}
+.live-reserves .reserve-name{min-width:0;overflow-wrap:anywhere}
+.live-reserves .player-positions{white-space:normal;overflow-wrap:normal}
+.live-pitch .shirt-player .shirt-name{white-space:nowrap;overflow-wrap:normal}
+
+.live-reserves button.reserve-player>small{white-space:normal;overflow-wrap:anywhere}

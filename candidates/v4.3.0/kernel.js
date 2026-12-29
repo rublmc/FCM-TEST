@@ -23036,11 +23036,8 @@ function currentLive(section='') {
         phase:st.phase, label:st.label, date:st.dateISO, minute:getLiveClockInfo(st).clockDisplay,
         pause:st.isPaused, reason:st.pauseReason, speed:st.speed, halfWaiting:st.halfAudioWaiting,
         extraTime:Boolean(st.etStage), extraHalfDone:Boolean(st.etHalfDone), extraBreak:st.etBreak, penalties:Boolean(st.penState),
-        playerStatus:(tactics?getClubPlayers():[]).map(p=>[p.id,{
-            positions:[...new Set([p.pos,...(p.pos==='TW'?[]:[
-                ...(Array.isArray(p.pos2)?p.pos2:String(p.pos2||'').split(/[,/ ]+/)),
-                ...(Array.isArray(p.posL)?p.posL:[])
-            ].filter(pos=>pos!=='TW'&&Object.hasOwn(POS_ORDER,pos)))])],
+        playerStatus:(tactics?getClubPlayers():[]).map(p=>[String(p.id),{
+            positions:getPlayerPositions(p),
             fitness:getLiveStamina(p.id),grade:liveGrade(p),yellow:st.yellowCardIds?.includes(p.id),red:st.sentOffIds?.includes(p.id),
             injured:st.injuredIds?.includes(p.id),subbed:st.subbedOutIds?.includes(p.id),
             unavailable:isPlayerUnavailable(p)
@@ -23054,7 +23051,7 @@ function currentLive(section='') {
         stats:classicMatchStatisticsHtml(stats,begun?st.metrics:null),
         scorers:match?matchReportScorersHtml(match,st.tickerLog):'',
         decision:match?matchReportDecisionHtml(match):'',
-        conference:conference.map(m=>[m.homeName,m.awayName,m.homeGoals,m.awayGoals]),
+        conference:conference.map(fixtureProjection),
         conferenceOpen,tableOpen,liveTable,
         penalty:st.etBreak==='pens'?getUserPenaltyCandidates().map(p=>({id:p.id,name:p.name})):null
     };
