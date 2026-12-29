@@ -8,6 +8,8 @@ Build 4301 korrigiert die Leihanteile in der KI-Transferreserve und verrechnet z
 
 ### Wiederaufnahme · 29.12.2026
 
+Die neue kompakte Matrix hat zwei vollständig validierte 4300-Dreisaisonvarianten für die Profile 1 und 2. Die zugehörigen 4301-Prozesse wurden nach Unterbrechung vor ihrem ersten Saisonabschluss neu gestartet. Der Code-Pin bleibt `8d271c5`. Der letzte bestätigte Remote-Stand vor dieser Änderung war `ebeeced36d5b784fc6b1a88cf5f187d31d3c1a89`. Der nächste Schritt ist die kompakte Auswertung aller acht Profilpaare, gefolgt von den aus Saison drei verlängerten Profilen 1, 4 und 6. Der Starter übernimmt den geprüften Saisonstand bytegleich und verweigert fehlende Stände. Bei der Wiederaufnahme die [Matrix](reports/v4.3.1/MATRIX.md) und die privaten Prozessprotokolle prüfen.
+
 Der überprüfte Remote-Head war `e9cb0dca2be0081772aff6e424d211ac8e8b87c1`. TEST-Pages und LIVE stehen weiterhin auf `41b7024` bzw. `3ebce06`. Für 4.3.2 und 4.3.3 lagen keine Remote-Entwicklungsbranches vor. Der 4301-Kandidatenbaum entspricht weiterhin dem Simulationspin `8d271c5`. Finance-Audit, Förderregeln und native/ROW-Förderprüfung wurden in der neuen Umgebung ausgeführt und bestanden. Die 36 Worker-Hashes, Versionsantwort und separate Manifest-ID wurden bestätigt.
 
 Die frühere private 4301-Matrix war in dieser Arbeitsumgebung nicht vorhanden. Verifizierte 4300-Historie und Browsernachweise werden weiterverwendet. Eine neue 4300/4301-Paarmessung mit lokal vorhandenem Paket 2.0.3 läuft mit den dokumentierten Profilen und mit deterministischer Initialisierung der Nationaltrainerangebote. Die Freigabe wartet auf diese Messung sowie die verlängerten Läufe. Für den Wiedereinstieg zuerst `reports/v4.3.1/MATRIX.md` lesen. Es wurde ausschließlich FCM-TEST bearbeitet.

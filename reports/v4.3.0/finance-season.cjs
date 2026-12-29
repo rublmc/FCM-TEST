@@ -61,6 +61,7 @@ if(checkpoint){
     saveLocalResult(process.env.FCM_SEASON_RESULT,checkpoint.result);
     process.exit(0);
   }
+  assert(restartEachSeason,'Teilprüfstand eines durchgehenden Laufs: Für einen vergleichbaren Lauf ohne Browserneustart den unvollständigen Prüfstand separat aufbewahren und die Variante frisch starten.');
 }
 const result=checkpoint?.result??{engine,profile,seed,strategy,identity,checkpoints:[],matches:[],clubActions:[],seasons:[],exceptions:[],finance:[]};
 if(restartEachSeason)result.restartBoundaries??=[];

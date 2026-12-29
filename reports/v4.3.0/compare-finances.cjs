@@ -4,10 +4,13 @@ const path = require('node:path');
 
 const args = process.argv.slice(2);
 const requireComplete = args.includes('--require-complete');
-const matchedStrategies = args.includes('--matched-strategies');
+const extended = args.includes('--extended');
+const matchedStrategies = extended || args.includes('--matched-strategies');
+const extendedSeasons = {1:10,4:5,6:5};
+const profiles = extended ? [1,4,6] : [1,2,3,4,5,6,7,8];
 const [baselineDir, candidateDir] = args.filter(arg => !arg.startsWith('--'));
 if (!baselineDir || (requireComplete && !candidateDir)) {
-  throw Error('Verwendung: compare-finances.cjs REFERENZORDNER [KANDIDATENORDNER] [--require-complete] [--matched-strategies]');
+  throw Error('Verwendung: compare-finances.cjs REFERENZORDNER [KANDIDATENORDNER] [--require-complete] [--matched-strategies | --extended]');
 }
 const fmt = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 0});
 const money = value => value == null ? '–' : fmt.format(value);
@@ -15,10 +18,11 @@ function load(dir, prefix, profile) {
   const name = path.join(dir, prefix + '-' + profile + '.json');
   if (!fs.existsSync(name)) return null;
   const result = JSON.parse(fs.readFileSync(name, 'utf8'));
-  const expected = matchedStrategies || prefix === 'baseline' ? 3 : ({1:10,4:5,6:5}[profile] || 3);
+  const expected = extended ? extendedSeasons[profile] : matchedStrategies || prefix === 'baseline' ? 3 : (extendedSeasons[profile] || 3);
   if (!result.end || result.exceptions.length) return null;
   if (result.seasons.length !== result.finance.length) return null;
-  if (requireComplete && (matchedStrategies ? result.seasons.length < expected : result.seasons.length !== expected)) return null;
+  if (requireComplete && result.seasons.length !== expected) return null;
+  if (extended) assert.deepEqual(result.restartBoundaries, Array.from({length:expected-3}, (_, index) => index+3));
   return result;
 }
 function compare(before, after) {
@@ -50,7 +54,7 @@ console.log('| ' + headings.map(() => '---').join(' | ') + ' |');
 let completed = 0;
 let paired = 0;
 const missing = [];
-for (let profile = 1; profile <= 8; profile++) {
+for (const profile of profiles) {
   const before = load(baselineDir, 'baseline', profile);
   const after = candidateDir ? load(candidateDir, 'candidate', profile) : null;
   if (!before || !after) missing.push(profile);
@@ -74,8 +78,8 @@ for (let profile = 1; profile <= 8; profile++) {
     }
   }
 }
-console.log('\nAbgeschlossene Referenzprofile: ' + completed + ' von 8.');
-console.log('Vollständige Profilpaare: ' + paired + ' von 8.');
+console.log('\nAbgeschlossene Referenzprofile: ' + completed + ' von ' + profiles.length + '.');
+console.log('Vollständige Profilpaare: ' + paired + ' von ' + profiles.length + '.');
 if (requireComplete && missing.length) {
   console.error('Fehlende oder unvollständige Profilpaare: ' + missing.join(', '));
   process.exitCode = 1;

@@ -22,6 +22,42 @@ seeds=(0 4301 4319 4327 4319 4301 4327 4301 4327)
 strategies=(unused sustainable passive balanced sustainable ambitious ambitious passive balanced)
 export FCM_RESUMABLE=1 FCM_MATRIX_RESTART_EACH_SEASON="$restart"
 export FCM_MATRIX_SEED_INITIAL_NATIONAL="${FCM_MATRIX_SEED_INITIAL_NATIONAL:-1}"
+seed_extension() {
+  local prefix=$1 profile=$2 root=$3
+  local compact=$FCM_COMPACT_RESULTS_DIR/$prefix-$profile
+  local checkpoint=$FCM_RESULTS_DIR/$prefix-$profile.checkpoint
+  [[ ! -e "$checkpoint" && ! -e "$FCM_RESULTS_DIR/$prefix-$profile.json" ]] || return 0
+  FCM_CANDIDATE="$root" FCM_SEASONS=3 FCM_MATRIX_RESTART_EACH_SEASON=0 FCM_SEASON_RESULT="$compact.json" \
+    node reports/v4.3.0/finance-season.cjs "$profile" "${FCM_ENGINE:-chromium}" --reuse || return 1
+  node - "$compact" "$checkpoint" <<'JS'
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const [source, target] = process.argv.slice(2);
+const compact = JSON.parse(fs.readFileSync(source + '.json', 'utf8'));
+const checkpoint = JSON.parse(fs.readFileSync(source + '.checkpoint', 'utf8'));
+assert.deepEqual(checkpoint.identity, compact.identity);
+assert.equal(checkpoint.resume.completed, 3);
+assert(typeof checkpoint.resume.save === 'string' && Number.isInteger(checkpoint.resume.rng));
+assert.deepEqual(checkpoint.result, compact);
+const temp = path.join(path.dirname(target), '.' + path.basename(target) + '.' + process.pid);
+try {
+  fs.writeFileSync(temp, JSON.stringify(checkpoint), {mode:0o600, flag:'wx'});
+  fs.linkSync(temp, target);
+} finally {
+  if (fs.existsSync(temp)) fs.unlinkSync(temp);
+}
+JS
+}
+
+if [[ "$mode" == extended && -n "${FCM_COMPACT_RESULTS_DIR:-}" ]]; then
+  root=$(realpath .)
+  mkdir -p -m 700 "$FCM_RESULTS_DIR"
+  output=$(realpath "$FCM_RESULTS_DIR")
+  case "$output/" in "$root/"*) printf '%s\n' 'Ausgabeordner muss außerhalb des Repositorys liegen.' >&2; exit 1;; esac
+  [[ "$output" != "$(realpath "$FCM_COMPACT_RESULTS_DIR")" ]] || exit 2
+fi
+
 failed=0
 for profile; do
   [[ "$profile" =~ ^[1-8]$ ]] || exit 2
@@ -35,6 +71,13 @@ for profile; do
       root=$FCM_REFERENCE_ROOT; base=$FCM_REFERENCE_BASE
     else
       root=$FCM_CANDIDATE_ROOT; base=$FCM_CANDIDATE_BASE
+    fi
+    if [[ "$mode" == extended && -n "${FCM_COMPACT_RESULTS_DIR:-}" ]]; then
+      if ! seed_extension "$variant" "$profile" "$root"; then
+        printf 'Kompakter Prüfstand für %s %s fehlt oder ist ungültig.\n' "$variant" "$profile" >&2
+        failed=1
+        continue
+      fi
     fi
     if ! FCM_RESULT_PREFIX="$variant" FCM_CANDIDATE="$root" BASE="$base" \
       bash reports/v4.3.0/run-finance-matrix.sh "$profile"; then
