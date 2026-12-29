@@ -29,6 +29,7 @@ function compare(before, after) {
   if (matchedStrategies) {
     assert.equal(after.strategy, before.strategy);
     assert.equal(after.identity.database, before.identity.database);
+    assert.equal(after.identity.initialNationalSeed, before.identity.initialNationalSeed);
     assert.notEqual(after.identity.kernel, before.identity.kernel);
     assert.deepEqual(after.restartBoundaries, before.restartBoundaries);
   }

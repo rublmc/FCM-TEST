@@ -11,6 +11,7 @@ const seasons=Number(process.env.FCM_SEASONS||3);
 const seed=Number(process.env.FCM_SEED||4300);
 const strategy=process.env.FCM_STRATEGY||'passive';
 const restartEachSeason=process.env.FCM_MATRIX_RESTART_EACH_SEASON==='1';
+const seedInitialNational=process.env.FCM_MATRIX_SEED_INITIAL_NATIONAL==='1';
 if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(seasons)||seasons<1||
    !['passive','sustainable','balanced','ambitious'].includes(strategy))throw Error('Ungültige Testparameter');
 const profiles=[['DE','bl1','fcb'],['EN','en1','rich'],['DE','bl1','middle'],['DE','bl1','small'],
@@ -20,7 +21,11 @@ if(!profile||!process.env.FCM_DATABASE)throw Error('Profil 1–8 und FCM_DATABAS
 const packageBytes=fs.readFileSync(process.env.FCM_DATABASE);
 const kernel=fs.readFileSync(root+'/kernel.js','utf8');
 const hash=value=>createHash('sha256').update(value).digest('hex');
-const identity={engine,profile,seed,strategy,kernel:hash(kernel),database:hash(packageBytes)};
+const identity={engine,profile,seed,strategy,kernel:hash(kernel),database:hash(packageBytes),
+  ...(seedInitialNational?{initialNationalSeed:seed}:{})};
+const randomNationalStart='t.offerSeed ?? crypto.getRandomValues(new Uint32Array(1))[0]';
+if(seedInitialNational)assert(kernel.includes(randomNationalStart),'Start der Nationaltrainerfolge nicht gefunden');
+const testKernel=seedInitialNational?kernel.replace(randomNationalStart,'t.offerSeed ?? '+seed):kernel;
 function saveLocalResult(file,data){
   if(!file)return;
   const temp=file+'.tmp';
@@ -255,7 +260,7 @@ export async function playSeason(resume){
             meanRecordedFee:fees.length?fees.reduce((sum,f)=>sum+f,0)/fees.length:null,recordedFeeCount:fees.length});
       `;
       assert(kernel.includes('function postSeasonFinanceReport() {'));
-      await context.route('**/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:kernel.replace('function postSeasonFinanceReport() {',hook)+runner}));
+      await context.route('**/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:testKernel.replace('function postSeasonFinanceReport() {',hook)+runner}));
       const page=await context.newPage();
       page.on('pageerror',err=>{result.exceptions.push(err.message);console.log(err)});
       page.on('dialog',d=>{console.log('decision',d.message());d.type()==='confirm'?d.accept():d.dismiss()});

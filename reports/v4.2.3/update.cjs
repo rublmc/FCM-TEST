@@ -162,7 +162,7 @@ async function main(){
       window.qaSaveWarnings=0;
       // Capture the synchronous storage warning without leaving a native dialog open during the injected fault.
       window.alert=message=>{
-        if(String(message).includes('Speichervorgang fehlgeschlagen'))window.qaSaveWarnings++;
+        if(/Speichervorgang fehlgeschlagen|Der Spielstand konnte nicht gespeichert werden/.test(String(message)))window.qaSaveWarnings++;
         else alert.call(window,message);
       };
       IDBObjectStore.prototype.put=function(value,key){
