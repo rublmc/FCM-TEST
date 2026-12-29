@@ -4,7 +4,7 @@ const {chromium, webkit} = require('playwright');
 
 const engine = process.argv[2] || 'chromium';
 const base = process.env.BASE || 'http://127.0.0.1:4301/';
-const kernel = 'candidates/v4.3.0/kernel.js';
+const kernel = (process.env.FCM_CANDIDATE || 'candidates/v4.3.0') + '/kernel.js';
 const helper = `
 function testDeal(kind, id, fields) {
   clubOps.decide(kind, id);
