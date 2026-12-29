@@ -6,6 +6,8 @@
 
 Der Spielcode ist bei `d75d6cab897d07321b6f882e8894955e87cd8d8c` auf GitHub gesichert. Die drei aktiven Paarprofile und die passive Wiederholung stehen in [Fortschritt](reports/v4.3.2/FORTSCHRITT.md). Daneben laufen Chromium und WebKit mit 4301-Import, zwölf Wettbewerbspfaden und isoliertem PWA-Update. TEST 4302 wartet auf diese Nachweise. Phase 4.3.3 folgt nach der technischen Abnahme.
 
+Der Sportsuite-Stand `bcc124b` hatte am ersten Saisonübergang noch keine gültige Ergebnisausgabe. Aktuell läuft in `paired-resume/` der Startmodus `sport` aus identischen verifizierten Saison-3-Kopien je Profil. Zwei vollständige Folgesaisons pro Paar, drei Seeds und eine passive Wiederholung. Die erneuerte Messung protokolliert Fehler am Saisonabschluss und speichert nach jeder Saison. Chromium und WebKit haben die 4301-Importassertionen, vierzehn Wettbewerbspfade sowie Update und Offline absolviert. [Wiedereinstieg](reports/v4.3.2/FORTSCHRITT.md)
+
 ## Aktuell · 4.3.1 TEST · Build 4301
 
 Die komplette Finanzmatrix ist technisch abgeschlossen. Acht Dreisaisonpaare und drei verlängerte Paare mit 10, 5 und 5 Saisons wurden mit Originaldatenbank 2.0.3 geprüft. Der Code-Pin ist `8d271c56ac2f6b20804eff644fd05b32c9f7876f`. Das Programmarchiv `backups/FC_Manager_27_v4.3.1.zip` wurde vollständig entpackt und dateigenau geprüft. SHA-256 `7f2e6f3f26e45787fafc6c604fe9f75bd7d3eac62c1e68524a1e6e14cd1908e0`. Der isolierte Pages-Pfad `test-v4301/` ist unter `b978ef7` ausgeliefert. HTTPS-Dateiabgleich, ZIP-Download und Offline-Wiederaufnahme sind in Chromium und WebKit bestätigt. Nächster Schritt ist die sportliche Bestandsanalyse auf `dev/v4.3.2`. LIVE bleibt 4.2.3. [Finanzprüfung](reports/v4.3.1/FINANZANALYSE.md) · [Auslieferung](reports/v4.3.1/VEROEFFENTLICHUNG.md)

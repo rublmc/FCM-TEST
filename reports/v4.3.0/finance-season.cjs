@@ -22,8 +22,19 @@ if(!profile||!process.env.FCM_DATABASE)throw Error('Profil 1–8 und FCM_DATABAS
 const packageBytes=fs.readFileSync(process.env.FCM_DATABASE);
 const kernel=fs.readFileSync(root+'/kernel.js','utf8');
 const hash=value=>createHash('sha256').update(value).digest('hex');
+const sportsStart=process.env.FCM_SPORTS_START_CHECKPOINT?
+  JSON.parse(fs.readFileSync(process.env.FCM_SPORTS_START_CHECKPOINT,'utf8')):null;
+if(sportsStart){
+  assert(sportsAudit && restartEachSeason);
+  assert.deepEqual(sportsStart.identity.profile,profile);
+  assert.equal(sportsStart.identity.database,hash(packageBytes));
+  assert.equal(sportsStart.identity.seed,seed);
+  assert.equal(sportsStart.resume.completed,3);
+  assert.equal(typeof sportsStart.resume.save,'string');
+}
 const identity={engine,profile,seed,strategy,kernel:hash(kernel),database:hash(packageBytes),
-  ...(seedInitialNational?{initialNationalSeed:seed}:{}),...(sportsAudit?{sportsAudit:true}:{})};
+  ...(seedInitialNational?{initialNationalSeed:seed}:{}),...(sportsAudit?{sportsAudit:2}:{}),
+  ...(sportsStart?{sportsStart:hash(sportsStart.resume.save)}:{})};
 const randomNationalStart='t.offerSeed ?? crypto.getRandomValues(new Uint32Array(1))[0]';
 if(seedInitialNational)assert(kernel.includes(randomNationalStart),'Start der Nationaltrainerfolge nicht gefunden');
 const testKernel=seedInitialNational?kernel.replace(randomNationalStart,'t.offerSeed ?? '+seed):kernel;
@@ -67,14 +78,16 @@ if(checkpoint){
 const result=checkpoint?.result??{engine,profile,seed,strategy,identity,checkpoints:[],matches:[],clubActions:[],seasons:[],exceptions:[],finance:[]};
 if(restartEachSeason)result.restartBoundaries??=[];
 else assert(!result.restartBoundaries,'Prüfstand erfordert dieselben Browserneustarts wie der bisherige Test');
-let resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??checkpoint.result.reload}:null;
+let resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??checkpoint.result.reload}:
+  sportsStart?{save:sportsStart.resume.save,rng:sportsStart.resume.rng,completed:0}:null;
 // An earlier terminal snapshot is obsolete when extending that run.
 delete result.end;
 const runner=`
 let qaFinance=[];
-function qaSportSnapshot() {
-    const table = Object.fromEntries(Object.keys(GameState.schedule).map(leagueId=>[leagueId,
-      computeLeagueStandings(leagueId).map(row=>[row.clubId,row.points,row.gf,row.ga])]));
+let qaSport, qaSportError;
+function qaSportSnapshot(finalTables,plan) {
+    const table = Object.fromEntries(Object.entries(finalTables).map(([leagueId,rows])=>[leagueId,
+      rows.map(row=>[row.clubId,row.points,row.gf,row.ga])]));
     let matches=0, goals=0, draws=0, rankedDecisions=0, outsiderWins=0;
     const expected=GameState.aiWorld?.expect||{};
     for (const [leagueId,schedule] of Object.entries(GameState.schedule)) {
@@ -106,6 +119,7 @@ function qaSportSnapshot() {
       }
     }
     return {table,matches,goals,draws,rankedDecisions,outsiderWins,ages,ratings,potentialByAge,generatedYouth,
+      promoted:plan.promoted.length,relegated:plan.relegated.length,
       squadSizes:[...squads],reputation:Object.fromEntries([...clubs].map(id=>[id,getClubReputation(id)])),
       cups:Object.values(GameState.cups?.comps||{}).map(c=>[c.id,c.winner??null]),
       academy:(GameState.youthAcademy?.players||[]).map(p=>[p.age,p.rating,p.pot]),
@@ -245,6 +259,7 @@ export async function playSeason(resume){
       opening ||= previousState;
       lastAdvance=0;
       await matchOps.advance(UI.currentView==='matchprep'?'prep':'normal');
+      if(qaSportError)throw Error('Sportmessung fehlgeschlagen: '+qaSportError);
       if(liveMatchState){
         const mode=liveMatchState.mode;
         liveMatchState.autoPause=false;
@@ -270,7 +285,7 @@ export async function playSeason(resume){
   async function measure(){
     const context=await browser.newContext({serviceWorkers:'block'});
     try{
-      if(restartEachSeason&&resume){
+      if(restartEachSeason&&resume?.completed){
         const boundaries=result.restartBoundaries;
         if(boundaries.at(-1)!==resume.completed)boundaries.push(resume.completed);
       }
@@ -299,12 +314,26 @@ export async function playSeason(resume){
             squadValue:squad.reduce((sum,p)=>sum+calculateMarketValue(p),0),
             meanSalary:squad.reduce((sum,p)=>sum+(p.salary||0),0)/Math.max(1,squad.length),
             meanRecordedFee:fees.length?fees.reduce((sum,f)=>sum+f,0)/fees.length:null,recordedFeeCount:fees.length,
-            ${sportsAudit?'sports:qaSportSnapshot()':''}});
+            ${sportsAudit?'sports:qaSport':''}});
       `;
       assert(kernel.includes('function postSeasonFinanceReport() {'));
-      await context.route('**/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:testKernel.replace('function postSeasonFinanceReport() {',hook)+runner}));
+      let instrumented=testKernel.replace('function postSeasonFinanceReport() {',hook);
+      if(sportsAudit){
+        const seasonReport='    postSeasonFinanceReport();';
+        assert(instrumented.includes(seasonReport));
+        instrumented=instrumented.replace(seasonReport,
+          '    try { qaSport=qaSportSnapshot(finalTables,plan); } catch(error) { qaSportError=String(error); }\n'+seasonReport);
+      }
+      await context.route('**/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:instrumented+runner}));
       const page=await context.newPage();
       page.on('pageerror',err=>{result.exceptions.push(err.message);console.log(err)});
+      if(sportsAudit)page.on('console',msg=>{
+        if(msg.type()==='error'&&msg.text().startsWith('Saisonwechsel fehlgeschlagen')){
+          result.exceptions.push(msg.text());
+          console.error(msg.text());
+          page.close().catch(()=>{});
+        }
+      });
       page.on('dialog',d=>{console.log('decision',d.message());d.type()==='confirm'?d.accept():d.dismiss()});
       await page.goto(base);await page.waitForSelector('[data-action=career]');
       // During the long loop the adapter still dispatches events; only the UI projection is disabled.

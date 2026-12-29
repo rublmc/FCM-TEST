@@ -50,17 +50,18 @@ export const qa = {
       const other=league.clubs.find(c=>c.id!==club.id);
       w.booking={category:'friendly',id:'qa-friendly',oppId:other.id,venue:'home',dow:3,title:'Testspielprobe'};
     }
-    if(['qualifier','nat-friendly','tournament','tournament-ko'].includes(kind)){
+    if(['qualifier','nat-friendly','tournament','tournament-ko','worldcup','worldcup-ko'].includes(kind)){
       const world=GameState.intl;
       world.user={nat:'DE',untilYear:2030};
       world.userSquad=autoNatSquad('DE',23);
-      if(kind.startsWith('tournament')){
-        world.quali=drawQualification('EM',2028);
+      if(kind.startsWith('tournament')||kind.startsWith('worldcup')){
+        const worldCup=kind.startsWith('worldcup');
+        world.quali=drawQualification(worldCup?'WM':'EM',worldCup?2030:2028);
         for(const group of world.quali.groups)for(const match of group.m){
           match[2]=match[0]==='DE'?2:0;match[3]=match[1]==='DE'?2:0;
         }
         natCheckQualiComplete(false);
-        if(kind==='tournament-ko'){
+        if(kind.endsWith('-ko')){
           const tour=world.tour;
           for(const group of tour.groups)for(let i=0;i<group.t.length;i++)
             for(let j=i+1;j<group.t.length;j++){
@@ -103,7 +104,8 @@ export const qa = {
     const kernel = await fs.readFile((process.env.FCM_CANDIDATE_ROOT||'candidates/v4.3.0')+'/kernel.js','utf8');
     const all=[['league','league',true],['lower','league',true],['foreign','league',true],['catchup','catchup',true],
       ['pokalko','cup',false],['europe','cup',true],['euro-ko','cup',false],['friendly','friendly',false],
-      ['qualifier','intl',true],['nat-friendly','intl',false],['tournament','intl',true],['tournament-ko','intl',false]];
+      ['qualifier','intl',true],['nat-friendly','intl',false],['tournament','intl',true],['tournament-ko','intl',false],
+      ['worldcup','intl',true],['worldcup-ko','intl',false]];
     for (const [kind,mode,hasTable] of all.filter(([kind])=>process.argv.length<4||process.argv.slice(3).includes(kind))){
       const context=await browser.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});
       try {

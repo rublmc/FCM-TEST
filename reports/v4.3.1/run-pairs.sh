@@ -14,7 +14,8 @@ mode=${1:-compact}
 case "$mode" in
   compact) restart=0; defaults=(1 2 3 4 5 6 7 8) ;;
   extended) restart=1; defaults=(1 4 6) ;;
-  *) printf '%s\n' 'Erwarteter Modus: compact oder extended' >&2; exit 2 ;;
+  sport) restart=1; defaults=(1 4 6); : "${FCM_SPORTS_START_DIR:?Verzeichnis der verifizierten Start-Prüfstände fehlt}" ;;
+  *) printf '%s\n' 'Erwarteter Modus: compact, extended oder sport' >&2; exit 2 ;;
 esac
 (($#)) || set -- "${defaults[@]}"
 case "${FCM_MATRIX_VARIANT:-both}" in
@@ -75,7 +76,11 @@ for profile; do
   if [[ "$mode" == extended ]]; then
     case "$profile" in 1) seasons=10;; 4|6) seasons=5;; *) exit 2;; esac
   fi
-  export FCM_SEED="${seeds[profile]}" FCM_STRATEGY="${strategies[profile]}" FCM_SEASONS="$seasons"
+  if [[ "$mode" == sport ]]; then
+    seasons=2
+    export FCM_SPORTS_AUDIT=1 FCM_SPORTS_START_CHECKPOINT="$FCM_SPORTS_START_DIR/candidate-$profile.checkpoint"
+  fi
+  export FCM_SEED="${seeds[profile]}" FCM_STRATEGY="${FCM_MATRIX_STRATEGY:-${strategies[profile]}}" FCM_SEASONS="$seasons"
   for variant in "${variants[@]}"; do
     if [[ "$variant" == baseline ]]; then
       root=$FCM_REFERENCE_ROOT; base=$FCM_REFERENCE_BASE

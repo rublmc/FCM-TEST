@@ -12,8 +12,9 @@ function load(variant,profile) {
   const result=JSON.parse(fs.readFileSync(file,'utf8'));
   assert(result.end && result.identity.sportsAudit);
   assert.deepEqual(result.exceptions,[]);
-  assert.equal(result.finance.length,3);
-  assert.equal(result.seasons.length,3);
+  assert.equal(result.finance.length,2);
+  assert.equal(result.seasons.length,2);
+  assert.deepEqual(result.restartBoundaries,[1]);
   return result;
 }
 function seasons(result) {
@@ -41,7 +42,7 @@ function seasons(result) {
 }
 for(const profile of profiles) {
   const [before,after]=['baseline','candidate'].map(variant=>load(variant,profile));
-  for(const key of ['profile','engine','seed','strategy','database','initialNationalSeed','sportsAudit'])
+  for(const key of ['profile','engine','seed','strategy','database','initialNationalSeed','sportsAudit','sportsStart'])
     assert.deepEqual(after.identity[key],before.identity[key],`Abweichende Paar-Identität: ${key}`);
   assert.notEqual(after.identity.kernel,before.identity.kernel);
   assert.deepEqual(after.finance.map(s=>s.season),before.finance.map(s=>s.season));
