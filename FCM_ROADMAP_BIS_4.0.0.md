@@ -2,7 +2,7 @@
 
 ## 4.3.2 · Wiederaufnahme der Sportprüfung
 
-Profile 1 und 6 sind belegt. Profil 4 und seine passive Kontrolle werden auf einem gemeinsamen 4301-Prüfstand nachgestellt. Der 4302-Kandidat bleibt auf `d75d6ca`. [Entwicklungsfortschritt](reports/v4.3.2/FORTSCHRITT.md)
+Profile 1 und 6 sind belegt. Der gemeinsame 4301-Prüfstand für Profil 4 ist wiederhergestellt. Das Vergleichspaar läuft. Die passive Kontrolle folgt mit der gleichen Kopie. Der 4302-Kandidat bleibt auf `d75d6ca`. [Entwicklungsfortschritt](reports/v4.3.2/FORTSCHRITT.md)
 
 ## Verbindliche Fortsetzung · 4.3.1 bis 4.3.3
 
