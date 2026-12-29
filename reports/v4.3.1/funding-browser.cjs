@@ -53,6 +53,32 @@ export const qa={
     const accepted=await read();
     assert.equal(accepted.offer.status,'accepted');
     assert.equal(accepted.cash,before.cash);
+    if(process.argv.includes('--multiple-windows')){
+      await page.evaluate(async ()=>(await import('./kernel.js')).core.save());
+      const another=await context.newPage();
+      another.on('dialog',dialog=>dialog.type()==='confirm'?dialog.accept():dialog.dismiss());
+      await another.goto(base);
+      await another.locator('[data-action=continue]').click();
+      await another.locator('.club-hero').waitFor();
+      const build=tab=>tab.evaluate(async()=>{
+        const {clubOps,core}=await import('./kernel.js');
+        clubOps.action('nlz','');
+        await core.save();
+      });
+      await build(another);
+      await assert.rejects(build(page),/Spielstand wurde in einem anderen Fenster geändert/);
+      const restored=await context.newPage();
+      await restored.goto(base);
+      await restored.locator('[data-action=continue]').click();
+      await restored.locator('.club-hero').waitFor();
+      const recorded=await restored.evaluate(async ()=>(await import('./kernel.js')).qa.state());
+      assert.equal(recorded.offer.status,'paid');
+      assert.equal(recorded.cash,before.cash-1420000);
+      assert.equal(recorded.expense,before.expense-1420000);
+      assert.equal(recorded.paid,80000);
+      console.log(JSON.stringify({engine,multipleWindows:true,oneGrant:true,oneCharge:true}));
+      return;
+    }
     await page.evaluate(()=>location.hash='academy/Übersicht');
     await page.getByText('Fan-Förderung',{exact:true}).waitFor();
     await page.locator('[data-action^="club:nlz:"]').click();

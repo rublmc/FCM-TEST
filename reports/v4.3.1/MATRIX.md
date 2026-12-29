@@ -1,0 +1,22 @@
+# Finanzvergleich 4300/4301 · aktiver Prüfstand
+
+Der erste Vergleich verwendet den veröffentlichten Referenzbaum aus `10d757d` und den 4301-Codebaum aus `d34cd0096a6b13cf9e27d302eefa31ef4dfbcd51`. Beide Varianten verwenden die unveränderte Originaldatenbank 2.0.3. Die Startvereine werden mit den bestehenden Profilregeln im Runner gewählt. Die ROW-Vereine laufen im Hintergrund in allen acht Profilen mit. Die vorhandenen passiven 4300-Läufe mit Seed 4300 sind historische Vergleichsdaten und bleiben erhalten.
+
+| Profil | Startkonstellation | Seed | Management |
+| --- | --- | --- | --- |
+| 1 | Internationaler Spitzenverein in Deutschland | 4301 | Nachhaltig |
+| 2 | Reicher Erstligist in England | 4319 | Passiv |
+| 3 | Mittlerer deutscher Erstligist | 4327 | Ausgewogen |
+| 4 | Kleiner deutscher Erstligist | 4319 | Nachhaltig |
+| 5 | Deutscher Zweitligist | 4301 | Ambitioniert |
+| 6 | Deutscher Drittligist | 4327 | Ambitioniert |
+| 7 | Norwegische Erstliga | 4301 | Passiv |
+| 8 | Brasilianische Erstliga mit ROW-Hintergrund | 4327 | Ausgewogen |
+
+Die aktiven Strategien nutzen vorhandene Eintrittspreise, Sponsorenverhandlungen und unterschiedlich strenge Rücklagen beim NLZ-Ausbau. Nachhaltiges Management kann ein geeignetes Fan-Angebot annehmen, sobald es der Kandidat über die normalen Bedingungen bereitstellt. Das passive Profil entspricht der bisherigen automatisierten Steuerung. Die Strategie ist pro Paar fest. Ansprüche auf einen bestimmten sportlichen Erfolg bestehen nicht.
+
+## Reproduktion
+
+Die autorisierte Datenbank lokal belassen. Beide Kandidaten aus den genannten Commits exportieren. Den getesteten Baum per lokalem HTTP-Server bereitstellen. `BASE`, `FCM_CANDIDATE`, `FCM_DATABASE`, `FCM_SEED`, `FCM_STRATEGY` und `FCM_SEASONS=3` setzen. `FCM_SEASON_RESULT` und `FCM_MATRIX_CHECKPOINT` müssen außerhalb des Git-Arbeitsbaums liegen. Danach `node reports/v4.3.0/finance-season.cjs <Profil> chromium` starten. Ein vollständiger Prüfstand wird nur wiederverwendet, wenn Paket, Code, Engine, Profil, Strategie und Seed passen. Für die verlängerten Läufe denselben Startzustand und dieselben Einstellungen verwenden. Fehlende Nachweise und abweichende Resultate im [Prüfbericht](TESTBERICHT.md) getrennt kennzeichnen.
+
+Aktive Dateien dieser Umgebung liegen unter `/workspace/fcm-work/v431-private`. Der Starter ist `run-matrix.sh`, der Fortschritt steht in `matrix-a.log` und `matrix-b.log`. Ergebnisse und Wiederaufsetzpunkte liegen unter `matrix/`. Laufende Prozesse bei Wiedereinstieg übernehmen. Hashes und Profilpaare lokal auswerten. Förderungen, Einnahmen und Risiken erst nach der Auswertung als abgeschlossen berichten.

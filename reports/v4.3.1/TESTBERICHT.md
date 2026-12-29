@@ -7,3 +7,5 @@ Ausgangsnachweise aus [4.3.0](../v4.3.0/TESTBERICHT.md) wiederverwendet. Neue Na
 `funding-browser.cjs` bestand in Chromium und WebKit mit neutralen Daten. Das Postfach zeigte genau ein Angebot. Annahme veränderte keine freie Liquidität. Erst der Bauauftrag verbuchte einmal den Eigenanteil. Ein zweiter Bauversuch und erneutes Öffnen änderten Betrag oder Förderstatus nicht. Das Testprofil verwendete vorbereitete Historien und einen reproduzierbar geeigneten Förderentscheid. Dies ist ein Funktionsnachweis und keine Langzeitfrequenzmessung.
 
 `finance-sample.cjs` importierte die Originaldatenbank 2.0.3 in Chromium und maß die TV-Kalibrierung bei mittlerem Rang. 350 Vereine in 21 Erstligen, Median auf der Untergrenze in 17 Ligen. Einzelwerte verbleiben privat.
+
+Der gezielte neutrale Test `ai-funding.cjs` bestätigt einmaligen Zuschuss auf positive, gebuchte Entwicklungsausgaben bei nativen und ROW-Vereinen, vergleichbare Grenzen und keine Zahlung bei fehlendem Aufwand.
