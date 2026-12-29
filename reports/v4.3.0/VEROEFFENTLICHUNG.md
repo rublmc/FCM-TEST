@@ -18,3 +18,9 @@
 1. LIVE-Head erneut lesen und über einen eigenen Sicherungsbranch sichern. Versionsstand und SHA-256 des Rückfallarchivs bestätigen.
 2. Nur den freigegebenen Code und die öffentlichen App-Ressourcen übernehmen. Für LIVE werden die Installation mit Manifest-ID `./start.html`, der bisherige Service-Worker-Scope und die Datenbanken `fcm27-live-4` und `fcm27-live-4-packages` beibehalten. Cache-Inventar für den tatsächlich veröffentlichten Dateibaum neu erzeugen. Vor Veröffentlichung Wiederaufnahme mit einer lokalen Kopie, Update und Paketbestand kontrollieren.
 3. GitHub Pages nach dem regulären Commit über HTTPS prüfen. Bei einem kritischen Fehler den Release-Commit regulär revertieren und die öffentliche Auslieferung von 4.2.3 erneut verifizieren. JSON-Spielstandkopien vor dem Update aufbewahren. Ein Revert am Programm ersetzt keinen Spielstand und stellt keinen früheren Spielstand wieder her.
+
+## Ausgelieferter TEST-Kandidat und persönliche Abnahme
+
+Kandidatencommit `10d757d2e489504287958206f83887493a46c045`. Start und Browserprobe über [TEST 4300](https://rublmc.github.io/FCM-TEST/test-v4300/) bestanden. [Prüfbericht](TESTBERICHT.md)
+
+Für die persönliche Prüfung am iPhone den TEST-Link in Safari öffnen, zum Home-Bildschirm hinzufügen und einen eigenen JSON-Export als Kopie importieren. Anschließend den Liveticker mit Konferenz, Tabelle und Wechsel prüfen. In der Testkarriere speichern, die App beenden und ohne Verbindung wieder öffnen. Die persönlichen Originaldatenpakete werden lokal importiert. Die LIVE-Freigabe folgt als eigener Schritt nach dieser Prüfung.

@@ -87,3 +87,15 @@ Unter den jeweils ersten drei Spielzeiten schloss jeder eigene Verein mit positi
 Alle 59 Saisonberichte enthalten Gehälter, gespeicherte Ablösen und Ticketeinnahmen. Die passive Managementstrategie schloss keine Sponsorenverträge. Erfolgreiche Sponsorabschlüsse, Finanzierung, Stadionbau und Erhalt des Stadionpakets sind durch die oben getrennt aufgeführten Einzelprüfungen belegt. Preisentwicklung, Nachfragesituation und Auf-/Abstieg sind bei einem Seed beobachtbar. Eine allgemeine Balancegarantie lässt sich daraus nicht ableiten.
 
 Die technische TEST-Abnahme stützt sich auf die vollständige Matrix, die lokalen Browserprüfungen, die Mehrfensterregression und die Migration mit dem privaten Referenzspielstand sowie installiertem Original-Datenbankpaket. Physische iPhone-Abnahme und separate LIVE-Freigabe stehen aus. Das [Programm-ZIP](../../backups/FC_Manager_27_v4.3.0.zip) wurde vollständig entpackt und bytegenau mit dem geprüften Kandidaten verglichen. [SHA-256](../../backups/FC_Manager_27_v4.3.0.zip.sha256).
+
+## Öffentliche TEST-Auslieferung
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| HTTPS und Dateiidentität | [TEST-PWA](https://rublmc.github.io/FCM-TEST/test-v4300/) liefert HTTP 200. Der [Pages-Workflow](https://github.com/rublmc/FCM-TEST/actions/runs/52400963849) bestätigt die Startseite und alle 37 Kandidatendateien bytegenau. Der bisherige TEST-Pfad 4203 bestand im selben Workflow. |
+| Öffentliche Browserprobe | Chromium und WebKit bestanden. Neue Karriere, Aufgaben, Posteingang, Erinnerungseinstellungen und manuelle Updatesuche wurden ausgeführt. Offline-Neustart und Fortsetzen derselben Testkarriere bestanden. Chromiums Installierbarkeitsprüfung meldete keine Fehler. |
+| Speichertrennung | In beiden Browsern wurden die Datenbanken `fcm27-test-4300` und `fcm27-test-4300-packages`, der Scope `/FCM-TEST/test-v4300/` sowie ein Cache mit Präfix `fcm-test-4300:` gemessen. |
+| Archiv und Download | 37 ZIP-Dateien entpackt und mit dem ausgelieferten Kandidaten verglichen. Der öffentliche ZIP-Download ist bytegleich. SHA-256 `d834e9ca33302bc38698590af003ce5cc9716182c16f61b1d465ef389a5368da`. |
+| LIVE und iPhone | LIVE-Head separat bei `3ebce06343165785121df31ec5dd409daf975da7` bestätigt. Die persönliche Abnahme am physischen iPhone steht aus. |
+
+Getesteter Kandidatencommit `10d757d2e489504287958206f83887493a46c045`. Pages-Commit `41b702421ade222ff9f44dc0903ef250d40f06c8`. Die Finanzbeobachtungen im Langzeitlauf und die Grenzen der Stichprobe stehen im Abschnitt zur vollständigen Originalmatrix.

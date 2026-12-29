@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Finanzbalance und Liveticker
 
-Der aktuelle Auftrag bündelt die Finanzbalance und M1–M8 in 4.3.0. Ältere Versionszuordnungen sind historisch. Ausgangspunkt ist 4.2.3. Die Referenzläufe sind historisch dokumentiert. Die Auswertung der privaten Gegenmatrix und technischen Abnahme bleiben offen. Chromium und WebKit bestätigen auf `546be26` den Schutz gespeicherter Vertragsabschlüsse, Migration, Offline, Updates und zwölf Wettbewerbspfade. Nachgereichte 4.2.3-Dateien bestätigen auch den privaten Import und den lokal nachgestellten LIVE-Updatepfad in beiden Browsern. Ein zusätzlicher Vergleich für Profil 4 über drei beziehungsweise fünf Saisons ist mit DB 2.0.0 abgeschlossen. Die vollständige Matrix wurde mit dem nachgereichten Originalpaket 2.0.3 neu erstellt und geprüft. Die technische TEST-Auslieferung wartet auf den tatsächlichen HTTPS-Abgleich. [Entwicklungsstand](reports/v4.3.0/FORTSCHRITT.md)
+Build 4300 ist technisch geprüft und separat auf [FCM-TEST Pages](https://rublmc.github.io/FCM-TEST/test-v4300/) verfügbar. Die Finanzmatrix mit Originaldatenbank 2.0.3 umfasst acht Vergleichspaare und 59 Saisonabschlüsse. Chromium und WebKit bestätigen Mehrfensterschutz, Migration, Offlinebetrieb, Updates und zwölf Wettbewerbspfade. Das 4.3.0-ZIP ist entpackt und mit dem ausgelieferten Kandidaten verglichen. Persönliche iPhone-Abnahme und separate LIVE-Freigabe stehen aus. [Prüfbericht](reports/v4.3.0/TESTBERICHT.md) · [Auslieferung und Rückfall](reports/v4.3.0/VEROEFFENTLICHUNG.md)
 
 ## 4.2.3 LIVE · Manager-Assistent
 

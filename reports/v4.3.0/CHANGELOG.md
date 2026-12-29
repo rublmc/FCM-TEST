@@ -1,4 +1,4 @@
-# 4.3.0 TEST · Build 4300 · Entwicklungsstand
+# 4.3.0 TEST · Build 4300
 
 - Leihgehälter folgen der vereinbarten Quote. Spieltagsprämien verwenden dieselbe anteilige Gehaltsbasis wie die Finanzplanung.
 - Künftige KI-Saisonabrechnungen verwenden den berechneten Kontostand ohne pauschale Kappung oder Defizitausgleich. Dieselbe native KI-Saison wird nur einmal abgerechnet.
@@ -6,4 +6,4 @@
 - Der Liveticker filtert die Konferenz nach Wettbewerb. Geeignete Wettbewerbe zeigen eine Livetabelle. Klappzustände werden getrennt gespeichert. Wechsel können direkt auf dem Spielfeld und der Bank gewählt werden.
 - Ein veraltetes Karrierefenster kann einen inzwischen gesicherten Spielstand nicht überschreiben. Die beiden Browserprüfungen bestätigen den Hinweis und die Möglichkeit, nach Neuladen weiterzumachen.
 
-Finanzmatrix und technische Abnahme sind offen. [Prüfbericht](TESTBERICHT.md)
+Die vollständige Finanzmatrix und die technische TEST-Abnahme sind abgeschlossen. Die persönliche iPhone-Abnahme und LIVE-Freigabe stehen aus. [Prüfbericht](TESTBERICHT.md)
