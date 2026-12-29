@@ -10,6 +10,7 @@ const root=path.resolve(process.env.FCM_CANDIDATE||'candidates/v4.2.3');
 const seasons=Number(process.env.FCM_SEASONS||3);
 const seed=Number(process.env.FCM_SEED||4300);
 const strategy=process.env.FCM_STRATEGY||'passive';
+const restartEachSeason=process.env.FCM_MATRIX_RESTART_EACH_SEASON==='1';
 if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(seasons)||seasons<1||
    !['passive','sustainable','balanced','ambitious'].includes(strategy))throw Error('Ungültige Testparameter');
 const profiles=[['DE','bl1','fcb'],['EN','en1','rich'],['DE','bl1','middle'],['DE','bl1','small'],
@@ -28,6 +29,7 @@ function saveLocalResult(file,data){
 }
 function assertComplete(saved){
   assert.deepEqual(saved.identity,identity);
+  assert.equal(Array.isArray(saved.restartBoundaries),restartEachSeason);
   assert(saved.end);
   assert.equal(saved.seasons.length,seasons);
   assert.equal(saved.finance.length,seasons);
@@ -42,6 +44,7 @@ if (process.argv.includes('--reuse')) {
   }
 }
 const checkpointFile=process.env.FCM_MATRIX_CHECKPOINT;
+if(restartEachSeason)assert(checkpointFile,'Saisonneustart erfordert einen lokalen Prüfstand');
 const checkpoint=checkpointFile&&fs.existsSync(checkpointFile)?JSON.parse(fs.readFileSync(checkpointFile,'utf8')):null;
 if(checkpoint){
   assert.deepEqual(checkpoint.identity,identity,'Prüfstand gehört zu einem anderen Paar');
@@ -55,7 +58,9 @@ if(checkpoint){
   }
 }
 const result=checkpoint?.result??{engine,profile,seed,strategy,identity,checkpoints:[],matches:[],clubActions:[],seasons:[],exceptions:[],finance:[]};
-const resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??checkpoint.result.reload}:null;
+if(restartEachSeason)result.restartBoundaries??=[];
+else assert(!result.restartBoundaries,'Prüfstand erfordert dieselben Browserneustarts wie der bisherige Test');
+let resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??checkpoint.result.reload}:null;
 // An earlier terminal snapshot is obsolete when extending that run.
 delete result.end;
 const runner=`
@@ -177,7 +182,7 @@ export async function playSeason(resume){
         opening=reloaded;
         if(completed===${seasons})await window.seasonLog('end',end);
         if(${Boolean(checkpointFile)})await window.seasonLog('checkpointState',{save:serializeGameState(),rng,completed,opening});
-        if(completed===${seasons})return;
+        if(completed===${seasons}||${restartEachSeason})return;
       }
       if(UI.currentView==='trainer'){
         const offers=matchOps.careerOffers();
@@ -216,45 +221,55 @@ export async function playSeason(resume){
 }`;
 (async()=>{
   const browser=await (engine==='webkit'?webkit.launch():chromium.launch({executablePath:'/usr/bin/chromium'}));
-  try{
+  async function measure(){
     const context=await browser.newContext({serviceWorkers:'block'});
-    await context.exposeBinding('seasonLog',(_,kind,data)=>{
-      if(kind==='checkpointState'){
-        saveLocalResult(checkpointFile,{identity,result,resume:data});
-        return;
+    try{
+      if(restartEachSeason&&resume){
+        const boundaries=result.restartBoundaries;
+        if(boundaries.at(-1)!==resume.completed)boundaries.push(resume.completed);
       }
-      console.log(kind,JSON.stringify(data));
-      if(kind==='match')result.matches.push(data);
-      else if(kind==='club')result.clubActions.push(data);
-      else if(kind==='season')result.seasons.push(data);
-      else if(kind==='end')result.end=data;
-      else if(kind==='finance')result.finance.push(...data);
-      else if(kind==='reload')result.reload=data;
-      else result.checkpoints.push(data);
-    });
-    await context.route('**/qa-database.zip',route=>route.fulfill({contentType:'application/zip',body:packageBytes}));
-    const hook=`function postSeasonFinanceReport() {
-        const f=ensureFinanceLedger(), qaClub=GameState.clubs[GameState.activeClubId], squad=getClubPlayers();
-        const fees=(GameState.transferNews||[]).filter(t=>t.season===GameState.meta.season&&Number.isFinite(t.fee)&&t.fee>0).map(t=>t.fee);
-        qaFinance.push({season:f.season,club:qaClub.id,league:qaClub.leagueId,opening:f.openingBalance,closing:qaClub.budget,
-          debt:GameState.credit?.active?.remaining||0,grant:qaClub.fanFunding?.paid||0,
-          incomes:{...f.incomeItems},expenses:{...f.expenseItems},summary:buildSeasonFinanceSummary(),
-          squadValue:squad.reduce((sum,p)=>sum+calculateMarketValue(p),0),
-          meanSalary:squad.reduce((sum,p)=>sum+(p.salary||0),0)/Math.max(1,squad.length),
-          meanRecordedFee:fees.length?fees.reduce((sum,f)=>sum+f,0)/fees.length:null,recordedFeeCount:fees.length});
-    `;
-    assert(kernel.includes('function postSeasonFinanceReport() {'));
-    await context.route('**/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:kernel.replace('function postSeasonFinanceReport() {',hook)+runner}));
-    const page=await context.newPage();
-    page.on('pageerror',err=>{result.exceptions.push(err.message);console.log(err)});
-    page.on('dialog',d=>{console.log('decision',d.message());d.type()==='confirm'?d.accept():d.dismiss()});
-    await page.goto(base);await page.waitForSelector('[data-action=career]');
-    // During the long loop the adapter still dispatches events; only the UI projection is disabled.
-    await page.evaluate(async resume=>{
-      window.addEventListener('fcm-match',e=>e.stopImmediatePropagation(),true);
-      window.addEventListener('fcm-inbox',e=>e.stopImmediatePropagation(),true);
-      const {playSeason}=await import('./kernel.js');await playSeason(resume);
-    },resume);
+      await context.exposeBinding('seasonLog',(_,kind,data)=>{
+        if(kind==='checkpointState'){
+          saveLocalResult(checkpointFile,{identity,result,resume:data});
+          resume=data;
+          return;
+        }
+        console.log(kind,JSON.stringify(data));
+        if(kind==='match')result.matches.push(data);
+        else if(kind==='club')result.clubActions.push(data);
+        else if(kind==='season')result.seasons.push(data);
+        else if(kind==='end')result.end=data;
+        else if(kind==='finance')result.finance.push(...data);
+        else if(kind==='reload')result.reload=data;
+        else result.checkpoints.push(data);
+      });
+      await context.route('**/qa-database.zip',route=>route.fulfill({contentType:'application/zip',body:packageBytes}));
+      const hook=`function postSeasonFinanceReport() {
+          const f=ensureFinanceLedger(), qaClub=GameState.clubs[GameState.activeClubId], squad=getClubPlayers();
+          const fees=(GameState.transferNews||[]).filter(t=>t.season===GameState.meta.season&&Number.isFinite(t.fee)&&t.fee>0).map(t=>t.fee);
+          qaFinance.push({season:f.season,club:qaClub.id,league:qaClub.leagueId,opening:f.openingBalance,closing:qaClub.budget,
+            debt:GameState.credit?.active?.remaining||0,grant:qaClub.fanFunding?.paid||0,
+            incomes:{...f.incomeItems},expenses:{...f.expenseItems},summary:buildSeasonFinanceSummary(),
+            squadValue:squad.reduce((sum,p)=>sum+calculateMarketValue(p),0),
+            meanSalary:squad.reduce((sum,p)=>sum+(p.salary||0),0)/Math.max(1,squad.length),
+            meanRecordedFee:fees.length?fees.reduce((sum,f)=>sum+f,0)/fees.length:null,recordedFeeCount:fees.length});
+      `;
+      assert(kernel.includes('function postSeasonFinanceReport() {'));
+      await context.route('**/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:kernel.replace('function postSeasonFinanceReport() {',hook)+runner}));
+      const page=await context.newPage();
+      page.on('pageerror',err=>{result.exceptions.push(err.message);console.log(err)});
+      page.on('dialog',d=>{console.log('decision',d.message());d.type()==='confirm'?d.accept():d.dismiss()});
+      await page.goto(base);await page.waitForSelector('[data-action=career]');
+      // During the long loop the adapter still dispatches events; only the UI projection is disabled.
+      await page.evaluate(async resume=>{
+        window.addEventListener('fcm-match',e=>e.stopImmediatePropagation(),true);
+        window.addEventListener('fcm-inbox',e=>e.stopImmediatePropagation(),true);
+        const {playSeason}=await import('./kernel.js');await playSeason(resume);
+      },resume);
+    } finally {await context.close();}
+  }
+  try{
+    do {await measure();} while(restartEachSeason&&result.seasons.length<seasons);
     assertComplete(result);
   } finally{
     saveLocalResult(process.env.FCM_SEASON_RESULT,result);

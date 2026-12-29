@@ -30,6 +30,7 @@ function compare(before, after) {
     assert.equal(after.strategy, before.strategy);
     assert.equal(after.identity.database, before.identity.database);
     assert.notEqual(after.identity.kernel, before.identity.kernel);
+    assert.deepEqual(after.restartBoundaries, before.restartBoundaries);
   }
   const shared = matchedStrategies ? Math.min(before.finance.length, after.finance.length) : before.finance.length;
   assert.deepEqual(after.finance.slice(0,shared).map(s => s.season), before.finance.slice(0,shared).map(s => s.season));
