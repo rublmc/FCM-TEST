@@ -2,7 +2,7 @@
 
 ## Verbindliche Fortsetzung · 4.3.1 bis 4.3.3
 
-1. **4.3.1 / 4301 Finanzbalance.** Browser-, Migrations-, Finanz- und Langzeitprüfungen sind bestanden. TEST-Auslieferung und HTTPS-Prüfung folgen. [Prüfplan](reports/v4.3.1/MATRIX.md)
+1. **4.3.1 / 4301 Finanzbalance.** Browser-, Migrations-, Finanz- und Langzeitprüfungen sind bestanden. TEST 4301 ist über HTTPS und offline verifiziert. [Prüfplan](reports/v4.3.1/MATRIX.md)
 2. **4.3.2 / 4302 Sportliche Balance.** Start erst nach technischer 4301-Abnahme. Vergleich von Transfer-KI, Spieler- und Jugendentwicklung, Reputation und Wettbewerben.
 3. **4.3.3 / 4303 Stabilität und Performance.** Start erst nach technischer 4302-Abnahme. Sechs wiederaufnehmbare 20-Saisonprofile, Datenintegrität, Performancevergleich, Migration und PWA.
 
