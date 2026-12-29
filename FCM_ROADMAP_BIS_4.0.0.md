@@ -2,7 +2,7 @@
 
 ## Verbindliche Fortsetzung · 4.3.1 bis 4.3.3
 
-1. **4.3.1 / 4301 Finanzbalance.** Die Browser- und Migrationsprüfungen sind bestanden. Sechs von acht Dreisaisonpaaren sind ausgewertet. Die restlichen Vergleichsprofile und die verlängerten Läufe sind die nächste Freigabestufe. [Prüfplan](reports/v4.3.1/MATRIX.md)
+1. **4.3.1 / 4301 Finanzbalance.** Die Browser- und Migrationsprüfungen sind bestanden. Alle acht Dreisaisonpaare sind ausgewertet. Die verlängerten Vergleichsläufe über fünf und zehn Saisons sind die nächste Freigabestufe. [Prüfplan](reports/v4.3.1/MATRIX.md)
 2. **4.3.2 / 4302 Sportliche Balance.** Start erst nach technischer 4301-Abnahme. Vergleich von Transfer-KI, Spieler- und Jugendentwicklung, Reputation und Wettbewerben.
 3. **4.3.3 / 4303 Stabilität und Performance.** Start erst nach technischer 4302-Abnahme. Sechs wiederaufnehmbare 20-Saisonprofile, Datenintegrität, Performancevergleich, Migration und PWA.
 
