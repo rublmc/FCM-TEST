@@ -9212,7 +9212,10 @@ function buildSeasonFinanceSummary() {
     return { income, expense, net: income + expense, topIn, topOut, season: f.season, opening: f.openingBalance, grossHistoryIncomplete: !!f.grossHistoryIncomplete };
 }
 function fundingRoll(club, season) {
-    return seededRng(hashSeed32(JSON.stringify(['fan-funding',club.id,season,GameState.intl?.offerSeed??0])))();
+    const career=GameState.fanFundingManager??={};
+    // Capture the seed before the first eligible season. National offers may then advance independently.
+    career.seed??=GameState.intl?.offerSeed??0;
+    return seededRng(hashSeed32(JSON.stringify(['fan-funding',club.id,season,career.seed])))();
 }
 function rememberOwnFundingSeason(club) {
     const ledger=ensureFinanceLedger();

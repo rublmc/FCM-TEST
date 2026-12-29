@@ -17,7 +17,7 @@ const files={
   "fan-funding.js": "f9151023f5da9a6a32da28551eb91a76c56a7439892827a1ab7160cc14fc0cfd",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "4acbb3ac2c9fcdc4323f4755eee34c9b0b16ad7f78760c5f83627b43bdebde01",
-  "kernel.js": "67f7358b6715e7d0a0e664cadc526d07ee30df2a49f9c92ee9f2a541e1a36376",
+  "kernel.js": "121ddcb7c09196127b3f7d3487b757ef5e707ad93d2166ba517d2bd6ca0ed87d",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
   "manifest.webmanifest": "4bdba0f2b63f1ce28d52d2a522cbfd97b00b470656f504d7919541a3d2582469",
@@ -37,7 +37,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4301:"+self.registration.scope+":";
-const version=prefix+"2a1c767070c17627";
+const version=prefix+"71d36308deb17085";
 const APP_VERSION='4.3.1';
 const scope=self.registration.scope;
 

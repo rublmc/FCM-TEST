@@ -17,7 +17,11 @@ export const qa={
     const measured={income:4000000,expense:3600000,peak:2650000};
     rememberFundingSeason(club,{season:'2024/25',...measured});
     rememberFundingSeason(club,{season:'2025/26',...measured});
-    for(let i=0;i<1000&&fundingRoll(club,season)>=.07;i++)GameState.intl.offerSeed=(GameState.intl.offerSeed||0)+1;
+    const funding=GameState.fanFundingManager={seed:0};
+    for(let i=0;i<1000&&fundingRoll(club,season)>=.07;i++)funding.seed++;
+    const roll=fundingRoll(club,season);
+    GameState.intl.offerSeed=(GameState.intl.offerSeed||0)+1;
+    if(fundingRoll(club,season)!==roll)throw Error('Nationaltrainerangebote verändern den Förderentscheid');
     checkFanFunding(club,GameState.meta.currentDate);
     checkFanFunding(club,GameState.meta.currentDate);
     await core.save();
