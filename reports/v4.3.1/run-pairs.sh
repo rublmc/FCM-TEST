@@ -17,6 +17,11 @@ case "$mode" in
   *) printf '%s\n' 'Erwarteter Modus: compact oder extended' >&2; exit 2 ;;
 esac
 (($#)) || set -- "${defaults[@]}"
+case "${FCM_MATRIX_VARIANT:-both}" in
+  both) variants=(baseline candidate) ;;
+  baseline|candidate) variants=("$FCM_MATRIX_VARIANT") ;;
+  *) printf '%s\n' 'Erwartete Variante: both, baseline oder candidate' >&2; exit 2 ;;
+esac
 
 seeds=(0 4301 4319 4327 4319 4301 4327 4301 4327)
 strategies=(unused sustainable passive balanced sustainable ambitious ambitious passive balanced)
@@ -71,7 +76,7 @@ for profile; do
     case "$profile" in 1) seasons=10;; 4|6) seasons=5;; *) exit 2;; esac
   fi
   export FCM_SEED="${seeds[profile]}" FCM_STRATEGY="${strategies[profile]}" FCM_SEASONS="$seasons"
-  for variant in baseline candidate; do
+  for variant in "${variants[@]}"; do
     if [[ "$variant" == baseline ]]; then
       root=$FCM_REFERENCE_ROOT; base=$FCM_REFERENCE_BASE
     else
