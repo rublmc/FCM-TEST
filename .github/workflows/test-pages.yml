@@ -906,7 +906,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: rublmc/FCM-TEST
-          ref: 10d757d2e489504287958206f83887493a46c045
+          ref: 59d57f43c97464f414c9f937cd3a5d957725a724
           persist-credentials: false
           path: candidate-4300
           sparse-checkout: |
@@ -1207,7 +1207,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: rublmc/FCM-TEST
-          ref: 10d757d2e489504287958206f83887493a46c045
+          ref: 59d57f43c97464f414c9f937cd3a5d957725a724
           persist-credentials: false
           path: candidate-4300
           sparse-checkout: |
