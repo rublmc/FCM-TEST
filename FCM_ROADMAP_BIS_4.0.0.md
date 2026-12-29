@@ -1,5 +1,14 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Verbindliche Fortsetzung · 4.3.1 bis 4.3.3
+
+1. **4.3.1 / 4301 Finanzbalance.** Der vorhandene Code für KI-Leihreserven und zweckgebundene Fan-Förderung ist geprüft. Die gepaarten Finanz- und Langzeitläufe sind die nächste Freigabestufe. [Prüfplan](reports/v4.3.1/MATRIX.md)
+2. **4.3.2 / 4302 Sportliche Balance.** Start erst nach technischer 4301-Abnahme. Vergleich von Transfer-KI, Spieler- und Jugendentwicklung, Reputation und Wettbewerben.
+3. **4.3.3 / 4303 Stabilität und Performance.** Start erst nach technischer 4302-Abnahme. Sechs wiederaufnehmbare 20-Saisonprofile, Datenintegrität, Performancevergleich, Migration und PWA.
+
+Diese Reihenfolge ersetzt die früheren Zielnummern für Finanzbalance, sportliche Balance und Stabilität. Jede technisch abgenommene Version erhält einen eigenen TEST-Pfad und ein geprüftes ZIP. LIVE bleibt 4.2.3 bis zu einer gesonderten Freigabe.
+
+
 ## 4.3.1–4.3.3 · Auftrag vom 29.12.2026
 
 4.3.1 / 4301 bearbeitet Finanzbalance, faire Leihgehaltsreserven und zweckgebundene Fan-Förderung über den Posteingang. Der gepinnte Kandidat `8d271c5` enthält korrigierte Worker-Kennung, einen festen Karriere-Seed der Förderung und die Behandlung synchroner Speicherabbrüche bei Updates. Migration aus Build 4300 mit Datenbank 2.0.3 und die Einmalbuchung bei zwei Fenstern sind in Chromium und WebKit bestätigt. Drei Seeds, vier Managementstrategien und acht gepaarte Profile sind für die Finanzprüfung angesetzt. Die Vergleichs- und verlängerten Läufe sowie die technische TEST-Abnahme stehen aus. [Fortschritt und Prüfnachweise](reports/v4.3.1/FORTSCHRITT.md)
