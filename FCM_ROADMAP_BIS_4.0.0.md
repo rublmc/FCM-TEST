@@ -2,7 +2,7 @@
 
 ## 4.3.1–4.3.3 · Auftrag vom 29.12.2026
 
-4.3.1 / 4301 bearbeitet Finanzbalance, faire Leihgehaltsreserven und zweckgebundene Fan-Förderung über den Posteingang. Der erste Kandidat `d34cd00` ist gesichert. Migration aus Build 4300 mit Datenbank 2.0.3 und die Einmalbuchung bei zwei Fenstern sind in Chromium und WebKit bestätigt. Drei Seeds, vier Managementstrategien und acht gepaarte Profile sind für die Finanzprüfung angesetzt. Die Vergleichs- und verlängerten Läufe sowie die technische TEST-Abnahme stehen aus. [Fortschritt und Prüfnachweise](reports/v4.3.1/FORTSCHRITT.md)
+4.3.1 / 4301 bearbeitet Finanzbalance, faire Leihgehaltsreserven und zweckgebundene Fan-Förderung über den Posteingang. Der gepinnte Kandidat `dfd410e` enthält die korrigierte Worker-Kennung und einen festen Karriere-Seed für die Förderung. Migration aus Build 4300 mit Datenbank 2.0.3 und die Einmalbuchung bei zwei Fenstern sind in Chromium und WebKit bestätigt. Drei Seeds, vier Managementstrategien und acht gepaarte Profile sind für die Finanzprüfung angesetzt. Die Vergleichs- und verlängerten Läufe sowie die technische TEST-Abnahme stehen aus. [Fortschritt und Prüfnachweise](reports/v4.3.1/FORTSCHRITT.md)
 
 Nach der technischen TEST-Abnahme von 4.3.1 folgt 4.3.2 / 4302 mit Transfer-KI, Spielentwicklung, Jugend, Reputation und sportlichen Vergleichsläufen. 4.3.3 / 4303 folgt nach der TEST-Abnahme von 4.3.2 mit sechs 20-Saison-Profilen, Stabilität, Performance und Migrationsprüfungen. Jede Version hat getrennte PWA-Speicher, einen geprüften TEST-Pfad und ein eigenes Programm-ZIP. Die frühere Nummerierung der Arbeitsschwerpunkte bleibt als historischer Stand erhalten. LIVE-Freigaben werden separat erteilt.
 
