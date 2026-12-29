@@ -100,7 +100,7 @@ export const qa = {
 (async()=>{
   const browser = await (engine==='webkit'?webkit.launch():chromium.launch({executablePath:'/usr/bin/chromium'}));
   try{
-    const kernel = await fs.readFile('candidates/v4.3.0/kernel.js','utf8');
+    const kernel = await fs.readFile((process.env.FCM_CANDIDATE_ROOT||'candidates/v4.3.0')+'/kernel.js','utf8');
     const all=[['league','league',true],['lower','league',true],['foreign','league',true],['catchup','catchup',true],
       ['pokalko','cup',false],['europe','cup',true],['euro-ko','cup',false],['friendly','friendly',false],
       ['qualifier','intl',true],['nat-friendly','intl',false],['tournament','intl',true],['tournament-ko','intl',false]];
