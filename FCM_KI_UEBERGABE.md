@@ -2,7 +2,9 @@
 
 ## Aktuelle Entwicklung · 4.3.1 TEST / 4301 · 29.12.2026
 
-GitHub-Stand bestätigt. Branch `dev/v4.3.1` auf `c57fb90`. LIVE 4.2.3 bei `3ebce06`, veröffentlichter TEST 4.3.0 bei Pages `41b7024`. Die Soll-Ist-Matrix ist erstellt. Der isolierte Kandidat korrigiert die Zuordnung der Leihanteile zur KI-Transferreserve und bietet zweckgebundene Fan-Förderung über den Posteingang. Erste Browserprüfungen in Chromium und WebKit bestanden. Die neue Paket- und Spielstandprobe, Förderkalibrierung, reproduzierbare Wiederaufnahme sowie vollständige Vergleichsmatrix stehen aus. Reihenfolge 4.3.1, 4.3.2, 4.3.3 mit separater technischer Abnahme. [Soll-Ist](reports/v4.3.1/SOLL-IST.md) · [Fortschritt](reports/v4.3.1/FORTSCHRITT.md)
+Branch `dev/v4.3.1` auf `c57fb90`. Der letzte gesicherte Spielcode für die aktive Messung ist `d34cd0096a6b13cf9e27d302eefa31ef4dfbcd51`. `a56bec3` enthält die gepinnte Prüfdokumentation und ergänzende Browserproben. LIVE 4.2.3 bei `3ebce06`, veröffentlichter TEST 4.3.0 bei Pages `41b7024`.
+
+Build 4301 korrigiert die Leihanteile in der KI-Transferreserve und verrechnet zweckgebundene Fan-Förderung erst beim tatsächlichen NLZ-Bauauftrag. Chromium und WebKit bestätigen Migration einer 4300-Kopie mit Originaldatenbank 2.0.3, Postfach und Auszahlung sowie Einmalbuchung bei zwei Fenstern. Chromium bestand die PWA-Updateprobe. WebKit erreichte die Offline-Reparatur. Beim simulierten Schreibfehler lief der erste WebKit-Test in einen Timeout. Die kontrollierte Wiederholung steht aus. Die aktive Matrix nutzt acht Profilpaare mit Seeds 4301, 4319 und 4327. Der private Prüfbereich und die exakten Startparameter stehen unter [Matrix](reports/v4.3.1/MATRIX.md). Bei Wiederaufnahme zuerst dort Prozesse, fertige Ergebnisse und Prüfstände prüfen. Danach gepaarte Bilanzen und Förderhäufigkeit auswerten, Fünf- und Zehnsaisonläufe ergänzen und die technische Freigabe prüfen. 4301 ist noch nicht veröffentlicht. Phase 4.3.2 folgt nach seiner Abnahme. [Versionsübergabe](reports/v4.3.1/UEbergabe.md) · [Prüfbericht](reports/v4.3.1/TESTBERICHT.md)
 
 ## Aktueller TEST-Stand · 4.3.0 · Build 4300
 

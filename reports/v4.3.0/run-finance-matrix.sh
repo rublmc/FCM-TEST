@@ -12,13 +12,20 @@ output=$(realpath "$FCM_RESULTS_DIR")
 case "$output/" in "$root/"*) printf '%s\n' 'Ergebnisordner muss außerhalb des Repositorys liegen.' >&2; exit 1;; esac
 prefix=${FCM_RESULT_PREFIX:-baseline}
 engine=${FCM_ENGINE:-chromium}
+umask 077
 case "$prefix" in baseline|candidate) ;; *) exit 2;; esac
 if ((!$#)); then set -- 1 2 3 4 5 6 7 8; fi
 failed=0
 for profile; do
   [[ "$profile" =~ ^[1-8]$ ]] || exit 2
   result="$output/$prefix-$profile.json"
-  if [[ -f "$result" ]] && node -e '
+  if [[ "${FCM_RESUMABLE:-0}" == 1 ]]; then
+    export FCM_SEASON_RESULT="$result" FCM_MATRIX_CHECKPOINT="$output/$prefix-$profile.checkpoint"
+    if node reports/v4.3.0/finance-season.cjs "$profile" "$engine" --reuse; then
+      printf 'Profil %s bereits vollständig und Prüfsummen bestätigt.\n' "$profile"
+      continue
+    fi
+  elif [[ -f "$result" ]] && node -e '
       try {
         const r=require(process.argv[1]);
         const expected=Number(process.env.FCM_SEASONS||3);
@@ -28,7 +35,7 @@ for profile; do
     printf 'Profil %s bereits vollständig.\n' "$profile"
     continue
   fi
-  if ! FCM_SEASON_RESULT="$result" node reports/v4.3.0/finance-season.cjs "$profile" "$engine" > "$output/$prefix-$profile.log" 2>&1; then
+  if ! FCM_SEASON_RESULT="$result" node reports/v4.3.0/finance-season.cjs "$profile" "$engine" >> "$output/$prefix-$profile.log" 2>&1; then
     printf 'Profil %s fehlgeschlagen. Lokales Protokoll prüfen.\n' "$profile" >&2
     failed=1
   fi

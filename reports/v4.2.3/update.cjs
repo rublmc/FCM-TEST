@@ -147,7 +147,14 @@ async function main(){
       const {core}=await import('./kernel.js');
       if(!core.current)throw Error('Kein Spielstand für die Schreibfehlerprüfung geöffnet.');
       const put=IDBObjectStore.prototype.put;
+      const alert=window.alert;
       window.qaWrites=0;
+      window.qaSaveWarnings=0;
+      // Capture the synchronous storage warning without leaving a native dialog open during the injected fault.
+      window.alert=message=>{
+        if(String(message).includes('Speichervorgang fehlgeschlagen'))window.qaSaveWarnings++;
+        else alert.call(window,message);
+      };
       IDBObjectStore.prototype.put=function(value,key){
         if(typeof key==='string'&&key.startsWith('fcm_save_')){
           window.qaWrites++;
@@ -155,11 +162,11 @@ async function main(){
         }
         return put.call(this,value,key);
       };
-      window.restoreQaWrite=()=>{IDBObjectStore.prototype.put=put;};
+      window.restoreQaWrite=()=>{IDBObjectStore.prototype.put=put;window.alert=alert;};
     });
     await page.locator('[data-action=app-install]').click();
     await notice(page,/Speichern fehlgeschlagen/);
-    assert(await page.evaluate(()=>window.qaWrites>0));
+    assert(await page.evaluate(()=>window.qaWrites>0&&window.qaSaveWarnings>0));
     await page.evaluate(()=>window.restoreQaWrite());
 
     console.log(engine,'Defekter Download und Speicherfehler abgefangen.');

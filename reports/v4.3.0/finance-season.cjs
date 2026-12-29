@@ -20,14 +20,44 @@ const packageBytes=fs.readFileSync(process.env.FCM_DATABASE);
 const kernel=fs.readFileSync(root+'/kernel.js','utf8');
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const identity={engine,profile,seed,strategy,kernel:hash(kernel),database:hash(packageBytes)};
+function saveLocalResult(file,data){
+  if(!file)return;
+  const temp=file+'.tmp';
+  fs.writeFileSync(temp,JSON.stringify(data),{mode:0o600});
+  fs.renameSync(temp,file);
+}
+function assertComplete(saved){
+  assert.deepEqual(saved.identity,identity);
+  assert(saved.end);
+  assert.equal(saved.seasons.length,seasons);
+  assert.equal(saved.finance.length,seasons);
+  assert.deepEqual(saved.exceptions,[]);
+}
+if (process.argv.includes('--reuse')) {
+  try {
+    assertComplete(JSON.parse(fs.readFileSync(process.env.FCM_SEASON_RESULT,'utf8')));
+    process.exit(0);
+  } catch (_) {
+    process.exit(1);
+  }
+}
 const checkpointFile=process.env.FCM_MATRIX_CHECKPOINT;
 const checkpoint=checkpointFile&&fs.existsSync(checkpointFile)?JSON.parse(fs.readFileSync(checkpointFile,'utf8')):null;
 if(checkpoint){
   assert.deepEqual(checkpoint.identity,identity,'Prüfstand gehört zu einem anderen Paar');
-  assert(checkpoint.result.seasons.length<seasons,'Prüfstand hat das Testziel bereits erreicht');
+  assert.equal(checkpoint.result.seasons.length,checkpoint.resume.completed);
+  assert(checkpoint.resume.completed<=seasons,'Prüfstand liegt jenseits des Testziels');
   assert.equal(checkpoint.result.exceptions.length,0);
+  if(checkpoint.resume.completed===seasons){
+    assertComplete(checkpoint.result);
+    saveLocalResult(process.env.FCM_SEASON_RESULT,checkpoint.result);
+    process.exit(0);
+  }
 }
 const result=checkpoint?.result??{engine,profile,seed,strategy,identity,checkpoints:[],matches:[],clubActions:[],seasons:[],exceptions:[],finance:[]};
+const resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??checkpoint.result.reload}:null;
+// An earlier terminal snapshot is obsolete when extending that run.
+delete result.end;
 const runner=`
 let qaFinance=[];
 export async function playSeason(resume){
@@ -58,7 +88,7 @@ export async function playSeason(resume){
     await core.preference('coLineup',true);
     let currentSeason=GameState.meta.season;
     let completed=resume?.completed||0;
-    let opening=null;
+    let opening=resume?.opening??null;
     let managementSeason;
     function manage() {
       if(strategy==='passive')return;
@@ -143,10 +173,11 @@ export async function playSeason(resume){
         await window.seasonLog('finance',qaFinance.splice(0));
         await window.seasonLog('season',{finished:currentSeason,opening,closing:previousState,next:reloaded});
         completed++;
-        if(completed===${seasons}){await window.seasonLog('end',end);return;}
         currentSeason=GameState.meta.season;
         opening=reloaded;
-        if(${Boolean(checkpointFile)})await window.seasonLog('checkpointState',{save:serializeGameState(),rng,completed});
+        if(completed===${seasons})await window.seasonLog('end',end);
+        if(${Boolean(checkpointFile)})await window.seasonLog('checkpointState',{save:serializeGameState(),rng,completed,opening});
+        if(completed===${seasons})return;
       }
       if(UI.currentView==='trainer'){
         const offers=matchOps.careerOffers();
@@ -181,7 +212,7 @@ export async function playSeason(resume){
       }
       if((GameState.meta.tick||0)!==elapsed&&GameState.meta.tick%5===0){await core.save();await window.seasonLog('checkpoint',snapshot(true))}
     }
-    throw Error('Saisonabschluss nach maximal 3000 Fortschrittsaktionen nicht erreicht');
+    throw Error('Saisonabschluss innerhalb des Prüflimits nicht erreicht');
 }`;
 (async()=>{
   const browser=await (engine==='webkit'?webkit.launch():chromium.launch({executablePath:'/usr/bin/chromium'}));
@@ -189,9 +220,7 @@ export async function playSeason(resume){
     const context=await browser.newContext({serviceWorkers:'block'});
     await context.exposeBinding('seasonLog',(_,kind,data)=>{
       if(kind==='checkpointState'){
-        const temp=checkpointFile+'.tmp';
-        fs.writeFileSync(temp,JSON.stringify({identity,result,resume:data}),{mode:0o600});
-        fs.renameSync(temp,checkpointFile);
+        saveLocalResult(checkpointFile,{identity,result,resume:data});
         return;
       }
       console.log(kind,JSON.stringify(data));
@@ -225,13 +254,10 @@ export async function playSeason(resume){
       window.addEventListener('fcm-match',e=>e.stopImmediatePropagation(),true);
       window.addEventListener('fcm-inbox',e=>e.stopImmediatePropagation(),true);
       const {playSeason}=await import('./kernel.js');await playSeason(resume);
-    },checkpoint?.resume??null);
-    assert(result.end);
-    assert.equal(result.seasons.length,seasons);
-    assert.equal(result.finance.length,seasons);
-    assert.deepEqual(result.exceptions,[]);
+    },resume);
+    assertComplete(result);
   } finally{
-    if(process.env.FCM_SEASON_RESULT)fs.writeFileSync(process.env.FCM_SEASON_RESULT,JSON.stringify(result,null,2));
+    saveLocalResult(process.env.FCM_SEASON_RESULT,result);
     await browser.close();
   }
 })().catch(err=>{console.error(err);process.exitCode=1});

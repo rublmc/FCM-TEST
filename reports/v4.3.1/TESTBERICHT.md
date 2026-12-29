@@ -9,3 +9,9 @@ Ausgangsnachweise aus [4.3.0](../v4.3.0/TESTBERICHT.md) wiederverwendet. Neue Na
 `finance-sample.cjs` importierte die Originaldatenbank 2.0.3 in Chromium und maß die TV-Kalibrierung bei mittlerem Rang. 350 Vereine in 21 Erstligen, Median auf der Untergrenze in 17 Ligen. Einzelwerte verbleiben privat.
 
 Der gezielte neutrale Test `ai-funding.cjs` bestätigt einmaligen Zuschuss auf positive, gebuchte Entwicklungsausgaben bei nativen und ROW-Vereinen, vergleichbare Grenzen und keine Zahlung bei fehlendem Aufwand.
+
+`funding-browser.cjs --multiple-windows` bestand in Chromium und WebKit. Beide Fenster griffen auf dieselbe Förderzusage zu, der erste Bauauftrag wurde gespeichert und das veraltete Fenster konnte diese Speicherung nicht überschreiben. Ein drittes Fenster bestätigte nach Wiederöffnung einmal 80.000 € Zuschuss und einmal 1.420.000 € Eigenanteil.
+
+`migration.cjs` bestand in Chromium und WebKit auf einer unabhängigen 4300-Karriere mit der nachgereichten Originaldatenbank 2.0.3. Geprüft sind getrennte Speicher, JSON-Import und bytegleiche fachliche Spielstandbereiche einschließlich Finanzen, Spieler, Vereine, Spielplan, Taktik, Sponsoren und Personal. Beim Öffnen entstanden keine rückwirkenden Förderangebote.
+
+Die Updateprobe in Chromium bestand mit vier neutralen Pakettypen, Offline-Reparatur, beschädigtem Download, simuliertem Schreibfehler, zweitem Fenster, neuem Cache und Offline-Neustart. In WebKit bestand zunächst die Offline-Reparatur. Die injizierte Schreibstörung wurde erkannt, der Dialogstatus blieb bis zum Testtimeout auf „Spielstand wird gesichert“. Vor der Bewertung folgt eine Wiederholung mit protokolliertem synchronem Speicherhinweis. Physische iPhone-Prüfungen sind offen.

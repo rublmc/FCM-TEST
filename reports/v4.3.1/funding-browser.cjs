@@ -30,6 +30,21 @@ export const qa={
 };
 `;
 
+const widths=[320,390,430,768,1280,1440];
+async function checkWidths(page,selector){
+  for(const width of widths){
+    await page.setViewportSize({width,height:844});
+    const shape=await page.locator(selector).evaluate(node=>{
+      const rect=node.getBoundingClientRect();
+      return {usable:rect.x>=-1&&rect.right<=innerWidth+1&&rect.width>0&&rect.height>0,
+        actionFits:node.scrollWidth<=node.clientWidth+1,
+        viewFits:document.documentElement.scrollWidth<=innerWidth+1};
+    });
+    assert.deepEqual(shape,{usable:true,actionFits:true,viewFits:true},selector+' · '+width+' px');
+  }
+  await page.setViewportSize({width:390,height:844});
+}
+
 (async()=>{
   const code=await fs.readFile('candidates/v4.3.1/kernel.js','utf8');
   const browser=await (engine==='webkit'?webkit.launch():chromium.launch({executablePath:'/usr/bin/chromium'}));
@@ -49,7 +64,9 @@ export const qa={
     assert.equal(before.offer.status,'offered');
     await page.evaluate(()=>location.hash='office/Nachrichten');
     await page.locator('.message-row').filter({hasText:'Angebot eines langjährigen Vereinsfans'}).click();
-    await page.locator('[data-action^="club:fan-funding-accept:"]').click();
+    const accept='[data-action^="club:fan-funding-accept:"]';
+    if(process.argv.includes('--widths'))await checkWidths(page,accept);
+    await page.locator(accept).click();
     const accepted=await read();
     assert.equal(accepted.offer.status,'accepted');
     assert.equal(accepted.cash,before.cash);
@@ -81,7 +98,9 @@ export const qa={
     }
     await page.evaluate(()=>location.hash='academy/Übersicht');
     await page.getByText('Fan-Förderung',{exact:true}).waitFor();
-    await page.locator('[data-action^="club:nlz:"]').click();
+    const upgrade='[data-action^="club:nlz:"]';
+    if(process.argv.includes('--widths'))await checkWidths(page,upgrade);
+    await page.locator(upgrade).click();
     const paid=await read();
     assert.equal(paid.offer.status,'paid');
     assert.equal(paid.build.grossCost,1500000);
@@ -99,6 +118,7 @@ export const qa={
     await page.locator('.club-hero').waitFor();
     assert.deepEqual(await read(),paid);
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({engine,inbox:true,noCashOnAcceptance:true,projectCost:true,doubleBookingPrevented:true,saveReload:true}));
+    console.log(JSON.stringify({engine,inbox:true,noCashOnAcceptance:true,projectCost:true,doubleBookingPrevented:true,saveReload:true,
+      widths:process.argv.includes('--widths')?widths:undefined}));
   }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
