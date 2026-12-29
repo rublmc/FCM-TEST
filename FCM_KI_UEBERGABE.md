@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuelle Entwicklung · 4.3.1 TEST / 4301 · 29.12.2026
+
+GitHub-Stand bestätigt. Branch `dev/v4.3.1` auf `c57fb90`. LIVE 4.2.3 bei `3ebce06`, veröffentlichter TEST 4.3.0 bei Pages `41b7024`. Die Soll-Ist-Matrix ist erstellt. Keine neue technische Abnahme. Nächster Schritt ist der gezielte Finanzbefund und die Förderung über bestehende Projekt- und Buchungspfade. Reihenfolge 4.3.1, 4.3.2, 4.3.3 mit separater technischer Abnahme. [Soll-Ist](reports/v4.3.1/SOLL-IST.md) · [Fortschritt](reports/v4.3.1/FORTSCHRITT.md)
+
 ## Aktueller TEST-Stand · 4.3.0 · Build 4300
 
 Technisch abgenommen und über FCM-TEST ausgeliefert. Der [öffentliche TEST-Kandidat](https://rublmc.github.io/FCM-TEST/test-v4300/) entspricht dem geprüften Code-Baum `546be26` und dem archivierten Kandidatencommit `10d757d2e489504287958206f83887493a46c045`. TEST-Pages-Commit `41b702421ade222ff9f44dc0903ef250d40f06c8`. [GitHub-Actions-Lauf 52400963849](https://github.com/rublmc/FCM-TEST/actions/runs/52400963849)
