@@ -41,3 +41,5 @@ Die Updateprobe am Pin `8d271c5` ist in Chromium und WebKit bestanden. Der Test 
 
 
 Wiederaufnahme am 29.12.2026 auf Remote-Stand `e9cb0dc`: `finance-audit.cjs`, `fan-funding.cjs` und `ai-funding.cjs` bestanden. Für den gepinnten Kandidaten `8d271c5` stimmen alle 36 Offline-Dateihashes, die Worker-Version 4.3.1, die isolierte Manifest-ID und der Cachepräfix. Die private Paarmessung wurde neu gestartet, weil die bisherigen Rohdaten und Prüfstände dieser Phase in der aktuellen Cloud-Umgebung fehlten. Die ältere 4.3.0-Matrix und die vorhandenen 4301-Browsernachweise bleiben erhalten. Ergebnisse der neuen Paarmessung stehen aus.
+
+Prüftechnik am Stand `6bd0756`: Der verlängerte Runner übernahm den dritten Saisonprüfstand eines abgeschlossenen Referenzprofils bytegleich. Eine fehlende Gegenvariante wurde abgelehnt. Ein tatsächlicher Teilprüfstand des kompakten Kandidatenlaufs wurde ohne Schreibergebnis für einen unsymmetrischen Neustart abgelehnt. Das neue Auswerteprogramm erkannte in einer neutralen Testprobe genau die drei erweiterten Paare und ihre Neustartgrenzen. Diese Ergebnisse betreffen den Testablauf. Die Finanzmessung bleibt davon getrennt.
