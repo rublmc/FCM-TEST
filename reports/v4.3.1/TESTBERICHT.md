@@ -15,3 +15,12 @@ Der gezielte neutrale Test `ai-funding.cjs` bestätigt einmaligen Zuschuss auf p
 `migration.cjs` bestand in Chromium und WebKit auf einer unabhängigen 4300-Karriere mit der nachgereichten Originaldatenbank 2.0.3. Geprüft sind getrennte Speicher, JSON-Import und bytegleiche fachliche Spielstandbereiche einschließlich Finanzen, Spieler, Vereine, Spielplan, Taktik, Sponsoren und Personal. Beim Öffnen entstanden keine rückwirkenden Förderangebote.
 
 Die Updateprobe in Chromium bestand mit vier neutralen Pakettypen, Offline-Reparatur, beschädigtem Download, simuliertem Schreibfehler, zweitem Fenster, neuem Cache und Offline-Neustart. In WebKit bestand zunächst die Offline-Reparatur. Die injizierte Schreibstörung wurde erkannt, der Dialogstatus blieb bis zum Testtimeout auf „Spielstand wird gesichert“. Vor der Bewertung folgt eine Wiederholung mit protokolliertem synchronem Speicherhinweis. Physische iPhone-Prüfungen sind offen.
+
+Der WebKit-Nachtest bestand vollständig. Die Testautomation erfasste den synchronen Speicherhinweis direkt, während die Anwendung den simulierten Speichervorgang und die Installation abbrach. Nach Beseitigung der Störung bestand der Wechsel mit erneuter Offline-Wiederaufnahme derselben Karriere und identischen Prüfsummen für alle vier neutralen Pakettypen. Der frühere Timeout bleibt als Testlauf dokumentiert.
+
+Die neuen Aktionen im Posteingang und auf der NLZ-Seite lagen in Chromium und WebKit bei 320, 390, 430, 768, 1280 und 1440 CSS-Pixel innerhalb des Viewports. Schaltflächen und Seiten hatten keinen horizontalen Überlauf. Bei 390 CSS-Pixeln bestätigten beide Engines Annahme, Auszahlung und Wiederaufnahme. Physische iPhone-Prüfungen stehen weiter aus.
+
+
+Eine separat kopierte persönliche 4.2.3-Karriere bestand den lokalen Import und tatsächlichen Offline-Neustart in Chromium und WebKit. Simulationsdatum, Vereine, Spieler, Vertragsdaten, Finanzen, Taktik, Termine und die im Export enthaltene Datenbank stimmten. Die Quelldatei und die verwendete Eingabekopie waren nach dem Test weiterhin bytegleich. Die Ergebnisse enthalten keine persönlichen Details.
+
+Bei der Kontrolle der Auslieferungskennungen fiel eine veraltete Versionsantwort im Service Worker auf. Die Startseite und die Speicherkennungen meldeten bereits 4301. Die Worker-Antwort und der Cache-Stand sind korrigiert. Der gezielte Versions- und Update-Nachtest für den neuen Worker läuft. Die gepinnte Saisonmessung blockiert den Service Worker und bleibt für den unveränderten Simulationscode gültig.

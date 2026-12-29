@@ -10,11 +10,13 @@ const packageFile = process.env.FCM_PRIVATE_DATABASE;
 if (Boolean(source)===Boolean(packageFile))throw Error('Genau FCM_PRIVATE_SAVE oder FCM_PRIVATE_DATABASE angeben.');
 const previous = process.env.FCM_PREVIOUS_ROOT;
 const rehearsal = process.env.FCM_LIVE_REHEARSAL_ROOT;
+const testVersion = process.env.FCM_RELEASE || '4.3.0';
+const testBuild = process.env.FCM_BUILD || '4300';
 if(Boolean(previous)!==Boolean(rehearsal))throw Error('Für die lokale Updateprobe beide Dateibäume angeben.');
 const liveProbe=Boolean(previous);
-let root=path.resolve(previous||'candidates/v4.3.0');
-const mount=liveProbe?'/FCM/':'/test-v4300/';
-const dbName=liveProbe?'fcm27-live-4':'fcm27-test-4300';
+let root=path.resolve(previous||'candidates/v'+testVersion);
+const mount=liveProbe?'/FCM/':'/test-v'+testBuild+'/';
+const dbName=liveProbe?'fcm27-live-4':'fcm27-test-'+testBuild;
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css',
   '.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.woff':'font/woff'};
 let offline=false;
@@ -101,7 +103,7 @@ async function databaseDigest(page) {
     const dialogs=[];
     page.on('dialog',dialog=>{dialogs.push(dialog.type());return dialog.dismiss();});
     await page.goto(base);
-    await page.locator('.start-brand').getByText(liveProbe?'4.2.3':'TEST · 4.3.0',{exact:true}).waitFor();
+    await page.locator('.start-brand').getByText(liveProbe?'4.2.3':'TEST · '+testVersion,{exact:true}).waitFor();
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
     assert.equal(await page.evaluate(async ()=>(await navigator.serviceWorker.getRegistration()).scope),base);
     assert.equal(await page.locator('[data-action=continue]').count(),0);

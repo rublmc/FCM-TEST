@@ -47,6 +47,14 @@ const server=http.createServer(async(req,res)=>{
 async function currentCache(page) {
   return page.evaluate(async prefix=>(await caches.keys()).filter(key=>key.startsWith(prefix)),cachePrefix);
 }
+async function workerVersion(page){
+  return page.evaluate(()=>new Promise((resolve,reject)=>{
+    const channel=new MessageChannel();
+    const timer=setTimeout(()=>reject(Error('Keine Versionsantwort vom Service Worker')),10000);
+    channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();resolve(event.data.version);};
+    navigator.serviceWorker.controller.postMessage({type:'FCM_OFFLINE_STATUS'},[channel.port2]);
+  }));
+}
 async function persisted(page,id) {
   return page.evaluate(async ({id,build})=>{
     async function read(name,store,key){
@@ -118,6 +126,7 @@ async function main(){
     await page.goto(base+'start.html');
     await page.locator('.start-brand').getByText('TEST · '+release,{exact:true}).waitFor();
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    assert.equal(await workerVersion(page),release);
     await page.evaluate(name=>caches.open(name),unrelated);
     const id=await neutralCareer(page);
     const before=await persisted(page,id);
@@ -177,6 +186,7 @@ async function main(){
     await other.close();
     await page.locator('[data-action=app-install]').click();
     await page.locator('meta[name="qa-revision"]').waitFor({state:'attached'});
+    assert.equal(await workerVersion(page),release);
     assert.deepEqual(await currentCache(page),[cachePrefix+base+':qa-next']);
     assert(await page.evaluate(async name=>(await caches.keys()).includes(name),unrelated));
     assert.deepEqual(await persisted(page,id),before);

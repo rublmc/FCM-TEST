@@ -16,8 +16,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", help="HTTPS-URL der FCM-TEST GitHub Pages")
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--build", type=int, default=4300)
     args = parser.parse_args()
-    base = args.site.rstrip("/") + "/test-v4300/"
+    base = args.site.rstrip("/") + f"/test-v{args.build}/"
     files = sorted(path for path in args.candidate.rglob("*") if path.is_file())
     if not (args.candidate / "index.html").is_file() or not (args.candidate / "sw.js").is_file():
         raise ValueError("Unvollständiger Kandidat")

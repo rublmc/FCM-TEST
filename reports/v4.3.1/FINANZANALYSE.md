@@ -15,3 +15,29 @@ Die 35 verfügbaren Kandidatensaisons von 4.3.0 lieferten Quartile für Schlussb
 Die Startparameter erlauben höchstens 20 % des konkreten Auftrags, 2 % der durchschnittlichen regelmäßigen Einnahmen und 500.000 € pro Vorhaben. 500.000 € entsprechen 2 % eines Jahresumsatzes von 25 Mio. €. Die kumulierte Obergrenze von 1,5 Mio. € entspricht drei maximalen Zuschüssen über eine Karriere und gilt zusätzlich je Verein. Nur Geld nach Abzug laufender Verpflichtungen und einer Monatsbetriebsreserve trägt den Eigenanteil. Zwei beobachtete Vorjahre und das höchste verfügbare Guthaben dämpfen Effekte absichtlicher Ausgaben. Für sehr reiche Vereine gelten zusätzliche Liquiditäts- und Einnahmengrenzen. Sie beeinflussen keine normalen Kontostände.
 
 Die vorläufige Grundchance beträgt 12 % je tatsächlich geeignetem Vereinsjahr, mit vorhandener Fanstimmung und Reputation als Faktoren. Ein stabiler Vereins-, Saison- und Karrierewert bestimmt den Wurf. Ein Angebot sperrt ein weiteres für drei Saisons, auch nach Ablehnung. Das Angebot gilt höchstens 180 Spieltage und innerhalb derselben Saison. Die Zahlen sind erst nach der Messung über mehrere Seeds und Strategien freigabefähig. Die KI nutzt dieselben finanziellen Grenzen, direkte Verrechnung mit gebuchten Entwicklungsausgaben und eine neutrale Fanstimmung, wo der Hintergrund keine eigene Fanstimmung führt. Eine fiktive Stadionzahlung, frei verfügbare Auszahlung oder zusätzliche Transferförderung gibt es in diesem Kandidaten nicht.
+
+## Einnahmen und Ausgaben im Code
+
+| Bereich | Geprüfte Zuordnung | Prüfbedarf im Variantenvergleich |
+| --- | --- | --- |
+| TV und Vermarktung | Sowohl eigene Spieltagsraten als auch native Saisonabrechnung verwenden Tarif, Kalibrierung und Ligaebene. Merchandising nutzt Kaderqualität sowie beim betreuten Verein Fan-, Presse- und Ausrüsterfaktoren. | Länder und Ligaebenen bei möglichst gleicher Platzierung und in Verbindung mit der Gehaltslast vergleichen. |
+| Sponsoren und Namensrechte | Haupt-, Banden- und Ausrüsterangebote reagieren auf Kaderniveau, Ligaebene und saisonalen Formfaktor. Dieser berücksichtigt Rang, Fan-Stimmung und laufende Europateilnahme. Die Reputation erscheint nicht als eigenständiger Multiplikator. Namensrechte beziehen sich auf Größe und Ligaebene. Vertragslaufzeit und Verlängerung entscheiden über die Zahlungsberechtigung. | Wiederverwendete Einmalbuchung durch saisonale Einnahmen der aktiven Strategien ergänzen. |
+| Zuschauer, Eintritte, Stadion | Die Preiselastizität unterscheidet Steh- und Sitzplätze. Heimkapazität, Fan-Stimmung, Gegner, Wettbewerb, Wetter und Überdachung begrenzen die Stadionauslastung. VIP-Plätze und Catering wirken auf Einnahmen. Ausbau und laufender Betrieb haben eigene Ausgaben. | Einnahmen je Auslastung und Ticketpreis vergleichen. Bauabnahmen aus 4300 gelten für unveränderte Stadionlogik. |
+| Gehälter, Marktwerte, Transfer und Leihe | Ablöse und Marktwert sind getrennt. Jahresgehälter bestehender Verträge, Handgeld und Beraterkosten laufen über getrennte Buchungspfade. Leihgebühr und Leihgehalt sind eigene Vorgänge. Marktwerte sind gedeckelt durch die Stärke-Eingabe und altersabhängig. Neue Gehaltsangebote nutzen eine anhand des Datenbestands begrenzte Kalibrierung. | Durchschnitt, obere Quantile und erfasste Ablösen über mehrere Saisons vergleichen. Die begrenzte Transferhistorie ist keine Vollerhebung. |
+| Personal, Jugend, Scouting, Lager | Personalgehälter, Monatskosten der Infrastruktur und einmaliger Ausbau sind getrennt. Scouting und Trainingslager sind tatsächlich beauftragte Aufwände. Nur der konkrete NLZ-Auftrag erhält beim eigenen Verein eine neue Kostenverrechnung. | Kosten je Saison ausweisen. Förderwirkung und Verbindlichkeiten getrennt erfassen. |
+| Kredite, Zinsen, Prämien und Ligabewegung | Kredite und Rückzahlungen sind getrennt von Prämien und laufenden Zinsen. Auf- oder Abstieg ändert die Liga und damit künftige Tarife. Nationale und internationale Prämien hängen vom Wettbewerb und der Spielphase ab. | Verlustursachen mit Kreditlast, Ligawechseln und Ergebnis vergleichen. |
+| Native KI und ROW | Native Vereine nutzen geschätzte Saisonerlöse, tatsächliche Kaderlohnanteile sowie modellierte Betriebs-, Entwicklungs- und Investitionskosten. ROW verwendet den eigenen aktiven Hintergrundbestand, dessen Erlösmodell und tatsächliche Entwicklungskosten. | Differenzen wegen der Modellierung offen ausweisen. Vergleichbare Fördergrenzen nur bei vorhandener wirtschaftlicher Gegenleistung prüfen. |
+
+## Startmessung mit Datenbank 2.0.3
+
+Die Startmessung berechnet die vorhandene native Saisonformel für alle 670 Vereine jeweils am mittleren Rang ihrer Liga. Die Werte sind Club-Mediane in Mio. € und beziehen sich auf das Modell vor tatsächlichen Transfers, Ligabewegungen und internationalen Ergebnissen. Die beobachteten Saisonbuchungen folgen in der paarweisen Matrix.
+
+| Ligaebene | Vereine | Regelmäßige Erlöse | Modellkosten | Spielergehälter | TV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 350 | 41,342 | 34,170 | 11,065 | 22,267 |
+| 2 | 176 | 15,239 | 10,414 | 2,960 | 7,658 |
+| 3 | 144 | 5,285 | 2,862 | 0,815 | 2,039 |
+
+Bei den 18.396 nativen Spielerdatensätzen lagen Median und 99. Perzentil modellierter Marktwerte bei 1,1 und 20 Mio. €. Die entsprechenden neuen Gehaltsforderungen lagen bei 160.000 und 2,55 Mio. €, die vorhandenen Vertragsgehälter bei 155.000 und 4,015 Mio. €. Diese Werte beschreiben den Startbestand. Langzeitinflation lässt sich daraus noch nicht beurteilen.
+
+Ein kontrollierter Heimspiel-Forecast bei sonst gleichen Bedingungen ergab mit 12 €, 23 €, 29 €, 43 € und 60 € Ticketpreis Auslastungen von 100 %, 100 %, 85 %, 47 % und 29 %. Relativ zum Erlös bei 23 € erreichten die fünf Preise 64 %, 100 %, 102 %, 78 % und 64 %. Das zeigt die wirtschaftliche Gegenwirkung hoher Preise in diesem Fall. Eine allgemeine Preisempfehlung lässt sich daraus nicht ableiten.

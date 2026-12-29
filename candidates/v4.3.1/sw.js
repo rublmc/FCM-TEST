@@ -37,8 +37,8 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4301:"+self.registration.scope+":";
-const version=prefix+"bb3e09ec27afc46f";
-const APP_VERSION='4.3.0';
+const version=prefix+"2a1c767070c17627";
+const APP_VERSION='4.3.1';
 const scope=self.registration.scope;
 
 async function cacheStatus() {
