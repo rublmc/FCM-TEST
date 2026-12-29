@@ -2,7 +2,7 @@
 
 ## 4.3.0 TEST · Nachbesserung nach iPhone-Abnahme
 
-Michi meldete 11 bestandene ursprüngliche Prüfpunkte und vier nötige Darstellungskorrekturen. Der 4300-Kandidat vereinheitlicht Spielerpositionen und Namen, verwendet die Ergebniszellen in der Konferenz und zeigt die Vereine der Livetabelle über Wappen. Build und Speicherkennungen bleiben 4300. Die gezielten Browserprüfungen laufen. Anschließend erst das aktualisierte ZIP und den TEST-Pfad bereitstellen. LIVE-Freigabe steht aus. [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
+Michi meldete 11 bestandene ursprüngliche Prüfpunkte und vier nötige Darstellungskorrekturen. Der 4300-Kandidat vereinheitlicht Spielerpositionen und Namen, verwendet die Ergebniszellen in der Konferenz und zeigt die Vereine der Livetabelle über Wappen. Build und Speicherkennungen bleiben 4300. Die Nachbesserung ist auf demselben TEST-Pfad öffentlich geprüft. Kandidat mit ZIP `59d57f4`, Pages-Commit `d11c1fd`. Die erneute persönliche iPhone-Abnahme und LIVE-Freigabe stehen aus. [TEST 4300](https://rublmc.github.io/FCM-TEST/test-v4300/) [Prüfbericht](reports/v4.3.0/TESTBERICHT.md)
 
 ## Aktueller TEST-Stand · 4.3.0 · Build 4300
 
