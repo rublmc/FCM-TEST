@@ -223,6 +223,11 @@ function storeSetMany(entries, expectedSlot = null) {
             }
             resolve(ok);
         };
+        const abortWrite = () => {
+            try { tx.abort(); } catch (_) {}
+            // A synchronous write failure must settle the save even if the browser delays onabort.
+            finish(false);
+        };
         try {
             tx = FCMStore.db.transaction(FCM_IDB_STORE, 'readwrite');
             tx.oncomplete = () => finish(true);
@@ -234,7 +239,7 @@ function storeSetMany(entries, expectedSlot = null) {
                 const read = os.get(expectedSlot.key);
                 read.onsuccess = () => {
                     if (isCurrent(read.result ?? null)) {
-                        try { write(); } catch (_) { tx.abort(); }
+                        try { write(); } catch (_) { abortWrite(); }
                     } else {
                         finish(false, true);
                         tx.abort();
@@ -242,8 +247,8 @@ function storeSetMany(entries, expectedSlot = null) {
                 };
             } else write();
         } catch (e) {
-            if (tx) { try { tx.abort(); return; } catch (x) {} }
-            finish(false);
+            if (tx) abortWrite();
+            else finish(false);
         }
     });
     FCMStore.pending.add(p);
