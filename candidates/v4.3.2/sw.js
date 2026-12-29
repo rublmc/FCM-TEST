@@ -13,15 +13,15 @@ const files={
   "career.js": "047dc5bc68f3f7a84ea44067b69620389500d4f72def3a18c9fb92d9ad410343",
   "club.js": "2063b2d0b7f87c384604372760f6f4123834d0cc751d59dffeb01451b8d246e7",
   "contracts-display.js": "13de6c5f3dfeee532e397cb5976ff9956be1f7ae637035d04498630959ee2526",
-  "design.css": "3bfef514bde55ec1fae6d62228b44d5b04cf37e01f3c75ede3f5c8bb6f3ade03",
+  "design.css": "daa8893594f3d94fd92f4786999eb73dba4bc8dade9e44a193b18f14af92df3f",
   "fan-funding.js": "f9151023f5da9a6a32da28551eb91a76c56a7439892827a1ab7160cc14fc0cfd",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "dda379181c21ca951a42fa2c0215b33b2aa73a065b6181ea7dc121218511b22a",
-  "kernel.js": "4e7ceb24bff21016aa24e3dfd5aeea43e0391fc66edc44033feec228743a7490",
+  "kernel.js": "c78d7a6570546ae3385754693987d01927b99e07ce9aea46901a19bf65ab4c50",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
   "manifest.webmanifest": "6ecf75f8eacd8f28435e333e3190df338c8a69a36204ccd52cbc17040e2a0096",
-  "match.js": "3cf7589ee5bae3d64f8b0e8a380fb726ff18f29a64232e483e7aa37c6e6009b0",
+  "match.js": "94c6ec7cd97228a0ff551bc37c4499aabcefb81d5ad2c7efafa17679b8ff32a6",
   "office.js": "f1902ffd05e2fd1c49c2f54be2d3cdc0e10506d3ace59501326843666eefdce4",
   "routes.js": "9d8583bc3c672fd1f8ead236f44b9dc10daaa361fb5ac6bd113cceaaedda4cc7",
   "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
@@ -29,7 +29,7 @@ const files={
   "start.html": "dda379181c21ca951a42fa2c0215b33b2aa73a065b6181ea7dc121218511b22a",
   "statistics.js": "56d614aaa4784703c6e5c2c6ecc606b96a422f7d15b5ff2e19b8afbcd0ffa322",
   "team-actions.js": "90fb22ca7893f66a167c8ddac09fab82f471efbdfe6088fbab7830cd4abaab46",
-  "team.js": "cd827245ced10431af3151a1841c6fb29bdd7264da6178eded496a2002852370",
+  "team.js": "4bc3856dd5c04f2b4070c23a3a5f95f3c80d335d59316cec95050b22bb9e4db2",
   "ui.js": "48349f596f0c1f68d52a5bb5055fa0fdaf3fc9d893f0e763fc86d3957a27961b",
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
@@ -37,7 +37,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4302:"+self.registration.scope+":";
-const version=prefix+"df1ebfb799935f16";
+const version=prefix+"1d97ad0afddda489";
 const APP_VERSION='4.3.2';
 const scope=self.registration.scope;
 

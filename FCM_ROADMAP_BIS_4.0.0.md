@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.3.2 · Nachbesserung vor persönlicher Freigabe
+
+Spielernamen und Positionsdaten im Liveticker entsprechen der normalen Aufstellung. Konferenz und Livetabelle verwenden die gemeinsamen Komponenten für Ergebnisse und Wappen. Build 4302 behält seinen bisherigen TEST-Pfad und seine Speicherbereiche. Der getrennte 4300-Korrekturstand und sein ZIP sind öffentlich verifiziert. Die erneute iPhone-Abnahme gilt für die aktualisierte TEST-Ausgabe. [Prüfbericht](reports/v4.3.2/TESTBERICHT.md)
+
 ## 4.3.2 · Wiederaufnahme der Sportprüfung
 
 Profile 1 und 6 sind belegt. Der gemeinsame 4301-Prüfstand für Profil 4 ist wiederhergestellt. Das nachhaltige Vergleichspaar und die passive Kontrolle sind ausgewertet. Build 4302 ist technisch abgenommen und separat veröffentlicht. Öffentliche HTTPS-Dateien, Programm-ZIP und Offline-Wiederaufnahme sind verifiziert. Persönliche iPhone-Abnahme ausstehend. [TEST 4302](https://rublmc.github.io/FCM-TEST/test-v4302/) Der 4302-Kandidat bleibt auf `d75d6ca`. [Entwicklungsfortschritt](reports/v4.3.2/FORTSCHRITT.md)

@@ -10,6 +10,7 @@ const missingAbortEvent=process.argv.includes('--missing-abort-event');
 const release=process.env.FCM_RELEASE||'4.2.3';
 const build=process.env.FCM_BUILD||'4203';
 const candidate=path.resolve(process.env.FCM_CANDIDATE_ROOT||'candidates/v'+release);
+const previous=process.env.FCM_PREVIOUS_ROOT&&path.resolve(process.env.FCM_PREVIOUS_ROOT);
 const mount='/test-v'+build+'/';
 const types={'.html':'text/html','.js':'application/javascript','.css':'text/css',
   '.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp'};
@@ -22,7 +23,15 @@ const unrelated='fcm-test-independent:preserve';
 let current=candidate, later=false, bad=false, offline=false;
 
 async function responseFor(name) {
-  const data=await fs.readFile(path.join(current,name));
+  const data=await fs.readFile(path.join(previous&&!later?previous:current,name));
+  if(previous){
+    if(later&&bad&&name==='sw.js'){
+      const source=data.toString(), files=JSON.parse(source.split('const files=')[1].split(';',1)[0]);
+      files['start.html']='0'.repeat(64);
+      return Buffer.from(source.replace(/const files=[\s\S]*?;/,'const files='+JSON.stringify(files)+';'));
+    }
+    return data;
+  }
   if(!later)return data;
   if(['start.html','index.html'].includes(name))
     return Buffer.from(data.toString().replace('</head>','<meta name="qa-revision" content="next"></head>'));
@@ -186,10 +195,15 @@ async function main(){
     await page.locator('[data-action=app-install]').click();
     await notice(page,/andere geöffnete FC-Manager-Fenster/);
     await other.close();
-    await page.locator('[data-action=app-install]').click();
-    await page.locator('meta[name="qa-revision"]').waitFor({state:'attached'});
+    if(previous){
+      await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('[data-action=app-install]').click()]);
+    }else{
+      await page.locator('[data-action=app-install]').click();
+      await page.locator('meta[name="qa-revision"]').waitFor({state:'attached'});
+    }
     assert.equal(await workerVersion(page),release);
-    assert.deepEqual(await currentCache(page),[cachePrefix+base+':qa-next']);
+    const revision=previous?(await fs.readFile(path.join(candidate,'sw.js'),'utf8')).match(/const version=prefix\+"([^"]+)"/)[1]:'qa-next';
+    assert.deepEqual(await currentCache(page),[cachePrefix+base+':'+revision]);
     assert(await page.evaluate(async name=>(await caches.keys()).includes(name),unrelated));
     assert.deepEqual(await persisted(page,id),before);
 

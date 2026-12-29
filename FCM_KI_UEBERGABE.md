@@ -1,6 +1,10 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
-## Aktuell · 4.3.2 TEST · Build 4302 · 29.12.2026
+## Aktuell · Liveticker-Nachbesserung für 4.3.2 TEST · Build 4302
+
+Persönliche iPhone-Abnahme des bisherigen Kandidaten laut Michi 11/12. Die vier gewünschten Anpassungen wurden aus dem bereits ausgelieferten 4300-Korrekturstand übernommen. Öffentlicher 4300-Stand und ZIP sind erneut bestätigt. Der Nachtest auf `dev/v4.3.2` umfasst echte Aufstellungsdarstellung, Originalpakete, isolierte 4203-Importkopie, das Update bei gleicher Buildnummer sowie die Wettbewerbsanzeige. Die Veröffentlichung betrifft ausschließlich den bestehenden TEST-Pfad. Nächster Schritt ist der Abschluss der Browserläufe und die Archivierung mit neuer Cache-Revision. [Nachprüfung](reports/v4.3.2/TESTBERICHT.md)
+
+## Historie · vorherige Abnahme 4.3.2 TEST · Build 4302 · 29.12.2026
 
 ### Öffentlich geprüft und ausgeliefert
 

@@ -1,5 +1,5 @@
 import {core, team, matchOps, restOps} from './kernel.js';
-import {pitch,playerPositions} from './team.js';
+import {pitch,playerPositions,reservePlayerName} from './team.js';
 import {strength,btn, clubLabel, crest, escape as e, exactEuro, flag, grid, icon, link, panel, row, table} from './ui.js';
 
 export const matchRoutes=['prep','live','report','league','calendar','interview','career-block'];
@@ -65,7 +65,7 @@ function tacticsLive(live){
   const name=id=>t.squad.find(p=>p.id===id)?.name||'Freier Platz';
   const sel=ui.pick?.fixture===live.fixtureKey?ui.pick:null;
   const availability=new Map(live.playerStatus);
-  const players=new Map(t.squad.map(p=>[p.id,{...p,positions:availability.get(p.id)?.positions||[p.pos]}]));
+  const players=new Map(t.squad.map(p=>[p.id,p]));
   const status=new Map(live.playerStatus.map(([id,p])=>[id,[
     p.fitness==null?'':Math.round(p.fitness)+'\u00a0%',p.yellow?'Gelb':'',p.red?'Platzverweis':'',
     p.injured?'Verletzt':'',p.subbed?'Ausgewechselt':'',p.unavailable?'Nicht verfügbar':'',
@@ -75,7 +75,7 @@ function tacticsLive(live){
   const reserves=t.bench.map((id,i)=>{
     const p=players.get(id), state=availability.get(id);
     if(!p)return '<div class="reserve-empty">Freier Platz</div>';
-    return btn(`<b>${e(p.number)} · ${e(p.name)}</b>${playerPositions(p)}<span>${e(strength(p.rating))}</span><small>${e(status.get(id))}</small>`,
+    return btn(`<span class="reserve-name">${reservePlayerName(p)}${p.armband?'<span aria-label="Kapitän"> ©</span>':''}</span>${playerPositions(p)}<span>${e(strength(p.rating))}</span><small>${e(status.get(id))}</small>`,
       'match-pick:bench:'+i,{className:'reserve-player',attrs:`aria-label="Einwechseln: ${e(p?.name||'Freier Platz')} ${e(status.get(id))}" aria-pressed="${sel?.zone==='bench'&&sel.slot===String(i)}" ${!p||locked||state?.unavailable||state?.injured||state?.red||state?.subbed?'disabled':''}`});
   });
   const departed=live.playerStatus.filter(([,state])=>state.subbed||state.red).map(([id])=>
@@ -103,14 +103,15 @@ function liveSection(title,id,open,content){
     'match-section:'+id,{attrs:'aria-expanded="'+open+'"'})+'</h2>'+
     (open?'<div class="live-section-content">'+content+'</div>':'')+'</section>';
 }
+const fixtureCells=(m,score)=>[clubLabel(m.homeName,m.homeCrest),score,clubLabel(m.awayName,m.awayCrest)];
 function liveCompetitionPanels(live){
   const conf=liveSection('Konferenz','conference',live.conferenceOpen,
-    live.conference.length?table(['Heim','Gast','Tore Heim','Tore Gast'],live.conference.map(r=>r.map(e))):
+    live.conference.length?table(['Heim','Ergebnis','Gast'],live.conference.map(m=>fixtureCells(m,e(m.homeGoals+':'+m.awayGoals))),-1,{layout:'flow'}):
       '<p>Keine weiteren Begegnungen.</p>');
   if(!live.liveTable?.length)return conf;
   const rows=live.liveTable;
   const tableContent=live.tableOpen?table(['#','Verein','Sp.','Diff.','Pkt.','Δ'],rows.map(r=>[
-    e(r.rank),r.flag?'<span class="standings-club">'+flag(r.flag)+e(r.name)+'</span>':clubLabel(r.name,r.crest),e(r.played),e(r.gd),e(r.points),
+    e(r.rank),r.flag?'<span role="img" aria-label="'+e(r.name)+'" title="'+e(r.name)+'">'+flag(r.flag)+'</span>':crest(r.crest,r.name),e(r.played),e(r.gd),e(r.points),
     r.move?'<span class="'+(r.move>0?'live-rank-up':'live-rank-down')+'" aria-label="'+
       (r.move>0?'Aufstieg um ':'Abstieg um ')+Math.abs(r.move)+' Plätze">'+(r.move>0?'↑':'↓')+Math.abs(r.move)+'</span>':'–'
   ]),rows.findIndex(r=>r.own),{compact:true}):'';
@@ -229,12 +230,10 @@ function league(tab){
   }
   const past=tab==='Ergebnisse', storageKey=JSON.stringify([tab,c.id]);
   const selected=c.days.find(d=>d.key===ui.days.get(storageKey))||(past?c.days.at(-1):c.days[0]);
-  const rows=selected?.matches.map(m=>[
-    clubLabel(m.homeName,m.homeCrest),
+  const rows=selected?.matches.map(m=>fixtureCells(m,
     past?btn(e(m.homeGoals+':'+m.awayGoals),'match-result:'+encodeURIComponent(c.id)+':'+encodeURIComponent(m.key),
       {className:'text-button',attrs:`aria-label="Spielbericht ${e(m.homeName)} – ${e(m.awayName)} ${e(m.homeGoals+':'+m.awayGoals)}"`}):
-      e(m.kickoffTime||'–'),
-    clubLabel(m.awayName,m.awayCrest)]);
+      e(m.kickoffTime||'–')));
   const body=selected?choice('Spieltag oder Runde','day',c.days.map(d=>[d.key,[d.label,d.date].filter(Boolean).join(' · ')]),selected.key,
     `data-day-view="${e(storageKey)}"`)+table(['Heim',past?'Ergebnis':'Anstoß','Gast'],rows,-1,{layout:'flow'}):
     `<p>${past?'Keine abgeschlossenen Begegnungen.':'Keine bevorstehenden Begegnungen angesetzt.'}</p>`;
