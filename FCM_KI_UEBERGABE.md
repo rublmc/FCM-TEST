@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuell · 4.3.1 TEST · Build 4301
+
+Die komplette Finanzmatrix ist technisch abgeschlossen. Acht Dreisaisonpaare und drei verlängerte Paare mit 10, 5 und 5 Saisons wurden mit Originaldatenbank 2.0.3 geprüft. Der Code-Pin ist `8d271c56ac2f6b20804eff644fd05b32c9f7876f`. Das Programmarchiv `backups/FC_Manager_27_v4.3.1.zip` wurde vollständig entpackt und dateigenau geprüft. SHA-256 `7f2e6f3f26e45787fafc6c604fe9f75bd7d3eac62c1e68524a1e6e14cd1908e0`. Nächster Schritt ist die getrennte TEST-Auslieferung über Pages mit anschließendem HTTPS-, Browser- und Offline-Nachweis. LIVE bleibt 4.2.3. [Finanzprüfung](reports/v4.3.1/FINANZANALYSE.md) · [Auslieferung](reports/v4.3.1/VEROEFFENTLICHUNG.md)
+
 ## Aktuelle Entwicklung · 4.3.1 TEST / 4301 · 29.12.2026
 
 Branch `dev/v4.3.1` auf `c57fb90`. Der gesicherte Simulationscode für die aktive Messung ist `8d271c56ac2f6b20804eff644fd05b32c9f7876f`. Die laufenden Referenzen bleiben auf `10d757d`. `4602454` sichert unter anderem die Korrektur des WebKit-Speicherfehlers und den Befund zur Wiederaufnahme. LIVE 4.2.3 bei `3ebce06`, veröffentlichter TEST 4.3.0 bei Pages `41b7024`.

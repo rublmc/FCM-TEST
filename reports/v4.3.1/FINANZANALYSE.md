@@ -67,3 +67,15 @@ In der dritten Kandidatensaison erhielten je Profil 19–28 native KI-Vereine un
 ## Erster abgeschlossener Fünfsaisonvergleich
 
 Profil 4 mit dem kleinen Erstligisten erreichte fünf Saisons in beiden Varianten. Die Budgets, Saisonbuchungen und Fördergrenzen aller 881 Kandidatenvereine bestanden die technische Prüfung. In der fünften Saison lag die Zahl nativer KI-Vereine im Minus bei 29 in der Referenz und 43 im Kandidaten. Bei zwei negativen Schlussständen in Folge lag sie bei 10 beziehungsweise 9. Der betreute Verein in der Kandidatenkarriere hatte in Saison fünf einen negativen Schlussstand. Die Karriere hatte zu Beginn dieser Saison nach einem Trainerangebot zu einem anderen Verein gewechselt. Der neue Verein hatte einen niedrigeren Anfangsbestand und im beobachteten Jahr keine Sponsorzahlungen. Die fünfte Saison ist daher ein Vergleich der Karriereverläufe. Die vier vorherigen Jahresabschlüsse des gemeinsamen Startvereins blieben positiv.
+
+## Abgeschlossene Langzeitprüfung
+
+| Profil | Saisons je Variante | Eigene Spiele Referenz / Kandidat | Native KI-Konten im Minus, zuletzt | Zwei negative Abschlussbilanzen in Folge |
+| --- | ---: | ---: | ---: | ---: |
+| 1 · Spitzenverein | 10 | 425 / 435 | 108 / 96 | 63 / 55 |
+| 4 · kleiner Erstligist | 5 | 189 / 182 | 29 / 43 | 10 / 9 |
+| 6 · Drittligist | 5 | 195 / 199 | 31 / 22 | 9 / 8 |
+
+Die ersten drei Saisons jedes verlängerten Profils stammen aus dem kompakten Vergleich. Insgesamt wurden damit 38 verschiedene Saisons je Variante geprüft. Die verlängerten Paare hatten symmetrische Neustarts. Alle Kandidatenprüfstände bestanden die Prüfung von 881 Budgets, eindeutigen Jahresbuchungen und Förderobergrenzen. Kein ROW-Konto lag in diesen Schlussständen im Minus. Im Zehnsaisonlauf gab es weiterhin zahlreiche native Defizite. Die vorliegende Änderung hat sie in der Messung weder beseitigt noch gegenüber der Referenz systematisch erhöht. In keinem der verlängerten Verläufe kam es beim betreuten Verein zur Auszahlung. Die Browserprobe belegt die mögliche Einmalzahlung am tatsächlichen Ausbau. Die automatisierten Managementstrategien entscheiden über Tickets, Sponsoren und NLZ. Sie bilden keine vollständige aktive Transfer- und Verlängerungsstrategie ab. Das schränkt die Aussage zur Kader- und Lohnentwicklung ein.
+
+Die wirtschaftlichen Grundformeln für TV, Gehälter, Marktwerte, Prämien und Stadion bleiben auf dem geprüften Stand. Die Messung rechtfertigt keine pauschale Tarifänderung. Die finanzielle technische Abnahme gilt für die geprüfte Korrektur der Leihreserven und die zielgebundene Fan-Förderung.
