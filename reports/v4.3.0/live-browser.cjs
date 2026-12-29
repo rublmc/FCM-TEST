@@ -4,7 +4,7 @@ const {chromium,webkit} = require('playwright');
 
 const engine = process.argv[2] || 'chromium';
 const base = process.env.BASE || 'http://127.0.0.1:4301/';
-const source = 'candidates/v4.3.0/kernel.js';
+const source = (process.env.FCM_CANDIDATE_ROOT||'candidates/v4.3.0')+'/kernel.js';
 const helper = `
 export const qa = {
   start() {
@@ -93,6 +93,7 @@ export const qa = {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite bei '+width);
     }
     const original=await read();
+    assert.equal(original.bench.length,10);
     const bench=original.bench.findIndex(Boolean);
     assert(bench>=0);
     await action('match-pick:pitch:1').click();

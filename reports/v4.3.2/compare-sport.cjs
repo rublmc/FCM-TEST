@@ -7,8 +7,8 @@ assert(dir, 'Privaten Sport-Ergebnisordner angeben');
 const profiles = [1,4,6];
 const mean = (sum,count) => count ? Math.round(sum/count*1000)/1000 : null;
 
-function load(variant,profile) {
-  const file=path.join(dir,`${variant}-${profile}.json`);
+function load(variant,profile,root=dir) {
+  const file=path.join(root,`${variant}-${profile}.json`);
   const result=JSON.parse(fs.readFileSync(file,'utf8'));
   assert(result.end && result.identity.sportsAudit);
   assert.deepEqual(result.exceptions,[]);
@@ -37,8 +37,18 @@ function seasons(result) {
       minSquad:Math.min(...sizes),maxSquad:Math.max(...sizes),avgReputation:mean(Object.values(reputation)
         .reduce((a,b)=>a+b,0),Object.keys(reputation).length),managedRank:next.placement,
       reportedTransfers:recentTransfers.length,rankedLeagues:Object.keys(table).length,
-      cupWinners:cups.filter(([,winner])=>winner).length};
+      cupWinners:cups.filter(([,winner])=>winner).length,promoted:sports.promoted,relegated:sports.relegated};
   });
+}
+const passiveDir=process.argv[3];
+if(passiveDir){
+  const sustainable=load('candidate',4), passive=load('candidate',4,passiveDir);
+  assert.equal(sustainable.strategy,'sustainable');
+  assert.equal(passive.strategy,'passive');
+  assert.deepEqual({...sustainable.identity,strategy:'passive'},passive.identity);
+  assert.equal(passive.finance[0].club,sustainable.finance[0].club);
+  assert.equal(passive.finance[0].opening,sustainable.finance[0].opening);
+  console.log(JSON.stringify({profile:4,seed:passive.seed,sustainable:seasons(sustainable),passive:seasons(passive)}));
 }
 for(const profile of profiles) {
   const [before,after]=['baseline','candidate'].map(variant=>load(variant,profile));
