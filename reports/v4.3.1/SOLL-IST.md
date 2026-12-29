@@ -20,3 +20,16 @@ Ausgangsreferenz ist der veröffentlichte TEST-Build 4300 mit Kandidatencommit `
 ## Lokal verfügbare Referenzen
 
 Die Originaldatenbank 2.0.3 und die bereits geprüften 4.3.0-Ergebnisse liegen lokal vor. In den Anhängen sind Grafik 1.4 und Kopien des persönlichen JSON-Spielstands vorhanden. Das private Soundpaket 2 und das private Stadionpaket 2.0 waren in den durchsuchten Referenzanhängen nicht vorhanden. Historische Nachweise im Prüfbericht werden getrennt geführt. Private Dateien und Einzelbilanzen bleiben außerhalb des Repositories.
+
+
+## Abgleich bei Wiederaufnahme
+
+| Bereich | Aktueller Status | Nachweis oder offene Prüfung |
+| --- | --- | --- |
+| Bestehende Buchungen, Leihreserve und zweckgebundene Fan-Förderung samt Missbrauchsschutz | Bereits umgesetzt und geprüft | Neutrale Funktionstests und vorhandene Mehrfensterprobe. |
+| TV, Sponsoring, Gehälter, Marktwerte und Wirtschaftsfairness | Umgesetzt, aber weitere Prüfung erforderlich | Ausgangsstichproben liegen vor. Langzeiteffekte mit mehreren Seeds auswerten. |
+| Förderhäufigkeit und Vergleich zwischen Manager, nativer KI und ROW | Teilweise umgesetzt | Abrechnung und Grenzen geprüft. Tatsächliche Verteilung aus der Paar- und Langzeitmatrix offen. |
+| Migration, Offline und App-Update | Bereits umgesetzt und geprüft | Dokumentierte Browsernachweise am aktuellen Pin, physisches iPhone ausstehend. |
+| TEST-Auslieferung 4301 | Noch offen | Abhängig von der Finanzabnahme. |
+| Phasen 4.3.2 und 4.3.3 | Noch offen | Der Auftrag setzt die bestandene Abnahme der jeweiligen Vorversion voraus. |
+| Neuentwicklung bereits geprüfter 4.3.0-Funktionen | Nicht erforderlich | Vorhandene Nachweise werden übernommen. |
