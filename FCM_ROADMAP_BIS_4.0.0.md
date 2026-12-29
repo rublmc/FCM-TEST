@@ -2,7 +2,7 @@
 
 ## 4.3.2 · Wiederaufnahme der Sportprüfung
 
-Profile 1 und 6 sind belegt. Der gemeinsame 4301-Prüfstand für Profil 4 ist wiederhergestellt. Das nachhaltige Vergleichspaar und die passive Kontrolle sind ausgewertet. Der Programmstand ist technisch geprüft. Die getrennte TEST-Auslieferung folgt. Der 4302-Kandidat bleibt auf `d75d6ca`. [Entwicklungsfortschritt](reports/v4.3.2/FORTSCHRITT.md)
+Profile 1 und 6 sind belegt. Der gemeinsame 4301-Prüfstand für Profil 4 ist wiederhergestellt. Das nachhaltige Vergleichspaar und die passive Kontrolle sind ausgewertet. Build 4302 ist technisch abgenommen und separat veröffentlicht. Öffentliche HTTPS-Dateien, Programm-ZIP und Offline-Wiederaufnahme sind verifiziert. Persönliche iPhone-Abnahme ausstehend. [TEST 4302](https://rublmc.github.io/FCM-TEST/test-v4302/) Der 4302-Kandidat bleibt auf `d75d6ca`. [Entwicklungsfortschritt](reports/v4.3.2/FORTSCHRITT.md)
 
 ## Verbindliche Fortsetzung · 4.3.1 bis 4.3.3
 

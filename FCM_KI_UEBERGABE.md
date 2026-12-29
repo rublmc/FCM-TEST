@@ -2,6 +2,10 @@
 
 ## Aktuell · 4.3.2 TEST · Build 4302 · 29.12.2026
 
+### Öffentlich geprüft und ausgeliefert
+
+Build 4302 ist technisch abgenommen. Spielcode-Pin `d75d6cab897d07321b6f882e8894955e87cd8d8c`, Kandidat mit ZIP `c1b01e35e38749c27516769a6c52657f3ef49451`, Pages-Commit `a5348094a77982c5813e177c86ad1877d95181b7`. Alle drei Sportpaare und die passive Kontrolle sind belegt. Ein dauerhafter Sportvorteil der nachhaltigen Strategie ist in der kurzen Stichprobe nicht nachgewiesen. Die öffentliche Auslieferung, alle 38 Kandidatendateien, Installierbarkeit in Chromium, Speicherung und Offline-Neustart in beiden Engines sowie der Archivdownload sind geprüft. Persönliche iPhone-Abnahme ausstehend. Die aktuelle Arbeit umfasst 4.3.1 und 4.3.2. Phase 4.3.3 wurde nicht begonnen. LIVE bleibt 4.2.3 bei `3ebce06`. [TEST 4302](https://rublmc.github.io/FCM-TEST/test-v4302/) · [Auslieferung](reports/v4.3.2/VEROEFFENTLICHUNG.md) · [Prüfbericht](reports/v4.3.2/TESTBERICHT.md)
+
 ### Technischer Prüfstand · 29.12.2026
 
 Alle drei Sportpaare und die passive 4302-Kontrolle sind ausgewertet. Das wiederhergestellte Profil 4 verwendet in beiden Varianten dieselbe verifizierte Startkopie. Der Finanzprüfer für beide 4302-Läufe bestätigte gültige Vereinsstände bei 881 Vereinen. Die validierte Browserregression aus dem vorherigen Stand gilt für den unveränderten Kandidaten `d75d6cab897d07321b6f882e8894955e87cd8d8c`. Das Programm-ZIP ist geprüft. Die HTTPS-Auslieferung über den separaten Pfad und die öffentliche Browserprobe folgen. LIVE bleibt 4.2.3. [Prüfbericht](reports/v4.3.2/TESTBERICHT.md) · [Auslieferung](reports/v4.3.2/VEROEFFENTLICHUNG.md)

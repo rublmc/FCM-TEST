@@ -25,3 +25,5 @@ Der 4301-Ausgangsstand ist wiederhergestellt. Drei Saisonabschlüsse, Referenzke
 Das nachhaltige Profil 4 hat in 4301 und 4302 je zwei Folgesaisons abgeschlossen. Identität, Startkopie, Saisonfolge und symmetrischer Neustart nach dem ersten Jahr sind bestätigt. Die passive Kontrollkarriere läuft. Die Auswertung liest die Platzierung jetzt aus der abgeschlossenen Ligatabelle, da der Saisonstand nach Wiederöffnung bereits die nächste Spielzeit anzeigt.
 
 Die passive Kontrolle ist abgeschlossen. Alle drei Vergleichspaare sind belegt. Beide neuen 4302-Endstände bestanden den Finanzprüfer. Prüfsummen und Rohdaten liegen ausschließlich im privaten Prüfbereich. Der technisch geprüfte Spielbaum ist bytegleich mit `d75d6ca`. Die Auslieferungsprüfung liegt getrennt im Veröffentlichungsbericht.
+
+TEST 4302 ist öffentlich bereitgestellt. HTTPS, 38 identische Dateien, beide Browser und Offline-Neustart, lokaler Start aus entpacktem ZIP und öffentlicher ZIP-Download sind bestätigt. [Nachweise](VEROEFFENTLICHUNG.md)
