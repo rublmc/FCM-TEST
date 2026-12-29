@@ -22916,6 +22916,70 @@ function preparation() {
         nextAction:careerAdvanceLabel()
     };
 }
+function liveConferenceMatches(state) {
+    return (state.leaguesMatches[state.confKey] || []).filter(match => match !== state.userMatch);
+}
+const liveTableCache = new WeakMap();
+function liveTableProjection(state, scores) {
+    const {mode,confKey,cupCtx}=state;
+    let standings, pending=scores;
+    if(mode==='league'||mode==='catchup'){
+        if(!GameState.leagues[confKey])return null;
+        standings=live=>computeLeagueStandings(confKey,live);
+        pending=scores.filter(({ref})=>{
+            const day=GameState.schedule[confKey]?.matchdays.find(d=>d.matchday===ref.md);
+            return day?.matches[ref.idx]?.homeGoals==null;
+        });
+    }else if(mode==='cup'){
+        const comp=GameState.cups?.comps[confKey];
+        const round=comp?.rounds[cupCtx?.roundIdx];
+        if(comp?.type!=='euro'||round?.stage!=='league')return null;
+        standings=live=>computeEuroTable(comp,live);
+        pending=scores.filter(({ref})=>!round.matches[ref.idx]?.played);
+    }else if(mode==='intl'){
+        const c=GameState.natCtx, intl=GameState.intl;
+        const entry=c?.kind==='window'?intl.liveQueue?.find(e=>e.id===c.entryId):null;
+        const groups=c?.kind==='tour'&&c.stage?.startsWith('g')?intl.tour?.groups:
+            entry?.c==='Q'?intl.quali?.groups:null;
+        const group=groups?.find(g=>g.t.includes(c.me));
+        if(!group)return null;
+        const groupIDs=new Set(group.t);
+        pending=scores.flatMap(m=>{
+            const homeId=natCodeOfPid(m.homeId),awayId=natCodeOfPid(m.awayId);
+            if(!groupIDs.has(homeId)||!groupIDs.has(awayId))return [];
+            return [{...m,homeId,awayId}];
+        });
+        standings=live=>{
+            const matches=c.kind==='tour'?group.m.concat(live.filter(l=>!group.m.some(m=>
+                m[0]===l.homeId&&m[1]===l.awayId&&m[2]!=null
+            )).map(l=>[l.homeId,l.awayId,l.homeGoals,l.awayGoals])):group.m.map(m=>{
+                if(m[2]!=null||entry&&m[4]!==entry.wi*2+entry.k)return m;
+                const played=live.find(l=>l.homeId===m[0]&&l.awayId===m[1]);
+                return played?[m[0],m[1],played.homeGoals,played.awayGoals]:m;
+            });
+            return natGroupTable(group.t,matches,entry?'uefa':null).map(r=>({
+                clubId:natPid(r.c),name:natName(r.c),played:r.sp,gd:r.gf-r.ga,points:r.pts,flag:r.c
+            }));
+        };
+    }else return null;
+
+    let cache=liveTableCache.get(state);
+    if(!cache){
+        cache={before:standings([])};
+        liveTableCache.set(state,cache);
+    }
+    const key=pending.map(m=>[m.homeId,m.awayId,m.homeGoals,m.awayGoals].join(':')).join('|');
+    if(cache.key!==key){
+        const ranks=new Map(cache.before.map((r,i)=>[r.clubId,i]));
+        cache.rows=(pending.length?standings(pending):cache.before).map((r,i)=>({
+            rank:i+1,name:r.name,played:r.played,gd:r.gd,points:r.points,
+            move:(ranks.get(r.clubId)??i)-i,own:r.clubId===GameState.activeClubId,
+            crest:r.flag?null:clubCrestSource(getClub(r.clubId)),flag:r.flag
+        }));
+        cache.key=key;
+    }
+    return cache.rows;
+}
 function currentLive(section='') {
     const st=liveMatchState;
     if(!st)return null;
@@ -22923,6 +22987,18 @@ function currentLive(section='') {
     const tactics=!section||section==='Aufstellungen';
     const statistics=!section||section==='Statistik';
     const events=!section||section==='Spielverlauf'?100:section==='Live-Ticker'?8:0;
+    const showConference=tactics||section==='Live-Ticker';
+    const preferences=showConference?getSettings():{};
+    const conferenceOpen=preferences.liveConferenceOpen!==false;
+    const tableOpen=preferences.liveTableOpen!==false;
+    const scoreFor=m=>{
+        const {h,a}=getConfScore(m,getConfCurrentMinute(st));
+        return {...m,homeGoals:h,awayGoals:a};
+    };
+    const conference=showConference&&conferenceOpen?liveConferenceMatches(st).map(scoreFor):[];
+    const scores=showConference&&tableOpen&&st.phase!=='PREMATCH'?
+        (st.leaguesMatches[st.confKey]||[]).map(scoreFor):[];
+    const liveTable=showConference?liveTableProjection(st,scores):null;
     const begun=statistics&&st.minute>0&&st.phase!=='PREMATCH';
     const stats=begun?st.stats:null;
     const ownLineup=GameState.tactics.lineup;
@@ -22940,7 +23016,7 @@ function currentLive(section='') {
         match:fixtureProjection(match), phase:st.phase, label:st.label, date:st.dateISO, minute:getLiveClockInfo(st).clockDisplay,
         pause:st.isPaused, reason:st.pauseReason, speed:st.speed, halfWaiting:st.halfAudioWaiting,
         extraTime:Boolean(st.etStage), extraHalfDone:Boolean(st.etHalfDone), extraBreak:st.etBreak, penalties:Boolean(st.penState),
-        playerStatus:(tactics?getClubPlayers():[]).map(p=>[p.id,{
+        playerStatus:(tactics?getClubPlayers():[]).map(p=>[String(p.id),{
             fitness:getLiveStamina(p.id),grade:liveGrade(p),yellow:st.yellowCardIds?.includes(p.id),red:st.sentOffIds?.includes(p.id),
             injured:st.injuredIds?.includes(p.id),subbed:st.subbedOutIds?.includes(p.id),
             unavailable:isPlayerUnavailable(p)
@@ -22954,10 +23030,8 @@ function currentLive(section='') {
         stats:classicMatchStatisticsHtml(stats,begun?st.metrics:null),
         scorers:match?matchReportScorersHtml(match,st.tickerLog):'',
         decision:match?matchReportDecisionHtml(match):'',
-        conference:(tactics?Object.values(st.leaguesMatches).flat().filter(m=>m!==match).slice(0,40):[]).map(m=>{
-            const score=getConfScore(m,getConfCurrentMinute(st));
-            return [m.homeName,m.awayName,score.h,score.a];
-        }),
+        conference:conference.map(fixtureProjection),
+        conferenceOpen,tableOpen,liveTable,
         penalty:st.etBreak==='pens'?getUserPenaltyCandidates().map(p=>({id:p.id,name:p.name})):null
     };
 }

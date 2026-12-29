@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.2.3 TEST · Liveticker-Rückportierung
+
+Die vier Darstellungskorrekturen aus 4.3.0 werden auf Nutzerwunsch für Build 4203 übernommen. Die Browserprüfung läuft. LIVE ist getrennt und nicht Teil dieser Veröffentlichung. [Prüfbericht](reports/v4.2.3/TESTBERICHT.md)
+
 ## 4.2.3 LIVE · Manager-Assistent
 
 Michi hat 4.2.3 freigegeben. Der Release und die Rückfallbasis 4.2.2 sind dokumentiert. [LIVE-Bericht](reports/v4.2.3/LIVE.md)
