@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.3.2 · Wiederaufnahme der Sportprüfung
+
+Profile 1 und 6 sind belegt. Profil 4 und seine passive Kontrolle werden auf einem gemeinsamen 4301-Prüfstand nachgestellt. Der 4302-Kandidat bleibt auf `d75d6ca`. [Entwicklungsfortschritt](reports/v4.3.2/FORTSCHRITT.md)
+
 ## Verbindliche Fortsetzung · 4.3.1 bis 4.3.3
 
 1. **4.3.1 / 4301 Finanzbalance.** Browser-, Migrations-, Finanz- und Langzeitprüfungen sind bestanden. TEST 4301 ist über HTTPS und offline verifiziert. [Prüfplan](reports/v4.3.1/MATRIX.md)

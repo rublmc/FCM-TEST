@@ -2,9 +2,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const dir = process.argv[2];
+const args = process.argv.slice(2);
+const selected = args.filter(arg=>arg.startsWith('--profile='));
+const [dir,passiveDir] = args.filter(arg=>!arg.startsWith('--profile='));
 assert(dir, 'Privaten Sport-Ergebnisordner angeben');
-const profiles = [1,4,6];
+const allProfiles = [1,4,6];
+const profiles = selected.length ? [...new Set(selected.map(arg=>Number(arg.split('=')[1])))] : allProfiles;
+assert(profiles.every(profile=>allProfiles.includes(profile)), 'Erlaubte Profile: 1, 4 und 6');
 const mean = (sum,count) => count ? Math.round(sum/count*1000)/1000 : null;
 
 function load(variant,profile,root=dir) {
@@ -40,7 +44,6 @@ function seasons(result) {
       cupWinners:cups.filter(([,winner])=>winner).length,promoted:sports.promoted,relegated:sports.relegated};
   });
 }
-const passiveDir=process.argv[3];
 if(passiveDir){
   const sustainable=load('candidate',4), passive=load('candidate',4,passiveDir);
   assert.equal(sustainable.strategy,'sustainable');

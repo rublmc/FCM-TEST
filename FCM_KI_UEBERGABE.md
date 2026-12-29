@@ -2,6 +2,10 @@
 
 ## Aktuell · 4.3.2 TEST · Build 4302 · 29.12.2026
 
+### Wiederaufnahme · 29.12.2026
+
+Remote-Ausgangspunkt `f8861fa0b8ebe952e918587298fc6d96b6911907`. Die bestätigten Sportvergleiche für Profile 1 und 6 bleiben gültig. Im aktuellen Arbeitsbereich fehlen die privaten 4302-Ergebnisse und der frühere 4301-Saison-3-Prüfstand für Profil 4. Datenbank 2.0.3 ist lokal vorhanden und SHA-256-geprüft. Nur der fehlende 4301-Startstand für Profil 4 wird mit Seed 4319 auf dem archivierten Kandidaten `b43b5a8` nachgestellt. Anschließend nutzen 4301-Referenz, nachhaltiger 4302-Lauf und passiver 4302-Lauf dieselbe Startkopie. Der Produktionskandidat bleibt `d75d6ca`. Aktive Pfade und nächste Prüfungen stehen im [Fortschritt](reports/v4.3.2/FORTSCHRITT.md). Technische Abnahme und TEST-Auslieferung stehen aus.
+
 `dev/v4.3.2` baut auf dem technisch abgenommenen TEST 4.3.1 auf. Archivierter Referenzcommit `b43b5a887c38c494099d99bc56d300c587b63b5a`, letzter gesicherter 4.3.1-Auslieferungsbericht `8143538`. Belegte Korrekturen betreffen die nötige Positionsbesetzung beim Verkäufer und die Bewertung bezahlbarer ROW-Leihen. Der gezielte Vergleichstest ist bestanden. Nächster Schritt sind sportliche Vergleichsläufe mit drei Seeds, danach Auswertung, Browserregression und Migration. [Soll-Ist](reports/v4.3.2/SOLL-IST.md) · [Fortschritt](reports/v4.3.2/FORTSCHRITT.md) · [Übergabe](reports/v4.3.2/UEbergabe.md)
 
 Der Spielcode ist bei `d75d6cab897d07321b6f882e8894955e87cd8d8c` auf GitHub gesichert. Die drei aktiven Paarprofile und die passive Wiederholung stehen in [Fortschritt](reports/v4.3.2/FORTSCHRITT.md). Daneben laufen Chromium und WebKit mit 4301-Import, zwölf Wettbewerbspfaden und isoliertem PWA-Update. TEST 4302 wartet auf diese Nachweise. Phase 4.3.3 folgt nach der technischen Abnahme.
