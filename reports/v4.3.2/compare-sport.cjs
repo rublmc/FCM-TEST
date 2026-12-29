@@ -7,7 +7,7 @@ const selected = args.filter(arg=>arg.startsWith('--profile='));
 const [dir,passiveDir] = args.filter(arg=>!arg.startsWith('--profile='));
 assert(dir, 'Privaten Sport-Ergebnisordner angeben');
 const allProfiles = [1,4,6];
-const profiles = selected.length ? [...new Set(selected.map(arg=>Number(arg.split('=')[1])))] : allProfiles;
+const profiles = selected.length ? [...new Set(selected.map(arg=>Number(arg.slice('--profile='.length))))] : allProfiles;
 assert(profiles.every(profile=>allProfiles.includes(profile)), 'Erlaubte Profile: 1, 4 und 6');
 const mean = (sum,count) => count ? Math.round(sum/count*1000)/1000 : null;
 
@@ -22,7 +22,7 @@ function load(variant,profile,root=dir) {
   return result;
 }
 function seasons(result) {
-  return result.finance.map(({season,league,sports},index)=>{
+  return result.finance.map(({season,league,club,sports})=>{
     const {matches,goals,draws,rankedDecisions,outsiderWins,ratings,ages,potentialByAge,generatedYouth,
       squadSizes,reputation,table,recentTransfers,academy,cups}=sports;
     assert(matches>0 && goals>=0 && draws<=matches && outsiderWins<=rankedDecisions);
@@ -31,15 +31,18 @@ function seasons(result) {
     const squadCounts=squadSizes.reduce((sum,[,count])=>sum+count,0);
     assert.equal(playerCounts,squadCounts);
     assert(Object.values(reputation).every(Number.isFinite));
-    const next=result.seasons[index].next;
+    const standings=table[league];
+    assert(Array.isArray(standings), 'Abschlusstabelle der betreuten Liga fehlt');
+    const rank=standings.findIndex(([clubId])=>clubId===club);
+    assert(rank>=0, 'Betreuter Verein fehlt in der Abschlusstabelle');
     const sizes=squadSizes.map(([,size])=>size);
-    return {season,league,goalsPerMatch:mean(goals,matches),drawShare:mean(draws,matches),
+    return {season,league,matches,goalsPerMatch:mean(goals,matches),drawShare:mean(draws,matches),
       outsiderShare:mean(outsiderWins,rankedDecisions),players:playerCounts,avgAge:mean(Object.entries(ages)
         .reduce((sum,[age,count])=>sum+age*count,0),playerCounts),ratingAtLeast9:Object.entries(ratings)
         .reduce((sum,[rating,count])=>sum+(Number(rating)>=90?count:0),0),generatedYouth,
       measuredYouthPotential:Object.values(potentialByAge).reduce((a,b)=>a+b,0),academySize:academy.length,
       minSquad:Math.min(...sizes),maxSquad:Math.max(...sizes),avgReputation:mean(Object.values(reputation)
-        .reduce((a,b)=>a+b,0),Object.keys(reputation).length),managedRank:next.placement,
+        .reduce((a,b)=>a+b,0),Object.keys(reputation).length),managedRank:rank+1,managedPoints:standings[rank][1],
       reportedTransfers:recentTransfers.length,rankedLeagues:Object.keys(table).length,
       cupWinners:cups.filter(([,winner])=>winner).length,promoted:sports.promoted,relegated:sports.relegated};
   });
