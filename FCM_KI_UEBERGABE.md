@@ -1,3 +1,5 @@
+## TEST 4502 • 30.12.2026 • dev/v4.5.2
+Ab f91f6d1. Vergleiche und Regressionen vollständig. Diagnosen und Einschränkungen in TESTBERICHT.md und SPIELERENTWICKLUNG.md. Beide 4502-Läufe endeten erfolgreich am 12.07.2032 bzw. 11.07.2039. Keine Simulation erneut starten. ZIP aus reinem Spielcode geprüft. Nächster Schritt isolierte öffentliche HTTPS-Prüfung. Keine LIVE-Arbeiten.
 30.12.2026 • dev/v4.5.2 • 4502 ab 3d3db3a. Erste Saisonwechsel, Sicherheits- und Browserprüfung bestanden. Vergleich noch offen. Siehe reports/v4.5.2/FORTSCHRITT.md und TESTBERICHT.md. Frühere Abschnitte historisch.
 
 TEST 4502 • Stand 15ed5be • Modellvergleich bestanden, Auswertung und Browsertests siehe reports/v4.5.2/FORTSCHRITT.md. Beide Saisonreihen laufen.
