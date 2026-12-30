@@ -1,3 +1,5 @@
+TEST 4530 ab 589d091. B–G im Kandidaten. Weiter H/I gemäß reports/v4.5.3/FORTSCHRITT.md.
+
 ## TEST 4.5.3 / 4530 • dev/v4.5.3 • 30.12.2026
 Ab 5b25066. A geprüft. Weiter gemäß reports/v4.5.3/AUFTRAG.md und FORTSCHRITT.md. Historie folgt.
 
