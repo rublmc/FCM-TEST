@@ -12,3 +12,6 @@ Erster Übergang mit 881 Vereinen, kein Kader unter elf. Chromium-Migration 4.4.
 
 ## Browserprüfung auf 15c40a5
 Migrationen, Backup, Transaktionen, Mehrfensterschutz, Module, Live, Wettbewerbe, Grafik und Updates in beiden Engines bestanden. Einschränkung im WebKit-WAV-Ersatzpfad, neutraler MP3-Ersatzpfad bestanden. Details in FCM_TESTBERICHT_4.5.0.md. Ein erster Start des Zeitvergleichs ohne Prüfstandspfad wurde vor der Simulation abgewiesen. Mit separaten Pfaden lief je eine Saison, danach Kontrollpaar aus identischem 4.4.0-Prüfstand.
+
+## Nach Saison 5
+58.820 Ligaspiele. Alle fünf Abschlüsse mit 35 Auf- und 35 Abstiegen, kein Team ohne Torwart in der Schlussmessung. Speicher- und Kontrollpaarwerte im Prüfbericht. Exakte Gleichheit der Ergebnisse trotz gleichem RNG nicht belegt. Weiterlauf bis Saison 20 und Prüfung auf nachhaltige Fehlentwicklungen offen.
