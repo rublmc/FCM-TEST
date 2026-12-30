@@ -1,0 +1,4 @@
+# TEST 4.5.2 / 4502 • Programm 15ed5be
+16 Prüfgruppen in regression.sh erfolgreich. Je ein isolierter Test für Fan- und KI-Förderung und je sieben in Chromium und WebKit. JSON-Ketten aus separater lokaler 4.3.2-Kopie und TEST 4.5.1 in 4.5.2 mit Feldvergleich und Offline-Neustart. Kein persönlicher Originalspielstand. Förderung, Doppelklick bzw. Zweitfenster, Transaktionen, veralteter Schreibzugriff, Liveticker inklusive Wechsel und Updateschutz geprüft. Integrationsprüfung mit DB 2.0.3, Grafik 1.4 und Stadion 2.0, neutralem Sound. WebKit offline über abgeschaltetes lokales Gateway mit Negativprobe. Kein Originalsound, keine Abnahme des bekannten WAV-Sonderfalls oder eines physischen iPhones. Gitleaks 8.30.1 im Kandidaten ohne Treffer.
+
+Start-Audits 4501/4502 je Paar identisch. Erste Saison früh und spät abgeschlossen. Spät im ersten Jahr trotz niedrigerer mittlerer Stärke mehr Spieler ab 9,0. Auswertung über alle drei Saisons ausstehend.

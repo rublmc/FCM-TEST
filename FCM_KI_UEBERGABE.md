@@ -1,3 +1,5 @@
+30.12.2026 • dev/v4.5.2 • 4502 ab 3d3db3a. Erste Saisonwechsel, Sicherheits- und Browserprüfung bestanden. Vergleich noch offen. Siehe reports/v4.5.2/FORTSCHRITT.md und TESTBERICHT.md. Frühere Abschnitte historisch.
+
 TEST 4502 • Stand 15ed5be • Modellvergleich bestanden, Auswertung und Browsertests siehe reports/v4.5.2/FORTSCHRITT.md. Beide Saisonreihen laufen.
 
 ## TEST 4.5.2 / 4502 • 30.12.2026 • dev/v4.5.2
