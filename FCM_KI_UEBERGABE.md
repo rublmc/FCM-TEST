@@ -1,3 +1,6 @@
+# Verbindlicher Stand nach Auslieferung · TEST 4.5.4 / 4504 · 30.12.2026
+dev/v4.5.4 · Archiv afe139d · TEST main 9b1d4af · [HTTPS und Backup geprüft](reports/v4.5.4/VEROEFFENTLICHUNG.md). Beide Browser online und offline erfolgreich. Der folgende Archivstand ist hinsichtlich der Veröffentlichung überholt. Nächster Schritt ist Michis persönliche iPhone-Abnahme. Kein erneutes Deployment und keine LIVE-Arbeit ohne Freigabe.
+
 # TEST 4.5.4 · Build 4504 · 30.12.2026
 Nur rublmc/FCM-TEST auf dev/v4.5.4. Ausgang 98bb9908b029619c574d433a49492bb9dc0e4e7b (4.5.3 Build 4530), ausführbarer Stand c567de1c02e15918f4d7eb159a531a282ea79c67 in candidates/v4.5.4. LIVE nur gelesen 9e934b4, keine Freigabe. 4504 als isolierter String zulässig.
 A Verlauf, Schnellaktionen. B Bank, Rückspiele, Torereignis, stabilere Live-Aktualisierung. C gemeinsame Positionsanzeige auf bestehender Berechnung und Finanzsummen. D schlanke Kopfprojektion und Messungen. Keine Balanceänderung oder Spielstandmigration.
