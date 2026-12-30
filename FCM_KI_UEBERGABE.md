@@ -1,3 +1,6 @@
+## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach 7706865
+C umgesetzt in team.js, kernel.js, club.js und design.css. positions.cjs und angepasster 4530-Fokustest bestätigen in Chromium und WebKit Abzug, Rückwechsel, manuelle Elf, Auto und Freundschaftsspiel. Chromium auch mit 2.0.3 und Wappen erfolgreich. Bestehende Aufgabenlogik erhalten. D und gemeinsame Regression laufen.
+
 ## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach 70bc587
 B umgesetzt in app, kernel, match, team und design. node reports/v4.5.4/ticker.cjs in Chromium und WebKit OK für zwei schnelle Tore, Ende ohne Wiederholung, Konferenzanker und Rückspiel mit Elfmeterschießen. Bank und Wechsel in gemeinsamer Regression prüfen. Weiter mit C.
 

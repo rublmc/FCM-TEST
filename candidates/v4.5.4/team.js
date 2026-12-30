@@ -111,12 +111,17 @@ export function pitch(t,players,{selected=view.selected, editing=view.editing, a
     const p=players.get(t.lineup[i]);
     const kit=t.kits[i===0?1:0];
     const note=status.get(p?.id)||'';
-    const label=[p?.name||'Freier Platz',p?.positions.join(' / ')||t.positions[i],note].filter(Boolean).join(' · ');
+    const fit=t.fit[i];
+    const suitability=fit==='main'?'Hauptposition':fit==='second'?'Nebenposition':'Fremdposition';
+    const mark=fit==='main'?'✓':fit==='second'?'◇':'!';
+    const live=availability?.get(p?.id);
+    const flag=live?.red?'🟥':live?.injured?'✚':live?.yellow?'🟨':p?.unavailable?'!':'';
+    const label=[p?.name||'Freier Platz',p?.positions.join(' / ')||t.positions[i],p&&[t.positions[i],suitability,strength(t.effective[i],2)].join(' '),note].filter(Boolean).join(' · ');
     const sel=selected?.[0]==='pitch'&&selected[1]===String(i);
     const role=arrows?t.roles.find(r=>r.slot===i):null;
-    return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${layout.slots[i].x}%;--y:${layout.slots[i].top}px;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b>${e(p?.number??t.positions[i])}</b><small class="shirt-name">${e(p?.short??t.positions[i])}</small>${p?`<small class="slot-strength">${strength(t.effective[i],2)}</small><small>${availability?number(availability.get(p.id)?.grade)+' · '+number(availability.get(p.id)?.fitness,0)+'%':e(p.positions.join('/'))}</small>${availability?playerPositions(p):''}`:''}${p?.armband?'<span class="armband">©</span>':''}${role?.role?`<small class="role-arrow">${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;
+    return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${layout.slots[i].x}%;--y:${layout.slots[i].top}px;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b>${e(p?.number??t.positions[i])}</b><span class="kit-label" data-fit="${fit}"><small class="shirt-name">${e(p?.short??t.positions[i])}</small>${p?`<small class="slot-strength"><span>${mark}${e(t.positions[i])}</span> ${strength(t.effective[i],2)}</small><small class="listed">${availability?playerPositions(p):e(p.positions.join('/'))}</small>${live?'<small>N '+number(live.grade)+' · '+number(live.fitness,0)+'%</small>':''}`:''}</span>${flag?'<span class="kit-flag">'+flag+'</span>':''}${p?.armband?'<span class="armband">©</span>':''}${role?.role?`<small class="role-arrow">${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;
   });
-  return `<div style="height:${layout.height}px" class="pitch team-pitch ${availability?'live-pitch':''} ${editing?'editing':''}"><div class="midline"></div><div class="circle"></div><div class="box upper"></div><div class="box lower"></div>${parts.join('')}</div>`;
+  return `<p class="fit-key">✓ Hauptposition · ◇ Nebenposition · ! Fremdposition<br>Einsatz und wirksame Stärke · darunter alle Positionen</p><div style="height:${layout.height}px" class="pitch team-pitch ${availability?'live-pitch':''} ${editing?'editing':''}"><div class="midline"></div><div class="circle"></div><div class="box upper"></div><div class="box lower"></div>${parts.join('')}</div>`;
 }
 export const benchHeader='<div class="bench-row bench-head"><span>Pos</span><span>Nr.</span><span>Name</span><span>Neben</span><span>St.</span><span>Fit.</span></div>';
 export function benchCells(p,status){

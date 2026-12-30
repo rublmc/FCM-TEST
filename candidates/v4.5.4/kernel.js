@@ -22923,10 +22923,13 @@ function tacticView() {
     const ids = list => list.map(id => id == null ? null : String(id));
     const lineup = ids(t.lineup), bench = ids(t.bench);
     const c = GameState.clubs[GameState.activeClubId];
+    const members=new Map(getClubPlayers().map(p=>[p.id,p]));
+    const slots=getFormationSlots();
     return {
-        effective:t.lineup.map((id,i)=>calculateSlotEffectiveRating(getClubPlayers().find(p=>p.id===id),getFormationSlots()[i])),
+        effective:t.lineup.map((id,i)=>calculateSlotEffectiveRating(members.get(id),slots[i])),
+        fit:t.lineup.map((id,i)=>id==null?'empty':positionFitKind(members.get(id),slots[i])),
         national:Boolean(GameState.natCtx),squad, lineup, bench, stands: squad.filter(p=>p.selection==='Tribüne'),
-        coords:structuredClone(getFormationCoords()), positions:getFormationSlots().slice(),
+        coords:structuredClone(getFormationCoords()), positions:slots.slice(),
         kits:[kitPalette(c),kitPalette(c,{goalkeeper:true})], status:getLineupStatus(),
         formation:t.formation,customName:t.customName, formations:[...Object.keys(FORMATIONS), ...(hasCustomFormation()?['custom']:[])],
         mentality:t.mentality, mentalities, aggression:t.aggression, aggressionLevels,
@@ -23321,6 +23324,7 @@ function currentLive(section='') {
     // The original rating method draws and stores grade noise on first use.
     // Reading the panel must never draw from the simulation RNG.
     const liveGrade=p=>{
+        if(!st.minute||st.phase==='PREMATCH')return null;
         if(Object.hasOwn(st.gradeSnap||{},p.id))return st.gradeSnap[p.id];
         const slot=ownLineup.indexOf(p.id);
         // Preview the formula with zero noise until the simulation draws the real value.
