@@ -10,3 +10,5 @@ Beim Vergleich mit 4500 acht irrtümlich mitversionierte Beträge und Schwellen 
 7d2a2eacbc1793a4ae99249b2ca91cde79897d82477f72b8388502fb0f606b74  start/early.cp
 fce373b6882d5f239a3191a181388f0d94c60fba00dbaec13e795d0875d48775  start/late.cp
 5061ff5764d28bdfecd14d0b12606fb7158beeb7b067f8101fa92247d99f5278  out/runner.cjs
+
+Code 14e1e67, alle vier .cp nach erstem Übergang vorhanden. Negative Kassen gesamt früh 22/16 und spät 109/102, je 881 Vereine mit 211 ROW, keine ungültigen Gehälter/Stärken in privater Erstkontrolle. Chromium alle Fälle grün. WebKit Mehrfenster, Transaktionen und stale bestanden. Offline-Navigation scheiterte mit WebKit setOffline, deshalb lokales Test-Gateway mit echtem Verbindungsabbruch und Offline-Negativprobe ergänzt. Ein WebKit-Klick timeout unter Parallellast. Nachtest nach Entlastung. Nach allen vier Läufen python3 reports/v4.5.1/compare.py "$OUT" 4500 4501. Private Rohdaten bleiben außerhalb von Git.
