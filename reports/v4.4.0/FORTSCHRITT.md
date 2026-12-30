@@ -1,1 +1,3 @@
 LIVE 41a67d7fbdf707ed8e91f5145382aa9b0a4bb3ae öffentlich 4.3.2, TEST 23402a880cfcadf3929e3de97cadbf14f5bb5e99, Pages 58c708b. Kernel unterscheidet sich nur durch TEST-Modus. Messung im isolierten TEST mit DB 2.0.3. Profile 1/3/6, Seeds 4401/4403/4406, balanced, Chromium. Keine Änderungen vor G1.
+
+G1 gestartet mit season.cjs je Profil in eigenem Prozess. Lokaler privater Pfad ../qa440/4.3.2-{1,3,6}.cp und .json. Laufkennung FCM_SPORTS_AUDIT=1 FCM_MATRIX_RESTART_EACH_SEASON=1 FCM_MATRIX_SEED_INITIAL_NATIONAL=1 FCM_STRATEGY=balanced. HTTP-Start 127.0.0.1:4410 aus candidates/v4.3.2. Erster Sandbox-Start ohne Socket scheiterte vor Spielbeginn. Autorisierter Lauf gestartet. Analyse siehe ANALYSE.md.

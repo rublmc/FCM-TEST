@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## 4.4.0 · TEST in Arbeit · dev/v4.4.0
+
+Basis 23402a8, LIVE 41a67d7. G1 zuerst abschließen, private Prüfpunkte außerhalb des Repositories halten. [Auftrag](reports/v4.4.0/AUFTRAG.md) · [Stand](reports/v4.4.0/FORTSCHRITT.md) · [Befunde](reports/v4.4.0/ANALYSE.md)
+
 ## Verbindlicher nächster Arbeitsstand · 30.12.2026 · 4.4.0 geplant
 
 Michi bestätigt 4.3.2 LIVE und beauftragt die Vorbereitung von 4.4.0 – Sportliche Balance. Der nachfolgende Auftrag ersetzt ältere abweichende Folgeplanungen (insbesondere 4.3.3 als nächsten Schritt); historische Berichte bleiben erhalten. Noch keine Umsetzung oder technische Abnahme von 4.4.0 durch diesen Dokumentationseintrag. Empfohlen: Codex Sol Mittel.
