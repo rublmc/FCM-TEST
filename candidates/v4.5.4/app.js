@@ -186,6 +186,41 @@ document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)void core.awake();
 });
 const coreRoutes={liveticker:'live',weekplan:'prep',matchprep:'prep',intl:'league',trainer:'career-block'};
+let goalTimer;
+window.addEventListener('fcm-goal',({detail:{side,own}})=>{
+  if(route!=='live')return;
+  clearTimeout(goalTimer);
+  app.dataset.goal=own?'TOOOOR!':'GEGENTOR!';
+  app.dataset.scoring=side;
+  goalTimer=setTimeout(()=>{delete app.dataset.goal;delete app.dataset.scoring},3000);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(const node of app.querySelectorAll('[data-live-score] .duel > strong,[data-live-score] .duel > div:'+(side==='home'?'first':'last')+'-child')){
+    node.getAnimations().forEach(a=>a.cancel());
+    node.animate([{filter:'brightness(1)'},{filter:'brightness(1.7)',scale:'1.06'},{filter:'brightness(1)'}],{duration:570,iterations:3});
+  }
+});
+// Keep unchanged subtrees (in particular the active controls) in place.
+function syncLive(node,next){
+  if(node.isEqualNode(next))return;
+  if(node.nodeType!==1||node.nodeName!==next.nodeName){node.replaceWith(next);return;}
+  if(node===document.activeElement&&node.matches('input,select,textarea'))return;
+  for(const a of [...node.attributes])if(!next.hasAttribute(a.name))node.removeAttribute(a.name);
+  for(const a of next.attributes)if(node.getAttribute(a.name)!==a.value)node.setAttribute(a.name,a.value);
+  const old=[...node.childNodes],fresh=[...next.childNodes];
+  fresh.forEach((child,i)=>old[i]?syncLive(old[i],child):node.append(child));
+  old.slice(fresh.length).forEach(n=>n.remove());
+}
+function updateLive(){
+  const root=document.querySelector('#content');
+  const marker=[...root.querySelectorAll('.live-section h2')].reverse().find(h=>h.getBoundingClientRect().top<innerHeight);
+  const top=marker?.getBoundingClientRect().top,y=scrollY;
+  const next=root.cloneNode(false);
+  next.innerHTML=matchPage(route,currentTab());
+  formatVisibleDates(next);
+  syncLive(root,next);
+  if(marker?.isConnected)scrollBy(0,marker.getBoundingClientRect().top-top);
+  else if(scrollY!==y)scrollTo(0,y);
+}
 let shownLivePhase, shownLiveAlert;
 window.addEventListener('fcm-match',event=>{
   const target=event.detail.route;
@@ -202,7 +237,7 @@ window.addEventListener('fcm-match',event=>{
     if(score){formatVisibleDates(score);document.querySelector('[data-live-score]')?.replaceWith(score);}
     return;
   }
-  renderContent();
+  if(route==='live'&&phase)updateLive();else renderContent();
 });
 window.addEventListener('fcm-status',event=>{
   const node=document.querySelector('#game-status');

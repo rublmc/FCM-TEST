@@ -524,3 +524,21 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .data-table.fixtures .cell-value{display:block;text-align:center}
 .data-table.fixtures .text-button{justify-content:center;white-space:nowrap;padding:2px;width:100%}
 .data-table.fixtures small{display:block;white-space:normal}
+.bench-table,.live-team .bench-table{display:grid;grid-template-columns:1fr;gap:2px;min-width:0}
+.bench-head,.bench-table button.reserve-player.bench-row{display:grid;grid-template-columns:2.4em 2em minmax(0,1fr) 4em 2.8em 3.6em;gap:2px;align-items:center;padding:5px 2px;font-size:clamp(12px,3.3vw,16px);text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}
+.bench-head{color:#bbd2df}
+.bench-table .reserve-name,.bench-table .player-positions{display:contents}
+.bench-table .reserve-name b{grid-area:1/2}
+.bench-table .reserve-name span{grid-area:1/3;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.bench-table .player-positions strong{grid-area:1/1}
+.bench-table .player-positions i{grid-area:1/4;font-style:normal}
+.bench-table .player-positions span{display:inline-block}
+.bench-table .bench-rating{grid-area:1/5}
+.bench-table .bench-row small{grid-area:1/6;font-size:inherit;white-space:normal;overflow-wrap:anywhere}
+[data-live-score] .duel{position:relative}
+#app[data-goal]{--flash:#85ff52}
+#app[data-goal="GEGENTOR!"]{--flash:#ff817a}
+#app[data-goal] [data-live-score] .duel::after{content:attr(data-flash);position:absolute;inset:auto 0 0;margin:auto;width:max-content;background:#021520;color:var(--flash);font-weight:900;padding:2px 8px;border:1px solid;border-radius:6px;pointer-events:none}
+#app[data-goal="TOOOOR!"] [data-live-score] .duel::after{content:"TOOOOR!"}
+#app[data-goal="GEGENTOR!"] [data-live-score] .duel::after{content:"GEGENTOR!"}
+#app[data-goal] [data-live-score] strong,#app[data-scoring=home] .duel>div:first-child,#app[data-scoring=away] .duel>div:last-child{color:var(--flash)}

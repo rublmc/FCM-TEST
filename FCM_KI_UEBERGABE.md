@@ -1,3 +1,6 @@
+## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach 70bc587
+B umgesetzt in app, kernel, match, team und design. node reports/v4.5.4/ticker.cjs in Chromium und WebKit OK für zwei schnelle Tore, Ende ohne Wiederholung, Konferenzanker und Rückspiel mit Elfmeterschießen. Bank und Wechsel in gemeinsamer Regression prüfen. Weiter mit C.
+
 ## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach ae94af2
 A umgesetzt. app.js, club.js und career.js mit begrenztem Verlauf und sechs konfigurierbaren Zielen. node reports/v4.5.4/nav.cjs prüfte beide Browser bei 320 px inkl. Tab, Y, Dialog, 14 Zielen. Pilot und Ausgangsmessung gesichert. Weiter mit Spieltag B. Kein Release.
 
