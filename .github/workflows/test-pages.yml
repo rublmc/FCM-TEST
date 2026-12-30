@@ -1056,6 +1056,28 @@ jobs:
           test -z "$(find "$candidate" -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.zip' \) -print -quit)"
           mkdir site/test-v4502
           cp -a "$candidate/." site/test-v4502/
+      - name: Checkout verified v4.5.3 candidate
+        uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM-TEST
+          ref: cfc9b331cd738441ea37a028760838f5510459d2
+          persist-credentials: false
+          path: candidate-4530
+          sparse-checkout: |
+            candidates/v4.5.3
+            backups/FC_Manager_27_v4.5.3.zip
+            backups/FC_Manager_27_v4.5.3.zip.sha256
+          sparse-checkout-cone-mode: false
+      - name: Stage v4.5.3 in the isolated Pages directory
+        shell: bash
+        run: |
+          candidate=candidate-4530/candidates/v4.5.3
+          (cd candidate-4530/backups && sha256sum --check FC_Manager_27_v4.5.3.zip.sha256)
+          test -f "$candidate/sw.js"
+          grep -Fq 'FC Manager 27 · Test · 4.5.3' "$candidate/index.html"
+          test -z "$(find "$candidate" -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.zip' \) -print -quit)"
+          mkdir site/test-v4530
+          cp -a "$candidate/." site/test-v4530/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1396,3 +1418,18 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: python3 candidate-4502/reports/v4.3.0/verify-pages.py "$PAGE_URL" candidate-4502/candidates/v4.5.2 --build 4502
+      - name: Checkout exact v4.5.3 files for HTTPS verification
+        uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM-TEST
+          ref: cfc9b331cd738441ea37a028760838f5510459d2
+          persist-credentials: false
+          path: candidate-4530
+          sparse-checkout: |
+            candidates/v4.5.3
+            reports/v4.3.0/verify-pages.py
+          sparse-checkout-cone-mode: false
+      - name: Verify the deployed v4.5.3 candidate over HTTPS
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 candidate-4530/reports/v4.3.0/verify-pages.py "$PAGE_URL" candidate-4530/candidates/v4.5.3 --build 4530
