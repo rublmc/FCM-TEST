@@ -1,0 +1,4 @@
+# Prüfung vor 4502
+4501 früh 5,912 → 5,958, spät 6,139 → 6,182. Ab 9,0 früh 6 → 14, spät 20 → 26. Stärkste 15 gegenüber Kader im Mittel +0,383 bzw. +0,437 am Start. Zufälliger KI-Ersatz ab 22 wird um diesen höheren Mittelwert mit Erwartungswert −0,08 erzeugt (vor Rundung und Grenzen). Wiederholte Neubesetzung belohnt so schon die Streuung im Kader. Für neu erzeugte Ersatzprofis einschließlich Vereinslosen daher gesamte Basisstärke ohne Tagesform verwenden. Die Auswahl echter Transfers bleibt unverändert. Prüfen, ob der Anstieg abnimmt, ohne systematische Entwertung, Kaderlücken oder finanzielle Schäden.
+
+Winter benutzt rawScore statt begrenzter Entwicklung. Bei positivem Schritt auch die bereits berechnete Obergrenze respektieren. Kein nachträglicher Abzug bei Überschreitung. Alterskurve, Saisonbewertung, NLZ, Form und Verträge unverändert. Prüfziele siehe Gesamtauftrag in FCM_KI_UEBERGABE.md. Keine Zielquote für Weltklasse.
