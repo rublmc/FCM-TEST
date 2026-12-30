@@ -2,7 +2,7 @@
 
 ## Aktuell · Liveticker-Nachbesserung für 4.3.2 TEST · Build 4302
 
-Persönliche iPhone-Abnahme des bisherigen Kandidaten laut Michi 11/12. Die vier gewünschten Anpassungen wurden aus dem bereits ausgelieferten 4300-Korrekturstand übernommen. Öffentlicher 4300-Stand und ZIP sind erneut bestätigt. Der Nachtest auf `dev/v4.3.2` umfasst echte Aufstellungsdarstellung, Originalpakete, isolierte 4203-Importkopie, das Update bei gleicher Buildnummer sowie die Wettbewerbsanzeige. Die Veröffentlichung betrifft ausschließlich den bestehenden TEST-Pfad. Nächster Schritt ist der Abschluss der Browserläufe und die Archivierung mit neuer Cache-Revision. [Nachprüfung](reports/v4.3.2/TESTBERICHT.md)
+Persönliche iPhone-Abnahme des bisherigen Kandidaten laut Michi 11/12. Alle vier Liveticker-Anpassungen sind in TEST 4302 umgesetzt und öffentlich geprüft. Code `5117316`, Archiv `a445927`, Pages `58c708b`. Cache-Revision `1d97ad0afddda489`. Der Originaldatenbank- und Grafikpakettest nutzte eine getrennte 4203-Karriere. Update, bestehende Speicher, öffentliche Browser- und Offline-Prüfung sowie bytegleicher ZIP-Download sind bestätigt. Der bereits korrigierte öffentliche Build 4300 und sein aktualisiertes ZIP bleiben separat verifiziert. Nächster Schritt ist Michis erneute persönliche iPhone-Abnahme. LIVE bleibt 4.2.3. [Auslieferungsnachweis](reports/v4.3.2/VEROEFFENTLICHUNG.md)
 
 ## Historie · vorherige Abnahme 4.3.2 TEST · Build 4302 · 29.12.2026
 

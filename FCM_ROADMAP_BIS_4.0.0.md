@@ -2,7 +2,7 @@
 
 ## 4.3.2 · Nachbesserung vor persönlicher Freigabe
 
-Spielernamen und Positionsdaten im Liveticker entsprechen der normalen Aufstellung. Konferenz und Livetabelle verwenden die gemeinsamen Komponenten für Ergebnisse und Wappen. Build 4302 behält seinen bisherigen TEST-Pfad und seine Speicherbereiche. Der getrennte 4300-Korrekturstand und sein ZIP sind öffentlich verifiziert. Die erneute iPhone-Abnahme gilt für die aktualisierte TEST-Ausgabe. [Prüfbericht](reports/v4.3.2/TESTBERICHT.md)
+Spielernamen und Positionsdaten im Liveticker entsprechen der normalen Aufstellung. Konferenz und Livetabelle verwenden die gemeinsamen Komponenten für Ergebnisse und Wappen. Build 4302 behält seinen bisherigen TEST-Pfad und seine Speicherbereiche. Der getrennte 4300-Korrekturstand und sein ZIP sind öffentlich verifiziert. Die nachgebesserte TEST-Ausgabe ist über HTTPS, in Chromium und WebKit sowie offline bestätigt. Die erneute iPhone-Abnahme steht aus. [Prüfbericht](reports/v4.3.2/TESTBERICHT.md)
 
 ## 4.3.2 · Wiederaufnahme der Sportprüfung
 
