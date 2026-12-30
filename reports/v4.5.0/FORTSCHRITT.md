@@ -4,3 +4,8 @@ Basis dev/v4.4.0 f75c31b. Anhang SHA-256 33d709e2c57c2e7f26b45bab7942888cbae5886
 Neu isolierte TEST-Version. Karriere läuft mit eigener Datenbankkopie außerhalb von Git. Wiederaufnahme nur mit unverändertem Messkernel und passendem Prüfstand. Auf localhost:4581 den Ausgangskandidaten bedienen und die Variablen FCM_DATABASE, FCM_MATRIX_CHECKPOINT und FCM_SEASON_RESULT auf private Pfade setzen.
 
     BASE=http://127.0.0.1:4581/ FCM_CANDIDATE=candidates/v4.5.0 FCM_SEASONS=20 FCM_SEED=4501 FCM_STRATEGY=balanced FCM_MATRIX_RESTART_EACH_SEASON=1 FCM_MATRIX_SEED_INITIAL_NATIONAL=1 FCM_SPORTS_AUDIT=1 node reports/v4.5.0/season.cjs 3
+
+## Messung und gezielte Optimierung
+Der Langzeittest läuft mit Kernel 1059a5d. Die einzige nachgelagerte Änderung im Kernel betrifft die lesende Spielersuche. Für die Wiederaufnahme den Kandidaten aus 1059a5d in ein getrenntes Verzeichnis entpacken und FCM_CANDIDATE sowie den lokalen Server darauf richten. monitor.py mit dem privaten Verzeichnis als Argument parallel starten. Der Prüfstand heißt checkpoint. Nie die Dateien dieses Verzeichnisses übernehmen.
+
+Erster Übergang mit 881 Vereinen, kein Kader unter elf. Chromium-Migration 4.4.0 und 4.3.2 mit DB 2.0.3 bestanden. Fehlerhafte JSON-Dateien, simulierte QuotaExceededError und abgebrochene IndexedDB-Transaktionen in beiden Engines geprüft. Nach Schließen und Öffnen erneut lesbar. Keine echte Datenträgerfüllung. Audit von 24 JS-Dateien einschließlich Bibliotheken auf Syntax und relative JS-Importpfade. Keine doppelten gleichnamigen Funktionsdeklarationen am Zeilenanfang je eigenem Modul und keine exakt identischen einfachen CSS-Blöcke im Scanner. Kein Beweis vollständiger Erreichbarkeit oder Leckfreiheit.

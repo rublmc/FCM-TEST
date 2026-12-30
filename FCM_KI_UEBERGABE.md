@@ -2,7 +2,7 @@
 
 ## Aktuell · TEST 4.5.0 · Build 4500 · 30.12.2026
 
-dev/v4.5.0 ab f75c31b. [Prüfstand und Wiederaufnahme](reports/v4.5.0/FORTSCHRITT.md). Sicherung und Isolation vorbereitet, 20 Saisons in Arbeit. Nächster Schritt Performancevergleich und Migration. Keine LIVE-Freigabe.
+dev/v4.5.0 ab f75c31b. [Prüfstand und Wiederaufnahme](reports/v4.5.0/FORTSCHRITT.md). Sicherung und Isolation abgeschlossen, erster Saisonwechsel auf 1059a5d erfolgreich. Transfersuche optimiert, Konzept 5.0.0 nur dokumentiert. Nächster Schritt beide Browser und Langzeitprotokoll auswerten. Keine LIVE-Freigabe.
 
 ## Historie
 

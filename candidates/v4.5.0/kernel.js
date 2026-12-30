@@ -19881,6 +19881,7 @@ function normSearchText(s) {
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
 }
+const marketNameOrder = new Intl.Collator('de');
 function getMarketFilteredPlayers(view) {
     const seasonEnd = getCurrentSeasonEndYear();
     const q = normSearchText(view.marketNameSearch).trim();
@@ -19921,15 +19922,18 @@ function getMarketFilteredPlayers(view) {
         if (view.marketNat && view.marketNat !== 'ALL' && playerFlagCode(p) !== view.marketNat) continue;
         list.push(p);
     }
-    const rows = list.map(p => ({ p, fee: calculateTransferFee(p) }))
-        .filter(r => maxFee === null || r.fee <= maxFee * 1000000);
-    rows.sort((a, b) => {
-        if (view.marketSortBy === 'fee') return a.fee - b.fee;
-        if (view.marketSortBy === 'age') return (a.p.age || 0) - (b.p.age || 0);
-        if (view.marketSortBy === 'name') return a.p.name.localeCompare(b.p.name, 'de');
-        return b.p.rating - a.p.rating;
-    });
-    return { rows, useAll, q };
+    // Only fee filters and fee ordering need prices before pagination.
+    const priced = maxFee !== null || view.marketSortBy === 'fee';
+    const rows = priced ? list.map(p => ({ p, fee: calculateTransferFee(p) }))
+        .filter(r => maxFee === null || r.fee <= maxFee * 1000000) : list;
+    if (view.marketSortBy === 'fee') rows.sort((a,b) => a.fee - b.fee);
+    else {
+        const compare = view.marketSortBy === 'age' ? (a,b) => (a.age || 0) - (b.age || 0)
+            : view.marketSortBy === 'name' ? (a,b) => marketNameOrder.compare(a.name,b.name)
+            : (a,b) => b.rating - a.rating;
+        rows.sort(priced ? (a,b) => compare(a.p,b.p) : compare);
+    }
+    return priced ? rows.map(r => r.p) : rows;
 }
 function youthAsPlayer(y) {
     if (!y) return null;
@@ -23737,7 +23741,7 @@ function marketProjection(criteria){
         marketMinRating:view.minRating,marketMaxFee:view.maxFee,marketContractMax:view.contract,
         marketExactPos:view.pos,marketPosFilter:'ALL',marketStatus:view.status,marketLeague:view.league,
         marketNat:view.nation,marketSortBy:view.sort
-    }).rows.map(row=>row.p):[];
+    }):[];
     const page=Math.max(0,Math.min(Math.floor((list.length-1)/40),Math.floor(Number(view.page)||0)));
     return {total:list.length,page,players:list.slice(page*40,page*40+40).map(p=>projectClubPlayer(p)),window:getTransferWindow(),
         filters:search?{positions:Object.entries(MARKET_POS_LABELS),leagues:Object.values(GameState.leagues).filter(l=>l.id!=='__NAT').map(l=>[l.id,l.name]),
