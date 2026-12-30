@@ -1,5 +1,27 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Verbindlicher nächster Arbeitsstand · 30.12.2026 · 4.4.0 geplant
+
+Michi bestätigt 4.3.2 LIVE und beauftragt die Vorbereitung von 4.4.0 – Sportliche Balance. Der nachfolgende Auftrag ersetzt ältere abweichende Folgeplanungen (insbesondere 4.3.3 als nächsten Schritt); historische Berichte bleiben erhalten. Noch keine Umsetzung oder technische Abnahme von 4.4.0 durch diesen Dokumentationseintrag. Empfohlen: Codex Sol Mittel.
+
+### Auftrag A–H
+- A: Ergebnisverteilung, Tore, Heimvorteil, Überraschungen, Stärke-/Taktik-/Fitnesseinfluss, Tabellen, Torschützen und Auf-/Abstieg analysieren; nur belegte Schwächen korrigieren, keine Ergebnissteuerung oder Wiedereinführung des Chancenmodells.
+- B: KI-Aufstellungen mit Haupt-/Nebenpositionen, Stärke, Fitness, Form, Verletzungen und Sperren; Formationen, Wechsel, Rotation und Nachwuchseinsatz prüfen. Zehn Bankplätze und bestehende Wechselregeln erhalten.
+- C: KI-Transfers und Leihen nach Positionsbedarf, Alter, Stärke, Verträgen und Budget, einschließlich ROW soweit unterstützt. Finanzbalance 4.3.2 und bestehende Verträge schützen.
+- D: Kadergrößen, Positionsbesetzung, Torhüter, Altersstruktur, Vertragsverlängerungen, Nachwuchsintegration und Auf-/Abstieg prüfen. Keine künstlichen starren Grenzen; Stärkeberechnung, Spieler-/Altersentwicklung und Nachwuchsgenerierung unverändert lassen, Probleme separat vorlegen.
+- E: Fitnessverlust, Regeneration, englische Wochen, Training, Nationalteamlast, Verletzungen und Rotation prüfen; keine neuen Systeme ohne Bedarf.
+- F: Ligen, Pokale, internationale Vereins- und Nationalteamwettbewerbe, Qualifikation, Phasen, Teilnehmer, Termine, Tabellen, Torschützen, Saisonübergänge und Speicherung prüfen. Liveticker 4.3.2 vollständig schützen: wettbewerbsbezogene Konferenz mit Wappen/Namen und mittigem Ergebnis, Livetabelle nur Wappen als Vereinskennung, live aktualisiert, getrennt klappbar, keine Tabelle bei reinen K.-o.-Phasen, Namen wie normale Aufstellung, Haupt-/Nebenpositionen auf Feld und Bank, direkte Wechsel.
+- G: ausdrücklich reduzierter Umfang: drei Profile (europäischer Spitzenverein, durchschnittlicher Erstligist, unterklassiger Verein), jeweils drei vollständige Saisons auf unveränderter 4.3.2 vor Änderungen und drei auf 4.4.0 danach. 9 + 9 = insgesamt 18 Spielzeiten. Gleiche DB 2.0.3, Ausgangsstände, Vereine, Startdatum, Seeds, Managerstrategie und Browserbedingungen; Abweichungen dokumentieren. Gemeinsam Ergebnis-/Tabellen-/Wettbewerbs-, Kader-/Transfer-, Fitness-/Verletzungs- und finanzielle Kontrollwerte erfassen (Kontostände, Gehälter, Transfers, auffällige Vereine). Keine erneute vollständige Finanzmatrix. Keine routinemäßigen 5-/10-/20-Saisonläufe; zusätzliche Läufe nur bei konkretem Befund mit Begründung. Begrenzte Stichprobe, kein universeller Balancebeweis.
+- H: gezielte kurze Einzel- und Regressionstests für Aufstellung, Sperren/Verletzungen, Rotation, Wechsel, Transfers/Leihen/Verträge, Auf-/Abstieg und Wettbewerbsübergänge. Neue und importierte 4.3.2-Karriere, Save/Reload, Saisonwechsel, JSON-Backup, vier Pakettypen, Offline, Update, Mehrfensterschutz, Liveticker, Finanzen, Aufgaben/Erinnerungen. Chromium und WebKit, Smartphone-Hochformat und PC; keine horizontalen Scrollprobleme oder neuen JS-Fehler.
+
+### Ablauf und Schutz
+Vor Beginn tatsächlichen LIVE-Stand prüfen, Ausgangscommit pinnen, Auftrag und Fortschritt in FCM-TEST hinterlegen. Referenzläufe vor Änderungen; Ist-Analyse, gezielte Korrekturen, Zwischencommits, Vergleichsläufe und Regression. Vorhandene Testwerkzeuge und geprüfte Ergebnisse wiederverwenden; bei Unterbrechung genaue Wiederaufnahme dokumentieren. Keine Änderung von Design, Stärke, Spielerentwicklung, Finanzsystem, DB 2.0.3, privaten Paketen, Spielständen, Stadion/3D, Nationalteamfunktionen oder Backup/Update-Grundsystem ohne gesonderte Zustimmung. Keine Spielerbilder, neuen Module, Datenbankaktualisierung, Multiplayer oder App-Store-Veröffentlichung in 4.4.0. Private Originaldaten bleiben außerhalb GitHub.
+
+Nur FCM-TEST, getrennte Speicher/Worker/Cache; Version 4.4.0, öffentliche TEST-Auslieferung mit Hashprüfung und Offline-/Updateprobe. Geprüftes FC_Manager_27_v4.4.0.zip, Changelog, Testbericht, Roadmap, Fortschritt und diese Übergabe aktualisieren. Abschlussbericht mit Pins, A–H-Status, Befunden, Änderungen, unveränderten Mechanismen, Vorher/Nachher-Kennzahlen, Testgrenzen, zusätzlichen Läufen, TEST-/ZIP-Links und persönlicher iPhone-Checkliste. Nicht durchgeführte Tests kennzeichnen. Persönliche Abnahme und separate ausdrückliche LIVE-Freigabe zwingend.
+
+### Weitere Roadmap
+4.3.2 LIVE abgeschlossen laut Nutzer und vorhandenem Releasebericht; 4.4.0 sportliche Balance als nächster Auftrag; 4.5.0 Langzeitstabilität, Performance und Speicheroptimierung einschließlich umfassender Läufe bis 20 Saisons; 5.0.0 Online-Multiplayer als separates Vorhaben. Keine automatische Folgeentwicklung oder Veröffentlichung.
+
 ## Aktuell · 4.3.2 LIVE · Build 4302
 
 Ausdrücklich freigegeben und öffentlich geprüft bei `41a67d7fbdf707ed8e91f5145382aa9b0a4bb3ae`. LIVE 4.2.3 ist auf `backup/live-v4.2.3-before-v4.3.2` gesichert. Das Update erhielt im lokalen Test Karriere und vier Pakettypen in Chromium und WebKit. HTTPS, Worker, manuelle Updatesuche und Offline-Wiederaufnahme sind auf dem öffentlichen LIVE-Pfad bestätigt. Das getrennte TEST-Archiv bleibt erhalten. [LIVE-Release und Backup](reports/v4.3.2/LIVE.md)
