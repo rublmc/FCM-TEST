@@ -1,3 +1,6 @@
+## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach ae94af2
+A umgesetzt. app.js, club.js und career.js mit begrenztem Verlauf und sechs konfigurierbaren Zielen. node reports/v4.5.4/nav.cjs prüfte beide Browser bei 320 px inkl. Tab, Y, Dialog, 14 Zielen. Pilot und Ausgangsmessung gesichert. Weiter mit Spieltag B. Kein Release.
+
 ## TEST 4.5.4 / 4504 · dev/v4.5.4 · 30.12.2026
 Ab 98bb990, LIVE 4530 nur gelesen. Vorbereitung abgeschlossen, weiter Messungen und A–D gemäß reports/v4.5.4/FORTSCHRITT.md. Kein Archiv oder Deployment. Historie folgt.
 

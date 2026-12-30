@@ -1,0 +1,118 @@
+{
+  "sha256": "501bddfc37836c6ffef77f319c64a901681ddab05a1d7d75fea99e4b16f9e4cc",
+  "seed": 4504,
+  "node": "v24.22.3",
+  "clean": {
+    "syntax": {
+      "result": true,
+      "times": [
+        0.004,
+        0.004,
+        0.01
+      ]
+    },
+    "lint": {
+      "result": [],
+      "times": [
+        14.286,
+        16.129,
+        26.696
+      ]
+    },
+    "fixed": {
+      "result": true,
+      "times": [
+        0.042,
+        0.046,
+        0.163
+      ]
+    },
+    "property": {
+      "result": [
+        false
+      ],
+      "times": [
+        4.188,
+        7.654,
+        18.102
+      ]
+    }
+  },
+  "typo": {
+    "syntax": {
+      "result": true,
+      "times": [
+        0.018,
+        0.022,
+        0.26
+      ]
+    },
+    "lint": {
+      "result": [
+        "no-undef"
+      ],
+      "times": [
+        3.242,
+        3.618,
+        13.291
+      ]
+    }
+  },
+  "dead": {
+    "syntax": {
+      "result": true,
+      "times": [
+        0.002,
+        0.004,
+        0.012
+      ]
+    },
+    "lint": {
+      "result": [
+        "no-unreachable"
+      ],
+      "times": [
+        2.961,
+        4.463,
+        4.612
+      ]
+    }
+  },
+  "double": {
+    "syntax": {
+      "result": true,
+      "times": [
+        0.002,
+        0.003,
+        0.012
+      ]
+    },
+    "lint": {
+      "result": [],
+      "times": [
+        5.554,
+        6.324,
+        19.009
+      ]
+    },
+    "fixed": {
+      "result": true,
+      "times": [
+        0.019,
+        0.029,
+        0.107
+      ]
+    },
+    "property": {
+      "result": [
+        true,
+        "Property failed after 97 tests\n{ seed: 4504, path: \"96:3\", endOnFailure: true }\nCounterexample: [9,\"IV\",\"ST\",\"ST\"]\nShrunk 1 time(s)\n\nHint: Increase the verbosity level to see more details about the run"
+      ],
+      "times": [
+        0.475,
+        0.602,
+        1.262
+      ]
+    }
+  }
+}
