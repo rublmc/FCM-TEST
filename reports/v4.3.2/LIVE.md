@@ -1,0 +1,15 @@
+# FC MANAGER 27 · LIVE 4.3.2 · Build 4302
+
+LIVE-Commit `41a67d7fbdf707ed8e91f5145382aa9b0a4bb3ae` auf `rublmc/FCM:main`. Freigegebener TEST-Kandidat `a4459275643c2e1dc000ef0ff2f19a978e07d9a2` mit der Liveticker-Nachbesserung. [LIVE-Pfad](https://rublmc.github.io/FCM/start.html) · [TEST-Auslieferung](VEROEFFENTLICHUNG.md)
+
+Die LIVE-Konfiguration behält Manifest-ID und Start-URL `./start.html`, den Scope `/FCM/`, `fcm27-live-4`, `fcm27-live-4-packages` und den bisherigen LocalStorage-Namensraum. Der Worker verwendet den auf den bestehenden Scope begrenzten LIVE-Cache mit Revision `cd988a664270e9f3`. Alle 36 Ressourcenprüfsummen wurden neu berechnet. Die Spielmechanik entspricht dem freigegebenen TEST-Kandidaten.
+
+Chromium und WebKit installierten lokal das echte Update von LIVE 4.2.3 auf 4.3.2 am gleichen `/FCM/`-Pfad. Die geprüften Daten der isolierten Testkarriere, darunter Kader, Verträge, Finanzen, Weltvereine, Spielplan, Aufstellung und Erinnerungen, blieben gleich. Vier installierte Pakettypen blieben prüfsummengleich. Datenbank 2.0.3, Grafikpaket 1.4 und Stadionpaket 2.0 waren Originale. Das Soundpaket war neutral. Die PWA-Identität, Updatesuche und Offline-Wiederaufnahme derselben Karriere bestanden in beiden Engines. Die lokalen Tests verwendeten keinen persönlichen Spielstand und kein physisches iPhone.
+
+Der Sicherungsbranch `backup/live-v4.2.3-before-v4.3.2` zeigt auf `3ebce06343165785121df31ec5dd409daf975da7`. Das vorhandene Rückfallarchiv von 4.2.3 wurde vollständig entpackt und bytegenau mit diesem Commit verglichen. Bei einem notwendigen Rückfall den Release-Commit regulär auf LIVE `main` revertieren und GitHub Pages erneut prüfen. Persönliche JSON-Sicherungen separat aufbewahren. Ein Programm-Rückfall stellt keine ältere Spielstandkopie wieder her. [Sicherungsbranch](https://github.com/rublmc/FCM/tree/backup/live-v4.2.3-before-v4.3.2) · [Programm-ZIP 4.2.3](../../backups/live/v4.2.3/FC_Manager_27_v4.2.3.zip)
+
+Das [LIVE-ZIP 4.3.2](../../backups/live/v4.3.2/FC_Manager_27_v4.3.2.zip) wurde aus dem Release-Commit erstellt. Integrität und Dateigleichheit nach vollständigem Entpacken sind geprüft. Es enthält den LIVE-Programmstand einschließlich des Workers und der PWA-Ressourcen. Größe 1.462.265 Bytes. SHA-256 `f66738dcbddb4728dd922583d908ffa5d3f33e09e88532bf34913b277c6b6d57`. [Prüfsummendatei](../../backups/live/v4.3.2/FC_Manager_27_v4.3.2.zip.sha256)
+
+## Öffentliche Prüfung
+
+Der [GitHub-Pages-Lauf](https://github.com/rublmc/FCM/actions/runs/52644425220) war erfolgreich. Startseite, aktiver Worker und alle 36 Laufzeitressourcen stimmen öffentlich über HTTPS bytegenau mit dem Release-Dateibaum überein. Chromium und WebKit bestätigten HTTP 200, die LIVE-Kennung 4.3.2, die unveränderte PWA-Identität, eine neue isolierte Karriere, manuelle Updatesuche und Offline-Wiederaufnahme. Chromium meldete keine Installierbarkeitsfehler. In WebKit zeigte die Datenbankliste zusätzlich die zwei leeren Legacy-Namen ohne Objektstores. Der Wiederholungstest erkannte diese getrennt von den beiden aktiven LIVE-Datenbanken. Das Migrationsmodul ist bytegleich mit LIVE 4.2.3.

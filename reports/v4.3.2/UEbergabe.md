@@ -13,3 +13,7 @@ Zuerst laufende Sportmatrix und gespeicherte Prüfstände prüfen. Offene Werte 
 Auftraggeber meldete 11 von 12 bestandenen Abnahmepunkten zum bisherigen Kandidaten. Der neue Code-Pin `5117316` übernimmt Positions- und Namensprojektion aus der Aufstellung sowie die Ergebnis- und Wappendarstellung aus den vorhandenen Komponenten. Detaillierte Browser- und Updateprüfungen stehen im [Prüfbericht](TESTBERICHT.md). Das neue ZIP und der isolierte 4302-Pfad sind für die erneute persönliche Abnahme vorgesehen. LIVE bleibt 4.2.3.
 
 Die nachgebesserte Ausgabe ist öffentlich geprüft. Archivcommit `a445927`, Pages `58c708b`. Nächster Schritt ist die erneute persönliche iPhone-Abnahme über denselben TEST-Pfad. [Testzugang und Prüfsumme](VEROEFFENTLICHUNG.md)
+
+## LIVE 4.3.2
+
+Nach ausdrücklicher Freigabe durch Michi wurde Build 4302 als LIVE bereitgestellt. Öffentlich geprüfter Commit `41a67d7`, Sicherungsstand 4.2.3 `3ebce06`. Der getrennte TEST-Pfad bleibt verfügbar. [Releasebericht, Backup und Wiederherstellung](LIVE.md)

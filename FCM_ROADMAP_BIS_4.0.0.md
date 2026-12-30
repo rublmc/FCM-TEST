@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuell · 4.3.2 LIVE · Build 4302
+
+Ausdrücklich freigegeben und öffentlich geprüft bei `41a67d7fbdf707ed8e91f5145382aa9b0a4bb3ae`. LIVE 4.2.3 ist auf `backup/live-v4.2.3-before-v4.3.2` gesichert. Das Update erhielt im lokalen Test Karriere und vier Pakettypen in Chromium und WebKit. HTTPS, Worker, manuelle Updatesuche und Offline-Wiederaufnahme sind auf dem öffentlichen LIVE-Pfad bestätigt. Das getrennte TEST-Archiv bleibt erhalten. [LIVE-Release und Backup](reports/v4.3.2/LIVE.md)
+
 ## 4.3.2 · Nachbesserung vor persönlicher Freigabe
 
 Spielernamen und Positionsdaten im Liveticker entsprechen der normalen Aufstellung. Konferenz und Livetabelle verwenden die gemeinsamen Komponenten für Ergebnisse und Wappen. Build 4302 behält seinen bisherigen TEST-Pfad und seine Speicherbereiche. Der getrennte 4300-Korrekturstand und sein ZIP sind öffentlich verifiziert. Die nachgebesserte TEST-Ausgabe ist über HTTPS, in Chromium und WebKit sowie offline bestätigt. Die erneute iPhone-Abnahme steht aus. [Prüfbericht](reports/v4.3.2/TESTBERICHT.md)

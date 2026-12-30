@@ -1,5 +1,9 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuell · 4.3.2 LIVE · Build 4302
+
+Ausdrücklich freigegeben und öffentlich geprüft bei `41a67d7fbdf707ed8e91f5145382aa9b0a4bb3ae`. LIVE 4.2.3 ist auf `backup/live-v4.2.3-before-v4.3.2` gesichert. Das Update erhielt im lokalen Test Karriere und vier Pakettypen in Chromium und WebKit. HTTPS, Worker, manuelle Updatesuche und Offline-Wiederaufnahme sind auf dem öffentlichen LIVE-Pfad bestätigt. Das getrennte TEST-Archiv bleibt erhalten. [LIVE-Release und Backup](reports/v4.3.2/LIVE.md)
+
 ## Aktuell · Liveticker-Nachbesserung für 4.3.2 TEST · Build 4302
 
 Persönliche iPhone-Abnahme des bisherigen Kandidaten laut Michi 11/12. Alle vier Liveticker-Anpassungen sind in TEST 4302 umgesetzt und öffentlich geprüft. Code `5117316`, Archiv `a445927`, Pages `58c708b`. Cache-Revision `1d97ad0afddda489`. Der Originaldatenbank- und Grafikpakettest nutzte eine getrennte 4203-Karriere. Update, bestehende Speicher, öffentliche Browser- und Offline-Prüfung sowie bytegleicher ZIP-Download sind bestätigt. Der bereits korrigierte öffentliche Build 4300 und sein aktualisiertes ZIP bleiben separat verifiziert. Nächster Schritt ist Michis erneute persönliche iPhone-Abnahme. LIVE bleibt 4.2.3. [Auslieferungsnachweis](reports/v4.3.2/VEROEFFENTLICHUNG.md)
