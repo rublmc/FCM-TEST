@@ -1,3 +1,9 @@
+## LIVE 4.5.3 · Build 4530 · 30.12.2026
+
+Michi hat 4.5.3 ausdrücklich freigegeben. LIVE-Commit `9e934b4c11fc123852d6f37881f61a9e7d280eb0`, [Pages](https://github.com/rublmc/FCM/actions/runs/52825942954) erfolgreich, [Spiel](https://rublmc.github.io/FCM/start.html). Grundlage TEST-Kandidat fb7cb1e, verifiziertes Archiv cfc9b331, Abschluss a9a0f02. LIVE-Speicheridentität `fcm27-live-4` und Paketdatenbank erhalten, Worker-Revision `d720ed8c1e271008`. Upgrade 4.5.2 → 4.5.3 mit vier neutralen Paketen, unabhängiger JSON-Kopie, defektem Update, Schreibfehler, Mehrfensterschutz, Offline-Reparatur und Wiederaufnahme in Chromium und WebKit bestanden. Öffentliche HTTPS-Dateiidentität, neue Karriere, Updatesuche und Offline-Start in beiden Engines bestätigt. Rückfallbranch `backup/live-v4.5.2-before-v4.5.3` bei `78afccfa41f493c2bee9c652a28accf20646d1a9`; vorheriges LIVE-ZIP verifiziert. [LIVE-Bericht](reports/v4.5.3/LIVE.md), [LIVE-Programmarchiv](backups/live/v4.5.3/FC_Manager_27_v4.5.3.zip), SHA-256 daneben. Originalarchiv und TEST-Pfad bleiben unverändert. Persönliches iPhone, Originalsound und WebKit-WAV-Sonderfall weiterhin offen; keine Aussage über persönliche Spielstände. Keine Folgeversion beauftragt. Multiplayer zurückgestellt. Historische LIVE-Angaben unten sind überholt.
+
+---
+
 ## TEST 4.5.3 · Build 4530 · 30.12.2026 · dev/v4.5.3
 
 Kandidat candidates/v4.5.3, Basis 5b25066, ausführbarer Code fb7cb1e, Wiederaufnahme 54c0b86, Prüfskripte c704c9e, Nachweise dcee2a8. Lokale technische Prüfungen bestanden. [Prüfbericht](reports/v4.5.3/TESTBERICHT.md) · [Änderungen](reports/v4.5.3/CHANGELOG.md) · [Auslieferungsstatus und Archiv-Hash](https://github.com/rublmc/FCM-TEST/blob/dev/v4.5.3/reports/v4.5.3/VEROEFFENTLICHUNG.md).
