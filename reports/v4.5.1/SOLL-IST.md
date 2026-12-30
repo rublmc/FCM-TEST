@@ -1,2 +1,4 @@
 # Kriterien vor Eingriffen · 4.5.1
 Bestehend und geprüft sind Buchungsschutz, Leihverteilung, Förderung und Positionsregeln. Offen ist die KI-Lohnplanung nach Ligawechsel und bei strukturellen Verlusten. Vergleiche je drei neue Saisons ab frühem und spätem Prüfstand mit gleichen Bedingungen je Paar. Vorrang haben weniger wiederholte negative Abschlüsse und tragfähigere Kosten/Erlöse der belasteten Gruppe. Negative Kassen dürfen bleiben. Gehaltsquote, Reserven, Auf-/Abstieg, Vertragsentscheidungen, Transfers, Kader, Positionen, Vermögen und Förderungen nach Größe, Liga und ROW prüfen. Gegenläufige Werte berichten. Sperren bei ungültigen Werten, Doppelzahlung, beschädigter Migration oder unspielbarem Kader. Keine Änderung der Förderung, Spielerentwicklung oder des Altbestands.
+
+Ergebnis 4501 lokal abgenommen. Historische Originalstände fehlen, Ersatzpaare getrennt dokumentiert. Keine Wiederholung der früheren Gesamtsimulation. Siehe TESTBERICHT.md.
