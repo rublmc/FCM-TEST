@@ -43,7 +43,11 @@ export const check={
    return ids;
  },
  setup(custom){
-   const g=GameState;g.meta.phase='season';team.tactic('auto');
+   const g=GameState;g.meta.phase='season';
+   // Keep the fixture on the same simulated day across reload. Otherwise
+   // syncGameClock catches up preseason training and may injure a starter.
+   g.meta.currentDate=getCurrentGameDate();
+   team.tactic('auto');
    const t=g.tactics;
    if(custom){const coords=team.tactics().coords;coords[2]={x:36,y:65};coords[5]={x:40,y:48};formationEditor.save('Meine Elf',coords)}
    const players=getClubPlayers();for(const p of players)p.fit=t.lineup.includes(p.id)?30:100;
@@ -75,6 +79,7 @@ for(const mode of (process.argv.slice(3).length?process.argv.slice(3):['manual',
  const page=await ctx.newPage();page.setDefaultTimeout(45000);
  page.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
  page.on('dialog',d=>d.dismiss());
+ await page.addInitScript(()=>{let seed=4530;Math.random=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296});
  await page.goto(base);await page.waitForSelector('[data-action=career]');
  const run=(key,...args)=>page.evaluate(async([k,a])=>(await import('./kernel.js')).check[k](...a),[key,args]);
  const go=async(hash,sel)=>{await page.evaluate(h=>location.hash=h,hash);await page.waitForSelector(sel)};
@@ -125,7 +130,9 @@ for(const mode of (process.argv.slice(3).length?process.argv.slice(3):['manual',
  await page.evaluate(async()=>{const {core}=await import('./kernel.js');await core.save()});
  await page.goto(base+'start.html');await page.waitForSelector('[data-action=career]');
  await page.evaluate(async()=>{const {core}=await import('./kernel.js');await core.open(core.slots()[0].id)});
- assert.deepEqual(await run('state'),pre);
+ const restored=await run('state');
+ console.log('reload',mode,pre.line.filter(Boolean).length,restored.line.filter(Boolean).length);
+ assert.deepEqual(restored,pre);
  await go('tactics/Aufstellung','.team-pitch');
  const pitch=()=>page.locator('.team-pitch .shirt-player').evaluateAll(nodes=>nodes.map(n=>[n.querySelector('.shirt-name').textContent,n.style.getPropertyValue('--x'),Math.round(parseFloat(n.style.getPropertyValue('--y'))/parseFloat(n.parentNode.style.height)*10000)]));
  const xy=await pitch();await shot('.team-pitch','Vorher');

@@ -1,3 +1,6 @@
+## TEST 4.5.3 · Build 4530 · 30.12.2026 · dev/v4.5.3
+Wiederaufnahme ab 54c0b86, unveränderter Spielcode fb7cb1e. Temporäre Nachweise fehlten. [Fortschritt](reports/v4.5.3/FORTSCHRITT.md) dokumentiert den behobenen Datumsfehler im Prüfszenario. Nächster Schritt Browserstatus, Screenshots und isolierte Leistungsmessung auswerten. Kein LIVE-Push.
+
 # AKTUELLER WIEDEREINSTIEG – TEST 4.5.3 / Build 4530 – 30.12.2026, Codex-Limit
 
 **Status:** Auftrag unterbrochen durch Nutzungslimit, nicht abgeschlossen und nicht veröffentlicht. Maßgeblicher letzter gesicherter Code-Commit auf `rublmc/FCM-TEST:dev/v4.5.3`: `fb7cb1e72f3a95bd48f878047e1e3707325a4fdb` ([Commit](https://github.com/rublmc/FCM-TEST/commit/fb7cb1e72f3a95bd48f878047e1e3707325a4fdb)). Basis `5b250668caf14d4c898ca4da9a8c763f2bf2a850`. Kandidat `candidates/v4.5.3`, Cache-Revision `2301c7a00103502b`. TEST-Pages zuletzt `21d519ed911c8ffa50921e30ec30d5c48d982044` (4.5.2); für 4.5.3 ist weder ein abgeschlossenes ZIP mit SHA-256 noch ein erfolgreicher Pages-Stand belegt. Keine neue Version beginnen. Diese Ergänzung dokumentiert den Code-Stand und die letzten sichtbaren Codex-Testmeldungen vor dem Limit; private bzw. uncommittete Arbeitsdateien wurden nicht eingesehen.
