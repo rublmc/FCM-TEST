@@ -1,6 +1,6 @@
 ## Wiederaufnahme 4.5.1 · Build 4501 · dev/v4.5.1 · 30.12.2026
 
-Ab 8e54144. Acht mit der Buildnummer veränderte Wirtschaftswerte zurückgesetzt. Nur TEST. Frühere private 4511/4512-Stände fehlen auch auf GitHub, deshalb vergleichbare Vollweltkopien 2029 und 2036. Keine Wiederholung von 20 Jahren. Code 14e1e67. Erster Übergang viermal gesichert. Chromium bestanden, WebKit-Nachtests und Auswertung offen. Nächster Schritt siehe [Fortschritt und Prüfsummen](reports/v4.5.1/FORTSCHRITT.md). 4502 erst nach TEST-Abnahme. Ältere Einträge folgen.
+Ab 8e54144. Acht mit der Buildnummer veränderte Wirtschaftswerte zurückgesetzt. Nur TEST. Frühere private 4511/4512-Stände fehlen auch auf GitHub, deshalb vergleichbare Vollweltkopien 2029 und 2036. Keine Wiederholung von 20 Jahren. Code 14e1e67. Zwei Saisons je Lauf gesichert. Chromium und WebKit einschließlich Nachtests bestanden. Nach drittem Übergang aggregieren und Archiv prüfen. Nächster Schritt siehe [Fortschritt und Prüfsummen](reports/v4.5.1/FORTSCHRITT.md). 4502 erst nach TEST-Abnahme. Ältere Einträge folgen.
 
 ## TEST 4.5.1 · Build 4501 · dev/v4.5.1 · 30.12.2026
 

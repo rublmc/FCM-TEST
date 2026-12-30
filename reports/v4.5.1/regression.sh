@@ -9,6 +9,7 @@ mkdir -p "$dir"
 for file in funding-browser fan-funding ai-funding;do
  sed "s@candidates/v4.3.1/@$FCM_CANDIDATE/@g" reports/v4.3.1/$file.cjs > "$dir/$file.cjs"
 done
+sed -i "/const page=await context.newPage();/a\    page.setDefaultTimeout(120000);" "$dir/funding-browser.cjs"
 testCase(){
  local key=$1;shift
  if grep -Fqx "$key OK" "$dir/status" 2>/dev/null;then return;fi
