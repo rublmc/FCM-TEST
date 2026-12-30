@@ -1,5 +1,11 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuell · TEST 4.5.0 · Build 4500 · 30.12.2026
+
+dev/v4.5.0 ab f75c31b. [Prüfstand und Wiederaufnahme](reports/v4.5.0/FORTSCHRITT.md). Sicherung und Isolation vorbereitet, 20 Saisons in Arbeit. Nächster Schritt Performancevergleich und Migration. Keine LIVE-Freigabe.
+
+## Historie
+
 ## Aktuell · 30.12.2026 · TEST 4.4.0 Build 4400 ausgeliefert
 
 LIVE bleibt 4.3.2 bei 41a67d7. Branch dev/v4.4.0, Kandidat 02ebf83, Archiv 942174e, Pages 844dd7b. [TEST starten](https://rublmc.github.io/FCM-TEST/test-v4400/) · [Übergabe](reports/v4.4.0/UEbergabe.md) · [Prüfbericht](reports/v4.4.0/TESTBERICHT.md) · [ZIP und Auslieferung](reports/v4.4.0/VEROEFFENTLICHUNG.md)
