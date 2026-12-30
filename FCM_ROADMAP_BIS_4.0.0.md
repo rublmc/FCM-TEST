@@ -1,5 +1,13 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuell · 30.12.2026 · TEST 4.4.0 Build 4400 ausgeliefert
+
+LIVE bleibt 4.3.2 bei 41a67d7. Branch dev/v4.4.0, Kandidat 02ebf83, Archiv 942174e, Pages 844dd7b. [TEST starten](https://rublmc.github.io/FCM-TEST/test-v4400/) · [Übergabe](reports/v4.4.0/UEbergabe.md) · [Prüfbericht](reports/v4.4.0/TESTBERICHT.md) · [ZIP und Auslieferung](reports/v4.4.0/VEROEFFENTLICHUNG.md)
+
+KI-Torwartwahl, Bank, Einsatzminuten, Pokalstatistik und Erholung zwischen Restspielen korrigiert. 9 + 9 Saisons mit DB 2.0.3 und Seeds 4401/4403/4406 abgeschlossen. Saisonendmessungen unter 60 Fitness von 24103 auf 7, Tore pro Ligapartie 2,570 auf 2,575. Begrenzte Stichprobe. Öffentliche Chromium- und WebKit-Prüfung bestanden. Keine Sportläufe wiederholen. Auf Michis persönliche iPhone-Abnahme und separate LIVE-Freigabe warten. Danach ausschließlich auf neuen Auftrag 4.5.0 für Stabilität, Performance, Speicher und Langzeitprofile bis 20 Spielzeiten, später 5.0.0 als gesondertes Online-Multiplayer-Projekt.
+
+## Historische Arbeitsstände und frühere Planungen
+
 ## Aktuell · 4.3.2 LIVE · Build 4302
 
 Ausdrücklich freigegeben und öffentlich geprüft bei `41a67d7fbdf707ed8e91f5145382aa9b0a4bb3ae`. LIVE 4.2.3 ist auf `backup/live-v4.2.3-before-v4.3.2` gesichert. Das Update erhielt im lokalen Test Karriere und vier Pakettypen in Chromium und WebKit. HTTPS, Worker, manuelle Updatesuche und Offline-Wiederaufnahme sind auf dem öffentlichen LIVE-Pfad bestätigt. Das getrennte TEST-Archiv bleibt erhalten. [LIVE-Release und Backup](reports/v4.3.2/LIVE.md)
