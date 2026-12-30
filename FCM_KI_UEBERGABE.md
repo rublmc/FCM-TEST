@@ -1,6 +1,6 @@
 ## TEST 4.5.1 · Build 4501 · dev/v4.5.1 · 30.12.2026
 
-Basis 0da68c6. Werkzeuge und Kriterien gesichert, Referenzpaare 4511/4512 gestartet. Siehe reports/v4.5.1/FORTSCHRITT.md und FINANZANALYSE.md. Nächster Schritt Lohnplanung der KI mit den Referenzen vergleichen. Multiplayer zurückgestellt. Keine LIVE-Arbeit.
+Basis 0da68c6. Werkzeuge und Kriterien gesichert, Referenzpaare 4511/4512 gestartet. Siehe reports/v4.5.1/FORTSCHRITT.md und FINANZANALYSE.md. Aus bfbf57e KI-Lohnplanung im Kernel ergänzt und Cache erneuert. Als Nächstes Paare und Browserprüfungen auswerten. Multiplayer zurückgestellt. Keine LIVE-Arbeit.
 ### Werkzeuge · 30.12.2026
 - [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) MIT. README und Lizenz lesend geprüft. Eigene Regeln in AGENTS.md erstellt und mit cat gelesen. Vorhandenes season.cjs wiederverwendet. Keine Hooks, Fremdskripte oder globalen Änderungen. Automatisches Laden erst in einer Folgesitzung prüfbar.
 - [Playwright](https://playwright.dev/) 1.57.0 vorhanden, Chromium 156.0.8078.79 und WebKit Revision 2227. Eigene leere Kontexte, lokale TEST-Seite. node reports/v4.5.1/chain.cjs chromium live,4501 4500,4501 und analog webkit. Vorhandener pages-smoke.cjs für Isolation und Versionsprüfung. Keine zusätzlichen Skills oder CLI erforderlich.

@@ -37,4 +37,5 @@ s=s.replace("        clubOps.action('ticket'", """        for(const p of getClub
           if(activeNegotiation)clubOps.decide('cancel');
         }
         clubOps.action('ticket'""")
+s=s.replace(".replace('GameState.transferNews.unshift(entry);'",".replace('p.contractUntil=seasonEnd+years;', 'renewed++;p.contractUntil=seasonEnd+years;').replace('GameState.transferNews.unshift(entry);'")
 Path(sys.argv[1]).write_text(s)

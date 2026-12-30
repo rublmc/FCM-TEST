@@ -5348,11 +5348,15 @@ function replenishAiSquads(newSeasonEnd, retiredUser, retiredCount) {
         if (club.id === GameState.activeClubId) return;
         const sq = getClubPlayers(club.id);
         const avg = getClubAverageRating(club.id);
-        computeSquadNeeds(sq).forEach(pos => {
+        const plan=aiWagePlan(club,sq);
+        const needs=computeSquadNeeds(sq);
+        const constrained=plan && !aiCanCommit(plan,needs.length*plan.perSlot,2);
+        needs.forEach(pos => {
             const allowed = POS_GROUPS[pos] || [pos];
             const fa = getClubPlayers('free')
                 .filter(p => allowed.includes(p.pos) && (p.age || 25) <= 33 && p.rating >= avg - 1.0 && p.rating <= avg + 0.6)
-                .sort((a, b) => b.rating - a.rating)[0];
+                .sort((a,b)=> (constrained ? calculateExpectedSalary(a)-calculateExpectedSalary(b) : 0)
+                    || b.rating-a.rating)[0];
             if (fa && Math.random() < 0.6) {
                 movePlayerToClub(fa, club.id);
                 fa.contractUntil = newSeasonEnd + Math.floor(Math.random() * 3);
@@ -8235,6 +8239,7 @@ function runAiTransferRound(windowKey, intensity = 0.08) {
         const minR = youthMode ? need.gAvg - 0.8 : (thin ? teamAvg - 1.2 : Math.max(need.gAvg + 0.15, teamAvg - 0.4));
         const maxR = teamAvg + 0.9;
         const liquidity=getAiTransferLiquidity(buyer,bSquad);
+        const wagePlan=aiWagePlan(buyer,bSquad);
         const maxFee = Math.min(liquidity.available,Math.max(0, budget) * (rs <= 0.25 ? 0.75 : (rs >= 0.75 ? 0.45 : 0.6)) * (youthMode ? 0.5 : 1));
 
         const cands = [],loanCandidates=[];
@@ -8268,6 +8273,7 @@ function runAiTransferRound(windowKey, intensity = 0.08) {
                 sameCountry=route.domestic;
                 network=route.weight;
             }
+            if (!aiCanCommit(wagePlan,calculateExpectedSalary(p),2,0,fee)) continue;
             const score=aiTransferCandidateScore(p,{youthMode,maxFee,fee,sameCountry,network});
             if(Number.isFinite(score))cands.push({p,score});
         }
@@ -8300,13 +8306,19 @@ function runAiTransferRound(windowKey, intensity = 0.08) {
             if (Math.random() > acceptChance) continue;
             fee = Math.round(calculateTransferFee(target) * (0.95 + Math.random() * 0.3) / 50000) * 50000;
             if (!Number.isFinite(fee) || fee < 0 || fee > maxFee || fee > budget) continue;
-            buyer.budget = budget - fee;
-            seller.budget = (seller.budget || 0) + fee;
+        }
+        const term=1+Math.floor(Math.random()*3);
+        const salary=calculateExpectedSalary(target);
+        if (!aiCanCommit(wagePlan,salary,term,0,fee)) continue;
+        if (fromId !== 'free') {
+            const seller=getTransferClub(fromId);
+            buyer.budget=budget-fee;
+            seller.budget=(seller.budget||0)+fee;
         }
         movePlayer(target, buyer.id);
         target.lastMoveSeason = GameState.meta.season + windowKey;
-        target.contractUntil = seasonEnd + 1 + Math.floor(Math.random() * 3);
-        target.salary = calculateExpectedSalary(target);
+        target.contractUntil = seasonEnd + term;
+        target.salary = salary;
         recordTransferNews(target, fromId, buyer.id, fee);
         done.push({ p: target, fromId, toId: buyer.id, fee, liquidityCap:liquidity.available,reserve:liquidity.reserve,cashAfter:buyer.budget });
 
@@ -16006,6 +16018,11 @@ function finishSeasonAndAdvanceInner() {
 
     // Leihspieler kehren zu ihren Vereinen zurück (vor Stärkeentwicklung & Vertragsprüfung)
     const loansBack = returnLoanedPlayers();
+    const wagePlans=new Map();
+    for (const c of Object.values(GameState.clubs)) {
+        const plan=aiWagePlan(c,getClubPlayers(c.id),moves.relegated.includes(c.id));
+        if (plan) wagePlans.set(c.id,plan);
+    }
     // 3. Stärkeentwicklung aller Spieler berechnen & Saisonwerte zurücksetzen
     let leftPlayersCount = 0;
     const userDevList = [];
@@ -16051,10 +16068,18 @@ function finishSeasonAndAdvanceInner() {
                 } else {
                     // KI-Vereine verlängern einen Teil der auslaufenden Verträge
                     const extendChance = (p.age || 25) <= 31 ? 0.7 : 0.4;
-                    if (Math.random() < extendChance) {
-                        p.contractUntil = seasonEnd + 1 + Math.floor(Math.random() * 3);
-                        p.salary = calculateAiRenewalSalary(p);
+                    const plan=wagePlans.get(p.clubId);
+                    const years=Math.random()<extendChance ? 1+Math.floor(Math.random()*3) : 0;
+                    const salary=years ? calculateAiRenewalSalary(p) : 0;
+                    const old=p.salary||0;
+                    // Retain affordable players even if expensive older deals are still running.
+                    const affordable=!plan || salary<=Math.max(120000,plan.perSlot) || aiCanCommit(plan,salary,years,old);
+                    if (years && affordable) {
+                        p.contractUntil=seasonEnd+years;
+                        p.salary=salary;
+                        if(plan)plan.wages+=salary-old;
                     } else {
+                        if(plan)plan.wages-=old;
                         clubIndexMove(p, p.clubId, "free");
                         p.clubId = "free";
                     }
@@ -19999,6 +20024,26 @@ function promoteYouthTalent(yid, years = 3, salary = null) {
     setStatus(`🌱 ${talent.name} (${talent.pos}, ${talent.rating.toFixed(1)}) unterschreibt Profivertrag!`);
     addInbox('🌱', `Profivertrag: ${talent.name}`, `${talent.name} (${talent.pos}, ${talent.age} J., Stärke ${talent.rating.toFixed(1)}) hat seinen ersten Profivertrag unterschrieben: ${formatMoneyShort(p.salary)}/J. bis ${p.contractUntil}. Ausbildungsgebühr: ${formatMoneyShort(talent.fee)}.`, 'squad');
     return p;
+}
+// Annual commitment, evaluated only for future decisions. No cash posting.
+function aiWagePlan(club, squad, relegated=false) {
+    const last=club?.aiFinanceHistory?.[0];
+    if (!last || !GameState.clubs[club.id] || club.id===GameState.activeClubId) return null;
+    let wages=squad.reduce((sum,p)=>sum+(p.salary||0)*loanBorrowerShare(p),0);
+    for (const p of currentPlayerIndex().loans.get(club.id)||[]) {
+        if(p.clubId!==club.id) wages+=(p.salary||0)*(1-loanBorrowerShare(p));
+    }
+    const income=relegated ? estimateClubSeasonRevenue(club, last.rank) : last.revenue;
+    const operating=estimateClubSeasonCosts(club,0);
+    const room=Math.max(0,(income-operating)/1.10);
+    if (!Number.isFinite(room)) return null;
+    // Do not eat into the existing transfer reserve. Spread usable cash over the contract.
+    const tier=GameState.leagues[club.leagueId]?.tier||1;
+    const cash=aiTransferLiquidity(club.budget,wages,tier,last.net).available;
+    return {room,wages,cash,perSlot:room/Math.max(20,squad.length)};
+}
+function aiCanCommit(plan, salary, years, old=0, fee=0) {
+    return !plan || plan.wages-old+salary <= plan.room+Math.max(0,plan.cash-fee)/Math.max(1,years);
 }
 function calculateAiRenewalSalary(p) {
     const expected = calculateExpectedSalary(p);
