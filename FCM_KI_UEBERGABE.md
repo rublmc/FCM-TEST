@@ -1,3 +1,13 @@
+## TEST 4.5.1 · Build 4501 · dev/v4.5.1 · 30.12.2026
+
+Basis 0da68c6. Werkzeuge und Kriterien gesichert, Referenzpaare 4511/4512 gestartet. Siehe reports/v4.5.1/FORTSCHRITT.md und FINANZANALYSE.md. Nächster Schritt Lohnplanung der KI mit den Referenzen vergleichen. Multiplayer zurückgestellt. Keine LIVE-Arbeit.
+### Werkzeuge · 30.12.2026
+- [Ponytail](https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67) MIT. README und Lizenz lesend geprüft. Eigene Regeln in AGENTS.md erstellt und mit cat gelesen. Vorhandenes season.cjs wiederverwendet. Keine Hooks, Fremdskripte oder globalen Änderungen. Automatisches Laden erst in einer Folgesitzung prüfbar.
+- [Playwright](https://playwright.dev/) 1.57.0 vorhanden, Chromium 156.0.8078.79 und WebKit Revision 2227. Eigene leere Kontexte, lokale TEST-Seite. node reports/v4.5.1/chain.cjs chromium live,4501 4500,4501 und analog webkit. Vorhandener pages-smoke.cjs für Isolation und Versionsprüfung. Keine zusätzlichen Skills oder CLI erforderlich.
+- [Lighthouse](https://github.com/GoogleChrome/lighthouse) 13.9.1 lokal außerhalb des Repositorys über npm install --ignore-scripts --no-audit --no-fund. Nur generische Startseite 4501 vor Finanzänderung. --no-enable-error-reporting laut --help und --only-categories=performance,accessibility,best-practices. Temporäres Chromium mit --disable-background-networking --disable-component-update --disable-sync --metrics-recording-only. Ergebnis 57/100/100, CLS 0. Schwankende Cloud-Last, keine PWA-Abnahme daraus.
+- [DevTools](https://developer.chrome.com/docs/devtools/) nur vorhandenes Chromium über Playwright, Installierbarkeit via CDP. Kein separater MCP, keine CrUX-Abfrage, kein externes Profiling. Keine privaten Daten für Diagnosewerkzeuge.
+- [Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) 8.30.1 lokal, Release-SHA mit checksums.txt geprüft. gitleaks dir --redact=100 --no-banner mit Testregel außerhalb des Repos erkannte einen synthetischen Marker. Nur lokaler lesender Verzeichnisscan, keine Historienänderung oder Netzwerkdienste.
+- [SkillSpector](https://github.com/NVIDIA/SkillSpector/tree/ce87116417b034365eca9e9b06a1ba6d185d35b0) Apache 2.0, README bestätigt --no-llm. Kein fremder Skill benötigt. Installation und Test entfallen, kein OSV- oder LLM-Aufruf.
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
 ## Verbindlicher Folgeauftrag · 30.12.2026 · 4.5.1 und 4.5.2
