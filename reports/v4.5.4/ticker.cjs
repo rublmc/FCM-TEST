@@ -5,6 +5,10 @@ const helper=fs.readFileSync('reports/v4.3.2/live-presentation.cjs','utf8').spli
  try{
  const p=await b.newPage({serviceWorkers:'block',viewport:{width:375,height:660}});p.setDefaultTimeout(15000);
  await p.route('**/kernel.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('candidates/v4.5.4/kernel.js','utf8')+helper+`
+ export function highlights(){
+ addLiveTickerEntry("20'","home","info","Fein gehalten","chance");
+ addLiveTickerEntry("21'","neutral","info","Wetter");
+ return [currentLive("Live-Ticker").events[0].text,currentLive("Spielverlauf").events[0].text]}
  export function goal(own){
  addLiveTickerEntry("21'",own?'home':'away',own?'goal':'opp-goal','Treffer 2:1');queueMatchUpdate()}
  export function legs(){
@@ -16,6 +20,7 @@ const helper=fs.readFileSync('reports/v4.3.2/live-presentation.cjs','utf8').spli
  await p.goto(process.env.BASE);await p.waitForSelector('[data-action=career]');
  await p.evaluate(async()=>{const {core,qa}=window.k=await import('./kernel.js');await core.preference('preTalk',false);await core.preference('sound',false);const d=core.prepare(0);await d.create('Neutral',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);qa.prepare(false);qa.start()});
  const conf=p.locator('[data-action="match-section:conference"]');await conf.waitFor();
+ assert.deepEqual(await p.evaluate(()=>k.highlights()),['Fein gehalten','Wetter']);
  await p.evaluate(()=>document.querySelector('.live-section').scrollIntoView());
  const y=async()=>Math.round((await conf.boundingBox()).y),initial=await y();
  await p.evaluate(()=>k.goal(true));await p.waitForSelector('.ticker-goal--own');assert.equal(await p.getAttribute('#app','data-goal'),'TOOOOR!');

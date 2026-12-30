@@ -1,7 +1,7 @@
 set -eu
 export QA_BASE=http://127.0.0.1:4504/
 sed "s/v==='4501'||v==='4502'/v==='4504'/;s/career intl/career fans press board captain intl/" reports/v4.5.1/chain.cjs > "$Q/migration.cjs"
-sed 's/:scope > span:not(.player-positions)/.reserve-name > span/;s/conference.locator(\x27td:nth-child(2)/conference.locator(\x27td:nth-child(3)/' reports/v4.3.2/live-presentation.cjs >"$Q/live.cjs"
+sed 's/const page=await context.newPage();/const page=await context.newPage();page.setDefaultTimeout(90000);/;s/:scope > span:not(.player-positions)/.reserve-name > span/;s/conference.locator(\x27td:nth-child(2)/conference.locator(\x27td:nth-child(3)/' reports/v4.3.2/live-presentation.cjs >"$Q/live.cjs"
 run(){
  if grep -qx "$1 OK" "$Q/status" 2>/dev/null;then return;fi
  local id=$1;shift

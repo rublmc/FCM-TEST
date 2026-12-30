@@ -556,3 +556,5 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .team-pitch .kit-label .player-positions strong{color:inherit}
 .kit-flag{position:absolute;left:1px;top:3px;font-size:12px;background:#071929}
 .data-table{font-variant-numeric:tabular-nums}
+.page-title [data-action=back]{margin-inline-start:0;flex:none;font-size:1.35rem}
+#dialog-body [data-shortcut]{width:100%;margin-bottom:6px}

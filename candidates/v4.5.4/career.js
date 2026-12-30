@@ -117,3 +117,5 @@ export function careerPage(route,tab,g){
   return `<section class="club-hero">${stadium(s)}<small class="venue-name">${e(s.name)} · ${e(g.manager)}</small><div class="shortcuts metrics">${metrics}</div></section>`+
     grid(...Object.values(blocks))+moodPanel();
 }
+
+export {group as inboxGroup};

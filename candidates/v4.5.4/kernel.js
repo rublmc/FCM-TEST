@@ -17218,6 +17218,7 @@ function startLiveSessionInner(opts) {
 function addLiveTickerEntry(minLabel, side, type, text, soundEvent) {
     if (!liveMatchState) return;
     liveMatchState.tickerLog.unshift({
+        highlight:soundEvent==="chance",
         minLabel,
         side,
         type,
@@ -22681,7 +22682,7 @@ function nextMatch(club){
     return {...f,label:league?g.leagues[club.leagueId].name+' · '+league[1]+'. Spieltag':f.label,
         date:formatGameDate(f.date,true),time:match?.kickoffTime,crest:clubCrestById(other,f.opp)};
 }
-function dashboard(){
+function dashboard(headerOnly=false){
     if(GameState.natCtx){
         const {clubs,meta,natCtx}=GameState;
         const c=clubs[natCtx.realClubId];
@@ -22691,17 +22692,19 @@ function dashboard(){
             unread:getUnreadInboxCount(),messages:[],events:[],tasks:[]};
     }
     const g=GameState,c=g.clubs[g.activeClubId],cap=Number(c.stadium.capacity);
-    const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
-    const first=Math.max(0,Math.min(rank-3,standings.length-7));
-    return {
+    const header={
         name:c.name,manager:g.meta.managerName,league:g.leagues[c.leagueId].name,season:g.meta.season,
         day:g.meta.matchday,total:getLeagueTotalMatchdays(c.leagueId),date:formatGameDate(g.meta.currentDate,true),
-        crest:clubCrestSource(c),count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
+        crest:clubCrestSource(c),unread:getUnreadInboxCount()};
+    if(headerOnly)return header;
+    const standings=computeLeagueStandings(c.leagueId),rank=standings.findIndex(r=>r.clubId===c.id);
+    const first=Math.max(0,Math.min(rank-3,standings.length-7));
+    return {...header,count:getClubPlayers().length,budget:formatMoneyShort(c.budget),budgetValue:c.budget,
         stadium:{name:getStadiumDisplayName(c),capacity:cap,roof:Boolean(c.stadium.roof),standing:c.stadium.standing,rings:cap<12000?1:cap<30000?2:cap<60000?3:4,
             sides:cap<6000?1:cap<15000?2:4,image:PackageStore.image('stadiums',c.id)},
         next:nextMatch(c),lastResult:g.lastMatchReport?.match?fixtureProjection(g.lastMatchReport.match):null,rank:rank-first,table:standings.slice(first,first+7).map((r,i)=>[first+i+1,r.name,r.played,r.gf+':'+r.ga,r.points,clubCrestById(r.clubId,r.name)]),
         tasks:buildActionItems().map(t=>({text:t.text.replace(/<\/?strong>/g,''),target:t.goto||t.act,sub:t.sub,filter:t.filter,group:t.group,reminder:t.reminder})),
-        unread:getUnreadInboxCount(),groups:INBOX_GROUPS,messages:g.inbox.map((m,index)=>({index,group:inboxGroupOf(m),title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type,reminder:m.reminder})),
+        groups:INBOX_GROUPS,messages:g.inbox.map((m,index)=>({index,group:inboxGroupOf(m),title:m.title,text:m.text,date:m.date,read:m.read,action:m.action?.type,reminder:m.reminder})),
         events:getUpcomingOverview().map(e=>({date:formatGameDate(e.iso,true),iso:e.iso,text:e.text}))
     };
 }
@@ -22853,7 +22856,7 @@ export const core={
             SoundFX.syncAmbience();
         }
     },
-    snapshot:()=>sessionSlot?dashboard():null,
+    snapshot:()=>sessionSlot?dashboard():null, header:()=>sessionSlot?dashboard(true):null,
     clearRead(){
         if(!sessionSlot||matchBusy())return;
         GameState.inbox=GameState.inbox.filter(m=>!m.read);
@@ -23292,7 +23295,7 @@ function returnScore(st){
 function tickerHighlights(log){
     const rows=[];
     for(const row of log){
-        if(!['info','coach','press','drama','action','opp-tactic'].includes(row.type)||
+        if(row.highlight||!['info','coach','press','drama','action','opp-tactic'].includes(row.type)||
            /chance|abschluss|latte|pfosten|elfmeter|abpfiff|abseits|aluminium|schlusspfiff|verletz|platzverweis/i.test(row.text))rows.push(row);
         if(rows.length===8)break;
     }

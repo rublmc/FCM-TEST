@@ -1,12 +1,12 @@
 import {registerAppWorker} from './app-update.js';
-import {connectStatistics,statisticsPage} from './statistics.js';
+import {statView,connectStatistics,statisticsPage} from './statistics.js';
 import {marketView,clubPage,clubRoutes,connectClub,negotiationAt} from './club.js';
 import {matchOps} from './kernel.js';
-import {matchPage,matchRoutes,connectMatch,liveScore} from './match.js';
+import {matchView,matchPage,matchRoutes,connectMatch,liveScore} from './match.js';
 import {teamPage, teamRoutes, filterRoster, view as teamView} from './team.js';
 import {connectTeam} from './team-actions.js';
 import {core,restOps} from './kernel.js';
-import {careerPage,notification,clubbar} from './career.js';
+import {inboxGroup,selectInbox,careerPage,notification,clubbar} from './career.js';
 import {connect} from './actions.js';
 import {routes,direct,groups,tabs} from './routes.js';
 import {panel,icon,btn,link,escape,displayDate,formatVisibleDates} from './ui.js';
@@ -35,19 +35,25 @@ function remember(){
   if(!entry)return;
   const {query,group,sort,direction}=teamView;
   Object.assign(entry,{y:scrollY,tab:activeTabs[route]||0,team:{query,group,sort,direction},
-    market:structuredClone(marketView),expanded:Array.from(document.querySelectorAll('#content details'),d=>d.open)});
+    market:structuredClone(marketView),inboxGroup,stats:structuredClone(statView),
+    match:structuredClone({...matchView,pick:null}),expanded:Array.from(document.querySelectorAll('#content details'),d=>d.open)});
 }
 function visit(){
 
   const prior=trail.get(history.state?.fcm);
-  if(!core.current||route==='start'||entry?.slot!==core.current||route==='live')trail.clear();
+  const context=core.header();
+  const scope=JSON.stringify([core.current,context?.season,context?.name]);
+  if(entry?.scope!==scope||!core.current||route==='start'||entry?.slot!==core.current||route==='live')trail.clear();
   if(prior&&trail.has(prior.key)){
     entry=prior;
     activeTabs[route]=entry.tab;
     Object.assign(teamView,entry.team);
     Object.assign(marketView,entry.market);
+    Object.assign(statView,entry.stats);
+    Object.assign(matchView,entry.match);
+    selectInbox(entry.inboxGroup);
   }else{
-    entry={key:++serial,slot:core.current,back:trail.has(entry?.key)?entry.key:null};
+    entry={scope,key:++serial,slot:core.current,back:trail.has(entry?.key)?entry.key:null};
     trail.set(serial,entry);
     if(trail.size>50)trail.delete(trail.keys().next().value);
     history.replaceState({fcm:serial},'');
@@ -82,7 +88,7 @@ function renderContent(snapshot) {
   }
 }
 function render(scroll=false) {
-  const snapshot=core.snapshot();
+  const snapshot=['home','office'].includes(route)?core.snapshot():core.header();
   const initial=!app.firstChild;
   const oldY=window.scrollY;
   const active=primaryGroup[route]||route;
@@ -122,7 +128,10 @@ dialog.addEventListener('close',()=>{if(!dialog.open&&history.state?.modal)histo
 function go(target,tab){
   const [id]=target.split('/');
   const hash=tab===undefined?target:id+'/'+encodeURIComponent(tabs[id]?.[tab]||'');
-  if(dialog.open)dialog.close();
+  if(dialog.open){
+    dialog.close();
+    if(history.state?.modal&&location.hash!=='#'+hash){location.replace('#'+hash);return;}
+  }
   if(location.hash==='#'+hash){routeFromHash();return;}
   location.hash=hash;
 }
@@ -169,6 +178,7 @@ document.addEventListener('click',event=>{
   const action=event.target.closest('[data-action]');
   if(action?.isConnected&&!action.disabled){act(action.dataset.action);return;}
   const link=event.target.closest('a[href^="#"]');
+  if(link&&dialog.open&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();go(link.hash.slice(1));return;}
   if(link&&link.hash===location.hash&&link.hash.includes('/')&&
       event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.shiftKey){
     event.preventDefault();
@@ -193,7 +203,7 @@ window.addEventListener('fcm-goal',({detail:{side,own}})=>{
   app.dataset.goal=own?'TOOOOR!':'GEGENTOR!';
   app.dataset.scoring=side;
   goalTimer=setTimeout(()=>{delete app.dataset.goal;delete app.dataset.scoring},3000);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||app.querySelector('.duel')?.getBoundingClientRect().bottom<0)return;
   for(const node of app.querySelectorAll('[data-live-score] .duel > strong,[data-live-score] .duel > div:'+(side==='home'?'first':'last')+'-child')){
     node.getAnimations().forEach(a=>a.cancel());
     node.animate([{filter:'brightness(1)'},{filter:'brightness(1.7)',scale:'1.06'},{filter:'brightness(1)'}],{duration:570,iterations:3});
@@ -244,7 +254,7 @@ window.addEventListener('fcm-status',event=>{
   if(node&&typeof event.detail==='string')node.textContent=displayDate(event.detail);
 });
 window.addEventListener('fcm-inbox',()=>{
-  const snapshot=core.snapshot();
+  const snapshot=['home','office'].includes(route)?core.snapshot():core.header();
   if(!snapshot)return;
   document.querySelector('.notification')?.replaceWith(
     document.createRange().createContextualFragment(notification(snapshot.unread)));

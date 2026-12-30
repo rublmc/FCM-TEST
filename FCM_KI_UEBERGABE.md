@@ -1,3 +1,6 @@
+## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach 77a7eae
+D Programmstand. app und kernel fordern außerhalb von Büro und Zentrale nur den Kopf an. Status für Statistik, Büro und Spieltag ergänzt. Zwei Benchmarkpaare samt neutralen Bildern, alle zehn Regressionseinträge bestanden, ein Wiederholungsfall in WebKit. Weiter mit Auswertung, Archiv und TEST-Prüfung.
+
 ## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach 7706865
 C umgesetzt in team.js, kernel.js, club.js und design.css. positions.cjs und angepasster 4530-Fokustest bestätigen in Chromium und WebKit Abzug, Rückwechsel, manuelle Elf, Auto und Freundschaftsspiel. Chromium auch mit 2.0.3 und Wappen erfolgreich. Bestehende Aufgabenlogik erhalten. D und gemeinsame Regression laufen.
 

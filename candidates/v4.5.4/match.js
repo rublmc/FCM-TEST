@@ -485,3 +485,5 @@ export function connectMatch({show,refresh}){
     return true;
   };
 }
+
+export {ui as matchView};
