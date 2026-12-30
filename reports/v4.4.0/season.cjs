@@ -84,7 +84,7 @@ let resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??c
 delete result.end;
 const runner=`
 let qaFinance=[];
-let deals=0, qaSport, qaSportError;
+let deals=0, loans=0, renewals=0, injuries=0, missingAge=0, qaSport, qaSportError;
 function qaSportSnapshot(finalTables,plan) {
     const table = Object.fromEntries(Object.entries(finalTables).map(([leagueId,rows])=>[leagueId,
       rows.map(row=>[row.clubId,row.points,row.gf,row.ga])]));
@@ -110,9 +110,10 @@ function qaSportSnapshot(finalTables,plan) {
     for (const p of GameState.players) {
       if (!clubs.has(p.clubId)) continue;
       squads.set(p.clubId,squads.get(p.clubId)+1);
-      const age=Math.floor(p.age),rating=Math.round(p.rating*10);
-      if (!Number.isFinite(age)||!Number.isFinite(rating)) throw Error('Ungültiger Spieler im Saisonaudit');
-      ages[age]=(ages[age]||0)+1;ratings[rating]=(ratings[rating]||0)+1;
+      const age=p.age==null?NaN:Math.floor(p.age),rating=Math.round(p.rating*10);
+      if(!Number.isFinite(age))missingAge++;
+      if (!Number.isFinite(rating)) throw Error('Ungültiger Spieler im Saisonaudit');
+      if(Number.isFinite(age))ages[age]=(ages[age]||0)+1;ratings[rating]=(ratings[rating]||0)+1;
       if (p.isRegen&&age<=21) generatedYouth++;
       if (age<=21&&Number.isFinite(p.pot)){
         const key=Math.round(p.pot*10);potentialByAge[key]=(potentialByAge[key]||0)+1;
@@ -123,7 +124,7 @@ function qaSportSnapshot(finalTables,plan) {
     return {home,nil,big,deals,noGK:clubs.size-keepers.size,
       fitness:ps.reduce((s,p)=>s+getFitness(p),0)/ps.length,
       low:ps.filter(p=>getFitness(p)<60).length,injured:ps.filter(p=>p.injuredMatches>0).length,
-      loans:ps.filter(p=>p.loan).length,negative:[...Object.values(GameState.clubs),...Object.values(GameState.worldClubs||{})].filter(c=>c.budget<0).length,
+      loans,renewals,injuries,missingAge,activeLoans:ps.filter(p=>p.loanFrom).length,negative:[...Object.values(GameState.clubs),...Object.values(GameState.worldClubs||{})].filter(c=>c.budget<0).length,
       table,matches,goals,draws,rankedDecisions,outsiderWins,ages,ratings,potentialByAge,generatedYouth,
       promoted:plan.promoted.length,relegated:plan.relegated.length,
       squadSizes:[...squads],reputation:Object.fromEntries([...clubs].map(id=>[id,getClubReputation(id)])),
@@ -323,7 +324,11 @@ export async function playSeason(resume){
             ${sportsAudit?'sports:qaSport':''}});
       `;
       assert(kernel.includes('function postSeasonFinanceReport() {'));
-      let instrumented=testKernel.replace('GameState.transferNews.unshift(entry);','deals++;GameState.transferNews.unshift(entry);').replace('function postSeasonFinanceReport() {',hook);
+      let instrumented=testKernel
+        .replace('function setLoanOwner(player, owner) {','function setLoanOwner(player, owner) {if(owner)loans++;')
+        .replace('p.salary = calculateAiRenewalSalary(p);','renewals++;p.salary = calculateAiRenewalSalary(p);')
+        .replace(/^( +)((?:p|pl)\.injuredMatches\s*=\s*(?:reason\.min|ev\.injury|1;|n;|Math\.max\(p(?:l)?\.injuredMatches \|\||inj\.matches))/gm,'$1injuries++;$2')
+        .replace('GameState.transferNews.unshift(entry);','deals++;GameState.transferNews.unshift(entry);').replace('function postSeasonFinanceReport() {',hook);
       if(sportsAudit){
         const seasonReport='    postSeasonFinanceReport();';
         assert(instrumented.includes(seasonReport));
