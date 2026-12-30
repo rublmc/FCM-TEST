@@ -1,6 +1,12 @@
 ## TEST 4.5.3 · Build 4530 · 30.12.2026 · dev/v4.5.3
-Wiederaufnahme ab 54c0b86, unveränderter Spielcode fb7cb1e. Temporäre Nachweise fehlten. [Fortschritt](reports/v4.5.3/FORTSCHRITT.md) dokumentiert den behobenen Datumsfehler im Prüfszenario. Kontrolllauf, Spielstandwechsel, Screenshots und Spaltenprüfung beider Engines bestanden. Ab c704c9e verbleibende WebKit-Prüfungen und isolierte Messung abschließen. Kein LIVE-Push.
 
+Kandidat candidates/v4.5.3, Basis 5b25066, ausführbarer Code fb7cb1e, Wiederaufnahme 54c0b86, Prüfskripte c704c9e, Nachweise dcee2a8. Lokale technische Prüfungen bestanden. [Prüfbericht](reports/v4.5.3/TESTBERICHT.md) · [Änderungen](reports/v4.5.3/CHANGELOG.md) · [Auslieferungsstatus und Archiv-Hash](https://github.com/rublmc/FCM-TEST/blob/dev/v4.5.3/reports/v4.5.3/VEROEFFENTLICHUNG.md).
+
+Stimmungsbarometer und Berichte aus Bestandsdaten. Manuelle Elf bei Co-Wochenplanung geschützt. Einheitliche Darstellung von Elf, Konferenz und Ergebnissen. Chromium und WebKit, je 14 Wettbewerbsfälle, 5 Breiten, Migration 4502 → 4530, Spielstandwechsel, Updates und Offline bestanden. Prüfszenario beim Wechsel der Saisonphase auf gleiches Kalenderdatum korrigiert. Isolierter Lighthouse-Wechsel 29 ms blockiert. Auf dem iPhone insbesondere Layoutzeit der Zentrale beobachten. Keine Finanzmatrix. Private Testdaten außerhalb von Git.
+
+Programmarchiv backups/FC_Manager_27_v4.5.3.zip mit dieser Übergabe. Worker 2301c7a00103502b, eigener TEST-Scope test-v4530/, Stores fcm27-test-4530 und fcm27-test-4530-packages. Bei Wiederaufnahme zuerst Remote und VEROEFFENTLICHUNG.md prüfen. Nach bestätigter Auslieferung persönliche iPhone-Prüfung durch Michi abwarten. Persönlicher Spielstand, Originalsound und WebKit-WAV-Sonderfall offen. Keine Folgeversion. LIVE bleibt 4.5.2 bei 78afccf, kein LIVE-Push ohne neue Freigabe.
+
+## Historische Zwischenstände
 # AKTUELLER WIEDEREINSTIEG – TEST 4.5.3 / Build 4530 – 30.12.2026, Codex-Limit
 
 **Status:** Auftrag unterbrochen durch Nutzungslimit, nicht abgeschlossen und nicht veröffentlicht. Maßgeblicher letzter gesicherter Code-Commit auf `rublmc/FCM-TEST:dev/v4.5.3`: `fb7cb1e72f3a95bd48f878047e1e3707325a4fdb` ([Commit](https://github.com/rublmc/FCM-TEST/commit/fb7cb1e72f3a95bd48f878047e1e3707325a4fdb)). Basis `5b250668caf14d4c898ca4da9a8c763f2bf2a850`. Kandidat `candidates/v4.5.3`, Cache-Revision `2301c7a00103502b`. TEST-Pages zuletzt `21d519ed911c8ffa50921e30ec30d5c48d982044` (4.5.2); für 4.5.3 ist weder ein abgeschlossenes ZIP mit SHA-256 noch ein erfolgreicher Pages-Stand belegt. Keine neue Version beginnen. Diese Ergänzung dokumentiert den Code-Stand und die letzten sichtbaren Codex-Testmeldungen vor dem Limit; private bzw. uncommittete Arbeitsdateien wurden nicht eingesehen.

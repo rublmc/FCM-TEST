@@ -1,3 +1,12 @@
+## TEST 4.5.3 · Build 4530 · 30.12.2026 · dev/v4.5.3
+
+Kandidat candidates/v4.5.3, Basis 5b25066, ausführbarer Code fb7cb1e, Wiederaufnahme 54c0b86, Prüfskripte c704c9e, Nachweise dcee2a8. Lokale technische Prüfungen bestanden. [Prüfbericht](reports/v4.5.3/TESTBERICHT.md) · [Änderungen](reports/v4.5.3/CHANGELOG.md) · [Auslieferungsstatus und Archiv-Hash](https://github.com/rublmc/FCM-TEST/blob/dev/v4.5.3/reports/v4.5.3/VEROEFFENTLICHUNG.md).
+
+Stimmungsbarometer und Berichte aus Bestandsdaten. Manuelle Elf bei Co-Wochenplanung geschützt. Einheitliche Darstellung von Elf, Konferenz und Ergebnissen. Chromium und WebKit, je 14 Wettbewerbsfälle, 5 Breiten, Migration 4502 → 4530, Spielstandwechsel, Updates und Offline bestanden. Prüfszenario beim Wechsel der Saisonphase auf gleiches Kalenderdatum korrigiert. Isolierter Lighthouse-Wechsel 29 ms blockiert. Auf dem iPhone insbesondere Layoutzeit der Zentrale beobachten. Keine Finanzmatrix. Private Testdaten außerhalb von Git.
+
+Programmarchiv backups/FC_Manager_27_v4.5.3.zip mit dieser Übergabe. Worker 2301c7a00103502b, eigener TEST-Scope test-v4530/, Stores fcm27-test-4530 und fcm27-test-4530-packages. Bei Wiederaufnahme zuerst Remote und VEROEFFENTLICHUNG.md prüfen. Nach bestätigter Auslieferung persönliche iPhone-Prüfung durch Michi abwarten. Persönlicher Spielstand, Originalsound und WebKit-WAV-Sonderfall offen. Keine Folgeversion. LIVE bleibt 4.5.2 bei 78afccf, kein LIVE-Push ohne neue Freigabe.
+
+## Historische Zwischenstände
 ## 30.12.2026 • TEST 4.5.2 / 4502 technisch abgenommen • dev/v4.5.2
 
 Gesamtauftrag 4501 und 4502 abgeschlossen. Kein Folgeauftrag. LIVE 4.5.0 separat, zuletzt lesend b7ac4de9c4d1a567d3f8ad946bf934cc4081f31d. Zusammengeführte Übergabe 488985c bleibt erhalten.

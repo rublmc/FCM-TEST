@@ -16,3 +16,30 @@ Playwright 1.57.0 mit Chromium 156.0.8078.79 und WebKit Revision 2227, jeweils e
 [Zentrale](screenshots/Zentrale.png) · [Berichte](screenshots/Berichte.png) · [Manuelle Elf](screenshots/Vorher.png) · [Anpfiff](screenshots/Anpfiff.png) · [Konferenz](screenshots/Konferenz.png) · [Ergebnisse](screenshots/Ergebnisse.png)
 
 Die Ausschnitte blenden die feste untere Navigation für die Aufnahme aus. Werte, Vertrags- und Ereignisfälle entstammen neutralen Prüfszenarien und zeigen keine persönliche Karriere.
+
+## Ergebnisse beider Browser
+- Start einer neutralen Karriere, Bewertung bei 0 und 100, Sieg, Remis, Niederlage, Fantermin, Interview, Finanzkrise und Saisonbewertung. Darstellung stimmte mit den vier Werten überein. Kein Unterschied am verglichenen Stimmungszustand nach der Anzeige. Wechsel über Berichte und zwischen zwei unabhängigen Spielständen geprüft.
+- Seed 4530 im Aufstellungstest. Elf Starter vor und nach Laden. Bei sieben Rotationsmöglichkeiten und manueller Auswahl blieben im Pflichtspiel eigene Positionen, Startelf, Minutenliste, Kapitän, Bank und Taktik stabil. Standardformation im Freundschaftsspiel mit acht Möglichkeiten. Aktivierte Automatik änderte die Aufstellung. Ausfälle blockierten die unvollständige Elf. Live-Taktik bedient. Keine exakte Rekonstruktion des persönlichen Bayern-Spielstands.
+- Zwei erfolgreiche direkte Wechsel, Doppelklick und Wechselgrenze mit und ohne Paket. Getrennt gespeicherte Klappen, Namen und Positionen, zehn Bankplätze, Tabellenstand und Toraktualisierung geprüft. Originaldatenbank 2.0.3 und Grafik 1.4 nur lokal. Neue Testkarriere mit den Paketen, keine persönlichen Daten.
+- Je 14 Wettbewerbspfade einschließlich unterer Liga, anderer Landesliga, Nachholspiel, Pokal, Europa, Freundschaft, Nationalmannschaft, Qualifikation, Turnier und WM. Filter nach Wettbewerb, Tabellen nur in Tabellenphasen, Klappen und unveränderte offizielle Tabelle bestanden. Ergebnisdialog geöffnet. Verlängerung und Elfmeterschießen als kontrollierte Ergebnisfälle geprüft, keine neue komplette K.-o.-Simulation.
+- Fünf Spalten in beiden Ansichten bei 320/375/390/430/1280 CSS-Pixeln, kurze und lange Namen, quadratische, flache, hohe und fehlende Wappen. Zentren der drei mittleren Elemente, unveränderte Lage bei 15:11, proportionale Bilder, Inhalte und Seitenbreite geprüft. Keine Aussage über alle denkbaren Gerätenamen oder Schriftgrößen.
+- Unabhängiger JSON-Download aus TEST 4.5.2, Import, erneuter Export und erneuter Start mit abgeschaltetem lokalen Netz. Spieler, Vereine, Spielplan, Finanzdaten, Taktik, Fans, Presse, Präsidium, Kapitän und weitere Felder vor und nach Laden verglichen. Veraltete Schreibzugriffe abgefangen. Updatesuche, Offline-Reparatur, beschädigter Download, Speicherfehler, zweites Fenster, erfolgreiche Aktivierung und Erhalt von vier Paketen bestanden. Für Sound und Stadion neutrale Pakete.
+- Gitleaks ohne Treffer im Kandidaten. Kein vollständiger Historien-Scan. Vorhandenes WAV-Thema bei erzwungenem Decoderfehler in WebKit bleibt außerhalb des Auftrags. Kein physischer iPhone-Test oder Originalsound-Hörtest.
+
+## Leistung bei 390 × 844
+Nach vier Aufwärmpaaren 20 abwechselnde Messungen desselben Zustands mit und ohne Anzeige. Median in ms. Anzeige allein misst den HTML-Aufbau in 100er-Gruppen, Gesamtzeit umfasst synchronen Seitenaufbau mit erzwungener Layoutberechnung. Keine Messung der tatsächlichen Bildausgabe.
+
+|Browser und Seite|Anzeige allein|Seite mit Anzeige|Seite ohne Anzeige|
+|---|---:|---:|---:|
+|Chromium Zentrale|0,070|15,5|14,4|
+|Chromium Berichte|0,063|6,3|5,3|
+|WebKit Zentrale|0,26|43|29|
+|WebKit Berichte|0,45|19|16|
+
+Lighthouse-Snapshots der beiden Ansichten mit Barrierefreiheit und Best Practices jeweils 100. Beim Seitenwechsel unter paralleler Testlast 802 ms blockierende Zeit, isoliert 29 ms. Diese Werte betreffen den gesamten Wechsel. Die größere WebKit-Layoutdifferenz in der Zentrale auf dem iPhone beobachten. Kein Nachweis einer eigenständigen langen Blockierung durch die neue Berechnung, daher kein weiterer Eingriff.
+
+## Persönliche Abnahme
+1. Als eigene TEST-PWA installieren, Pakete und Kopie einer Karriere laden. Stimmungen und Berichte mit dem Spielstand vergleichen.
+2. Co-Aufstellung ausschalten, Wochenplanung delegieren. Eigene Elf, Kapitän und Standards speichern, neu laden und mit Anpfiff vergleichen. Einen direkten Wechsel ausführen.
+3. Konferenz und Livetabelle aufklappen. Wappen, lange Namen, Ergebnisse, Spielbericht und flüssige Navigation prüfen.
+4. App schließen und offline fortsetzen. Online Updatesuche und JSON-Sicherung prüfen. Originalton persönlich anhören.
