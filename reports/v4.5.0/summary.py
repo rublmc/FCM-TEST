@@ -31,8 +31,8 @@ for i in [1,5,10,15,20]:
  def vals(k):return ' / '.join(str(millions(x[k]) if k=='cash' else x[k]) for x in g)
  print('',i,vals('cash'),vals('salary'),vals('strength'),sum(x['debt'] for x in g),str(millions(m['minCash']))+' / '+str(millions(m['maxCash'])),len(set.intersection(*neg[-3:])) if len(neg)>=3 else '–','',sep='|')
 print('\nDrittel nach Kontostand am ersten Übergang, 293/294/294 Vereine, danach feste Gruppen inklusive ROW. ³ Schnittmenge der letzten drei archivierten negativen Saisonabschlüsse für native Vereine einschließlich Manager. Negative Liquidität ist kein Nachweis einer Insolvenz.\n')
-for k in ['promoted','relegated','qa_deals','qa_renewals','qa_loans','qa_injuries','noGK','missingAge']:
- print('-',k,sum(s[k] for s in stats))
+for k,title in zip(['promoted','relegated','qa_deals','qa_loans','qa_injuries','missingAge'],['Aufstiege','Abstiege','Einträge in Transfermeldungen','Leihzuordnungen','Verletzungszuweisungen','Alterswerte ohne Angabe in den Saisonmessungen']):
+ print('-',title,sum(s[k] for s in stats))
 print('- Anzahl verschiedener Meister über alle Ligen',len(set(t[0][0] for s in stats for t in s['table'].values() if t)))
 print('- Pokalentscheidungen',sum(bool(v) for s in stats for _,v in s['cups']))
 print('- Saisonabschlüsse mit mindestens einer Nationaltrainerofferte im Verlauf laut Angebotshistorie',sum(bool(s['next']['offered']) for s in res['seasons']))

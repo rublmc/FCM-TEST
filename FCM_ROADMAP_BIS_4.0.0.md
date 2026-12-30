@@ -1,5 +1,19 @@
 # FC MANAGER 27 – verbindliche KI-Übergabe und Roadmap bis 4.0.0
 
+## Aktuell · TEST 4.5.0 · Build 4500 · 30.12.2026
+
+Branch dev/v4.5.0 im Repository rublmc/FCM-TEST. Aus 4.4.0 f75c31b, isolierter Langzeitstand 1059a5d, geprüfte Marktoptimierung 15c40a5, Browserprotokoll 7db0e59, Zwischenstände 2aae426 und 6065842. [TEST-Pfad](https://rublmc.github.io/FCM-TEST/test-v4500/) · [Bericht und persönliche Abnahme](FCM_TESTBERICHT_4.5.0.md) · [Ablauf](reports/v4.5.0/FORTSCHRITT.md) · [Auslieferungsnachweis im Entwicklungsbranch](https://github.com/rublmc/FCM-TEST/blob/dev/v4.5.0/reports/v4.5.0/VEROEFFENTLICHUNG.md).
+
+20 Saisons bis Juli 2046 abgeschlossen, Seed 4501, 235.280 Ligaspiele, 20 Archive. Spielstand 11,03 → 11,56 MB. 228 negative Kassen nach Wechsel, 29 native Vereine zehn Abschlüsse in Folge negativ. Stärkemittel 5,85 → 6,41. Kein Eingriff in Spielbalance. Offene Risiken sind Finanztrend, Reproduzierbarkeit trotz gleichem Start, Ratingentwicklung und WebKit bei Decoderfehler mit kurzer WAV. Kein LIVE-Go. Persönliches iPhone und Originalton offen.
+
+### Struktur und Schutz
+candidates/v4.5.0 enthält die PWA. kernel.js verwaltet GameState, Simulation, Slotmigration und Paketprüfung. app.js, routes.js und Fachmodule projizieren den Zustand. design.css und dunkle Hochformatgestaltung unverändert, zehn Bankplätze, keine Porträts oder Einzeltrainingsfunktionen. Marktprojektion vermeidet nicht benötigte Preise, nutzt Intl.Collator. Spieler-IDs und Sortierreihenfolge im Paarvergleich geprüft. IndexedDB fcm27-test-4500 und fcm27-test-4500-packages, sw.js mit Prüfsummen und Scope, app-update.js mit Speicherschutz. Separate Datenbank-, Grafik-, Stadion- und Soundarchive über Paketmanager, keine privaten Inhalte in Git. Migration nur mit unabhängigen JSON-Kopien. Browsernachweise für 4.2.3, 4.3.2, 4.4.0 und den Langzeitstand. Programmarchiv backups/FC_Manager_27_v4.5.0.zip enthält diese Übergabe, Prüfbericht und Konzept.
+
+### Verbindliche Fortsetzung
+Vor Arbeiten Remote-HEAD, Übergabe, Berichte, laufende Prozesse und private Prüfpunkte prüfen. Keine Wiederholung gültiger Langläufe. Nächster konkreter Schritt ist der Abgleich der iPhone-Rückmeldung mit dem Prüfbericht. Finanzrisiko separat mit weiterem Seed und aktiver Vertragsplanung prüfen, keine automatische Änderung an Löhnen oder Einnahmen. Bei Codeänderungen Cache mit reports/v4.5.0/cache.py erneuern, Regression und Archivvergleich durchführen, TEST auf festen Commit pinnen und über HTTPS prüfen. Historie erhalten, Übergabe fortlaufend aktualisieren. [5.0.0](FCM_KONZEPT_5.0.0.md) ist ausschließlich eine Konzeptstudie. Keine Serverinstallation oder LIVE-Veröffentlichung ohne gesonderten Auftrag.
+
+## Historische Arbeitsstände
+
 ## Aktuell · 30.12.2026 · TEST 4.4.0 Build 4400 ausgeliefert
 
 LIVE bleibt 4.3.2 bei 41a67d7. Branch dev/v4.4.0, Kandidat 02ebf83, Archiv 942174e, Pages 844dd7b. [TEST starten](https://rublmc.github.io/FCM-TEST/test-v4400/) · [Übergabe](reports/v4.4.0/UEbergabe.md) · [Prüfbericht](reports/v4.4.0/TESTBERICHT.md) · [ZIP und Auslieferung](reports/v4.4.0/VEROEFFENTLICHUNG.md)

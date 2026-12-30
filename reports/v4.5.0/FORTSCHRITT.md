@@ -18,3 +18,6 @@ Migrationen, Backup, Transaktionen, Mehrfensterschutz, Module, Live, Wettbewerbe
 
 ## Nach Saison 15
 15 Übergänge mit 176.460 Ligapartien und 15 Prüfständen. 23.526 Spieler nach Wiederladen, JSON 11,08 MB. Saisonendkader 16–30. Nach dem Wechsel 166 negative Konten inklusive ROW. Aus der Statistik vor dem Übergang 38 native Vereine mit fünf negativen Saisonabschlüssen in Folge, davon 30 anschließend auf Ligaebene 3. Fünf mit zehn negativen Abschlüssen in Folge. Keine pauschale Kassenkorrektur. Auswertung mit summary.py <privates Verzeichnis>. Abschluss erst nach 20 Spielzeiten.
+
+## Abschluss des Prüflaufs
+20 von 20 Saisons, gespeicherter Stand 09.07.2046 auch nach der Suchoptimierung in beiden Engines überprüft. Migration 4.2.3 zusätzlich bestanden. Siehe FCM_TESTBERICHT_4.5.0.md und FCM_KONZEPT_5.0.0.md. TEST für Nachprüfung, LIVE gesperrt.
