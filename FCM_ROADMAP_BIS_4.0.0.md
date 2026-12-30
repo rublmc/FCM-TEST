@@ -1,3 +1,6 @@
+## TEST 4.5.4 · 4504 · 30.12.2026
+A–D für Bedienung, Ticker, Positionseignung und Performance in c567de1. [Stand](reports/v4.5.4/VEROEFFENTLICHUNG.md). Nächster Schritt persönliche iPhone-Prüfung. Keine LIVE-Freigabe. Individuelle 3D-Stadien bleiben Konzept ohne Entwicklungsauftrag.
+
 ## TEST 4.5.3 · Build 4530 · 30.12.2026 · dev/v4.5.3
 
 Kandidat candidates/v4.5.3, Basis 5b25066, ausführbarer Code fb7cb1e, Wiederaufnahme 54c0b86, Prüfskripte c704c9e, Nachweise dcee2a8. Lokale technische Prüfungen bestanden. [Prüfbericht](reports/v4.5.3/TESTBERICHT.md) · [Änderungen](reports/v4.5.3/CHANGELOG.md) · [Auslieferungsstatus und Archiv-Hash](https://github.com/rublmc/FCM-TEST/blob/dev/v4.5.3/reports/v4.5.3/VEROEFFENTLICHUNG.md).

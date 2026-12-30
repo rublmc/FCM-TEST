@@ -1,3 +1,12 @@
+# TEST 4.5.4 · Build 4504 · 30.12.2026
+Nur rublmc/FCM-TEST auf dev/v4.5.4. Ausgang 98bb9908b029619c574d433a49492bb9dc0e4e7b (4.5.3 Build 4530), ausführbarer Stand c567de1c02e15918f4d7eb159a531a282ea79c67 in candidates/v4.5.4. LIVE nur gelesen 9e934b4, keine Freigabe. 4504 als isolierter String zulässig.
+A Verlauf, Schnellaktionen. B Bank, Rückspiele, Torereignis, stabilere Live-Aktualisierung. C gemeinsame Positionsanzeige auf bestehender Berechnung und Finanzsummen. D schlanke Kopfprojektion und Messungen. Keine Balanceänderung oder Spielstandmigration.
+- [Status und Quellpfade](reports/v4.5.4/SOLL-IST.md), [Commits](reports/v4.5.4/FORTSCHRITT.md), [Testbefehle](reports/v4.5.4/TESTBERICHT.md), [Messungen](reports/v4.5.4/PERFORMANCE.md).
+- [Werkzeuge und neutrale Fehlerkontrollen](reports/v4.5.4/ENTWICKLUNGSWERKZEUGE.md). Playwright, Gitleaks, Projektregeln und gezielte fast-check/ESLint-Prüfungen beibehalten, Lighthouse und CDP bei Bedarf. Ajv, axe, FFprobe, SkillSpector ausgelassen.
+- Browser, Positionen, Migration, Saisonübergang, Mehrfensterschutz, Paket- und Offline-Reparatur geprüft. Ein WebKit-Timeout bei Reload, Wiederholung bestanden. Kaderaufbau langsamer. Physische iPhone-Abnahme, privater Originalsound, persönliche Karriere und vollständiges K.-o.-Finale offen.
+- Archivstand dieser Datei vor ZIP-Erzeugung. Danach zuerst [Veröffentlichungsstand](reports/v4.5.4/VEROEFFENTLICHUNG.md) und Remote prüfen. Fehlt das Archiv, python3 reports/v4.5.4/archive.py 4.5.4, Prüfsumme, redigierten Scan, Pin im TEST-Pages-Workflow und HTTPS-Abgleich abschließen. Bei bestätigter Auslieferung auf Michis Prüfung warten. Keine LIVE-Arbeiten.
+
+## Historische Zwischenstände
 ## TEST 4.5.4 · 4504 · dev/v4.5.4 · Stand nach 77a7eae
 D Programmstand. app und kernel fordern außerhalb von Büro und Zentrale nur den Kopf an. Status für Statistik, Büro und Spieltag ergänzt. Zwei Benchmarkpaare samt neutralen Bildern, alle zehn Regressionseinträge bestanden, ein Wiederholungsfall in WebKit. Weiter mit Auswertung, Archiv und TEST-Prüfung.
 
