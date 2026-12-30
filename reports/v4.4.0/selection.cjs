@@ -45,3 +45,17 @@ const minutes=team.reduce((n,p)=>n+(p.seasonMinutes||0),0);
 console.log({version,keeper,extraGK,minutes});
 if(version==='4.3.2'){assert.equal(minutes,1078);assert.notEqual(keeper,'TW');assert.equal(extraGK,2)}
 else {assert.equal(minutes,990);assert.equal(keeper,'TW');assert.equal(extraGK,1)}
+// Four delayed rounds on four actual Saturdays, no clock changes elsewhere.
+ctx.getUserLeagueId=()=>'other';
+ctx.getClubPlayers=id=>id==='t'?team:[];
+ctx.ensureScheduleDates=()=>{};
+ctx.aiStrCache.clear();
+team.forEach(p=>{p.fit=100});
+state.schedule={test:{matchdays:[1,8,15,22].map(d=>({date:'2027-05-'+String(d).padStart(2,'0'),matches:[{homeId:'t',awayId:'away',homeGoals:null}]}))}};
+ctx.simulateSingleMatch=m=>{ctx.creditAiAppearances('t',0,0,()=>.5);m.homeGoals=0};
+if(code.includes('function recoverAiPlayer('))vm.runInContext(read('recoverAiPlayer'),ctx);
+vm.runInContext(read('flushRemainingLeagueMatchdaysInner'),ctx);
+ctx.flushRemainingLeagueMatchdaysInner();
+const low=team.filter(p=>p.fit<60).length;
+console.log({low});
+assert.equal(low,version==='4.3.2'?11:0);

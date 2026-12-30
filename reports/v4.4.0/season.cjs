@@ -84,7 +84,7 @@ let resume=checkpoint?{...checkpoint.resume,opening:checkpoint.resume.opening??c
 delete result.end;
 const runner=`
 let qaFinance=[];
-let deals=0, loans=0, renewals=0, injuries=0, missingAge=0, qaSport, qaSportError;
+let qa_deals=0, qa_loans=0, qa_renewals=0, qa_injuries=0, missingAge=0, qaSport, qaSportError;
 function qaSportSnapshot(finalTables,plan) {
     const table = Object.fromEntries(Object.entries(finalTables).map(([leagueId,rows])=>[leagueId,
       rows.map(row=>[row.clubId,row.points,row.gf,row.ga])]));
@@ -121,10 +121,10 @@ function qaSportSnapshot(finalTables,plan) {
     }
     const ps=GameState.players.filter(p=>clubs.has(p.clubId));
     const keepers=new Set(ps.filter(p=>p.pos==='TW').map(p=>p.clubId));
-    return {home,nil,big,deals,noGK:clubs.size-keepers.size,
+    return {home,nil,big,qa_deals,noGK:clubs.size-keepers.size,
       fitness:ps.reduce((s,p)=>s+getFitness(p),0)/ps.length,
       low:ps.filter(p=>getFitness(p)<60).length,injured:ps.filter(p=>p.injuredMatches>0).length,
-      loans,renewals,injuries,missingAge,activeLoans:ps.filter(p=>p.loanFrom).length,negative:[...Object.values(GameState.clubs),...Object.values(GameState.worldClubs||{})].filter(c=>c.budget<0).length,
+      qa_loans,qa_renewals,qa_injuries,missingAge,activeLoans:ps.filter(p=>p.loanFrom).length,negative:[...Object.values(GameState.clubs),...Object.values(GameState.worldClubs||{})].filter(c=>c.budget<0).length,
       table,matches,goals,draws,rankedDecisions,outsiderWins,ages,ratings,potentialByAge,generatedYouth,
       promoted:plan.promoted.length,relegated:plan.relegated.length,
       squadSizes:[...squads],reputation:Object.fromEntries([...clubs].map(id=>[id,getClubReputation(id)])),
@@ -325,10 +325,10 @@ export async function playSeason(resume){
       `;
       assert(kernel.includes('function postSeasonFinanceReport() {'));
       let instrumented=testKernel
-        .replace('function setLoanOwner(player, owner) {','function setLoanOwner(player, owner) {if(owner)loans++;')
-        .replace('p.salary = calculateAiRenewalSalary(p);','renewals++;p.salary = calculateAiRenewalSalary(p);')
-        .replace(/^( +)((?:p|pl)\.injuredMatches\s*=\s*(?:reason\.min|ev\.injury|1;|n;|Math\.max\(p(?:l)?\.injuredMatches \|\||inj\.matches))/gm,'$1injuries++;$2')
-        .replace('GameState.transferNews.unshift(entry);','deals++;GameState.transferNews.unshift(entry);').replace('function postSeasonFinanceReport() {',hook);
+        .replace('function setLoanOwner(player, owner) {','function setLoanOwner(player, owner) {if(owner)qa_loans++;')
+        .replace('p.salary = calculateAiRenewalSalary(p);','qa_renewals++;p.salary = calculateAiRenewalSalary(p);')
+        .replace(/^( +)((?:p|pl)\.injuredMatches\s*=\s*(?:reason\.min|ev\.injury|1;|n;|Math\.max\(p(?:l)?\.injuredMatches \|\||inj\.matches))/gm,'$1qa_injuries++;$2')
+        .replace('GameState.transferNews.unshift(entry);','qa_deals++;GameState.transferNews.unshift(entry);').replace('function postSeasonFinanceReport() {',hook);
       if(sportsAudit){
         const seasonReport='    postSeasonFinanceReport();';
         assert(instrumented.includes(seasonReport));
