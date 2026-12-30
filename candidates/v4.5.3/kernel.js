@@ -21642,6 +21642,7 @@ function maybeShowWeekPlan() {
     GameState.meta.weekPlanKey = key;
     const mode = getSetting('weekPlan') || 'needed';
     if (mode === 'co') {
+        if (!getSetting('coLineup')) return false;
         const r = getRotationSuggestions();
         if (r.length) { applyRotationSuggestions(r); setStatus(`🧑‍🏫 Co-Trainer hat die Woche geplant und ${r.length} müde Spieler geschont.`); }
         return false;
