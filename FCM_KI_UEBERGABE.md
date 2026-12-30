@@ -2,7 +2,7 @@
 
 ## 4.4.0 · TEST in Arbeit · dev/v4.4.0
 
-Basis 23402a8, LIVE 41a67d7. G1 abgeschlossen (ef80e5d), G2 und H laufen am Code 02ebf83. Chromium lokal bestanden. Danach Auswertung, ZIP und TEST-Auslieferung, private Prüfpunkte außerhalb des Repositories halten. [Auftrag](reports/v4.4.0/AUFTRAG.md) · [Stand](reports/v4.4.0/FORTSCHRITT.md) · [Befunde](reports/v4.4.0/ANALYSE.md)
+Basis 23402a8, LIVE 41a67d7. G1 abgeschlossen (ef80e5d), G2 und H lokal abgeschlossen am Code 02ebf83, Archiv geprüft. TEST-Auslieferung als Nächstes, private Prüfpunkte außerhalb des Repositories halten. [Auftrag](reports/v4.4.0/AUFTRAG.md) · [Stand](reports/v4.4.0/FORTSCHRITT.md) · [Befunde](reports/v4.4.0/ANALYSE.md)
 
 ## Verbindlicher nächster Arbeitsstand · 30.12.2026 · 4.4.0 geplant
 
