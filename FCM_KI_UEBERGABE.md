@@ -1,5 +1,5 @@
 ## TEST 4.5.3 · Build 4530 · 30.12.2026 · dev/v4.5.3
-Wiederaufnahme ab 54c0b86, unveränderter Spielcode fb7cb1e. Temporäre Nachweise fehlten. [Fortschritt](reports/v4.5.3/FORTSCHRITT.md) dokumentiert den behobenen Datumsfehler im Prüfszenario. Nächster Schritt Browserstatus, Screenshots und isolierte Leistungsmessung auswerten. Kein LIVE-Push.
+Wiederaufnahme ab 54c0b86, unveränderter Spielcode fb7cb1e. Temporäre Nachweise fehlten. [Fortschritt](reports/v4.5.3/FORTSCHRITT.md) dokumentiert den behobenen Datumsfehler im Prüfszenario. Kontrolllauf, Spielstandwechsel, Screenshots und Spaltenprüfung beider Engines bestanden. Ab c704c9e verbleibende WebKit-Prüfungen und isolierte Messung abschließen. Kein LIVE-Push.
 
 # AKTUELLER WIEDEREINSTIEG – TEST 4.5.3 / Build 4530 – 30.12.2026, Codex-Limit
 
