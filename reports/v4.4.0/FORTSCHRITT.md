@@ -1,0 +1,1 @@
+LIVE 41a67d7fbdf707ed8e91f5145382aa9b0a4bb3ae öffentlich 4.3.2, TEST 23402a880cfcadf3929e3de97cadbf14f5bb5e99, Pages 58c708b. Kernel unterscheidet sich nur durch TEST-Modus. Messung im isolierten TEST mit DB 2.0.3. Profile 1/3/6, Seeds 4401/4403/4406, balanced, Chromium. Keine Änderungen vor G1.
