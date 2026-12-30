@@ -15,3 +15,6 @@ Migrationen, Backup, Transaktionen, Mehrfensterschutz, Module, Live, Wettbewerbe
 
 ## Nach Saison 5
 58.820 Ligaspiele. Alle fünf Abschlüsse mit 35 Auf- und 35 Abstiegen, kein Team ohne Torwart in der Schlussmessung. Speicher- und Kontrollpaarwerte im Prüfbericht. Exakte Gleichheit der Ergebnisse trotz gleichem RNG nicht belegt. Weiterlauf bis Saison 20 und Prüfung auf nachhaltige Fehlentwicklungen offen.
+
+## Nach Saison 15
+15 Übergänge mit 176.460 Ligapartien und 15 Prüfständen. 23.526 Spieler nach Wiederladen, JSON 11,08 MB. Saisonendkader 16–30. Nach dem Wechsel 166 negative Konten inklusive ROW. Aus der Statistik vor dem Übergang 38 native Vereine mit fünf negativen Saisonabschlüssen in Folge, davon 30 anschließend auf Ligaebene 3. Fünf mit zehn negativen Abschlüssen in Folge. Keine pauschale Kassenkorrektur. Auswertung mit summary.py <privates Verzeichnis>. Abschluss erst nach 20 Spielzeiten.

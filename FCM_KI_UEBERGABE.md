@@ -2,7 +2,7 @@
 
 ## Aktuell · TEST 4.5.0 · Build 4500 · 30.12.2026
 
-dev/v4.5.0 ab f75c31b. [Prüfstand und Wiederaufnahme](reports/v4.5.0/FORTSCHRITT.md). Sicherung und Isolation abgeschlossen, erste fünf Saisonwechsel auf 1059a5d erfolgreich. Transfersuche optimiert, Konzept 5.0.0 nur dokumentiert. [Browserbefunde](FCM_TESTBERICHT_4.5.0.md). Nächster Schritt 20-Saisons-Protokoll auswerten. Keine LIVE-Freigabe.
+dev/v4.5.0 ab f75c31b. [Prüfstand und Wiederaufnahme](reports/v4.5.0/FORTSCHRITT.md). Sicherung und Isolation abgeschlossen, erste 15 Saisonwechsel auf 1059a5d erfolgreich. Transfersuche optimiert, Konzept 5.0.0 nur dokumentiert. [Browserbefunde](FCM_TESTBERICHT_4.5.0.md). Anhaltende Defizite besonders in dritten Ligen. Nächster Schritt 20-Saisons-Protokoll auswerten. Keine LIVE-Freigabe.
 
 ## Historie
 
