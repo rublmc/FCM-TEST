@@ -1,3 +1,7 @@
+## Wiederaufnahme 4.5.1 · Build 4501 · dev/v4.5.1 · 30.12.2026
+
+Ab 8e54144. Acht mit der Buildnummer veränderte Wirtschaftswerte zurückgesetzt. Nur TEST. Frühere private 4511/4512-Stände fehlen auch auf GitHub, deshalb vergleichbare Vollweltkopien 2029 und 2036. Keine Wiederholung von 20 Jahren. Paare und Regression laufen. Nächster Schritt siehe [Fortschritt und Prüfsummen](reports/v4.5.1/FORTSCHRITT.md). 4502 erst nach TEST-Abnahme. Ältere Einträge folgen.
+
 ## TEST 4.5.1 · Build 4501 · dev/v4.5.1 · 30.12.2026
 
 Basis 0da68c6. Werkzeuge und Kriterien gesichert, Referenzpaare 4511/4512 gestartet. Siehe reports/v4.5.1/FORTSCHRITT.md und FINANZANALYSE.md. Aus bfbf57e KI-Lohnplanung im Kernel ergänzt und Cache erneuert. Als Nächstes Paare und Browserprüfungen auswerten. Multiplayer zurückgestellt. Keine LIVE-Arbeit.

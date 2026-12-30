@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 s=Path('reports/v4.5.0/season.cjs').read_text()
-s=s.replace('assert.equal(sportsStart.identity.seed,seed);','').replace('assert.equal(sportsStart.resume.completed,3);','assert([1,20].includes(sportsStart.resume.completed));').replace('rng:sportsStart.resume.rng','rng:seed')
+s=s.replace('assert.equal(sportsStart.identity.seed,seed);','').replace('assert.equal(sportsStart.resume.completed,3);','assert([1,3,10,20].includes(sportsStart.resume.completed));').replace('rng:sportsStart.resume.rng','rng:seed')
 s=s.replace('let qaFinance=[];', '''let qaFinance=[],renewed=0,managed=0;
 function audit(){
  const wages=aiPayrollByClub();

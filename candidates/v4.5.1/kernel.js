@@ -2990,7 +2990,7 @@ const WINTER_CAMPS = [
         id: "wcamp_belek", category: "camp", icon: "🌴",
         title: "Winter-Camp Belek (Türkei)",
         desc: "Klassiker im Januar: milde 18°C, gute Plätze, solides Preis-Leistungs-Verhältnis.",
-        cost: 450100, revenue: 0, motivationDelta: 10, devBonus: 0.14, trainingMinutes: 240
+        cost: 450000, revenue: 0, motivationDelta: 10, devBonus: 0.14, trainingMinutes: 240
     },
     {
         id: "wcamp_marbella", category: "camp", icon: "☀️",
@@ -3438,7 +3438,7 @@ const PackageAudio = (() => {
         const homePossession=st?.stats?.homePossession;
         const possession=Number.isFinite(homePossession)?(ownSide==='away'?100-homePossession:homePossession):null;
         return {clubId:team,clubName:club?.name,opponentClubId:opponent,side:side || ownSide,
-            stadiumSize:Number.isFinite(capacity)?(capacity<20000?'small':capacity<45010?'medium':'large'):null,
+            stadiumSize:Number.isFinite(capacity)?(capacity<20000?'small':capacity<45000?'medium':'large'):null,
             score:lead>0?'leading':lead<0?'trailing':'level', goalDifference:lead,
             minute:st?.minute||0, phase:st?.phase, ownShots:gameShots, oppositionShots,possession, ...extra};
     }
@@ -5880,7 +5880,7 @@ const EURO_ALLOCATION = {
 };
 const EURO_PRIZES = {
     cl:  { start: 18600000, win: 2100000, draw: 700000, po: 1000000, r16: 11000000, qf: 12500000, sf: 15000000, final: 18500000, winner: 6500000 },
-    el:  { start: 4300000,  win: 450100,  draw: 150000, po: 300000,  r16: 1750000,  qf: 2500000,  sf: 2800000,  final: 4000000,  winner: 6000000 },
+    el:  { start: 4300000,  win: 450000,  draw: 150000, po: 300000,  r16: 1750000,  qf: 2500000,  sf: 2800000,  final: 4000000,  winner: 6000000 },
     ecl: { start: 3170000,  win: 400000,  draw: 133000, po: 200000,  r16: 800000,   qf: 1300000,  sf: 2500000,  final: 3500000,  winner: 3000000 }
 };
 const NATIONAL_CUP_PRIZES = [210000, 420000, 840000, 1680000, 3360000, 4320000];
@@ -8927,7 +8927,7 @@ function executeRivalLoan(p, rival, ownerId) {
 // stadium.js
 const STADIUM_UPGRADES = [
     { id: 'upg_standing', type: 'standing', title: 'Stehplatztribüne', unit: 'Plätze', cost: 2400000, days: 60, amount: 3000, desc: 'Mehr Stimmung & günstige Tickets für Fans' },
-    { id: 'upg_seated', type: 'seated', title: 'Sitzplatztribüne', unit: 'Plätze', cost: 4501000, days: 90, amount: 3000, desc: 'Hohe Ticket-Einnahmen pro Heimspiel' },
+    { id: 'upg_seated', type: 'seated', title: 'Sitzplatztribüne', unit: 'Plätze', cost: 4500000, days: 90, amount: 3000, desc: 'Hohe Ticket-Einnahmen pro Heimspiel' },
     { id: 'upg_roof', type: 'roof', title: 'Komplett-Überdachung', cost: 3500000, days: 110, amount: 1, desc: '+6% wetterunabhängige Zuschauer-Auslastung' },
     { id: 'upg_vip', type: 'vip', title: 'VIP-Logen', cost: 5000000, days: 75, amount: 1, desc: '+15% höhere Erlöse auf alle Sitzplätze' },
     { id: 'upg_heating', type: 'heating', title: 'Rasenheizung', cost: 2800000, days: 35, amount: 1, desc: 'Bespielbarer Platz bei Frost & Schnee – Absagen werden sehr selten' }
@@ -8942,7 +8942,7 @@ function getStadiumMaxCapacity(club) {
     const tier = (lg && lg.tier) || 1;
     const base = getStadiumBaseCapacity(club);
     const hard = tier === 1 ? 105000 : 70000;
-    const soft = tier === 1 ? Math.max(45010, Math.round((base * 1.5) / 1000) * 1000) : Math.max(28000, Math.round((base * 1.6) / 1000) * 1000);
+    const soft = tier === 1 ? Math.max(45000, Math.round((base * 1.5) / 1000) * 1000) : Math.max(28000, Math.round((base * 1.6) / 1000) * 1000);
     return Math.min(hard, soft);
 }
 function getUpgradeOffer(club, up) {
@@ -14174,7 +14174,7 @@ function getFriendlyOptionsForClub(isWinter = false) {
     const abroad=participatingRowClubs().filter(c=>c.country!==getClubCountry(GameState.activeClubId));
     const opponent=abroad.length ? abroad[Math.floor(Math.random()*abroad.length)] : null;
     const topOpp=opponent ? {...opponent,strength:getClubTop11Strength(opponent.id)} : established;
-    const estTopTicketRev = club ? Math.round((calculateStadiumForecast(club).totalMatchRevenue * 0.65) / 10000) * 10000 : 450100;
+    const estTopTicketRev = club ? Math.round((calculateStadiumForecast(club).totalMatchRevenue * 0.65) / 10000) * 10000 : 450000;
     const venue = isWinter ? "im Trainingslager" : "(Heim)";
     const revMult = isWinter ? 0.35 : 1.0;
     return [
@@ -20711,7 +20711,7 @@ function scoutPlayerCost(p) {
     const club = GameState.clubs[GameState.activeClubId];
     const abroad = club && p.clubId !== 'free' && GameState.clubs[p.clubId] && getLeagueCountry(GameState.clubs[p.clubId].leagueId) !== getLeagueCountry(club.leagueId);
     const tier = acTier();
-    return Math.round((abroad ? 45010 : 18000) * (tier === 1 ? 1 : (tier === 2 ? 0.6 : 0.4)) / 1000) * 1000;
+    return Math.round((abroad ? 45000 : 18000) * (tier === 1 ? 1 : (tier === 2 ? 0.6 : 0.4)) / 1000) * 1000;
 }
 function scoutPlayerDays(p) {
     const club = GameState.clubs[GameState.activeClubId];
@@ -20979,7 +20979,7 @@ function getCreditLimit() {
     const base = tier === 1 ? 25000000 : (tier === 2 ? 6000000 : 2000000);
     const club = GameState.clubs[GameState.activeClubId];
     const cap = (club && club.stadium && club.stadium.capacity) || 20000;
-    const ref = tier === 1 ? 45010 : (tier === 2 ? 22000 : 10000);
+    const ref = tier === 1 ? 45000 : (tier === 2 ? 22000 : 10000);
     return Math.round(base * clampNum(cap / ref, 0.6, 1.6) / 100000) * 100000;
 }
 function getCreditRate() {
