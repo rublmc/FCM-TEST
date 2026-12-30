@@ -29,3 +29,5 @@ Die passive Kontrolle ist abgeschlossen. Alle drei Vergleichspaare sind belegt. 
 TEST 4302 ist öffentlich bereitgestellt. HTTPS, 38 identische Dateien, beide Browser und Offline-Neustart, lokaler Start aus entpacktem ZIP und öffentlicher ZIP-Download sind bestätigt. [Nachweise](VEROEFFENTLICHUNG.md)
 
 Die persönliche 4302-Abnahme ergab laut Auftrag 11 von 12 bestandenen Prüfpunkten. Die vier beauftragten Liveticker-Anpassungen wurden aus dem verifizierten 4300-Korrekturstand in den bestehenden Build 4302 übernommen. Die Browser-Nachprüfung läuft mit neutralen Daten und einer privaten, separat erzeugten 4203-Karriere mit der Originaldatenbank 2.0.3 und dem Grafikpaket 1.4. Der bereits korrigierte öffentliche Build 4300 und sein aktualisiertes ZIP wurden erneut bytegenau über HTTPS bestätigt.
+
+Die Liveticker- und Wettbewerbskontrollen sowie das Update im bestehenden Build 4302 sind in Chromium und WebKit geprüft. Das aktualisierte Archiv enthält 38 Programmdateien. Es wurde vollständig entpackt und bytegenau verglichen. Der getrennte 4302-TEST-Pfad wird aus dem geprüften Archivcommit aktualisiert.

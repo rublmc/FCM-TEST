@@ -28,7 +28,8 @@ async function responseFor(name) {
     if(later&&bad&&name==='sw.js'){
       const source=data.toString(), files=JSON.parse(source.split('const files=')[1].split(';',1)[0]);
       files['start.html']='0'.repeat(64);
-      return Buffer.from(source.replace(/const files=[\s\S]*?;/,'const files='+JSON.stringify(files)+';'));
+      return Buffer.from(source.replace(/const files=[\s\S]*?;/,'const files='+JSON.stringify(files)+';')
+        .replace(/const version=prefix\+"[^"]+"/,'const version=prefix+"qa-corrupt"'));
     }
     return data;
   }
