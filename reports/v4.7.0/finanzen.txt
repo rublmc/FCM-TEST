@@ -1,0 +1,15 @@
+{ months: 3, d: '2026-04-30', interest: 3750 }
+{ months: 6, d: '2026-07-31', interest: 10000 }
+{ months: 12, d: '2027-01-31', interest: 30000 }
+{ months: 24, d: '2028-01-31', interest: 65000 }
+{ months: 36, d: '2029-01-31', interest: 105000 }
+{ dividend: 84, realized: 1557, fees: 31 }
+{"rep":25,"y":1,"net":37644,"depot":1528,"cost":1638,"interest":87,"dividends":17,"ads":4800,"bytes":13153,"ms":8.59}
+{"rep":25,"y":5,"net":156865,"depot":1645,"cost":1638,"interest":3942,"dividends":66,"ads":24000,"bytes":35835,"ms":3.74}
+{"rep":25,"y":10,"net":313845,"depot":1522,"cost":1638,"interest":16981,"dividends":130,"ads":48000,"bytes":45629,"ms":2.66}
+{"rep":65,"y":1,"net":462842,"depot":37332,"cost":39870,"interest":1908,"dividends":382,"ads":24240,"bytes":13317,"ms":5.25}
+{"rep":65,"y":5,"net":1563114,"depot":39540,"cost":39870,"interest":41893,"dividends":1501,"ads":121200,"bytes":36303,"ms":4.22}
+{"rep":65,"y":10,"net":3008531,"depot":36551,"cost":39870,"interest":167655,"dividends":2945,"ads":242400,"bytes":46279,"ms":0.82}
+{"rep":95,"y":1,"net":6242551,"depot":938223,"cost":1002213,"interest":47960,"dividends":9571,"ads":50160,"bytes":13490,"ms":33.39}
+{"rep":95,"y":5,"net":11676553,"depot":993157,"cost":1002213,"interest":398250,"dividends":37709,"ads":250800,"bytes":36696,"ms":4.86}
+{"rep":95,"y":10,"net":18697437,"depot":917661,"cost":1002213,"interest":1207570,"dividends":73969,"ads":501600,"bytes":46730,"ms":4.54}

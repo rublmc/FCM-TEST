@@ -1,3 +1,8 @@
+## TEST 4.7.0 · Investitionen und Trainerprofil
+4.5.5 Sound, 4.5.6 Vertragsverwaltung in 4.6.0 mit Privatkonto, Privatbesitz und Vereinshilfe integriert. 4.6.1 zurückgestellt, Schnellaktionen und Performance in 4.7.0 mit Anlagen und Karriereentwicklung. 5.0.0 Online-Multiplayer bleibt zurückgestellt.
+
+Privatleben-Bilder ohne Version zurückgestellt. Michi hat den fotorealistischen Stil freigegeben. Sieben Bögen à 4 × 3 Immobilienmotive, insgesamt 84 im früheren Chat, auf GitHub nicht nachgewiesen. Später die besten 40 wählen. Fahrzeuge und Luxus noch unfertig, kein Zuschnitt, keine Kompression oder Integration. Ziel 140 Motive, davon 40 Immobilien, 40 Fahrzeuge, je 10 Uhren, Schmuck und Kunst sowie je 15 Boote/Yachten und Sammlerstücke. WebP direkt im Spiel bis zusammen 8 MB, bedarfsgerecht und offline, stabile IDs, keine JSON-Bilddaten oder fünftes Paket. Keine echten Marken, Logos oder erkennbaren realen Fahrzeugdesigns.
+
 ## TEST 4.6.0 · Build 4600
 4.5.5 Sound überarbeitet. 4.5.6 Vertragsverwaltung in [4.6.0](reports/v4.6.0/CHANGELOG.md) integriert. Privatvermögen, Privatleben und Vereinsunterstützung. 4.7.0 Investitionen und persönliche Karriereerweiterungen nur geplant. 5.0.0 Online-Multiplayer zurückgestellt. Keine LIVE-Freigabe.
 

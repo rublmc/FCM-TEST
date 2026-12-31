@@ -1,3 +1,4 @@
+import * as personal from './personal.js';
 import * as wealth from './wealth.js';
 import {FUNDING_RULES,rememberFundingSeason,projectContribution,acceptedContribution} from './fan-funding.js';
 import {reminderIsDue,reconcileReminders,reminderCommand,reminderPreferences,addDays as reminderDate} from './manager-reminders.js';
@@ -4503,7 +4504,7 @@ function natSaveView() {
     return { ...GameState, activeClubId: c.realClubId, tactics: c.realTactics, natCtx: null, clubs, players: GameState.players.filter(p => !p.virtual) };
 }
 function serializeGameState() {
-    refreshManagerReminders();
+    if(!GameState.career?.wallet?.personal?.retired)refreshManagerReminders();
     return encodeSaveState(natSaveView(), compactPlayerTuple);
 }
 let saveWarnedFull = false;
@@ -4790,10 +4791,15 @@ function getCurrentGameDate() {
     if (pending.length > 0) return pending[0].date;
     return toISODate(addDaysDate(fromISODate(getMatchdayDate(lid, total)), 2));
 }
+function privateMessage(title,text,date){
+    const p=GameState.career.wallet.personal;
+    p.notice=(p.notice||0)+1;
+    addInbox('💼',title,text,'private',date);
+}
 function syncGameClock() {
     const newISO = getCurrentGameDate();
     const oldISO = GameState.meta.currentDate;
-    if(GameState.career)wealth.accrue(GameState,oldISO&&oldISO>newISO?oldISO:newISO);
+    if(GameState.career)wealth.accrue(GameState,oldISO&&oldISO>newISO?oldISO:newISO,privateMessage);
     if (oldISO && newISO > oldISO) processBirthdays(oldISO, newISO);
     if (oldISO && newISO > oldISO) advanceRowClubs(oldISO, newISO);
     if (oldISO && newISO > oldISO) intlPrepare(newISO);      // Kader für Länderspiele berufen
@@ -16042,7 +16048,7 @@ function finishSeasonAndAdvanceInner() {
     if (myRank === 1 && !hasChampPlayoff) recordCareerTitle('league', `Meister ${league ? league.name : 'der Liga'}`);
     if (champWin) recordCareerTitle('league', `${champWin.name}-Sieger ${GameState.meta.season}`);
     recordCareerSeason(myRank, standings.length, userPromoted, userRelegated, league ? league.name : '');
-    wealth.accrue(GameState,seasonEnd+'-07-01');
+    wealth.accrue(GameState,seasonEnd+'-07-01',privateMessage);
     processCoachContractAtSeasonEnd(seasonEnd);
     chronicleSeasonEnd({ rank: myRank, size: standings.length, row: standings[myRank - 1], promoted: userPromoted, relegated: userRelegated, titles, league: league ? league.name : '' });   // v1.34: Vereinschronik
 
@@ -22638,9 +22644,9 @@ async function activate(id, draft){
             restoreMissingWorldRoster();
             restoreMissingWorldFlags();
         }
-        initGameWorld();
+        if(!GameState.career?.wallet?.personal?.retired)initGameWorld();
         managerReminderCache=null;
-        const snapshot=dashboard();
+        const snapshot=dashboard(!!GameState.career?.wallet?.personal?.retired);
         const current=serializeGameState();
         checked(await saveSlotAtomic(id,current,GameState,{
             activate:true, origin:draft?'local':undefined, expected:draft?null:text
@@ -22752,6 +22758,7 @@ export function managerMood(){
     return rows;
 }
 export const core={
+    get retired(){return sessionSlot&&GameState.career?.wallet?.personal?.retired},
     reminderPreferences:()=>sessionSlot?reminderPreferences(GameState.managerReminders):null,
     reminderAction:changeManagerReminder,
     reminderCanSnooze(kind,ref){
@@ -22909,6 +22916,7 @@ function ownPlayer(id) {
     return player;
 }
 function requireCareer() {
+    if(core.retired)throw Error('Diese Karriere ist abgeschlossen.');
     if (!sessionSlot || activating) throw Error('Bitte zuerst eine Karriere öffnen.');
 }
 function roster() {
@@ -23882,7 +23890,30 @@ function clubPlayerProjection(id){
         canScout:getScoutLevel(p)<2&&!scout.jobs.some(j=>j.pid===p.id),scoutCost:scoutPlayerCost(p),
         blocked:p.clubId===GameState.activeClubId?contractExtensionBlockReason(p):null,transferBlocked:isTransferBlocked(p.id)};
 }
+function privateProfile(){
+    return {...careerProfile(GameState.career),steps:SPONSOR_DEMAND_STEPS,score:sponsorScore};
+}
 export const clubOps={
+    personal(){
+        const g=GameState,c=g.career,w=c.wallet;
+        return {...this.wealth(),profile:privateProfile(),p:w.personal,date:w.cursor,
+            manager:g.meta.managerName,coach:g.coach,stations:c.stations,titles:c.titles,
+            international:(g.intl?.history||[]).filter(t=>t.user?.[0]).map(t=>t.comp+' '+t.year+' · '+natName(t.user[0])),
+            nation:g.intl?.user?.nat?natName(g.intl.user.nat):null,
+            badges:personal.milestones(g,wealth.summary(g).net)};
+    },
+    quote(request){
+        requireClubAction();
+        return personal.quote(GameState.career.wallet,request,privateProfile());
+    },
+    async retire(slot,seq){
+        requireClubAction();
+        const g=GameState,w=g.career.wallet,p=w.personal;
+        if(slot!==sessionSlot||seq!==w.seq||activeNegotiation?.status==='open')throw Error('Bitte aktuelle Karriere und offene Verhandlungen prüfen.');
+        p.retired=p.retiredAt=w.cursor;
+        try{checked(await saveGameNow(),slot)}
+        catch(e){p.retired=p.retiredAt=null;throw e}
+    },
     wealth(market=false){
         const g=GameState,w=g.career.wallet,c=managedClub();
         return {...wealth.summary(g),slot:sessionSlot,clubName:c?.name,budget:c?.budget,
@@ -23892,10 +23923,10 @@ export const clubOps={
     privateDeal(request){
         requireClubAction();
         if(request.slot!==sessionSlot||GameState.natCtx)throw Error('Bitte die aktuelle Karriere öffnen.');
-        const result=wealth.transact(GameState,request,amount=>bookMoney('managerAid',amount));
-        if(request.op==='buy')PackageAudio.play('negotiation',[result?'accepted':'lowOffer'],PackageAudio.context(null));
+        const result=wealth.transact(GameState,request,amount=>bookMoney('managerAid',amount),privateProfile());
+        if(['buy','partner'].includes(request.op))PackageAudio.play('negotiation',[result?'accepted':'lowOffer'],PackageAudio.context(null));
         if(!result)return false;
-        if(typeof result==='string')addInbox('🤝',result,request.amount.toLocaleString('de-DE')+' € · Privatkonto','private');
+        if(typeof result==='string')privateMessage(result,'Privatkonto · '+GameState.career.wallet.cash.toLocaleString('de-DE')+' €',GameState.meta.currentDate);
         saveClubChange();
         return true;
     },

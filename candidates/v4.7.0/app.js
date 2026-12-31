@@ -1,3 +1,4 @@
+import {personalPage,connectPersonal} from './personal-view.js';
 import {registerAppWorker} from './app-update.js';
 import {statView,connectStatistics,statisticsPage} from './statistics.js';
 import {marketView,clubPage,clubRoutes,connectClub,negotiationAt} from './club.js';
@@ -8,7 +9,7 @@ import {connectTeam} from './team-actions.js';
 import {core,restOps} from './kernel.js';
 import {inboxGroup,selectInbox,careerPage,notification,clubbar} from './career.js';
 import {connect} from './actions.js';
-import {routes,direct,groups,tabs} from './routes.js';
+import {quickRegistry,routes,direct,groups,tabs} from './routes.js';
 import {panel,icon,btn,link,escape,displayDate,formatVisibleDates} from './ui.js';
 
 const app=document.querySelector('#app'), dialog=document.querySelector('#dialog');
@@ -16,17 +17,22 @@ const activeTabs={};
 let route='home', modalTrigger;
 const name=id=>routes[id]?.[0]||'Verein';
 const symbol=id=>routes[id]?.[1]||'shield';
-const primaryGroup={training:'squad',prep:'prep',live:'prep',report:'prep',league:'prep',statistics:'prep',calendar:'prep',academy:'club',finance:'club',wealth:'club',sponsor:'club',office:'club',stadium:'club',settings:'club'};
+const primaryGroup={training:'squad',prep:'prep',live:'prep',report:'prep',league:'prep',statistics:'prep',calendar:'prep',academy:'club',finance:'club',manager:'club',wealth:'club',sponsor:'club',office:'club',stadium:'club',settings:'club'};
 const navItem=([id,label],active)=>`<a href="#${id}" ${active?'aria-current="page"':''}>${icon(symbol(id))}<span>${label}</span></a>`;
 const menu=()=>groups.map(([label,ids])=>`<section class="menu-group"><h3>${label}</h3><div>${ids.map(id=>link(name(id),id,{icon:symbol(id)})).join('')}</div></section>`).join('');
 const brand=`<a class="brand" href="#start">FC MANAGER <em>27</em><small>TEST · 4.7.0</small></a>`;
 const defaults=['squad','tactics','training','market','academy/Scouting','stadium'];
-const choices={squad:'Kader',tactics:'Taktik',training:'Training',market:'Transfers','academy/Scouting':'Scouting',stadium:'Stadion',home:'Zentrale',academy:'Jugend',prep:'Spieltag',league:'Wettbewerbe',statistics:'Statistik',calendar:'Kalender',finance:'Finanzen',sponsor:'Sponsoren',office:'Büro','office/Aufgaben':'Aufgaben',settings:'Einstellungen'};
 function shortcuts(edit=false){
-  const saved=core.profile().shortcuts;
-  const ids=Array.isArray(saved)&&saved.length===6&&saved.every(id=>Object.hasOwn(choices,id))?saved:defaults;
-  if(edit)return ids.map((id,i)=>`<label>Platz ${i+1}<select data-shortcut>${Object.entries(choices).map(([v,n])=>`<option value="${v}" ${v===id?'selected':''}>${n}</option>`).join('')}</select></label>`).join('')+btn('Speichern','save-shortcuts');
-  return panel('Schnellaktionen','<div class="shortcuts">'+ids.map(id=>link(choices[id],id,{icon:symbol(id.split('/')[0])})).join('')+'</div>'+btn('Bearbeiten','shortcuts'),{symbol:'bolt'});
+  const choices=quickRegistry(),saved=core.profile().shortcuts,ids=[];
+  for(let i=0;i<6;i++){
+    const v=saved?.[i];
+    ids.push(Object.hasOwn(choices,v)&&!ids.includes(v)?v:defaults.find(k=>!ids.includes(k)&&!saved?.slice?.(i+1).includes(k))||defaults.find(k=>!ids.includes(k)));
+  }
+  if(edit){
+    const options=Object.values(choices),groups=[...new Set(options.map(x=>x.category))];
+    return ids.map((id,i)=>`<label class="field">Platz ${i+1}<select data-shortcut>${groups.map(g=>`<optgroup label="${escape(g)}">${options.filter(o=>o.category===g).map(o=>`<option value="${escape(o.target)}" ${o.target===id?'selected':''}>${escape(o.label)}</option>`).join('')}</optgroup>`).join('')}</select></label>`).join('')+btn('Speichern','save-shortcuts');
+  }
+  return panel('Schnellaktionen','<div class="shortcuts">'+ids.map(id=>link(choices[id].label,id,{icon:symbol(id.split('/')[0])})).join('')+'</div>'+btn('Bearbeiten','shortcuts'),{symbol:'bolt'});
 }
 history.scrollRestoration='manual';
 const trail=new Map();
@@ -71,6 +77,7 @@ window.addEventListener('popstate',()=>{
 function currentTab() {return tabs[route]?.[activeTabs[route]||0]||'';}
 const integrated=['home','start','office','settings'];
 function renderContent(snapshot) {
+  if(core.retired&&route!=='start')return render();
   matchOps.resumeAudio();
   document.querySelector('#content').innerHTML=integrated.includes(route)
     ?careerPage(route,currentTab(),snapshot??core.snapshot())
@@ -88,6 +95,11 @@ function renderContent(snapshot) {
   }
 }
 function render(scroll=false) {
+  if(core.retired&&route!=='start'){
+    app.innerHTML='<main id="main"><div id="content">'+personalPage('Trainerprofil')+'</div></main>';
+    if(scroll)scrollTo(0,0);
+    return;
+  }
   const snapshot=['home','office'].includes(route)?core.snapshot():core.header();
   const initial=!app.firstChild;
   const oldY=window.scrollY;
@@ -157,9 +169,10 @@ function act(action) {
   if(key==='shortcuts'){show('Schnellaktionen',shortcuts(true));return;}
   if(key==='save-shortcuts'){
     const values=Array.from(dialog.querySelectorAll('[data-shortcut]'),s=>s.value);
+    if(new Set(values).size!==6){dialog.querySelector('select').setCustomValidity('Bitte sechs unterschiedliche Ziele auswählen.');dialog.querySelector('select').reportValidity();return;}
     core.preference('shortcuts',values).then(()=>{dialog.close();render()}).catch(err=>show('Speichern fehlgeschlagen',escape(err.message)));return;
   }
-  if(matchCommand(action)||teamCommand(action)||clubCommand(action)||command(key,value))return;
+  if(personalCommand(action)||matchCommand(action)||teamCommand(action)||clubCommand(action)||command(key,value))return;
   if(key==='office'){
     const [action,choice]=value.split(':');
     try{if(restOps.officeAction(action,choice))render();}catch(err){show('Büro','<p>'+escape(err.message)+'</p>');}
@@ -188,6 +201,7 @@ document.addEventListener('click',event=>{
 const teamCommand=connectTeam({show,refresh:render});
 const command=connect({show,go,render});
 const matchCommand=connectMatch({show,refresh:renderContent});
+const personalCommand=connectPersonal({show,refresh:renderContent,render,dialog});
 const clubCommand=connectClub({show,go,refresh:renderContent,currentView:()=>[route,currentTab()]});
 connectStatistics(renderContent);
 for(const event of ['touchend','click','keydown'])document.addEventListener(event,()=>matchOps.unlock(),{passive:true,capture:true});

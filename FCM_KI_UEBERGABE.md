@@ -1,6 +1,12 @@
-# In Arbeit · TEST 4.7.0 / 4700 · dev/v4.7.0
-Ab 14c29cc. [Stand](reports/v4.7.0/FORTSCHRITT.md). A–E Rechenkern, weiter mit Karriere und Anzeige. Noch kein Archiv oder Deployment. LIVE gesperrt.
+## TEST 4.7.0 · Build 4700 · dev/v4.7.0
+Ab 14c29cc, Rechenkern d3ed94e. [Fortschritt](reports/v4.7.0/FORTSCHRITT.md). A–N und P–Q integriert. Nächster Schritt Browserabschluss und Performance. Noch keine Freigabe.
+Neue Module immer auf Eignung als Schnellaktion prüfen und ausdrücklich über quickRegistry in routes.js registrieren. Keine Buchungs- oder Abschlussaktion aufnehmen.
 
+4.5.5 Sound, 4.5.6 Vertragsverwaltung in 4.6.0 mit Privatkonto, Privatbesitz und Vereinshilfe integriert. 4.6.1 zurückgestellt, Schnellaktionen und Performance in 4.7.0 mit Anlagen und Karriereentwicklung. 5.0.0 Online-Multiplayer bleibt zurückgestellt.
+
+Privatleben-Bilder ohne Version zurückgestellt. Michi hat den fotorealistischen Stil freigegeben. Sieben Bögen à 4 × 3 Immobilienmotive, insgesamt 84 im früheren Chat, auf GitHub nicht nachgewiesen. Später die besten 40 wählen. Fahrzeuge und Luxus noch unfertig, kein Zuschnitt, keine Kompression oder Integration. Ziel 140 Motive, davon 40 Immobilien, 40 Fahrzeuge, je 10 Uhren, Schmuck und Kunst sowie je 15 Boote/Yachten und Sammlerstücke. WebP direkt im Spiel bis zusammen 8 MB, bedarfsgerecht und offline, stabile IDs, keine JSON-Bilddaten oder fünftes Paket. Keine echten Marken, Logos oder erkennbaren realen Fahrzeugdesigns.
+
+## Historische Stände
 # TEST 4.6.0 / Build 4600 · dev/v4.6.0 · 31.12.2026
 Basis 53de057, Vertragsprüfung 1b75e32, Privatleben 2bc50f3, geprüfter Code 5e37375. [Veröffentlichungsstand, Download und Prüfsumme](https://github.com/rublmc/FCM-TEST/blob/dev/v4.6.0/reports/v4.6.0/VEROEFFENTLICHUNG.md) separat führen, damit die Übergabe im Archiv bytegleich bleibt. [Auftrag](reports/v4.6.0/AUFTRAG.md) · [Fortschritt](reports/v4.6.0/FORTSCHRITT.md) · [Prüfbericht und Reproduktion](reports/v4.6.0/TESTBERICHT.md) · [Kontomodell](reports/v4.6.0/PRIVATVERMOEGEN.md) · [Messwerte](reports/v4.6.0/PERFORMANCE.md).
 4.5.6 integriert. Personal über bestehende Verhandlung. Spieler und Sponsoren ab gültigem Vertragsende, renewal getrennt. Privatkonto ab Einführung ohne Nachzahlung, Kalender in kernel.js → wealth.js, kein zweiter Gehaltsabzug. Freie Vereinshilfe, keine Mittelbindung, neuen historischen Stand nicht überschreiben. Keine persönlichen Bonusansprüche im Vertragsmodell.

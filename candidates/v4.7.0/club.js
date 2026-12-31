@@ -1,10 +1,11 @@
+import {personalPage,investments} from './personal-view.js';
 import {kinds} from './wealth.js';
 import {contractTerm} from './contracts-display.js';
 import {showStadiumViewer} from './stadium-viewer.js';
 import {core,clubOps} from './kernel.js';
 import {compactEuro,strength,btn,crest,escape as e,flag,grid,link,moneyCell,panel,row,select,stadiumGraphic,table} from './ui.js';
 
-export const clubRoutes=['wealth','market','finance','sponsor','stadium','academy'];
+export const clubRoutes=['manager','wealth','market','finance','sponsor','stadium','academy'];
 const currency=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const money=n=>typeof n==='number'?currency.format(n):'–';
 const num=n=>typeof n==='number'?n.toLocaleString('de-DE',{maximumFractionDigits:1}):'–';
@@ -242,13 +243,14 @@ export function negotiationAt(route,tab){
   return route===owner&&section===tab?negotiation():'';
 }
 const filters={};
-const journalTypes=['Alle','Gehalt','Immobilien','Fahrzeuge','Luxusgegenstände','Unterhalt','Miete','Verein'];
+const journalTypes=['Alle','Festgeld','Zinsen','Aktien','Gebühr','Dividende','Werbung','Bildung','Spende','Gehalt','Immobilien','Fahrzeuge','Luxusgegenstände','Unterhalt','Miete','Verein'];
 const compact=v=>Math.abs(v)>=1e6?compactEuro(v).replace(/^(\d+)(,\d)? /,(_,n,d)=>n+(d?d+'0':',00')+' '):compactEuro(v);
 function propertyRow(a,owned){
   return row(e(a.title),e(a.kindName+(owned&&a.group===0?' · '+a.use:'')),
     'club:asset:'+encodeURIComponent(a.id),'coins',e(compact(owned?a.value:a.price)));
 }
 function wealthPage(tab){
+  if(['Festgeld','Aktienmarkt','Mein Depot','Persönliche Sponsoren','Spenden'].includes(tab))return personalPage(tab);
   const group=kinds.indexOf(tab),w=clubOps.wealth(group>=0);
   const state=filters[tab]??={};
   if(tab==='Verein unterstützen'){
@@ -275,7 +277,7 @@ function wealthPage(tab){
         choose('Sortierung','private-order',['Günstig zuerst','Teuer zuerst','Name'],state.order)+
         (list.map(a=>propertyRow(a,false)).join('')||'<p>Keine passenden Angebote.</p>')+'<p>Neue Angebote zum Monatswechsel.</p>',{symbol:'coins'});
   }
-  return panel('Mein Vermögen',items([['Privatkonto',money(w.cash)],...kinds.map((k,i)=>[k,compact(w.values[i])]),['Offene Kosten',money(w.debt)],['Gesamtvermögen',money(w.net)]])+
+  return panel('Mein Vermögen',items([['Privatkonto',money(w.cash)],...investments(clubOps.personal()),...kinds.map((k,i)=>[k,compact(w.values[i])]),['Offene Kosten',money(w.debt)],['Gesamtvermögen',money(w.net)]])+
     '<p>Offene Kosten werden aus den nächsten Einnahmen beglichen.</p>',{symbol:'coins'})+
     panel('Persönliche Finanzen',items([['Jahresgehalt',money(w.annual)],['Monatsgehalt',money(Math.round(w.annual/12))],['Miete pro Monat',money(w.rent)],['Unterhalt pro Monat',money(w.monthly)],
       ['Gehälter bisher',money(w.salary)],['Einnahmen inkl. Verkäufe',money(w.income)],['Vereine unterstützt',money(w.support)]])+
@@ -301,7 +303,7 @@ function supportPreview(w,amount){
 export function clubPage(route,tab){
   if(!core.current)return panel('Keine Karriere geöffnet',row('Neue Karriere','Verein auswählen','career','play')+
     row('Spielstand laden','Lokale Spielstände','load'));
-  const views={wealth:wealthPage,market,finance:finances,sponsor,stadium,academy};
+  const views={manager:personalPage,wealth:wealthPage,market,finance:finances,sponsor,stadium,academy};
   return negotiationAt(route,tab)+views[route](tab);
 }
 export function connectClub({show,go,refresh,currentView}){

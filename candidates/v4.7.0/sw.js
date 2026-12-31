@@ -1,45 +1,47 @@
 const files={
-  "actions.js": "eb656128422963ab995947b5678a78caf3e24028c552145b1c8c2b2913fe2a81",
+  "actions.js": "0163568110fb2e1adc2623267f34716eb8f7af93d4482ec89470f6fe7c93adf2",
   "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
   "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
   "app-update.js": "ba37e85d87b0a3a0c9b3fa9280ac481ace7190c025ce3dcba21f59687c7e4bac",
-  "app.js": "5a9bfeb2570d679b7b91e8c7edb4d0e1b25e392dc3f15a10c83c79130dfdba23",
+  "app.js": "9610b46b227a05879fb99f73d4814a460d7bce448fe63ccf94c9d016f21171dc",
   "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
   "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
   "assets/arena.webp": "ed902fc45353b7e8cf4dba62f87bc05f354a00cbe75d82407a920b5e0e9504b9",
-  "career.js": "a8fbb1661f19ebb4c839f17fdfa6b474331a538cbebd90cae5d56b7beaee5a11",
-  "club.js": "d2b95f9ac2bc9289b8fff670360604500570d622c4ae8b913bc8501c2dafdd01",
+  "career.js": "e49e7d4a3a0149f5efefe2b915b70b63305aec189bfe9bcd755d90d74486e7b7",
+  "club.js": "fd173fa25732244918ae98b249cdf446943954f2be0e1ede6f173b35fcc5825d",
   "contracts-display.js": "13de6c5f3dfeee532e397cb5976ff9956be1f7ae637035d04498630959ee2526",
   "design.css": "8a81f414762f9a080dd9ef38cb2f18d05f31db47222b374515baec23e1fb72f5",
   "fan-funding.js": "f9151023f5da9a6a32da28551eb91a76c56a7439892827a1ab7160cc14fc0cfd",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
-  "index.html": "9466650ec5d9f212f60ea13e7c2493b2e5e03712a1b14e32d47244a4208d3f2c",
-  "kernel.js": "b5b8d530702c05445266a55cc56c10d01b1a4ecfae059e05a01d2083f352ea0c",
+  "index.html": "2259e55aef644e997cce50613a827c5b4a212f6876534d24eca3585bc817ba9e",
+  "kernel.js": "f4337ed11f538322c0ab82a7cf354694856322420af2ea96014f1fe22eb7cd4a",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
-  "manifest.webmanifest": "fdfa57bdbb3aa194c13cfcfac6e523366225f3946564bcca251804d6bcb642b1",
+  "manifest.webmanifest": "f28410e36718158b3a1ad49f5768c69a3cf2427336cb28c1146a112af2842c58",
   "match.js": "8832dfe7ce0f5fa641913449db80ce67fa9e45abd46afc5c12a79e0ffe5d490d",
   "office.js": "023e0f34689692990cd4a09a76be6e9615d21f43d2a8c54c069b67c73dcd085e",
-  "routes.js": "a61e0f1578229f50b4c2f8ca28b13fd5e6c40c5f1b84d4b0707535856742920e",
+  "personal-view.js": "67c70a4bb23de7aed64bc66f49da862d8ade250070e813279fecf858fef7264c",
+  "personal.js": "f604809c865e45a5371998444f37185d4ddec7a22e079fb63dd15d78cd6c12b9",
+  "routes.js": "251fb5b80463c36cd13b70b067fc6481ad061c02100a00ed02c5248e3916498a",
   "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
   "stadium-viewer.js": "574191fe230a7b9c6bc52d614a3d0f3587fb09a7b1dd7df7ca7eaa8a026bad89",
-  "start.html": "9466650ec5d9f212f60ea13e7c2493b2e5e03712a1b14e32d47244a4208d3f2c",
+  "start.html": "2259e55aef644e997cce50613a827c5b4a212f6876534d24eca3585bc817ba9e",
   "statistics.js": "187ffafd44e3df30eebc96945cf2e48cc3e2613c0e8488174cd32c518510f4b5",
   "team-actions.js": "90fb22ca7893f66a167c8ddac09fab82f471efbdfe6088fbab7830cd4abaab46",
   "team.js": "58bf1dfd7e32a06cb99cf916f757b5c9ec7df211099c1c9346534dfd0af9ea4d",
   "ui.js": "48349f596f0c1f68d52a5bb5055fa0fdaf3fc9d893f0e763fc86d3957a27961b",
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
-  "wealth.js": "5cde615911874342d29b7df5dbe587d640d1d9bf4da282ee6c3763cccec8b28f",
+  "wealth.js": "37c95687ca453bc679a17eabc1a64ff08d2fddb4b5abe723a31984fd4e29a467",
   "world-catalog.js": "d73041f77ad857167ef828e58ecc4a69723a6ba7307a6e3b03d9094464376b57",
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
-const prefix="fcm-test-4600:"+self.registration.scope+":";
-const version=prefix+"aa95418d5d226a0d";
-const APP_VERSION='4.6.0';
+const prefix="fcm-test-4700:"+self.registration.scope+":";
+const version=prefix+"58ceeeb72ee15c9d";
+const APP_VERSION='4.7.0';
 const scope=self.registration.scope;
 
 async function cacheStatus() {

@@ -74,8 +74,10 @@ export function annual(g){
 export function accrue(g,to,announce=()=>{}){
  const w=g.career.wallet??=init(g.meta.currentDate||to);
  if(w.personal?.retired)return;
+ const legacy=!w.personal&&!!w.history.length;
  personal.initialize(w);
  if(!w.history.length)startSeason(w,g.meta.season);
+ if(legacy)personal.mark(g,net(w),true);
  while(w.cursor<to){
   const start=Date.parse(w.cursor),m=period(w.cursor);
   const next=Date.UTC(Math.floor(m/12),m%12+1,1);
@@ -85,12 +87,18 @@ export function accrue(g,to,announce=()=>{}){
   if(g.activeClubId&&positive(g.coach?.salary)&&w.cursor<=g.coach.untilYear+'-06-30')w.pay+=g.coach.salary*part/12;
   w.maintenance+=sum(w.assets,'cost')*part;
   w.rent+=sum(w.assets.filter(a=>a.use==='Vermietet'),'rent')*part;
+  if(last===next){
+   const end=isoDate(next-86400000);
+   personal.advance(w,end,entry,announce);
+   w.cursor=end;
+   month(w,end);
+  }
   personal.advance(w,isoDate(last),entry,announce);
   w.cursor=isoDate(last);
-  if(last===next)month(w,isoDate(next-86400000));
-  else if(w.debt)settleDebt(w,w.cursor);
+  if(w.debt)settleDebt(w,w.cursor);
  }
  if(w.history.at(-1).season!==g.meta.season)startSeason(w,g.meta.season);
+ personal.mark(g,net(w));
 }
 function startSeason(w,season){
  const start=net(w);
@@ -126,7 +134,9 @@ export function transact(g,request,credit,profile){
  const item=w.assets.find(a=>a.id===id);
  if(request.token){
   const msg=personal.deal(w,request,entry,profile);
+  if(!msg)return false;
   if(w.debt)settleDebt(w,date);
+  personal.mark(g,net(w));
   w.seq++;return msg;
  }
  let message;
@@ -157,6 +167,7 @@ export function transact(g,request,credit,profile){
    message='Freie Unterstützung · '+club.name;
   }else throw Error('Gegenstand nicht verfügbar.');
  }
+ personal.mark(g,net(w));
  w.seq++;
  return message||true;
 }

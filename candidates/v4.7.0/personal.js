@@ -146,5 +146,103 @@ export function deal(w,q,entry,profile){
  }
  return careerDeal(p,q,a,book);
 }
-function validCareer(){return true}
-function careerDay(){}
+export const charities=['Kinder- und Jugendförderung','Soziale Einrichtungen','Bildung','Gesundheitsförderung','Umweltschutz','Tierschutz','Gemeinnütziger Sport'].map((purpose,i)=>purpose+' · '+['Spielinseln','Brückenhof','Buchlicht','Gesundpfad','Waldmorgen','Pfotenhafen','Teamwiese'][i]+' (fiktiv)');
+export const courses=['Trainingssteuerung','Taktik','Spielanalyse','Mannschaftsführung','Nachwuchsförderung','Medienkompetenz','Sportpsychologie','Internationale Fortbildung','Vereinsmanagement'];
+export const topics=['Belastung planen','Spielsysteme vergleichen','Partien auswerten','Konflikte moderieren','Talente begleiten','Interviews üben','Druck bewältigen','Trainerpraxis im Ausland','Vereinsabläufe verstehen'];
+export const languages=['Deutsch','Englisch','Spanisch','Französisch','Italienisch','Portugiesisch','Niederländisch'];
+export const levels=['Keine Kenntnisse','Grundkenntnisse','Fortgeschritten','Fließend'];
+export const partners=['Sportbekleidung','Fahrzeuge','Luxusuhren','Versicherungen','Technologie','Freizeit','Fitness','Fruchtsäfte','Tourismus'].map((sector,i)=>({sector,name:['Flankengarn','Kurvenwind','Taktgold','Polarisbogen','Linsenfunke','Wegfest','Kraftquellum','Fruchtkurve','Reisefeld'][i]}));
+const unique=(rows,key)=>new Set(rows.map(a=>a[key])).size===rows.length;
+function validCareer(p){
+ return bounded(p.sponsors,3)&&p.sponsors.every(s=>s&&partners[s.index]&&positive(s.amount)&&date(s.start)&&date(s.next)&&date(s.end)&&s.next<=s.end&&(!s.renewal||positive(s.renewal.amount)&&date(s.renewal.end)&&s.renewal.end>s.end))&&unique(p.sponsors,'index')&&
+ bounded(p.courses,2)&&bounded(p.completed,30)&&[...p.courses,...p.completed].every(c=>c&&positive(c.cost)&&date(c.due)&&date(c.start)&&['language','course'].includes(c.op)&&typeof c.label==='string')&&unique(p.courses,'op')&&
+ p.levels&&Object.values(p.levels).every(v=>valid(v)&&v<=3)&&p.declined&&p.badges&&
+ [p.declined,p.badges,p.levels].every(m=>typeof m==='object'&&!Array.isArray(m))&&
+ [...p.gifts,...p.closed,...p.news,...p.trades].every(r=>r&&typeof r==='object')&&
+ (!p.retired||p.retired===p.retiredAt);
+}
+export function study(p,op,index,d){
+ const lang=op==='language',level=lang?(p.levels[index]||0):0;
+ const name=(lang?languages:courses)[index];
+ if(!name||level>=3||p.completed.some(c=>c.op===op&&c.index===index&&c.level===level))return null;
+ const days=lang?[42,84,126][level]:28+index*7;
+ const cost=lang?[450,900,1650][level]:600+index*350;
+ const required=!lang&&index===7&&!p.completed.some(c=>c.op==='course'&&c.index===0);
+ return {op,index,level,label:name+(lang?' · '+levels[level+1]:''),days,cost,start:d,due:iso(day(d)+days),required};
+}
+export function sponsorship(w,i,profile,years=1,demand=1){
+ const p=w.personal,current=p.sponsors.find(s=>s.index===i),partner=partners[i];
+ if(!partner||current?.renewal||(!current&&p.sponsors.length>=3)||p.declined[i]===w.cursor.slice(0,7))return null;
+ const start=current?.end||w.cursor,end=plus(start,years*12);
+ const base=Math.round((120+profile.rep**2*.45)*(1+i*.025)/10)*10;
+ return {index:i,start,end,amount:Math.round(base*demand),years,demand,renew:!!current,
+  accepted:profile.score(demand,years)>=1/(1+(profile.rep+i*11)%16/100)};
+}
+function careerQuote(w,q,profile,spend){
+ const {op,index:i,amount}=q,p=w.personal;
+ requireValue(valid(i));
+ if(op==='donate'){
+  requireValue(charities[i]);spend(amount);return {amount,label:charities[i]};
+ }
+ if(op==='course'||op==='language'){
+  const c=study(p,op,i,w.cursor);
+  requireValue(c&&!c.required&&!p.courses.some(a=>a.op===op),'Kurs nicht verfügbar.');
+  spend(c.cost);return c;
+ }
+ requireValue(['partner','decline'].includes(op)&&[1,2,3].includes(q.years)&&profile.steps.some(s=>s.value===q.demand));
+ const a=sponsorship(w,i,profile,q.years,q.demand);
+ requireValue(a);return a;
+}
+function careerDeal(p,q,a,book){
+ if(q.op==='donate'){
+  book('Spende',a.label,-a.amount);p.donations+=a.amount;
+  retain(p.gifts,{...a,date:q.date},80);return 'Gespendet · '+a.label;
+ }
+ if(q.op==='course'||q.op==='language'){
+  book('Bildung',a.label,-a.cost);p.courses.push(a);return 'Gebucht · '+a.label;
+ }
+ if(q.op==='decline'){p.declined[a.index]=q.date.slice(0,7);return true}
+ if(!a.accepted)return false;
+ if(a.renew)p.sponsors.find(s=>s.index===a.index).renewal=a;
+ else p.sponsors.push({...a,next:plus(a.start,1),months:0});
+ return partners[a.index].name+' · Vertrag bis '+a.end;
+}
+function careerDay(p,d,book,announce){
+ for(const a of p.courses.filter(c=>c.due===d)){
+  p.completed.push(a);if(a.op==='language')p.levels[a.index]=a.level+1;
+  announce('Abschluss',a.label,d);
+ }
+ p.courses=p.courses.filter(c=>c.due!==d);
+ for(const a of p.sponsors){
+  const name=partners[a.index].name;
+  if(!a.renewal&&day(a.end)-day(d)===30)announce('Persönlicher Sponsor',name+' · noch 30 Tage',d);
+  if(a.next!==d)continue;
+  book('Werbung',name,a.amount);p.paid+=a.amount;
+  a.next=plus(a.start,++a.months+1);
+  if(d===a.end&&a.renewal){
+   const next=a.renewal;delete a.renewal;
+   Object.assign(a,next,{next:plus(d,1),months:0});
+  }
+ }
+ p.sponsors=p.sponsors.filter(s=>s.end>d);
+}
+export function milestones(g,total){
+ const c=g.career,w=c.wallet,p=w.personal,stations=c.stations||[],titles=c.titles||[];
+ const count=k=>stations.reduce((sum,s)=>sum+(s[k]||0),0);
+ const title=types=>titles.some(t=>types.includes(t.type));
+ return [['contract','Erster Trainervertrag',!!g.coach],['win','Erster Sieg',count('w')],
+ ...[100,250,500,1000].map(n=>['games'+n,n+' Vereinsspiele',count('games'),n]),
+ ['promo','Erster Aufstieg',title(['promo'])||stations.some(s=>s.seasons?.some(r=>r.promoted))],
+ ['league','Erste Meisterschaft',title(['league'])],['cup','Erster Pokalsieg',title(['national'])],
+ ['uefa','Internationaler Titel',title(['cl','el','ecl','ucl','uel','uecl','em','wm'])],
+ ['nation','EM oder WM gewonnen',title(['em','wm'])],
+ ['study','Erster Lehrgang',p.completed.some(a=>a.op==='course')],['lang','Erste Sprachstufe',Object.keys(p.levels).length],
+ ...[0,1].map(i=>['asset'+i,i?'Erstes Fahrzeug':'Erste Immobilie',w.assets.some(a=>a.group===i)||w.journal.some(r=>r.type===(i?'Fahrzeuge':'Immobilien')&&r.delta<0)]),
+ ['bank','Erstes Festgeld',p.deposits.length+p.closed.length],['shares','Erste Aktie',p.stocks.some(s=>s.qty)||p.trades.length],
+ ['ad','Erster Werbevertrag',p.sponsors.length||p.paid],['help','Erste Vereinshilfe',w.support],['gift','Erste Spende',p.donations],
+ ...[1,10,100].map(n=>['million'+n,n+' Mio. € Vermögen',total,n*1000000])];
+}
+export function mark(g,total,historical=false){
+ const w=g.career.wallet,p=w.personal;
+ for(const [key,,value,goal=1] of milestones(g,total))if(Number(value)>=goal&&!p.badges[key])p.badges[key]=historical?'Bestand · Datum unbekannt':w.cursor;
+}
