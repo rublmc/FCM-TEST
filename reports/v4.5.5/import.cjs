@@ -19,7 +19,7 @@ for(const [file,version] of [[process.env.V2,'2.0.0'],[process.env.V21,'2.1.0']]
  console.log(e,info);assert.deepEqual(info,[version,362,'s242',true]);
 }
 await p.evaluate(async()=>{window.api=await import('./kernel.js')});
-if(e==='webkit'){await p.route('http://**',r=>r.abort());assert(await p.evaluate(()=>fetch('./blocked').then(()=>false,()=>true)))}else await p.context().setOffline(true);
+if(e==='webkit'){await p.route(/^http:/,r=>r.abort());assert(await p.evaluate(()=>fetch('./blocked').then(()=>false,()=>true)))}else await p.context().setOffline(true);
 await p.evaluate(()=>{document.body.onclick=()=>{const sound=api.PackageStore.get('sound').data.sounds.find(s=>s.id==='s242');window.m=new Audio(api.PackageStore.url('sound',sound.file));m.play().catch(err=>window.failed=err.name)}});
 await p.mouse.click(10,10);await p.waitForFunction(()=>window.failed||window.m?.currentTime>.15,null,{timeout:15000});
 assert.equal(await p.evaluate(()=>window.failed),undefined);console.log('offline MP3 OK')

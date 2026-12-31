@@ -1,3 +1,9 @@
+# TEST-Kandidat 4.5.5 / 4505 · dev/v4.5.5 · 31.12.2026
+Programm fd57b580fe86ca7257bff2671ac99b09552fcfd9 ab dce0479. [Sound und Changelog](reports/v4.5.5/SOUND.md), [Tests und Befehle](reports/v4.5.5/TESTBERICHT.md). A–M technisch teilweise umgesetzt. Private ZIP und CSV separat, keine bestätigten neuen Sprachmappings. MP3-Import, Schutz und Wiedergabe in beiden Engines bestanden. Offener WebKit-WAV-Fallback, Hörprüfung und physisches iPhone. Vor Fortsetzung Veröffentlichungsstand unter reports/v4.5.5 prüfen. Nächster fachlicher Schritt ist die lokale Hörprüfung vor jeder Aktivierung. Keine LIVE-Arbeit.
+Ponytail AGENTS unverändert. Node 24.22.3, Playwright 1.57.0, Chromium 156, WebKit 2227, FFmpeg 7.1.5, Python 3, Gitleaks 8.30.1. Keine Neuinstallation. Kein fremder Skill, keine neue visuelle Performancefrage, daher kein SkillSpector oder Lighthouse. Browserdiagnose über Playwright, kein zusätzlicher DevTools-Dienst.
+
+## Historie
+
 # TEST 4.5.5 · 4505 · dev/v4.5.5 · 31.12.2026
 Ab dce0479, Sound-Routing und private Analyse begonnen. Siehe reports/v4.5.5. Weiter mit Nachweisen, Archiv und TEST. Keine LIVE-Arbeiten.
 

@@ -1,3 +1,6 @@
+## TEST 4.5.5 · Build 4505
+Soundauswahl und Qualitätssicherung, siehe reports/v4.5.5/SOUND.md. Persönliche Hörprüfung ausstehend. LIVE gesperrt.
+
 ## TEST 4.5.4 · 4504 · 30.12.2026
 A–D für Bedienung, Ticker, Positionseignung und Performance in c567de1. [Stand](reports/v4.5.4/VEROEFFENTLICHUNG.md). Nächster Schritt persönliche iPhone-Prüfung. Keine LIVE-Freigabe. Individuelle 3D-Stadien bleiben Konzept ohne Entwicklungsauftrag.
 
