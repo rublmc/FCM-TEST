@@ -1,3 +1,10 @@
+# TEST 4.6.0 / Build 4600 · dev/v4.6.0 · 31.12.2026
+Basis 53de057, Vertragsprüfung 1b75e32, Privatleben 2bc50f3, geprüfter Code 5e37375. [Veröffentlichungsstand, Download und Prüfsumme](https://github.com/rublmc/FCM-TEST/blob/dev/v4.6.0/reports/v4.6.0/VEROEFFENTLICHUNG.md) separat führen, damit die Übergabe im Archiv bytegleich bleibt. [Auftrag](reports/v4.6.0/AUFTRAG.md) · [Fortschritt](reports/v4.6.0/FORTSCHRITT.md) · [Prüfbericht und Reproduktion](reports/v4.6.0/TESTBERICHT.md) · [Kontomodell](reports/v4.6.0/PRIVATVERMOEGEN.md) · [Messwerte](reports/v4.6.0/PERFORMANCE.md).
+4.5.6 integriert. Personal über bestehende Verhandlung. Spieler und Sponsoren ab gültigem Vertragsende, renewal getrennt. Privatkonto ab Einführung ohne Nachzahlung, Kalender in kernel.js → wealth.js, kein zweiter Gehaltsabzug. Freie Vereinshilfe, keine Mittelbindung, neuen historischen Stand nicht überschreiben. Keine persönlichen Bonusansprüche im Vertragsmodell.
+Node 24.22.3, Playwright 1.57.0, Chromium 156, WebKit 2227, Lighthouse 13.9.1/CDP, Gitleaks 8.30.1, vorhandene AGENTS-Regeln. SkillSpector entfällt ohne Fremdskills. Vertrag, Markt, lokale Migration, Offline, Update, Saisonwechsel und Mehrfenstersperre bestanden. WebKit-Verkaufsdialog und Import Sound 2.1 nach Korrektur erfolgreich. Navigation unter Last auffällig. Keine physische iPhone-Abnahme. Kein persönlicher Spielstand getestet.
+Wiedereinstieg zuerst VEROEFFENTLICHUNG.md und Remote-HEAD prüfen. Falls noch offen, Archiv mit python3 reports/v4.6.0/archive.py 4.6.0 prüfen und isoliertes test-v4600 auf TEST main verifizieren. Danach persönliche Prüfung durch Michi mit Spielstandkopie. Keine Wiederholung der Gesamtmatrix. Kein LIVE, keine Folgeversion ohne Auftrag.
+
+## Historische Zwischenstände, durch obigen Stand abgelöst
 # TEST 4.6.0 / 4600 · dev/v4.6.0 · Phase 2
 Verträge 1b75e32. [Konto und Regeln](reports/v4.6.0/PRIVATVERMOEGEN.md), [Stand](reports/v4.6.0/FORTSCHRITT.md). Weiter mit Browserprüfung von Verkauf, Update, Saisonwechsel, Sicherheit und Archiv. LIVE gesperrt.
 
