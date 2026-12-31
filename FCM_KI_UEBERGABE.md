@@ -1,3 +1,6 @@
+# In Arbeit · TEST 4.7.0 / 4700 · dev/v4.7.0
+Ab 14c29cc. [Stand](reports/v4.7.0/FORTSCHRITT.md). A–E Rechenkern, weiter mit Karriere und Anzeige. Noch kein Archiv oder Deployment. LIVE gesperrt.
+
 # TEST 4.6.0 / Build 4600 · dev/v4.6.0 · 31.12.2026
 Basis 53de057, Vertragsprüfung 1b75e32, Privatleben 2bc50f3, geprüfter Code 5e37375. [Veröffentlichungsstand, Download und Prüfsumme](https://github.com/rublmc/FCM-TEST/blob/dev/v4.6.0/reports/v4.6.0/VEROEFFENTLICHUNG.md) separat führen, damit die Übergabe im Archiv bytegleich bleibt. [Auftrag](reports/v4.6.0/AUFTRAG.md) · [Fortschritt](reports/v4.6.0/FORTSCHRITT.md) · [Prüfbericht und Reproduktion](reports/v4.6.0/TESTBERICHT.md) · [Kontomodell](reports/v4.6.0/PRIVATVERMOEGEN.md) · [Messwerte](reports/v4.6.0/PERFORMANCE.md).
 4.5.6 integriert. Personal über bestehende Verhandlung. Spieler und Sponsoren ab gültigem Vertragsende, renewal getrennt. Privatkonto ab Einführung ohne Nachzahlung, Kalender in kernel.js → wealth.js, kein zweiter Gehaltsabzug. Freie Vereinshilfe, keine Mittelbindung, neuen historischen Stand nicht überschreiben. Keine persönlichen Bonusansprüche im Vertragsmodell.
