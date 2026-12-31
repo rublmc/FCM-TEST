@@ -1,5 +1,10 @@
 ## TEST 4.7.0 · Build 4700 · dev/v4.7.0
-Ab 14c29cc, Rechenkern d3ed94e. [Fortschritt](reports/v4.7.0/FORTSCHRITT.md). A–N und P–Q integriert. Nächster Schritt Browserabschluss und Performance. Noch keine Freigabe.
+Basis 14c29cc, Investitionen d3ed94e, Karriere und Navigation 7e885f8, geprüfter Spielcode 22f4e7d. [Aktueller Archiv-, Download- und HTTPS-Status](https://github.com/rublmc/FCM-TEST/blob/dev/v4.7.0/reports/v4.7.0/VEROEFFENTLICHUNG.md). [Regeln und Datenmodell](reports/v4.7.0/TECHNIK.md) · [Prüfung](reports/v4.7.0/TESTBERICHT.md) · [Messwerte](reports/v4.7.0/PERFORMANCE.md) · [Wiedereinstieg](reports/v4.7.0/UEBERGABE.md).
+
+A–T lokal integriert und gezielt geprüft. Gemeinsames Karriere-Wallet, separate deterministische Wochenkurse, bestätigte Anlagen, Dividenden und persönliche Verträge. Sprachen und Bildung ohne Spielbonus. Doppelt bestätigter Ruhestand sperrt Spielbetrieb. Keine Umstellung der Vereinsbalance. Drei private Zehnjahresprofile, Chromium/WebKit mit 320 bis 1280 px, 4600-Migration, JSON, Monats- und Saisonübergang, Fenster- und Updateprüfung bestanden. Keine echte iPhone-Prüfung. WebKit-Klick zunächst Zeitlimit, danach bestanden. Keine allgemeine Beschleunigung belegt. Sechs lokale Schnellaktionen je Installation, Einstellungen anderer TEST-Pfade bleiben getrennt.
+
+Node 24.22.3, Playwright 1.57.0, Chromium 156, WebKit 2227, Lighthouse 13.9.1 über lokales CDP, Gitleaks 8.30.1 redigiert ohne Fund, Python 3. Bestehende Ponytail-Regeln, keine Neuinstallation, keine Hooks. Kein Fremdskill, daher kein SkillSpector. Keine privaten Daten im Archiv. Nächster Schritt zuerst Veröffentlichungsbericht auf GitHub prüfen, nur ausstehende Archiv- und HTTPS-Kontrollen fortsetzen. Danach persönliche Abnahme durch Michi. LIVE gesperrt.
+
 Neue Module immer auf Eignung als Schnellaktion prüfen und ausdrücklich über quickRegistry in routes.js registrieren. Keine Buchungs- oder Abschlussaktion aufnehmen.
 
 4.5.5 Sound, 4.5.6 Vertragsverwaltung in 4.6.0 mit Privatkonto, Privatbesitz und Vereinshilfe integriert. 4.6.1 zurückgestellt, Schnellaktionen und Performance in 4.7.0 mit Anlagen und Karriereentwicklung. 5.0.0 Online-Multiplayer bleibt zurückgestellt.
