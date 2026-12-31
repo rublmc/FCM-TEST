@@ -17,7 +17,7 @@ Neutrale Daten, Linux, kein physisches iPhone. Die beiden angenommenen Reservier
 - Erstlauf update erkannte fehlende 4.5.5-Kompatibilität für Sound 2.1. In kernel.js explizit ergänzt. Paket unverändert.
 
 ## Grenzen
-Keine persönliche Karriere, kein echter iPhone-Test, keine vollständigen Langzeit-, Sound- oder Balanceprüfungen. Keine isolierte Messung aller möglichen Vertragsfilter, sämtlicher Ablehnungsdialoge, Saisonwechsel mit Vereinswechsel oder zweier gleichzeitig bestätigter Spenden. Bestehende Mehrfenstersperre am echten Vertragsfall geprüft. Keine Tests privater Kredite oder zweckgebundener Mittel, da nicht implementiert.
+Keine persönliche Karriere, kein echter iPhone-Test, keine vollständigen Langzeit-, Sound- oder Balanceprüfungen. Keine isolierte Messung aller möglichen Vertragsfilter, sämtlicher Ablehnungsdialoge, Saisonwechsel mit Vereinswechsel. Bestehende Mehrfenstersperre am echten Vertragsfall und an der Vereinshilfe geprüft. Keine Tests privater Kredite oder zweckgebundener Mittel, da nicht implementiert.
 
 ## Wiederholung
 Ab Projektstamm beide Kandidaten als test-v4505 und test-v4600 über isolierten localhost:8460 bereitstellen. QA_BASE=http://127.0.0.1:8460/ und BASE=http://127.0.0.1:8460/test-v4600/ exportieren. PW optional absoluter Playwright-Modulpfad, WK ggf. pw_run.sh mit passenden lokalen Bibliotheken. STADIUM und SOUND nur außerhalb des Repos auf autorisierte Kopien setzen.
@@ -36,3 +36,9 @@ node "$R/perf.cjs"
 
 ## Abschluss der lokalen Prüfungen
 Beide Engines nach Korrektur im Update-Test erfolgreich. Neutrale Datenbank und Grafik, lokal bereitgestelltes Soundpaket 2.1 und Stadionpaket 2.0. Paketbestand, Spielstand, manuelle Suche, Offline-Reparatur, falsche Prüfsumme, erzwungener Schreibfehler, weiteres Fenster, erfolgreiche Aktivierung und Offline-Neustart. Gezielter Saisonwechsel mit dem 4504-Runner von 2026/27 nach 2027/28, zwei Vermögensperioden und Gehalt, nach Öffnen weiter 2027/28. Gitleaks-Verzeichnisscans für Programm und Berichte ohne Treffer.
+
+roundtrip.cjs Chromium mit gefülltem Konto, drei Käufen und 50.000 € Vereinsunterstützung. Der JSON-Export wurde als eigener Slot importiert und geöffnet. Der gesamte wallet-Datensatz inklusive Besitz und Kontoauszug war identisch.
+
+windows.cjs Chromium. Zwei Instanzen derselben Karriere mit 800.000 € Testguthaben. Im ersten Versuch wies der ältere Tab die erste Zahlung bereits zurück, da Öffnen des zweiten Fensters eine neue Slotrevision speicherte. Korrekte Testreihenfolge anschließend wie im Vertragsrunner. Neueste Instanz 500.000 € Unterstützung gespeichert, veraltete Instanz abgewiesen. Drittes Fenster bestätigte 300.000 € privat, Vereinsbudget +500.000 €, genau eine Kontoauszugszeile und eine Vereinseinnahme. Keine Änderung der Speicherlogik.
+
+Codeabgleich Vertrag. team.js sortiert nach contract, formatiert Übersicht und Profil mit contractTerm. projectClubPlayer übernimmt contractUntil für den Transferbereich. Der Transfermarkt filtert fremde Spieler anhand des maximalen Endjahrs. Die verfügbare Jahresauswahl dort bleibt auf Saisonende bis +3 begrenzt. Keine neue maximale Gesamtlaufzeit für Spieler eingeführt.
