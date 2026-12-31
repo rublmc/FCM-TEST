@@ -11,7 +11,8 @@ await p.goto('http://127.0.0.1:8460/test-v4600/');await p.waitForSelector('[data
 await p.evaluate(()=>document.body.insertAdjacentHTML('beforeend','<input type=file id=pack>'));
 await p.setInputFiles('#pack','fixtures/v2.3.0/neutral-database.zip');
 await p.evaluate(async()=>{
- await core.install(document.querySelector('#pack').files[0],'database');
+ await core.install(document.querySelector('#pack').files[0],'database');document.querySelector('#pack').remove();
+ let seed=4600;Math.random=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
  const d=core.prepare(0);await d.create('Test',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);
  window.ok=(x,m)=>{if(!x)throw Error(m)};
  window.offer=(fields={},res=.01)=>{
@@ -95,9 +96,16 @@ console.log(await p.evaluate(()=>{
 }));
 await go('home');await go('market/Personal');await shot('03');
 console.log(await p.evaluate(()=>{
+ const emp=g().staff.cook,old=JSON.stringify(emp);c.decide('staff-renew','cook');
+ for(let i=0;i<3&&n().status==='open';i++)offer({},1000);
+ ok(n().status==='aborted'&&JSON.stringify(emp)===old,'staff rejection');c.decide('cancel');
  const end=y(),p=team()[0];p.age=27;p.loanFrom=null;p.pendingMove=null;
+ for(const key of ['pendingMove','loanFrom']){
+ p[key]='other';let refused=false;try{c.decide('contract',p.id)}catch{refused=true}
+ ok(refused,key);p[key]=null}
  for(const left of [0,1,2]){
  p.contractUntil=end+left;c.decide('contract',p.id);const before=club().budget;
+ ok(c.negotiation().form[0].options[1][1].includes(String(end+left+2)),'preview');
  offer({'nego-years':2,'nego-bonus':250000});
  ok(p.contractUntil===end+left+2&&before-club().budget===250000,'player '+n().status)}
  p.age=35;c.decide('contract',p.id);ok(c.negotiation().form[0].options.length===2,'age');
@@ -115,8 +123,15 @@ console.log(await p.evaluate(async()=>{
  await core.save();await core.open(core.current);
  settle(end,false);ok(amount()===old,'early');settle(end+1,false);settle(end+1,false);
  ok(amount()===old+dues&&c.sponsors().slots.every(r=>!r.deal.renewal&&r.deal.untilYear===end+3),'payment '+[amount(),old,dues]);
+ const pay=g().coach.salary,until=g().coach.untilYear;c.decide('coach');
+ if(n()?.status==='open'){offer({},1000);ok(g().coach.salary===pay&&g().coach.untilYear===until,'coach failure')}
  c.decide('staff-fire','cook');ok(!g().staff.cook,'fire');return {dues}
 }));
-assert.deepEqual(errors,[]);
+await p.evaluate(()=>{window.showSaveFilePicker=undefined});
+const download=p.waitForEvent('download');
+const before=await p.evaluate(async()=>{await core.save();const w=JSON.stringify(g().career.wallet);ok(await core.export(core.current,()=>true),'export');return w});
+const raw=fs.readFileSync(await(await download).path(),'utf8');
+assert.equal(await p.evaluate(async raw=>{const id=await core.import(new File([raw],'Neutral.json'));ok(id&&id!==core.current,'copy');await core.open(id);return JSON.stringify(g().career.wallet)},raw),before);
+console.log('JSON OK');assert.deepEqual(errors,[]);
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

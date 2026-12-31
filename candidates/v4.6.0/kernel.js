@@ -4127,7 +4127,7 @@ const PackageStore = (() => {
             'Manifest fehlt oder ist ungültig.');
         const type = manifest.packageType;
         requireValue(!expected || expected === type, 'Dieser Pakettyp passt hier nicht.');
-        const currentCompatibility=compatible(manifest.compatibleGameVersions)||
+        const currentCompatibility=compatible(manifest.compatibleGameVersions)||compatible(manifest.compatibleGameVersions,'4.5.5')||
             (type==='stadiums'&&['4.2.3','4.2.1','4.2.0'].some(version=>compatible(manifest.compatibleGameVersions,version)));
         const previousVersions=['4.3.0','4.2.3','4.2.1','4.2.0','4.1.1','4.0.2','4.0.1','4.0.0','3.6.3','3.6.2','3.6.1','3.6.0','3.5.0',
             '3.4.0','3.3.0','3.2.0','3.1.0','2.3.3','2.3.2','2.3.1','2.3.0','2.2.1','2.2.0','2.1.0'];
@@ -24005,7 +24005,7 @@ function sponsorAction(action,slot,id){
     if(action==='terminate'){
         if(!deal)return;
         const penalty=getSponsorTerminationPenalty(slot);
-        if(!confirm(`Vertrag mit ${deal.name} bis ${deal.untilYear} kündigen? Vertragsstrafe: ${formatMoneyShort(penalty)}.`))return;
+        if(!confirm(`Vertrag mit ${deal.name} bis ${deal.renewal?.untilYear??deal.untilYear} kündigen? Vertragsstrafe: ${formatMoneyShort(penalty)}.`))return;
         bookMoney('sponsors',-penalty);
         s[slot]=null;
         noteManagerAction('sponsors');

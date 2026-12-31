@@ -1,3 +1,6 @@
+## TEST 4.6.0 · Build 4600
+4.5.5 Sound überarbeitet. 4.5.6 Vertragsverwaltung in [4.6.0](reports/v4.6.0/CHANGELOG.md) integriert. Privatvermögen, Privatleben und Vereinsunterstützung. 4.7.0 Investitionen und persönliche Karriereerweiterungen nur geplant. 5.0.0 Online-Multiplayer zurückgestellt. Keine LIVE-Freigabe.
+
 ## TEST 4.5.5 · Build 4505
 Soundauswahl und Qualitätssicherung, siehe reports/v4.5.5/SOUND.md. Persönliche Hörprüfung ausstehend. LIVE gesperrt.
 
