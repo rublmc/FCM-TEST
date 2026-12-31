@@ -1,0 +1,1 @@
+31.12.2026 · Basis dce0479, dev/v4.5.5 frei. A 362 Originaldateien analysiert. B–E Routing und Historie angepasst. F–I bestehende Schutzregeln überprüft, s242 vor allgemeiner Deduplizierung schützen. J separates privates ZIP erzeugt. K–M Import, Browser und Vorschau in Prüfung. Keine LIVE-Arbeit.
