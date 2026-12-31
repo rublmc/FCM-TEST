@@ -22,8 +22,8 @@ const navItem=([id,label],active)=>`<a href="#${id}" ${active?'aria-current="pag
 const menu=()=>groups.map(([label,ids])=>`<section class="menu-group"><h3>${label}</h3><div>${ids.map(id=>link(name(id),id,{icon:symbol(id)})).join('')}</div></section>`).join('');
 const brand=`<a class="brand" href="#start">FC MANAGER <em>27</em><small>TEST · 4.7.0</small></a>`;
 const defaults=['squad','tactics','training','market','academy/Scouting','stadium'];
-function shortcuts(edit=false){
-  const choices=quickRegistry(),saved=core.profile().shortcuts,ids=[];
+function shortcuts(edit=false,settings=core.profile()){
+  const choices=quickRegistry(),saved=Array.isArray(settings.shortcuts)?settings.shortcuts:[],ids=[];
   for(let i=0;i<6;i++){
     const v=saved?.[i];
     ids.push(Object.hasOwn(choices,v)&&!ids.includes(v)?v:defaults.find(k=>!ids.includes(k)&&!saved?.slice?.(i+1).includes(k))||defaults.find(k=>!ids.includes(k)));
@@ -64,7 +64,7 @@ function visit(){
     if(trail.size>50)trail.delete(trail.keys().next().value);
     history.replaceState({fcm:serial},'');
   }
-  render(true);
+  render(true,context);
   if(entry.expanded){
     document.querySelectorAll('#content details').forEach((d,i)=>{if(i<entry.expanded.length)d.open=entry.expanded[i]});
     scrollTo(0,entry.y);
@@ -94,18 +94,19 @@ function renderContent(snapshot) {
     if(title)document.querySelector('#content').insertAdjacentHTML('afterbegin','<section class="panel panel-body"><p>'+escape(title.name)+'</p>'+btn('Weiter','match-celebrate')+'</section>');
   }
 }
-function render(scroll=false) {
+function render(scroll=false,header) {
   if(core.retired&&route!=='start'){
-    app.innerHTML='<main id="main"><div id="content">'+personalPage('Trainerprofil')+'</div></main>';
+    app.innerHTML='<main class="frame" style="grid-column:1/-1" id="main"><div id="content">'+personalPage('Trainerprofil')+'</div></main>';
     if(scroll)scrollTo(0,0);
     return;
   }
-  const snapshot=['home','office'].includes(route)?core.snapshot():core.header();
+  const snapshot=['home','office'].includes(route)?core.snapshot():(header??core.header());
   const initial=!app.firstChild;
   const oldY=window.scrollY;
   const active=primaryGroup[route]||route;
   document.title=`${name(route)} · FC Manager 27`;
-  document.documentElement.dataset.compact=String(core.profile().dashboard?.compact===true);
+  const settings=core.profile();
+  document.documentElement.dataset.compact=String(settings.dashboard?.compact===true);
   app.dataset.route=route;
   app.innerHTML=`
     <aside class="rail">${brand}${groups.map(([label,ids])=>`<nav aria-label="${label}"><h2>${label}</h2>${ids.map(id=>navItem([id,name(id)],id===route)).join('')}</nav>`).join('')}</aside>
@@ -121,7 +122,7 @@ function render(scroll=false) {
   if(route==='club'){core.releaseStadiumPhoto();document.querySelector('#content').innerHTML=menu();}
   else renderContent(snapshot);
   if(core.current&&!['start','live','interview','career-block'].includes(route)&&!matchOps.livePhase()&&!matchOps.nationalFixture())
-    document.querySelector('#content').insertAdjacentHTML('afterend',shortcuts());
+    document.querySelector('#content').insertAdjacentHTML('afterend',shortcuts(false,settings));
   if(scroll||initial)window.scrollTo(0,0);else window.scrollTo(0,oldY);
 }
 function show(title,contents) {

@@ -38,17 +38,17 @@ export function initialize(w){
  expenses:w.history.reduce((a,h)=>a+h.spending,0),donations:0,gifts:[],sponsors:[],declined:{},paid:0,
  courses:[],completed:[],levels:{},badges:{},retired:null};
 }
-export function validate(p){
+export function validate(p,cursor){
  if(p===undefined)return true;
- return !!p&&date(p.week)&&date(p.started)&&valid(p.seed)&&p.seed<=4294967295&&(!p.retired||date(p.retired))&&
+ return !!p&&date(cursor)&&p.started<=p.week&&p.week<=cursor&&day(cursor)-day(p.week)<7&&date(p.week)&&date(p.started)&&valid(p.seed)&&p.seed<=4294967295&&(p.retired===null||p.retired===cursor)&&
  [p.interest,p.dividends,p.fees,p.expenses,p.donations,p.paid].every(valid)&&Number.isSafeInteger(p.realized)&&
  bounded(p.stocks,firms.length)&&p.stocks.length===firms.length&&p.stocks.every(s=>s&&positive(s.price)&&positive(s.yearOpen)&&valid(s.qty)&&valid(s.cost)&&!!s.qty===!!s.cost&&valid(s.qty*s.price)&&bounded(s.history,156)&&s.history.every(positive))&&
- Array.isArray(p.deposits)&&p.deposits.every(a=>a&&positive(a.amount)&&date(a.start)&&date(a.due)&&a.due===plus(a.start,a.months)&&terms.some(([m,r])=>a.months===m&&a.rate===r)&&a.interest===interest(a.amount,a.months,a.rate))&&
+ Array.isArray(p.deposits)&&p.deposits.every(a=>a&&valid(a.id)&&positive(a.amount)&&date(a.start)&&a.start<=cursor&&date(a.due)&&a.due>cursor&&terms.some(([m,r])=>a.months===m&&a.rate===r)&&a.due===plus(a.start,a.months)&&a.interest===interest(a.amount,a.months,a.rate))&&
  new Set(p.deposits.map(a=>a.id)).size===p.deposits.length&&
- bounded(p.divs,24)&&p.divs.every(a=>a&&date(a.due)&&positive(a.qty)&&positive(a.each)&&firms[a.index]&&positive(a.qty*a.each))&&
+ bounded(p.divs,24)&&p.divs.every(a=>a&&date(a.due)&&a.due>cursor&&date(a.record)&&day(a.due)-day(a.record)===8&&positive(a.qty)&&positive(a.each)&&firms[a.index]&&positive(a.qty*a.each))&&
  new Set(p.divs.map(a=>a.index)).size===p.divs.length&&
- bounded(p.trades,120)&&bounded(p.closed,60)&&bounded(p.news,8)&&bounded(p.gifts,80)&&
- valid(capital(p))&&valid(portfolio(p).cost)&&validCareer(p);
+ bounded(p.trades,120)&&bounded(p.closed,60)&&bounded(p.news,8)&&p.news.every(n=>n&&valid(n.index)&&firms[n.index])&&bounded(p.gifts,80)&&
+ valid(capital(p))&&valid(portfolio(p).cost)&&validCareer(p,cursor);
 }
 function market(p,date){
  const draw=()=>{p.seed=(Math.imul(1664525,p.seed)+1013904223)>>>0;return p.seed/4294967296};
@@ -108,6 +108,7 @@ export function advance(w,until,entry,announce){
 const interest=(amount,m,r)=>Math.round(amount*m*r/1200);
 export function quote(w,q,profile){
  const p=w.personal,{op,index:i,amount}=q,d=w.cursor;
+ requireValue(valid(i));
  const spend=v=>requireValue(positive(v)&&v<=w.cash&&!w.debt,'Nicht genügend frei verfügbares Guthaben.');
  if(op==='deposit'){
   const option=terms[i];requireValue(option&&positive(amount));spend(amount);
@@ -153,9 +154,9 @@ export const languages=['Deutsch','Englisch','Spanisch','Französisch','Italieni
 export const levels=['Keine Kenntnisse','Grundkenntnisse','Fortgeschritten','Fließend'];
 export const partners=['Sportbekleidung','Fahrzeuge','Luxusuhren','Versicherungen','Technologie','Freizeit','Fitness','Fruchtsäfte','Tourismus'].map((sector,i)=>({sector,name:['Flankengarn','Kurvenwind','Taktgold','Polarisbogen','Linsenfunke','Wegfest','Kraftquellum','Fruchtkurve','Reisefeld'][i]}));
 const unique=(rows,key)=>new Set(rows.map(a=>a[key])).size===rows.length;
-function validCareer(p){
- return bounded(p.sponsors,3)&&p.sponsors.every(s=>s&&partners[s.index]&&positive(s.amount)&&date(s.start)&&date(s.next)&&date(s.end)&&s.next<=s.end&&(!s.renewal||positive(s.renewal.amount)&&date(s.renewal.end)&&s.renewal.end>s.end))&&unique(p.sponsors,'index')&&
- bounded(p.courses,2)&&bounded(p.completed,30)&&[...p.courses,...p.completed].every(c=>c&&positive(c.cost)&&date(c.due)&&date(c.start)&&['language','course'].includes(c.op)&&typeof c.label==='string')&&unique(p.courses,'op')&&
+function validCareer(p,cursor){
+ return bounded(p.sponsors,3)&&p.sponsors.every(s=>s&&valid(s.index)&&s.start<=cursor&&s.next>cursor&&valid(s.months)&&partners[s.index]&&positive(s.amount)&&date(s.start)&&date(s.next)&&date(s.end)&&s.next<=s.end&&(!s.renewal||s.renewal.index===s.index&&s.renewal.start===s.end&&positive(s.renewal.amount)&&date(s.renewal.end)&&s.renewal.end>s.end))&&unique(p.sponsors,'index')&&
+ bounded(p.courses,2)&&p.courses.every(a=>a&&a.start<=cursor&&a.due>cursor)&&bounded(p.completed,30)&&[...p.courses,...p.completed].every(c=>c&&positive(c.cost)&&date(c.due)&&date(c.start)&&['language','course'].includes(c.op)&&typeof c.label==='string')&&unique(p.courses,'op')&&
  p.levels&&Object.values(p.levels).every(v=>valid(v)&&v<=3)&&p.declined&&p.badges&&
  [p.declined,p.badges,p.levels].every(m=>typeof m==='object'&&!Array.isArray(m))&&
  [...p.gifts,...p.closed,...p.news,...p.trades].every(r=>r&&typeof r==='object')&&

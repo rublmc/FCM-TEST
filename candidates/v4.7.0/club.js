@@ -277,7 +277,7 @@ function wealthPage(tab){
         choose('Sortierung','private-order',['Günstig zuerst','Teuer zuerst','Name'],state.order)+
         (list.map(a=>propertyRow(a,false)).join('')||'<p>Keine passenden Angebote.</p>')+'<p>Neue Angebote zum Monatswechsel.</p>',{symbol:'coins'});
   }
-  return panel('Mein Vermögen',items([['Privatkonto',money(w.cash)],...investments(clubOps.personal()),...kinds.map((k,i)=>[k,compact(w.values[i])]),['Offene Kosten',money(w.debt)],['Gesamtvermögen',money(w.net)]])+
+  return panel('Mein Vermögen',items([['Privatkonto',money(w.cash)],...investments(w),...kinds.map((k,i)=>[k,compact(w.values[i])]),['Offene Kosten',money(w.debt)],['Gesamtvermögen',money(w.net)]])+
     '<p>Offene Kosten werden aus den nächsten Einnahmen beglichen.</p>',{symbol:'coins'})+
     panel('Persönliche Finanzen',items([['Jahresgehalt',money(w.annual)],['Monatsgehalt',money(Math.round(w.annual/12))],['Miete pro Monat',money(w.rent)],['Unterhalt pro Monat',money(w.monthly)],
       ['Gehälter bisher',money(w.salary)],['Einnahmen inkl. Verkäufe',money(w.income)],['Vereine unterstützt',money(w.support)]])+

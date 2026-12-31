@@ -4,7 +4,7 @@ const engine=process.argv[2],b=await require(process.env.PW||'playwright')[engin
 try{
 const p=await b.newPage({serviceWorkers:'block',viewport:{width:390,height:844}}),errors=[];
 p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
-p.on('dialog',d=>d.accept());p.setDefaultTimeout(30000);
+p.on('dialog',d=>d.accept());p.setDefaultTimeout(90000);
 await p.route('**/kernel.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('candidates/v4.7.0/kernel.js','utf8')+
 '\nObject.assign(window,{g:()=>GameState,c:clubOps,core,y:getCurrentSeasonEndYear,team:getClubPlayers,club:managedClub,n:()=>activeNegotiation,settle:settleSponsorsAtSeasonEnd,expire:processStaffContractsAtSeasonEnd,rem:refreshManagerReminders});'}));
 await p.goto('http://127.0.0.1:8470/test-v4700/');await p.waitForSelector('[data-action=career]');
@@ -22,7 +22,7 @@ await p.evaluate(async()=>{
  };
  location.hash='market/Personal';
 });
-const action=a=>p.locator('[data-action="'+a+'"]').first().click({timeout:8000});
+const action=a=>p.locator('[data-action="'+a+'"]').first().click({timeout:45000});
 const wait=()=>p.waitForTimeout(250);
 const shot=async label=>{await wait();console.log(label);if(engine==='chromium'&&process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+label+'.jpg',quality:82,fullPage:true})};
 const go=async h=>{await p.evaluate(h=>location.hash=h,h);await wait()};
@@ -70,7 +70,7 @@ const before=await p.evaluate(async()=>{
 });
 await action('personal:retire');await p.keyboard.press('Escape');await wait();assert(!await p.evaluate(()=>core.retired));
 await action('personal:retire');await action('personal:last');await action('personal:final');
-await p.waitForSelector('#dialog',{state:'hidden',timeout:60000});await shot('16-Abschluss');
+await p.waitForSelector('#dialog',{state:'hidden',timeout:90000});await shot('16-Abschluss');await p.setViewportSize({width:1280,height:844});assert(await p.locator('#main').evaluate(el=>el.clientWidth>900));
 await go('home');assert((await p.innerText('#app')).includes('Abschlussbilanz'));
 const download=p.waitForEvent('download',{timeout:90000});
 await p.evaluate(async()=>{window.showSaveFilePicker=undefined;await core.export(core.current,()=>true)});

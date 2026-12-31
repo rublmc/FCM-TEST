@@ -21,7 +21,7 @@ const isoDate=d=>new Date(d).toISOString().slice(0,10);
 const net=w=>w.cash+sum(w.assets,'value')+personal.capital(w.personal)-w.debt;
 export function validWallet(w){
  if(w===undefined)return true;
- return w&&personal.validate(w.personal)&&[w.cash,w.debt,w.income,w.support,w.seq,w.salary].every(valid)&&
+ return w&&personal.validate(w.personal,w.cursor)&&[w.cash,w.debt,w.income,w.support,w.seq,w.salary].every(valid)&&
   typeof w.cursor==='string'&&/^\d{4}-\d\d-\d\d$/.test(w.cursor)&&Number.isFinite(Date.parse(w.cursor))&&
   Number.isFinite(w.pay)&&w.pay>=-.5&&['maintenance','rent'].every(k=>Number.isFinite(w[k])&&w[k]>=0)&&
   ['assets','sold','journal','history'].every(k=>Array.isArray(w[k]))&&

@@ -4794,7 +4794,7 @@ function getCurrentGameDate() {
 function privateMessage(title,text,date){
     const p=GameState.career.wallet.personal;
     p.notice=(p.notice||0)+1;
-    addInbox('💼',title,text,'private',date);
+    addInbox('💼',title,text,'private',date,null,'wallet_'+date+'_'+p.notice);
 }
 function syncGameClock() {
     const newISO = getCurrentGameDate();
@@ -4873,10 +4873,10 @@ const INBOX_DIGESTS = [
     { key: 'wd', icon: '⌛', cat: 'transfer', title: 'Zurückgezogene Angebote', test: (icon, title, cat) => cat === 'transfer' && /^Angebot zurückgezogen/.test(title || '') },
     { key: 'bd', icon: '🎂', cat: 'birthday', title: 'Geburtstage der Woche', test: (icon, title, cat) => cat === 'birthday' }
 ];
-function appendInbox(icon, title, text, cat = 'info', dateISO = null, action = null) {
+function appendInbox(icon, title, text, cat = 'info', dateISO = null, action = null, messageId = null) {
     if (!Array.isArray(GameState.inbox)) GameState.inbox = [];
     const date = dateISO || GameState.meta.currentDate || getCurrentGameDate();
-    const dg = !action && INBOX_DIGESTS.find(d => d.test(icon, title, cat));
+    const dg = !messageId && !action && INBOX_DIGESTS.find(d => d.test(icon, title, cat));
     if (dg) {
         if (dg.setting && typeof getSetting === 'function' && getSetting(dg.setting) === false) return;
         const wk = `${dg.key}:${fromISODate(date).getFullYear()}-${getIsoWeek(fromISODate(date))}`;
@@ -4894,7 +4894,7 @@ function appendInbox(icon, title, text, cat = 'info', dateISO = null, action = n
         return;
     }
     GameState.inbox.unshift({
-        id: `msg_${Date.now()}_${Math.floor(Math.random() * 1e6)}`,
+        id: messageId ?? `msg_${Date.now()}_${Math.floor(Math.random() * 1e6)}`,
         date,
         icon, title, text, cat,
         action,
@@ -23896,11 +23896,12 @@ function privateProfile(){
 export const clubOps={
     personal(){
         const g=GameState,c=g.career,w=c.wallet;
-        return {...this.wealth(),profile:privateProfile(),p:w.personal,date:w.cursor,
+        const view=this.wealth();
+        return {...view,profile:privateProfile(),date:w.cursor,
             manager:g.meta.managerName,coach:g.coach,stations:c.stations,titles:c.titles,
             international:(g.intl?.history||[]).filter(t=>t.user?.[0]).map(t=>t.comp+' '+t.year+' · '+natName(t.user[0])),
             nation:g.intl?.user?.nat?natName(g.intl.user.nat):null,
-            badges:personal.milestones(g,wealth.summary(g).net)};
+            badges:personal.milestones(g,view.net)};
     },
     quote(request){
         requireClubAction();
@@ -23916,7 +23917,7 @@ export const clubOps={
     },
     wealth(market=false){
         const g=GameState,w=g.career.wallet,c=managedClub();
-        return {...wealth.summary(g),slot:sessionSlot,clubName:c?.name,budget:c?.budget,
+        return {...wealth.summary(g),p:w.personal,slot:sessionSlot,clubName:c?.name,budget:c?.budget,
             allowed:!!c&&wealth.annual(g)>0&&g.career.dismissal?.clubId!==g.activeClubId,
             offers:market?wealth.offers(w):[]};
     },
