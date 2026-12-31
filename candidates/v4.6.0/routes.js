@@ -1,6 +1,6 @@
 export const routes = {
   interview:['Pressekonferenz','mail'], 'career-block':['Trainervertrag','shield'],
-  home:['Managerzentrale','home'], squad:['Kaderübersicht','team'], tactics:['Taktik & Aufstellung','pitch'],
+  wealth:['Privatvermögen','coins'], home:['Managerzentrale','home'], squad:['Kaderübersicht','team'], tactics:['Taktik & Aufstellung','pitch'],
   training:['Training','training'], market:['Transfermarkt','arrows'], prep:['Spielvorbereitung','calendar'],
   live:['Live-Spiel','play'], report:['Spielauswertung','chart'], league:['Wettbewerbe & Tabellen','cup'], statistics:['Statistikzentrum','chart'],
   office:['Büro & Nachrichten','mail'], finance:['Finanzen','coins'], sponsor:['Sponsoren','hand'],
@@ -11,7 +11,7 @@ export const direct = [['home','Zentrale'],['squad','Kader'],['tactics','Taktik'
 export const groups = [
   ['Mannschaft',['home','squad','tactics','training','academy']],
   ['Spielbetrieb',['prep','live','report','league','statistics','calendar']],
-  ['Verein',['market','office','finance','sponsor','stadium','settings','start']]
+  ['Verein',['market','office','finance','wealth','sponsor','stadium','settings','start']]
 ];
 export const tabs = {
   squad:['Kader','Verträge','Status'],
@@ -23,6 +23,7 @@ export const tabs = {
   league:['Wettbewerbe','Tabelle','Spielplan','Ergebnisse','Nationalteams'],
   statistics:['Ewige Tabellen','Saisonarchiv','Vereinsrekorde','Spielervergleich','Trainerarchiv','International','Taktikbilanz'],
   office:['Nachrichten','Aufgaben','Termine','Berichte','Presse','Chronik'],
+  wealth:['Übersicht','Immobilien','Fahrzeuge','Luxusgegenstände','Kontoauszüge','Verein unterstützen'],
   finance:['Übersicht','Einnahmen','Ausgaben','Gehälter','Transfers'],
   sponsor:['Verträge','Angebote','Verhandlungen'],
   stadium:['Übersicht','Ausbau','Einnahmen','Wartung'],

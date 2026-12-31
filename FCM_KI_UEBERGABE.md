@@ -1,3 +1,6 @@
+# TEST 4.6.0 / 4600 · dev/v4.6.0 · Phase 2
+Verträge 1b75e32. [Konto und Regeln](reports/v4.6.0/PRIVATVERMOEGEN.md), [Stand](reports/v4.6.0/FORTSCHRITT.md). Weiter mit Browserprüfung von Verkauf, Update, Saisonwechsel, Sicherheit und Archiv. LIVE gesperrt.
+
 # TEST 4.6.0 / 4600 · dev/v4.6.0 · Phase 1
 Basis 53de057. [Verträge und Prüfergebnisse](reports/v4.6.0/FORTSCHRITT.md). Weiter mit G–R, dann S–T. Keine Auslieferung, kein LIVE.
 

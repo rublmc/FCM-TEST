@@ -1,3 +1,4 @@
+import * as wealth from './wealth.js';
 import {FUNDING_RULES,rememberFundingSeason,projectContribution,acceptedContribution} from './fan-funding.js';
 import {reminderIsDue,reconcileReminders,reminderCommand,reminderPreferences,addDays as reminderDate} from './manager-reminders.js';
 import {contractEndISO} from './contracts-display.js';
@@ -440,6 +441,7 @@ async function writeBackupFile(slot, save, confirmSaved) {
 function validateSaveObject(gs) {
     if (!gs || typeof gs !== 'object' || Array.isArray(gs)) return 'Der Spielstand ist leer oder hat ein falsches Format.';
     if (!gs.meta || typeof gs.meta !== 'object') return 'Im Spielstand fehlen die Grunddaten (meta).';
+    if (!wealth.validWallet(gs.career?.wallet)) return 'Ungültige private Kontodaten.';
     if (!gs.activeClubId) return 'Im Spielstand ist kein eigener Verein hinterlegt.';
     if (!gs.clubs || typeof gs.clubs !== 'object') return 'Im Spielstand fehlen die Vereinsdaten.';
     if (!gs.clubs[gs.activeClubId]) return 'Der eigene Verein fehlt in den Vereinsdaten des Spielstands.';
@@ -3048,6 +3050,7 @@ const WEATHER_COMMENTS = {
     thunder: ["Donnergrollen über dem Stadion!"]
 };
 const FINANCE_CATEGORIES = {
+    managerAid: {label:"Private Vereinsunterstützung",icon:"🤝"},
       tickets:   { label: "Zuschauereinnahmen", icon: "🎟️" },
     sponsors:  { label: "Sponsoren", icon: "💼" },
     tv:        { label: "TV-Gelder (Raten je Spieltag)", icon: "📺" },
@@ -4622,6 +4625,7 @@ function loadGame(saved) {
         GameState.board = parsed.board || null;
         GameState.press = parsed.press || null;
         GameState.interviews = parsed.interviews || null;
+        GameState.career = parsed.career || null;
         GameState.coach = parsed.coach || null;
         setStatus("Spielstand geladen.");
     } catch (e) {
@@ -4789,6 +4793,7 @@ function getCurrentGameDate() {
 function syncGameClock() {
     const newISO = getCurrentGameDate();
     const oldISO = GameState.meta.currentDate;
+    if(GameState.career)wealth.accrue(GameState,oldISO&&oldISO>newISO?oldISO:newISO);
     if (oldISO && newISO > oldISO) processBirthdays(oldISO, newISO);
     if (oldISO && newISO > oldISO) advanceRowClubs(oldISO, newISO);
     if (oldISO && newISO > oldISO) intlPrepare(newISO);      // Kader für Länderspiele berufen
@@ -16037,6 +16042,7 @@ function finishSeasonAndAdvanceInner() {
     if (myRank === 1 && !hasChampPlayoff) recordCareerTitle('league', `Meister ${league ? league.name : 'der Liga'}`);
     if (champWin) recordCareerTitle('league', `${champWin.name}-Sieger ${GameState.meta.season}`);
     recordCareerSeason(myRank, standings.length, userPromoted, userRelegated, league ? league.name : '');
+    wealth.accrue(GameState,seasonEnd+'-07-01');
     processCoachContractAtSeasonEnd(seasonEnd);
     chronicleSeasonEnd({ rank: myRank, size: standings.length, row: standings[myRank - 1], promoted: userPromoted, relegated: userRelegated, titles, league: league ? league.name : '' });   // v1.34: Vereinschronik
 
@@ -23877,6 +23883,22 @@ function clubPlayerProjection(id){
         blocked:p.clubId===GameState.activeClubId?contractExtensionBlockReason(p):null,transferBlocked:isTransferBlocked(p.id)};
 }
 export const clubOps={
+    wealth(market=false){
+        const g=GameState,w=g.career.wallet,c=managedClub();
+        return {...wealth.summary(g),slot:sessionSlot,clubName:c?.name,budget:c?.budget,
+            allowed:!!c&&wealth.annual(g)>0&&g.career.dismissal?.clubId!==g.activeClubId,
+            offers:market?wealth.offers(w):[]};
+    },
+    privateDeal(request){
+        requireClubAction();
+        if(request.slot!==sessionSlot||GameState.natCtx)throw Error('Bitte die aktuelle Karriere öffnen.');
+        const result=wealth.transact(GameState,request,amount=>bookMoney('managerAid',amount));
+        if(request.op==='buy')PackageAudio.play('negotiation',[result?'accepted':'lowOffer'],PackageAudio.context(null));
+        if(!result)return false;
+        if(typeof result==='string')addInbox('🤝',result,request.amount.toLocaleString('de-DE')+' € · Privatkonto','private');
+        saveClubChange();
+        return true;
+    },
     finance:financeProjection,stadium:stadiumProjection,sponsors:sponsorProjection,academy:academyProjection,
     scouts:scoutProjection,market:marketProjection,player:clubPlayerProjection,staff:staffProjection,
     action(action,id,values={}){

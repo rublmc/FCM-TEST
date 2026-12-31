@@ -8,7 +8,7 @@ out=Path('backups/FC_Manager_27_v'+version+'.zip')
 sha=lambda data:hashlib.sha256(data).hexdigest()
 files={f.relative_to(root).as_posix():f for f in root.rglob('*') if f.is_file()}
 ref=Path('candidates/v4.5.5')
-assert set(files)=={p.relative_to(ref).as_posix() for p in ref.rglob('*') if p.is_file()}
+assert set(files)-{'wealth.js'}=={p.relative_to(ref).as_posix() for p in ref.rglob('*') if p.is_file()}
 for name,f in files.items():
  if f.suffix not in ['.js','.html','.md','.webmanifest','.css']:assert f.read_bytes()==(ref/name).read_bytes()
 worker=files['sw.js'].read_text()

@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {accrue,offers,summary,transact,validWallet} from '../../candidates/v4.6.0/wealth.js';
+const fresh=()=>({career:{},clubs:{a:{name:'A',budget:12400000},b:{name:'B',budget:250}},activeClubId:'a',coach:{salary:320000,untilYear:2030},meta:{currentDate:'2026-07-01',season:'2026/27'}});
+const g=fresh(),step=date=>{accrue(g,date);g.meta.currentDate=date;};
+const old=Math.random;
+Math.random=()=>{throw Error('Sport-Zufall')};
+step(g.meta.currentDate);
+const w=g.career.wallet;
+assert(validWallet(w));assert(!validWallet({...w,cash:Infinity}));
+const op=(op,amount,id)=>({op,amount,id,clubId:g.activeClubId,seq:w.seq,budget:g.clubs.a.budget});
+let credits=0;
+const run=q=>transact(g,q,v=>{credits++;g.clubs.a.budget+=v;return true});
+const a=offers(w)[0];
+assert.throws(()=>run(op('buy',a.price,a.id)));
+for(let m=1;m<=12;m++)step(new Date(Date.UTC(2026,6+m,1)).toISOString().slice(0,10));
+assert.equal(w.cash,320000);assert.equal(g.clubs.a.budget,12400000);
+w.cash=3850000;
+for(const n of [-1,0,Infinity,NaN,0.5,'100',4000000])assert.throws(()=>run(op('support',n)));
+const donation=op('support',500000);
+assert.throws(()=>transact(g,donation,()=>false));
+assert.equal(w.cash,3850000);
+run(donation);assert.throws(()=>run(donation));
+assert.deepEqual([credits,w.cash,g.clubs.a.budget,w.byClub.a],[1,3350000,12900000,500000]);
+const stale=op('support',5);g.activeClubId='b';assert.throws(()=>run(stale));
+g.career.dismissal={clubId:'b'};assert.throws(()=>run(op('support',2)));g.career.dismissal=null;
+assert.equal(offers(w).length,26);
+for(const i of [0,10,20,24]){
+ const a=offers(w).find(a=>a.id.endsWith('-'+(i/10|0)+'-'+i%10));
+ const q=op('buy',a.price,a.id);
+ assert.equal(run({...q,amount:Math.round(a.price*.9)}),false);
+ run(q);assert.throws(()=>run(q));assert.throws(()=>run({...q,seq:w.seq}));
+}
+const [home,car,watch,boat]=w.assets;
+assert.equal(watch.cost,0);assert(boat.cost>0);
+g.coach=null;
+const initial=w.cash,monthly=summary(g).monthly,v=car.value;
+step('2027-08-01');assert.equal(w.cash,initial-monthly);assert(car.value<v);
+for(const use of ['Selbst genutzt','Vermietet'])run({...op('use',0,home.id),use});
+step('2027-09-01');assert.equal(w.cash,initial-2*monthly+home.rent);
+const json=JSON.stringify(w);step('2027-09-01');assert.equal(json,JSON.stringify(w));
+assert(validWallet(JSON.parse(json)));assert.equal(w.assets.length,4);
+w.cash=0;step('2027-10-01');assert(w.debt>0);assert.equal(w.cash,0);
+for(const a of [...w.assets]){
+ const q=op('sell',a.value,a.id);assert(a.value<a.price);run(q);
+ assert.throws(()=>run(q));assert.throws(()=>run({...q,seq:w.seq}));
+}
+assert.equal(w.debt,0);
+assert.equal(summary(g).net,w.cash);
+assert.equal(credits,1);
+Math.random=old;
+console.log('26 Angebote, 12 Monatsgrenzen, Doppelklick, Gegenbuchung, Wechsel, Vermietung, Kosten und Verkauf OK',JSON.stringify(w).length);

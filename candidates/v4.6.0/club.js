@@ -1,9 +1,10 @@
+import {kinds} from './wealth.js';
 import {contractTerm} from './contracts-display.js';
 import {showStadiumViewer} from './stadium-viewer.js';
 import {core,clubOps} from './kernel.js';
-import {strength,btn,crest,escape as e,flag,grid,link,moneyCell,panel,row,select,stadiumGraphic,table} from './ui.js';
+import {compactEuro,strength,btn,crest,escape as e,flag,grid,link,moneyCell,panel,row,select,stadiumGraphic,table} from './ui.js';
 
-export const clubRoutes=['market','finance','sponsor','stadium','academy'];
+export const clubRoutes=['wealth','market','finance','sponsor','stadium','academy'];
 const currency=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const money=n=>typeof n==='number'?currency.format(n):'–';
 const num=n=>typeof n==='number'?n.toLocaleString('de-DE',{maximumFractionDigits:1}):'–';
@@ -240,16 +241,79 @@ export function negotiationAt(route,tab){
   const [owner,section]=negotiationLocation(n.kind);
   return route===owner&&section===tab?negotiation():'';
 }
+const filters={};
+const journalTypes=['Alle','Gehalt','Immobilien','Fahrzeuge','Luxusgegenstände','Unterhalt','Miete','Verein'];
+const compact=v=>Math.abs(v)>=1e6?compactEuro(v).replace(/^(\d+)(,\d)? /,(_,n,d)=>n+(d?d+'0':',00')+' '):compactEuro(v);
+function propertyRow(a,owned){
+  return row(e(a.title),e(a.kindName+(owned&&a.group===0?' · '+a.use:'')),
+    'club:asset:'+encodeURIComponent(a.id),'coins',e(compact(owned?a.value:a.price)));
+}
+function wealthPage(tab){
+  const group=kinds.indexOf(tab),w=clubOps.wealth(group>=0);
+  const state=filters[tab]??={};
+  if(tab==='Verein unterstützen'){
+    return panel('Freie finanzielle Unterstützung',items([['Verein',w.clubName],['Privatkonto',money(w.cash)],['Vereinskonto',money(w.budget)],['Bisher für diesen Verein',money(w.clubSupport)]])+
+      (w.allowed?'<p>Einmalige Zahlung ohne Rückforderung oder Gegenleistung. Die Budgetregeln bleiben bestehen.</p>'+
+      '<label class="field">Betrag in ganzen Euro<input inputmode="numeric" maxlength="15" id="aid-amount"></label><div id="aid-preview" aria-live="polite"></div>'+
+      action('Zahlung prüfen','aid'):'<p>Kein aktiver Trainervertrag für eine Unterstützung.</p>'),{symbol:'hand'});
+  }
+  if(tab==='Kontoauszüge'){
+    const rows=w.journal.filter(r=>!state.type||state.type==='Alle'||r.type===state.type);
+    return panel('Letzte 240 Buchungen',choose('Buchungsart','private-type',journalTypes,state.type)+
+      (rows.map(r=>'<div class="list-row"><span><b>'+e(r.type+' · '+r.date)+'</b><small>'+e(r.text)+'</small></span><span>'+
+        e((r.delta>0?'+':'')+money(r.delta))+'<small>Saldo '+e(money(r.balance))+'</small></span></div>').join('')||'<p>Keine passenden Buchungen.</p>'),{symbol:'coins'});
+  }
+  if(group>=0){
+    const owned=w.assets.filter(a=>a.group===group);
+    const all=w.offers.filter(a=>a.group===group);
+    const list=all.filter(a=>(!Number(state.limit)||a.price<=Number(state.limit))&&(!state.category||state.category==='Alle'||a.kindName===state.category));
+    list.sort((a,b)=>state.order==='Name'?a.title.localeCompare(b.title,'de'):(a.price-b.price)*(state.order==='Teuer zuerst'?-1:1));
+    return panel('Mein Besitz',owned.map(a=>propertyRow(a,true)).join('')||'<p>Noch kein Besitz dieser Art.</p>',{symbol:'shield'})+
+      panel('Markt · '+e(money(w.cash))+' verfügbar',
+        choose('Art','private-category',['Alle',...new Set([...all,...owned].map(a=>a.kindName))],state.category)+
+        choose('Höchstpreis','private-limit',[0,5000,25000,100000,500000,1000000].map(v=>[v,v?compact(v):'Kein Limit']),state.limit)+
+        choose('Sortierung','private-order',['Günstig zuerst','Teuer zuerst','Name'],state.order)+
+        (list.map(a=>propertyRow(a,false)).join('')||'<p>Keine passenden Angebote.</p>')+'<p>Neue Angebote zum Monatswechsel.</p>',{symbol:'coins'});
+  }
+  return panel('Mein Vermögen',items([['Privatkonto',money(w.cash)],...kinds.map((k,i)=>[k,compact(w.values[i])]),['Offene Kosten',money(w.debt)],['Gesamtvermögen',money(w.net)]])+
+    '<p>Offene Kosten werden aus den nächsten Einnahmen beglichen.</p>',{symbol:'coins'})+
+    panel('Persönliche Finanzen',items([['Jahresgehalt',money(w.annual)],['Monatsgehalt',money(Math.round(w.annual/12))],['Miete pro Monat',money(w.rent)],['Unterhalt pro Monat',money(w.monthly)],
+      ['Gehälter bisher',money(w.salary)],['Einnahmen inkl. Verkäufe',money(w.income)],['Vereine unterstützt',money(w.support)]])+
+      '<p>Abrechnung zum Monatswechsel, anteilig ab Beginn der Erfassung. Keine persönlichen Prämien vereinbart.</p>')+
+    panel('Vermögensverlauf',w.history.slice().reverse().map(h=>'<details><summary>'+e(h.season)+'</summary>'+items([['Beginn',money(h.start)],['Einnahmen',money(h.receipts)],['Ausgaben',money(h.spending)],['Ende',money(h.end)]])+'</details>').join(''));
+}
+function assetDialog(a,owned){
+  const fields=[['Art',a.kindName],['Kaufpreis',money(a.price)],['Unterhalt / Monat',money(a.cost)]];
+  if(a.area)fields.push(['Wohnfläche',a.area+' m²'],...(a.land?[['Grundstück',a.land+' m²']]:[]),['Miete / Monat',money(a.rent)]);
+  if(a.year)fields.push(['Baujahr',a.year]);
+  if(owned)fields.push(['Erworben',a.date],['Aktueller Wert',money(a.value)]);
+  return items(fields)+(owned?
+    (a.group===0?choose('Nutzung','private-use',['Selbst genutzt','Vermietet','Leer'],a.use)+action('Nutzung speichern','use'):'')+
+    action('Verkaufen für '+money(a.value),'sell'):
+    choose('Kaufangebot','private-bid',[90,95,100].map(v=>[v,money(Math.round(a.price*v/100))]),100)+
+    '<p>Bei Annahme wird der Kauf sofort gebucht. Startwert 92 % des Kaufpreises.</p><div id="bid-result" role="status"></div>'+action('Verbindlich bieten','buy'));
+}
+function supportPreview(w,amount){
+  if(!Number.isSafeInteger(amount)||amount<=0||amount>w.cash||w.debt||!Number.isSafeInteger(w.budget+amount))throw Error('Bitte einen positiven Betrag innerhalb des verfügbaren Guthabens eingeben.');
+  return items([['Unterstützung',money(amount)],['Privat danach',money(w.cash-amount)],['Verein danach',money(w.budget+amount)]]);
+}
+
 export function clubPage(route,tab){
   if(!core.current)return panel('Keine Karriere geöffnet',row('Neue Karriere','Verein auswählen','career','play')+
     row('Spielstand laden','Lokale Spielstände','load'));
-  const views={market,finance:finances,sponsor,stadium,academy};
+  const views={wealth:wealthPage,market,finance:finances,sponsor,stadium,academy};
   return negotiationAt(route,tab)+views[route](tab);
 }
 export function connectClub({show,go,refresh,currentView}){
-  let debounce,lastSubmit=-Infinity,lastYouthScout=-Infinity;
+  let pending,debounce,lastSubmit=-Infinity,lastYouthScout=-Infinity;
   document.addEventListener('input',event=>{
     const input=event.target;
+    if(input.id==='aid-amount'){
+      const preview=document.getElementById('aid-preview');
+      try{preview.innerHTML=supportPreview(clubOps.wealth(),/^\d+$/.test(input.value)?Number(input.value):0)}
+      catch(error){preview.textContent=error.message}
+      return;
+    }
     if(!input.matches('[data-club-query]'))return;
     state.query=input.value;
     state.pages.Spielersuche=0;
@@ -269,6 +333,10 @@ export function connectClub({show,go,refresh,currentView}){
       creditDrafts.set(core.current,values('credit'));
       return;
     }
+    if(/^club-private-(type|category|limit|order)$/.test(key)){
+      filters[currentView()[1]][key.slice(13)]=event.target.value;
+      refresh();return;
+    }
     if(key?.startsWith('club-nego-')){
       clubOps.draft(key.slice(5),event.target.value);
       return;
@@ -287,6 +355,39 @@ export function connectClub({show,go,refresh,currentView}){
     const [,key,encoded='',value='']=command.split(':');
     const id=decodeURIComponent(encoded);
     try{
+      if(currentView()[0]==='wealth'){
+        if(key==='asset'||key==='aid'){
+          const w=clubOps.wealth(key==='asset');
+          pending={slot:w.slot,seq:w.seq,clubId:w.clubId,budget:w.budget,id};
+          if(key==='aid'){
+            const raw=document.querySelector('#aid-amount').value;
+            pending.amount=/^\d+$/.test(raw)?Number(raw):0;
+            show('Freie Unterstützung · '+w.clubName,supportPreview(w,pending.amount)+'<p>Die Zahlung ist endgültig.</p>'+action('Jetzt unterstützen','support'));
+          }else{
+            const owned=w.assets.find(a=>a.id===id),a=owned||w.offers.find(a=>a.id===id);
+            if(!a)throw Error('Angebot nicht mehr verfügbar.');
+            pending.amount=owned?a.value:a.price;pending.title=a.title;
+            show(a.title,assetDialog(a,owned));
+          }
+          return true;
+        }
+        if(['sell','buy','use','support'].includes(key)){
+          if(!pending||!modal().open)return true;
+          const request={...pending,op:key};
+          if(key==='sell'&&!pending.confirmed){
+            pending.confirmed=true;
+            show('Verkauf bestätigen','<p>'+e(pending.title)+' · Verkaufserlös '+e(money(request.amount))+'</p>'+action('Verkauf abschließen','sell'));
+            return true;
+          }
+          if(key==='use')request.use=document.querySelector('[data-setting=club-private-use]').value;
+          if(key==='buy')request.amount=Math.round(request.amount*Number(document.querySelector('[data-setting=club-private-bid]').value)/100);
+          if(!clubOps.privateDeal(request)){
+            document.querySelector('#bid-result').textContent='Zu wenig. Bitte das Angebot erhöhen oder abbrechen.';
+            return true;
+          }
+          pending=null;modal().close();refresh();return true;
+        }
+      }
       if(key==='stadium-view'){showStadiumViewer(show);return true;}
       if(key==='player'){player(id);return true;}
       if(key==='youth-profile'){

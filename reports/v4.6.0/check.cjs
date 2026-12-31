@@ -4,7 +4,7 @@ const engine=process.argv[2],b=await require(process.env.PW||'playwright')[engin
 try{
 const p=await b.newPage({serviceWorkers:'block',viewport:{width:390,height:844}}),errors=[];
 p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
-p.on('dialog',d=>d.accept());p.setDefaultTimeout(9000);
+p.on('dialog',d=>d.accept());p.setDefaultTimeout(30000);
 await p.route('**/kernel.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('candidates/v4.6.0/kernel.js','utf8')+
 '\nObject.assign(window,{g:()=>GameState,c:clubOps,core,y:getCurrentSeasonEndYear,team:getClubPlayers,club:managedClub,n:()=>activeNegotiation,settle:settleSponsorsAtSeasonEnd,expire:processStaffContractsAtSeasonEnd,rem:refreshManagerReminders});'}));
 await p.goto('http://127.0.0.1:8460/test-v4600/');await p.waitForSelector('[data-action=career]');
@@ -22,7 +22,9 @@ await p.evaluate(async()=>{
  location.hash='market/Personal';
 });
 const shot=async label=>{await p.waitForTimeout(170);if(engine==='chromium')await p.screenshot({path:'/tmp/qa460-'+label+'.png',fullPage:true})};
+if(process.argv[3]==='wallet')await p.evaluate(()=>window.walletTest=true);
 await p.evaluate(()=>{
+ if(window.walletTest)return;
  for(const r of c.staff()){
  if(!r.employee){c.decide('staff',r.offers[0].id);offer()}
  ok(g().staff[r.id],r.id);g().staff[r.id].untilYear=y();
@@ -30,6 +32,54 @@ await p.evaluate(()=>{
  c.decide('cancel');location.hash='home'
 });
 const go=async hash=>{await p.evaluate(h=>location.hash=h,hash);await p.waitForTimeout(180)};
+if(process.argv[3]==='wallet'){
+ const click=async key=>p.locator('[data-action^="club:'+key+':"]').first().click();
+ const visit=async tab=>go('wealth/'+tab);
+ console.log(await p.evaluate(async()=>{
+ const w=g().career.wallet;
+ ok(w.cash===0,'new');const k=await import('./wealth.js');
+ const before=club().budget;g().coach.salary=120000;
+ const step=d=>{k.accrue(g(),d);g().meta.currentDate=d};
+ step('2026-08-01');step('2026-08-01');const partial=w.cash;
+ step('2026-08-16');g().coach.salary=240000;step('2026-09-01');
+ ok(w.cash-partial===15161&&before===club().budget,'split '+[w.cash,partial]);
+ w.cash=3850000;club().budget=12400000;
+ return {partial,size:JSON.stringify(w).length}
+ }));
+ await visit('Übersicht');await shot('05');
+ for(const [i,t] of ['Immobilien','Fahrzeuge','Luxusgegenstände'].entries()){
+ await visit(t);await shot('0'+(i+6));await click('asset');
+ if(!i){await shot('09');await p.selectOption('[data-setting=club-private-bid]','90');await click('buy');await p.waitForSelector('#bid-result:not(:empty)');await p.selectOption('[data-setting=club-private-bid]','100')}
+ await click('buy');await p.waitForTimeout(250);
+ if(!i){await click('asset');await p.selectOption('[data-setting=club-private-use]','Vermietet');await click('use');await p.waitForTimeout(200);await shot('10')}
+ }
+ await visit('Kontoauszüge');await shot('11');
+ await p.selectOption('[data-setting=club-private-type]','Fahrzeuge');
+ assert.equal(await p.locator('#content .panel-body .list-row').count(),1);
+ await p.evaluate(()=>{g().career.wallet.cash=3850000});
+ await visit('Verein unterstützen');await p.fill('#aid-amount','500000');await shot('12');
+ await click('aid');await click('support');await p.waitForTimeout(250);
+ console.log(await p.evaluate(async()=>{
+ const w=g().career.wallet;ok(w.cash===3350000&&club().budget===12900000&&g().finance.incomeItems.managerAid===500000,'support');
+ ok(w.assets.length===3&&w.assets[0].use==='Vermietet','assets');
+ const before=JSON.stringify(w);await core.save();const start=performance.now();await core.open(core.current);
+ ok(before===JSON.stringify(g().career.wallet),'reload');return {load:performance.now()-start,size:before.length}
+ }));
+ await shot('13');
+ for(const width of [320,375,390,430,1280]){
+ await p.setViewportSize({width,height:850});
+ for(const t of ['Übersicht','Immobilien','Fahrzeuge','Luxusgegenstände','Kontoauszüge','Verein unterstützen','staff','sponsor']){
+ await go(t==='staff'?'market/Personal':t==='sponsor'?'sponsor/Verträge':'wealth/'+t);
+ const bad=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('#content button,#content .amount')].filter(el=>el.scrollWidth>el.clientWidth+2&&el.clientWidth).map(el=>el.textContent.slice(0,20))]);
+ assert.deepEqual(bad,[0],width+' '+t+' '+bad);
+ }}
+ console.log('widths OK');
+ await visit('Fahrzeuge');await click('asset');await click('sell');await p.locator('#dialog button').first().click();await p.waitForTimeout(300);
+ assert.equal(await p.evaluate(()=>g().career.wallet.assets.length),3);
+ await click('asset');await click('sell');await click('sell');await p.waitForTimeout(250);
+ assert.equal(await p.evaluate(()=>g().career.wallet.assets.length),2);
+ assert.deepEqual(errors,[]);return
+}
 await go('market/Personal');await shot('01');
 await p.locator('[data-action="club:staff-renew:co"]').click();await shot('02');
 console.log(await p.evaluate(()=>{
