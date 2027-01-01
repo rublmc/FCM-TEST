@@ -7,3 +7,5 @@ Ab ea3df4d. Gezielte Nachfolge für Nachwuchs, Vertragsverlängerung nach Ersatz
 Chromium focus.cjs mit Strategie, Lohnprüfung, Gebühr und Teilnahme, Tribünenbau, Entlassung, elf Startern und zehn Ersatzspielern sowie fünf Breiten ohne Seitenüberlauf bestanden. Update-Test zunächst mit eingeklappten Einstellungen, JSON-Test zunächst ohne Dekodierung des eingebetteten Felds save. Prüfhilfen korrigiert. Auswertung offen. Markt-Zwischenlauf ea3df4d wegen geänderten Codes beendet und nicht als Endvergleich zählen.
 
 16:08 UTC, dd13abf. Chromium und WebKit beide erfolgreich für focus.cjs, migration.cjs und update.cjs. Gitleaks redigiert ohne Treffer. Referenz jeweils zwei Saisonwechsel, Kandidaten in Saison 1. Keine pauschale Abnahme.
+
+16:36 UTC · Technische Zwischenprüfung auf dd13abf, Browsernachweise f558813 abgeschlossen. 16 Saisonabschlüsse und Lighthouse im TESTBERICHT. Keine wesentlichen Fehler festgestellt. Nächster Schritt isolierte TEST-Auslieferung und HTTPS-Abgleich.
