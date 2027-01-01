@@ -818,3 +818,4 @@ Backup [ZIP](backups/FC_Manager_27_v4.0.1.zip) mit SHA-256 `ea31e10146c560ac95f5
 [Abnahme](reports/v4.0.1/ABNAHME.md) · [Auslieferung](reports/v4.0.1/AUSLIEFERUNG.md). Nächster Schritt: Michis persönliche Abnahme, kein eigenständiger Folgeauftrag oder Live-Release.
 ## 4.9.1 TEST · 01.01.2027
 Bereinigung, Offline-Handbuch, neutrale Pakete und sichere Updatepost ab 4.9.0. [Fortschritt](reports/v4.9.1/FORTSCHRITT.md). Keine LIVE-Freigabe.
+01.01.2027 · 4.9.1 Build 4901 technisch für separaten TEST geprüft. [Bericht](reports/v4.9.1/TESTBERICHT.md). Persönliche Abnahme offen.

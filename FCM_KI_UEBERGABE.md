@@ -1,3 +1,6 @@
+# TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 22:07 UTC
+Vorstand 0a4f4f0. 4901 Technische TEST-Prüfung abgeschlossen. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Code 0a4f4f0. [Bericht](reports/v4.9.1/TESTBERICHT.md). Backup backups/FC_Manager_27_v4.9.1.zip mit dieser Übergabe. Vor Wiedereinstieg [Auslieferung](https://github.com/rublmc/FCM-TEST/blob/dev/v4.9.1/reports/v4.9.1/VEROEFFENTLICHUNG.md) prüfen. Fehlt der Bericht, Archiv, Pages und öffentliche Tests abgleichen und nur Fehlendes nachholen. Danach persönliche Abnahme abwarten. LIVE unverändert. Ältere Stände folgen.
+
 # TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 22:01 UTC
 Vorstand 1ea1b3c. 4901 Start nach Aktualisierung und Prüfprotokolle. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Kalenderlauf, sechs Migrationspaare, Handbuch und Pakete bestanden. Weiter mit finalen Updateabläufen, Vergleichsmessung und Archiv. LIVE unverändert. Ältere Stände folgen.
 

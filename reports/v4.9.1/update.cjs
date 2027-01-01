@@ -204,6 +204,8 @@ async function main(){
     const direct=!!process.env.DIRECT;
     if(direct){
       await page.locator('dialog form button').click();
+      await page.waitForFunction(()=>!history.state?.modal&&!document.querySelector('dialog').open);
+      await page.locator('a.notification').click();
     }else{
     await page.close();
     page=await context.newPage();page.setDefaultTimeout(95000);
@@ -212,9 +214,11 @@ async function main(){
     await page.waitForSelector('.club-hero');
     assert.equal(await page.locator('meta[name=qa-revision]').count(),0);
     }
-    await page.evaluate(()=>location.hash='office/Nachrichten');
+    if(!direct)await page.evaluate(()=>location.hash='office/Nachrichten');
     const mail=page.locator('#update-mail');
-    await mail.waitFor();
+    await mail.waitFor({timeout:30000}).catch(async e=>{
+      console.error(await page.evaluate(async()=>[location.hash,history.state,(await import('./app-update.js')).updateNotice()]));throw e;
+    });
     assert.equal(await mail.count(),1);
     for(const width of [320,375,430,1280,390]){
       await page.setViewportSize({width,height:844});
@@ -242,9 +246,9 @@ async function main(){
 
 
     if(previous){
-      await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('[data-action=app-install]').click()]);
+      await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),mail.locator('[data-action=app-install]').click()]);
     }else{
-      await page.locator('[data-action=app-install]').click();
+      await mail.locator('[data-action=app-install]').click();
       await page.locator('#app-update-status').screenshot({path:__dirname+'/screens/progress-'+engine+'.png'}).catch(()=>{});
       await page.locator('meta[name="qa-revision"]').waitFor({state:'attached'});
     }
