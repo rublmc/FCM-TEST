@@ -1,0 +1,2 @@
+4700 {"times":[477,284,556],"nav":{"calendar/Monat":[374,105,84],"calendar/Woche":[544,27,46],"calendar/Termine":[157,65,42],"manager/Trainerlehrgänge":[105,38,50],"settings":[334,106,53],"wealth/Immobilien":[255,136,51],"shortcut":[162,65,38]},"heap":[60,70,71,73]}
+4701 {"times":[160,280,205],"nav":{"calendar/Monat":[429,106,63],"calendar/Woche":[442,45,46],"calendar/Termine":[163,84,65],"manager/Trainerlehrgänge":[596,44,26],"settings":[187,55,67],"wealth/Immobilien":[178,45,40],"shortcut":[73,46,29]},"heap":[126,128,46,48]}

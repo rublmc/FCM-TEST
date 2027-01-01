@@ -1,0 +1,26 @@
+[
+  'Gelungenes Treffen mit den Partnern. Zusatzzahlung +45k €, das Präsidium ist zufrieden. Training geleitet durch Konditionstrainer.',
+  'Konditionstrainer',
+  '2026-08-08',
+  true,
+  38535000
+]
+[
+  [ 1, 0, 0, 'taktik', 'tactics', 59.788, 1 ],
+  [ 1, 1, 0, 'taktik', 'tactics', 59.89276, 1.03 ],
+  [ 1, 2, 0, 'taktik', 'tactics', 59.99752, 1.07 ],
+  [ 1, 3, 0, 'taktik', 'tactics', 60.10228, 1.1 ],
+  [ 1, 3, 3, 'taktik', 'tactics', 60.3118, 1.1 ],
+  [ 14, 0, 0, 'taktik', 'tactics', 89.38854571866206, 1 ],
+  [ 14, 1, 0, 'taktik', 'tactics', 89.6387870680307, 1.03 ],
+  [ 14, 2, 0, 'taktik', 'tactics', 89.8794485941434, 1.07 ],
+  [ 14, 3, 0, 'taktik', 'tactics', 90.1109175367592, 1.1 ],
+  [ 14, 3, 3, 'taktik', 'tactics', 90.54054889569525, 1.1 ]
+]
+[
+  [ 'EN', 0, 7, '2026-08-08', '2027-04-17' ],
+  [ 'IT', 1, 14, '2026-08-08', '2027-04-24' ],
+  [ 'FR', 2, 21, '2026-08-08', '2027-05-01' ],
+  [ 'DE', 3, 28, '2026-08-08', '2027-05-08' ],
+  [ 'AT', 4, 35, '2026-08-08', '2027-05-15' ]
+]

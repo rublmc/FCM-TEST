@@ -34,3 +34,17 @@ for(const [data,blocked] of [[boss,false],[{...boss,away:true},true],[{...boss,a
 const t={lineup:[1,2],bench:[3,4]},pool=new Set([1,2,3,4]),rows=[{slot:0,outId:1,inId:2},{slot:1,outId:2,inId:1}];
 assert(!d.rotate(t,rows.slice(0,1),pool));assert.deepEqual(d.rotate(t,rows,pool).lineup,[2,1]);assert(!d.rotate(t,[rows[0],rows[0]],pool));
 console.log('OK',x.license,messages.length,wallet.cash);
+wallet.cash=100000000;
+const pictures=new Set();
+for(const a of w.offers(wallet)){
+ const tx=(op,amount)=>w.transact(g,{op,id:a.id,amount,seq:wallet.seq,clubId:g.activeClubId});
+ tx('buy',a.price);const item=wallet.assets.at(-1),v=item.value;
+ delete item.imageId;step(wallet.cursor);
+ assert.equal(item.imageId,a.imageId);assert.equal(v,item.value);
+ assert.equal(JSON.parse(JSON.stringify(item)).imageId,a.imageId);tx('sell',v);
+}
+for(let m=0;m<60;m++)for(const a of w.offers({...wallet,cursor:(2030+Math.floor(m/12))+'-'+String(m%12+1).padStart(2,'0')+'-01'}))if(a.imageId)pictures.add(a.imageId);
+assert.equal(pictures.size,90);
+const {existsSync}=await import('node:fs');
+for(const id of pictures)assert(existsSync('candidates/v4.7.1/assets/privatleben/'+id+'.webp'));
+console.log('90 assets reachable · 26 buy/restore/sell');

@@ -1,3 +1,6 @@
+# Aktuelle Roadmap
+4.6.0 Vertragsverwaltung und Privatleben. 4.7.0 Investitionen und persönliche Karriere. 4.7.1 TEST Teilstand für Qualifikationen, Personalentwicklung, Kalender, Veranstaltungen, Saisonprüfung, Einstellungen, Objektbilder und individuelle Rotation. [Grenzen und nächste Schritte](reports/v4.7.1/FORTSCHRITT.md). 5.0.0 Online-Multiplayer bleibt zurückgestellt.
+
 ## TEST 4.7.0 · Investitionen und Trainerprofil
 4.5.5 Sound, 4.5.6 Vertragsverwaltung in 4.6.0 mit Privatkonto, Privatbesitz und Vereinshilfe integriert. 4.6.1 zurückgestellt, Schnellaktionen und Performance in 4.7.0 mit Anlagen und Karriereentwicklung. 5.0.0 Online-Multiplayer bleibt zurückgestellt.
 
