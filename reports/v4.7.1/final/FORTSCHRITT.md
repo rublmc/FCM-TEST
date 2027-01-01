@@ -6,3 +6,4 @@ d8058dc Präsenz und persönliche Termine. 3771243 Vertragswechsel, fünf Vergle
 
 Wiedereinstieg nach Remote-Abgleich mit BILDER.md. Eingangsarchiv außerhalb des Repositories prüfen, nur geeignete Motive einbinden, Größen, Zuordnungen, Fallback, Cache, Offline und Wiederimport prüfen. Dann Übergabe aktualisieren, separates Archiv erstellen und Pages samt ZIP byteweise prüfen.
 Nachlieferung mit 60 Kandidaten geprüft, keine Übernahme. Siehe BILDER.md. Kandidat mit 90 Bildern für separaten TEST vorbereitet.
+Archiv 484de05, Pages 339f7c7. Öffentliche Dateiidentität, Wiederherstellung und Offline-Start in beiden Engines bestanden. Siehe VEROEFFENTLICHUNG.md. Weiterarbeit an eindeutigen markenfreien Motiven und offenen Fällen aus TESTBERICHT.md. Kein LIVE.
