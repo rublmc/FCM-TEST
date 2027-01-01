@@ -160,6 +160,7 @@ export async function installAppUpdate(save) {
     timer=setTimeout(()=>changed(false),15000);
     onChange();
     if(!(await ready))throw Error('Das Update wurde vorbereitet. Bitte öffne die App vollständig neu.');
+    history.replaceState(null,'','#start');
     location.reload();
   }finally{
     clearTimeout(timer);

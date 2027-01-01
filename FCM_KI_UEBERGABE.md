@@ -1,3 +1,6 @@
+# TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 22:01 UTC
+Vorstand 1ea1b3c. 4901 Start nach Aktualisierung und Prüfprotokolle. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Kalenderlauf, sechs Migrationspaare, Handbuch und Pakete bestanden. Weiter mit finalen Updateabläufen, Vergleichsmessung und Archiv. LIVE unverändert. Ältere Stände folgen.
+
 # TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 21:54 UTC
 Vorstand e90e92a. 4901 Updatepost mit Freigabe des geprüften Dateisatzes. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Chromium Handbuch, Muster und Migrationen bestanden, 500 Regelprüfungen erfolgreich. Kalenderkorrektur im Gegenlauf. Vor Freigabe /tmp/season491b, /tmp/up491-*, /tmp/help491-* und Migrationen prüfen. LIVE unverändert. Ältere Stände folgen.
 

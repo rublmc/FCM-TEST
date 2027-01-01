@@ -4,7 +4,7 @@ const files={
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
   "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
-  "app-update.js": "14add5ff29311677353da84d169138d8b3cf9919404c573ea3140cb3d2482f46",
+  "app-update.js": "a3b3fd5ae02c55c0e28a5a57e6f033b5aadd5f642fd89b3a7313d812730ea48f",
   "app.js": "ba1410a686be2f89249d19174df1bdaf6fab7c7a4b1c402227d08dfadd1cc3be",
   "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
   "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
@@ -185,7 +185,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4901:"+self.registration.scope+":";
-const version=prefix+"2986bde35aaee87c";
+const version=prefix+"5a79861452bfa6a0";
 const APP_VERSION='4.9.1';
 const scope=self.registration.scope;
 

@@ -106,7 +106,7 @@ async function neutralCareer(page) {
   }
   return page.evaluate(async()=>{
     const {core}=await import('./kernel.js');
-    const d=core.prepare(0);
+    const d=core.prepare(1);
     await d.create('Updateprobe',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);
     await core.save();
     return core.current;
@@ -201,25 +201,44 @@ async function main(){
     await page.locator('[data-action=app-install]').click();
     await notice(page,/andere geöffnete FC-Manager-Fenster/);
     await other.close();
+    const direct=!!process.env.DIRECT;
+    if(direct){
+      await page.locator('dialog form button').click();
+    }else{
     await page.close();
     page=await context.newPage();page.setDefaultTimeout(95000);
     await page.goto(base+'start.html');
     await page.locator('[data-action=continue]').first().click();
     await page.waitForSelector('.club-hero');
     assert.equal(await page.locator('meta[name=qa-revision]').count(),0);
+    }
     await page.evaluate(()=>location.hash='office/Nachrichten');
     const mail=page.locator('#update-mail');
     await mail.waitFor();
     assert.equal(await mail.count(),1);
+    for(const width of [320,375,430,1280,390]){
+      await page.setViewportSize({width,height:844});
+      assert(await mail.evaluate(el=>document.documentElement.scrollWidth<=innerWidth&&el.scrollWidth<=el.clientWidth&&[...el.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth)));
+    }
     await mail.screenshot({path:__dirname+'/screens/update-'+engine+'.png'});
     await page.locator('[data-action=app-later]').click();
     await mail.getByText('Auf später verschoben').waitFor();
-    await page.reload();
-    if(await page.locator('[data-action=continue]').count())await page.locator('[data-action=continue]').first().click();
+    if(!direct){
+    await page.goto(base+'start.html');
+    await page.locator('[data-action=continue]').first().click();
+    await page.waitForSelector('.club-hero');
     await page.evaluate(()=>location.hash='office/Nachrichten');await page.waitForSelector('#update-mail');
     await mail.getByText('Auf später verschoben').waitFor();
     assert.equal(await mail.count(),1);
-    console.log(engine,'auto, deferred, restart');
+    await page.evaluate(async()=>{
+      const {core}=await import('./kernel.js'),one=core.current;
+      const d=core.prepare(1);await d.create('Zwei',['DE'],'DE',d.leagues('DE')[0].clubs[0].id);
+      await core.save();await core.open(one);
+    });
+    await page.evaluate(()=>location.hash='home');await page.waitForSelector('.club-hero');
+    await page.evaluate(()=>location.hash='office/Nachrichten');await mail.getByText('Auf später verschoben').waitFor();
+    }
+    console.log(engine,direct?'direct':'auto, deferred, restart');
 
 
     if(previous){
@@ -229,6 +248,7 @@ async function main(){
       await page.locator('#app-update-status').screenshot({path:__dirname+'/screens/progress-'+engine+'.png'}).catch(()=>{});
       await page.locator('meta[name="qa-revision"]').waitFor({state:'attached'});
     }
+    assert.equal(new URL(page.url()).hash,'#start');
     assert.equal(await workerVersion(page),release);
     const revision=previous?(await fs.readFile(path.join(candidate,'sw.js'),'utf8')).match(/const version=prefix\+"([^"]+)"/)[1]:'qa-next';
     assert.deepEqual(await currentCache(page),[cachePrefix+base+':'+revision]);
@@ -247,6 +267,11 @@ async function main(){
     await cached.locator('[data-action=continue]').click();
     await cached.locator('.club-hero').waitFor();
     assert.deepEqual(await persisted(cached,id),before);
+    await cached.evaluate(()=>location.hash='settings');
+    await cached.locator('[data-action=settings-open]').click();
+    await cached.locator('[data-action=manual]').click();
+    await cached.waitForSelector('#chapters button');
+    assert.equal(await cached.locator('#chapters button').count(),26);
     console.log(JSON.stringify({engine,withinBuild:true,packages:4,updateCheck:true,corruptionRejected:true,missingAbortEvent,
       saveFailureRejected:true,otherTabRejected:true,successfulReload:true,offline:true}));
   }finally{await browser.close();server.close();server.closeAllConnections();}

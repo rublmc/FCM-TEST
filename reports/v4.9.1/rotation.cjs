@@ -35,6 +35,7 @@ for(const count of [2,R.length]){
 }
 const ids=t.lineup.slice();await core.save();await core.open(core.current);
 maybeShowWeekPlan();maybeShowMatchPrep(getNextUserEvent());startFromMatchPreparation();stopLiveTickerTimer();
+const denied=await core.saveBeforeAppUpdate().then(()=>false,e=>e.message.includes('Spiel'));ok(denied,'live update must be blocked');
 ok(same(ids,live().initialLineup),'kickoff auto');return ['OK',R.length];
 }));
 }finally{await b.close()}
