@@ -5,3 +5,5 @@
 2027-01-01 21:45 UTC · 4901 Bereinigung und gemeinsame Kaderprüfung. Syntaktisch geprüft, Regression folgt. Weiter mit Handbuch und Über-Dialog.
 
 2027-01-01 21:45 UTC · 4901 Bereinigung und gemeinsame Kaderprüfung. Whitespace korrigiert. Weiter mit Handbuch und Über-Dialog.
+
+2027-01-01 21:47 UTC · 4901 Über-Dialog und durchsuchbares Handbuch. 26 Kapitel angelegt. Weiter mit Paketdetails und vier Muster-ZIPs.

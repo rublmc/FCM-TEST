@@ -23038,6 +23038,7 @@ export function managerMood(){
     return rows;
 }
 export const core={
+    get release(){return GAME_VERSION+' · Build '+FCM_TEST_BUILD},
     get retired(){return sessionSlot&&GameState.career?.wallet?.personal?.retired},
     reminderPreferences:()=>sessionSlot?reminderPreferences(GameState.managerReminders):null,
     reminderAction:changeManagerReminder,

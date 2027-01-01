@@ -105,7 +105,7 @@ function settingsPanels(){
       [[0,'Nach Paketangabe'],[220,'220 ms'],[400,'400 ms']],Number(s.stadiumCrossfade)||0)+
       '<p>Lautstärke und Soundart können getrennt eingestellt werden.</p>',{symbol:'play'}),
     panel('Daten & Import',row('Daten importieren','Datenbank-, Grafik-, Sound- und Stadionpakete','import','arrows')+row('Spielstände','Laden, speichern und JSON-Backup','load','file')+row('App & Offline','Spielupdates und Offline-Status','offline','power'),{symbol:'file'}),
-    manager,panel('Schnellaktionen',btn('Bearbeiten','shortcuts')),panel('Über FC Manager 27',row('Version 4.9.1','Individuelle Stadien','about','shield'),{symbol:'shield'}));
+    manager,panel('Hilfe & Benutzerhandbuch',row('Handbuch öffnen',core.release,'manual','file')),panel('Schnellaktionen',btn('Bearbeiten','shortcuts')),panel('Über FC Manager 27',row(core.release,'Über das Spiel','about','shield'),{symbol:'shield'}));
 }
 export function careerPage(route,tab,g){
   if(route==='settings')return settings();
@@ -113,7 +113,7 @@ export function careerPage(route,tab,g){
     const last=core.slots().find(s=>s.id===(core.current||core.last()));
     return `<section class="start-hero"><div class="start-brand">FC MANAGER <em>27</em><small>TEST · 4.9.1 · 4901</small></div>${crest()}<div class="start-actions">
       ${last?row('Spielstand fortsetzen',e(last.club)+' · '+e(last.manager),'continue','play'):''}
-      ${row('Neue Karriere','Datenbank und Verein auswählen','career','play')}${row('Spielstand laden','Spielstände und JSON-Backups','load','file')}${row('Daten importieren','Datenbank, Grafik, Sound und Stadien','import','arrows')}${row('Einstellungen','Spiel, Anzeige und Daten','go:settings','gear')}${row('Über das Spiel','Version 4.9.1','about','shield')}
+      ${row('Neue Karriere','Datenbank und Verein auswählen','career','play')}${row('Spielstand laden','Spielstände und JSON-Backups','load','file')}${row('Daten importieren','Datenbank, Grafik, Sound und Stadien','import','arrows')}${row('Einstellungen','Spiel, Anzeige und Daten','go:settings','gear')}${row('Über das Spiel',core.release,'about','shield')}
     </div></section>`;
   }
   if(!g)return panel('Keine Karriere geöffnet',row('Neue Karriere','Verein auswählen','career','play')+row('Spielstand laden','Lokale Spielstände','load'));

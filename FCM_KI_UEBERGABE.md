@@ -1,3 +1,6 @@
+# TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 21:47 UTC
+Vorstand e9fbd1d. 4901 Über-Dialog und durchsuchbares Handbuch. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). 26 Kapitel angelegt. Weiter mit Paketdetails und vier Muster-ZIPs. LIVE unverändert. Ältere Stände folgen.
+
 # TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 21:45 UTC
 Vorstand bac34f2. 4901 Bereinigung und gemeinsame Kaderprüfung. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Whitespace korrigiert. Weiter mit Handbuch und Über-Dialog. LIVE unverändert. Ältere Stände folgen.
 

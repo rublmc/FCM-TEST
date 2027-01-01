@@ -1,5 +1,5 @@
 const files={
-  "actions.js": "b2d2dc4de9dc8d8fa8b0e094317c3d42d907d5f30516812847c03a6dfed639c7",
+  "actions.js": "1a5ee2a3c6c0dfa0fcb9199e6c40e14ea166c1a5f41eb076816bc5e68515dd9d",
   "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
@@ -150,19 +150,20 @@ const files={
   "assets/privatleben/uhren/7.webp": "d35cb7fe725a28d15f01f0a60ab7bb735540fce4ff25d657424fd876ecc81f98",
   "assets/privatleben/uhren/8.webp": "4e6c9bef285be974829ae4f9585c49a874a9e02a683588d161944909ac4739f0",
   "assets/privatleben/uhren/9.webp": "de7b2d1d4df2ac070d76e89ff859b9658c0b798733676774bb58a73be6f3a0cb",
-  "career.js": "adc0fc7bfff5c669972cde73de178264760efd19efce3cc76bca2e1dce41e061",
+  "career.js": "5864a62432743c55647213b65c2a17c6707adac0309190b53321f6690b52594f",
   "club.js": "c42ba8824a3708531f69127da915fb26661acc28ffc258919d4f6d87398e5c00",
   "contracts-display.js": "7d8c541832e554b17f478e6693fd4d51f239891b16f5888fcfc758be7bd100d5",
-  "design.css": "ae25083bee65204f118bb40b2fb6899e70c22a2ca3d3ee43aeafd6264e608836",
+  "design.css": "53791585c312448f89ceab5cd87219b4dc4243b7558873fba924a63cf0a176a3",
   "development.js": "9ee055d1e66ee03cbc75dcf97885ce1b30214f8265f1fdf87eb9792ab3dda90b",
   "excuses.js": "1739489d29d2112d8e3df2d9b536149c9390bd3822d5521688ffcbd3c74f0986",
   "fan-funding.js": "f9151023f5da9a6a32da28551eb91a76c56a7439892827a1ab7160cc14fc0cfd",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "e5075692c998773ac02d93a4db0fa3745d4fd83dcf4747930c65d5f2b4cba87d",
-  "kernel.js": "b30dc1c725003929c8de6eb85d0d359259c94cd2e3685418688077f3eeff4e3c",
+  "kernel.js": "4978b9b671b99f481d792c12ab26b15b8a534cb9387ca74cd147ffe5706c1e4e",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
   "manifest.webmanifest": "b18af22bef97928af6eb84c819b90d23715406e271e380e69ffb8290611a5428",
+  "manual.js": "f4b71773e1fd8ea2a9977ba96ccff6800d801f7f6df102d55e9eeda01b51a214",
   "match.js": "87a895a7bc87dde3b88cd600b9663708d4d683da3feb73d52f9b90684e1e836d",
   "office.js": "de20c2ce7b26e5ba21e615004a06797c10bd7b2399386fd0fc44ad1157fecf9c",
   "personal-view.js": "06cc033ef276b00ae9f56848a377406c15f6589a4672b8f95f859b149125ae06",
@@ -183,7 +184,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4901:"+self.registration.scope+":";
-const version=prefix+"5bce3c97554e14ee";
+const version=prefix+"5371fc27f337c5f0";
 const APP_VERSION='4.9.1';
 const scope=self.registration.scope;
 
