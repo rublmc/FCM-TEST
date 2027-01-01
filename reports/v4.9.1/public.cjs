@@ -97,7 +97,7 @@ const { chromium,webkit } = require(process.env.PW||'playwright');
     if(engine==='webkit'){
       assert.ok(requests>0);
       disconnect();
-      assert.ok(await page.evaluate(()=>fetch('./missing-'+Date.now()).then(()=>false,()=>true)));
+      assert.ok(await page.evaluate(()=>fetch('../missing-'+Date.now()).then(()=>false,()=>true)));
       await page.close();page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
       const response=await page.goto(app+'index.html');
       console.log('cached response',response.status(),response.fromServiceWorker());
@@ -109,7 +109,9 @@ const { chromium,webkit } = require(process.env.PW||'playwright');
     await action('continue');
     await page.waitForSelector('.club-hero');
     await page.evaluate(()=>location.hash='settings');await action('settings-open');await action('manual');await page.waitForSelector('#chapters button');assert.equal(await page.locator('#chapters button').count(),26);
-    await page.locator('dialog form button').click();await page.evaluate(()=>location.hash='home');
+    await page.locator('dialog form button').click();
+    await page.waitForFunction(()=>!history.state?.modal&&!document.querySelector('dialog').open);
+    await page.locator('.dock a[href="#home"]').click();
     const images=await page.evaluate(async()=>{
       const keys=await caches.keys(),cache=await caches.open(keys.find(k=>k.startsWith('fcm-test-4901:')));
       const paths=(await cache.keys()).map(x=>x.url).filter(x=>x.includes('/assets/privatleben/'));
