@@ -1,3 +1,6 @@
+# 4.8.0 TEST · 4800 · 01.01.2027 · dev/v4.8.0 · Prüfstand 16:08 UTC
+Aktueller Spielcode dd13abf. [Testbericht](reports/v4.8.0/TESTBERICHT.md) und [Fortschritt](reports/v4.8.0/FORTSCHRITT.md). Chromium und WebKit bestanden für Fokus, Migration aktiv und abgeschlossen, vier neutrale Pakete, Update und Offline. Laufende Matrix in /workspace/f48, lokale Protokolle /tmp/ref1 und /tmp/ref2 (4701g), /tmp/final48de und /tmp/final48br (4800). Vor Neustart Prozesse und Endzeilen prüfen. Weiter mit 3/5-Saisonvergleich und Leistungsprüfung. Noch keine Freigabe, kein ZIP. Erst nach bestandener technischer Prüfung separat TEST bereitstellen. 4.9.0 wartet. LIVE 522e204 unverändert. Historie folgt.
+
 # 4.8.0 TEST · 4800 · 01.01.2027 · dev/v4.8.0
 Aktuell nach ea3df4d. Nachwuchs, Vertrag, Bank, Investition und Kurse siehe Fortschritt. Chromium focus bestanden. Weiter mit Migration, WebKit und vollständiger Matrix. Keine Freigabe.
 Ausgang 585cf3b / 4701g. Markt und Kaderplanung im ersten Zwischenstand, siehe [Fortschritt](reports/v4.8.0/FORTSCHRITT.md). Vergleich mit neutralen Seeds 4801 DE 0 fünf Saisons und 4802 BR 1 drei Saisons läuft. Kein Ergebnis vorwegnehmen. Weiter mit Auswertung, Rotation, Personal und Wirtschaft, Migration und Browserprüfungen. Kein ZIP, keine Abnahme, 4.9.0 gesperrt. LIVE 522e204 unverändert.
