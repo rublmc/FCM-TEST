@@ -161,7 +161,7 @@ function sponsor(tab){
     panel('Sponsorenübersicht','<p>'+s.slots.filter(slot=>slot.deal).length+' von '+s.slots.length+' Plätzen belegt.</p>',
       {symbol:'chart'}));
 }
-const enrollment=new Map();
+const enrollment=new Map(),visitDates=new Map();
 function employeeCourse(r){
  const q=r.course;
  if(!q)return '';
@@ -378,10 +378,11 @@ export function connectClub({show,go,refresh,currentView}){
       if(key==='educate'){
         const q=clubOps.staff().find(a=>a.id===id)?.course;
         if(!q||q.active||q.token!==enrollment.get(id))throw Error('Personalansicht bitte neu öffnen.');
-        show('Weiterbildung · '+e(q.topic),'<p>'+money(q.cost)+' vom Verein · '+(q.level+1)*30+' Tage bis '+q.due+'. Berufsbegleitend. Keine Erstattung bei Abgang.</p>'+action('Verbindlich buchen','enroll',id));return true;
+        const v=clubOps.visit(id,'am');visitDates.set(id,v.iso);
+        show('Weiterbildung · '+e(q.topic),'<p>Pflichttermin '+e(v.iso)+' vormittags</p>'+'<p>'+money(q.cost)+' vom Verein · '+(q.level+1)*30+' Tage bis '+q.due+'. Berufsbegleitend. Keine Erstattung bei Abgang.</p>'+action('Verbindlich buchen','enroll',id));return true;
       }
       if(key==='enroll'){
-        clubOps.staffEnroll(id,enrollment.get(id));modal().close();refresh();return true;
+        clubOps.staffEnroll(id,enrollment.get(id),visitDates.get(id));modal().close();refresh();return true;
       }
       if(currentView()[0]==='wealth'){
         if(key==='asset'||key==='aid'){

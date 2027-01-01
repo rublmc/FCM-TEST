@@ -1,2 +1,3 @@
 Basis 1dc7e53 geprüft. Keine neuen eindeutig zuordenbaren Bildpakete. Ziel 4701f, 4701 bleibt erhalten.
 Profile und Empfangsfenster eingebaut. 21 × 2 Fenstergrenzen geprüft. conflicts.cjs bestätigt BR und US über ein Kalenderjahr sowie Spielverlegung. Internationale Registrierung und Übergänge weiter prüfen.
+2d1f9fe Kalenderprofile. Saisonwechsel DE, BR und US mit Speichern und Wiederöffnen erfolgreich. Anwesenheit für Kurse, privater Sponsor, Teilnehmer und Abwesenheitsgrenze integriert. Chromium visits.js bestanden inklusive Ruhestandsimport. Vergleich unter Belastung und weitere Regressionen laufen.

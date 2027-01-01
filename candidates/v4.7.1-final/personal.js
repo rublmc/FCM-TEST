@@ -177,7 +177,7 @@ export function sponsorship(w,i,profile,years=1,demand=1){
  const start=current?.end||w.cursor,end=plus(start,years*12);
  const base=Math.round((120+profile.rep**2*.45)*(1+i*.025)/10)*10;
  return {index:i,start,end,amount:Math.round(base*demand),years,demand,renew:!!current,
-  accepted:profile.score(demand,years)>=1/(1+(profile.rep+i*11)%16/100)};
+  accepted:profile.score(demand,years,current?.meeting)>=1/(1+(profile.rep+i*11)%16/100)};
 }
 function careerQuote(w,q,profile,spend){
  const {op,index:i,amount}=q,p=w.personal;
@@ -221,7 +221,7 @@ function careerDay(p,d,book,announce){
   book('Werbung',name,a.amount);p.paid+=a.amount;
   a.next=plus(a.start,++a.months+1);
   if(d===a.end&&a.renewal){
-   const next=a.renewal;delete a.renewal;
+   const next=a.renewal;delete a.renewal;delete a.meeting;
    Object.assign(a,next,{next:plus(d,1),months:0});
   }
  }

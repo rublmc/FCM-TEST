@@ -70,7 +70,7 @@ function lessons(w,lang){
     (!active?action('Teilnehmen',op+':'+i):''));
  };
  return block(lang?'Sprachkurse':'Weiterbildung',(!lang?qualifications(w)+link('Sprachkurse','manager/Sprachkurse'):'<p>Individuelle Angaben zuerst, sonst Näherung nach Fußballnation. Nur der höchste passende Sprachbonus zählt.</p>')+
- (active?'<p>'+e(active.label+' · läuft bis '+active.due)+'</p>':'')+'<p>Berufsbegleitend im Selbststudium. Nur die jeweils höchste Stufe wirkt.</p>'+
+ (active?'<p>'+e(active.label+' · läuft bis '+active.due+(active.visit?' · Präsenz '+active.visit.iso+(active.visit.slot==='am'?' VM':' NM'):''))+'</p>':'')+'<p>Berufsbegleitend im Selbststudium. Nur die jeweils höchste Stufe wirkt.</p>'+
  (lang?languages.map((l,i)=>w.reach[i]?course(l,i):'').join('')+(w.reach.some(n=>!n)?group('Weitere Sprachen',languages.map((l,i)=>!w.reach[i]?course(l,i):'').join('')):''):courses.map(course).join('')));
 }
 function achievements(w){
@@ -129,6 +129,11 @@ export function connectPersonal({show,refresh,render,dialog}){
   }else{
    delta=-(a.cost||a.amount);rows=[['Zweck',a.label],...(a.days?[['Dauer',a.days+' Tage']]:[]),a.due?['Abschluss',a.due]:['Spende','Unwiderruflich']];
   }
+  if(a.days){
+    q.half=value('half')===1?'pm':'am';
+    const v=clubOps.visit('boss',q.half);q.visitDate=v.iso;
+    rows.push(['Pflichttermin',v.iso+' · '+(v.slot==='am'?'Vormittag':'Nachmittag')],['Training',v.sub||'Kein Vertretungsbedarf']);
+  }
   if(delta)rows.push(['Buchung',euro(delta)],['Verbleibend',euro(cash+delta)]);
   order={...q,token:JSON.stringify(a)};
   show('Verbindlich prüfen',facts(rows)+action(op==='partner'?'Angebot abgeben':'Bestätigen','confirm',true));
@@ -169,6 +174,8 @@ export function connectPersonal({show,refresh,render,dialog}){
    }else if(op==='retire'){
     show('Karriere beenden','<p>Die Simulation stoppt dauerhaft. Besitz bleibt erhalten. Künftige Zahlungen entfallen.</p>'+
      facts([['Trainervertrag',w.coach?.untilYear||'–'],['Werbeverträge',p.sponsors.length],['Offenes Festgeld',p.deposits.length],['Aktienpositionen',portfolio(p).count],['Kurse',p.courses.length],['Offene Erfolge',w.badges.filter(([k])=>!p.badges[k]).length]])+btn('JSON-Backup','backup-current')+action('Weiter zum Abschluss','last'));
+    }else if(op==='course'||op==='language'){
+    show('Ein Präsenztermin','<p>Sonst flexibles Selbststudium. Bei Spielverlegung wird der Termin kostenlos verschoben.</p>'+field('Zeitfenster','half',[[0,'Vormittag'],[1,'Nachmittag']],0)+check());
    }else review(op);
   }catch(err){show('Bitte prüfen',e(err.message))}
   return true;
