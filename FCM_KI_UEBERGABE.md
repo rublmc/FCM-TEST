@@ -1,3 +1,7 @@
+## Ergänzung zum Auftrag 4.7.1 – Aufstellungsvorschläge des Co-Trainers
+
+In der Spielvorbereitung jeden vorhandenen Aufstellungsvorschlag einzeln auswählen/abwählen und gemeinsam bestätigen können. Ausgangs- und Zielspieler, Position und tatsächlichen Vorschlagsgrund anzeigen. Standardmäßig keine ungefragte Übernahme; alle/keine auswählen, abbrechen ohne Änderung. Abhängige Positionswechsel als atomare Gruppe behandeln, Konflikte und Einsatzberechtigung vor Übernahme prüfen. Nur bestätigte Änderungen anwenden; manuelle Aufstellung, Formation, Bank (10 Plätze), Kapitän, Standards und Taktik ansonsten erhalten. Keine doppelte Spielerzuordnung; Vorschläge bei verändertem Kader/Aufstellung erneut validieren. Spielvorbereitung und Live-Aufstellung müssen übereinstimmen. Bestehende Co-Trainer-Logik wiederverwenden, gezielte Tests für Einzel-/Mehrfachauswahl, Ablehnung, Konflikte, Speichern/Laden und Spielstart. Smartphone-Hochformat. Noch nicht implementiert.
+
 # Beauftragte Planung 4.7.1 · 01.01.2027 · noch nicht implementiert
 
 Dauerregel von Michi: Qualität statt Quantität. Jede Erweiterung auf realistische Zuständigkeiten, Vertretungen, zeitliche/personelle Konflikte, Saisonphasen, sportliche/finanzielle Wechselwirkungen, KI, Migration und einfache Smartphone-Bedienung prüfen. In AGENTS.md übernehmen. Keine parallelen Systeme, keine unnötigen Funktionen. Nur TEST; LIVE erst ausdrücklich freigegeben.
