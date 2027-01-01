@@ -1,3 +1,6 @@
+# 4.8.0 TEST · 4800 · 01.01.2027 · dev/v4.8.0
+Ausgang 585cf3b / 4701g. Markt und Kaderplanung im ersten Zwischenstand, siehe [Fortschritt](reports/v4.8.0/FORTSCHRITT.md). Vergleich mit neutralen Seeds 4801 DE 0 fünf Saisons und 4802 BR 1 drei Saisons läuft. Kein Ergebnis vorwegnehmen. Weiter mit Auswertung, Rotation, Personal und Wirtschaft, Migration und Browserprüfungen. Kein ZIP, keine Abnahme, 4.9.0 gesperrt. LIVE 522e204 unverändert.
+
 # Auftragsoptimierung nach Dizzy Dot – 01.01.2027
 Michi bestätigt kompakte referenzbasierte Aufträge gemäß AGENTS.md. Fachlicher Umfang 4.8.0/4.9.0 bleibt erhalten. Nur relevante Code- und Testabschnitte lesen, bei Abhängigkeiten erweitern. Modell Sol Mittel für vergleichbare Messungen, Nutzerwerte vor/nach und Rahmenbedingungen dokumentieren; keine geschätzten Einsparquoten. Keine LIVE-Freigabe.
 
