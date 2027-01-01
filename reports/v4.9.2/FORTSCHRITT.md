@@ -6,3 +6,4 @@ Basis 3db43fc. 4901 technisch abgeschlossen, siehe ../v4.9.1/VEROEFFENTLICHUNG.m
 5. Handbuch und Änderungsnachricht ergänzt. Importfehler der 4901-Muster behoben. Migration aktiv und beendet, Update im Postfach und Layout in beiden Browsern bestanden. Nächster Schritt Dokumentation und isolierte TEST-Bereitstellung.
 
 7f8b769 enthält Spielplan, Kompatibilität und Handbuch. Offizielle US-Fenster für das Jahr 2026 nach Quellenabgleich ergänzt. Die Erstkorrektur EN2 vom 22. Mai erhielt einen weiteren Mittwoch, um die Finalwochen freizuhalten. Stand der technischen Auslieferung in VEROEFFENTLICHUNG.md prüfen. Vor Wiederaufnahme Remote prüfen.
+Zusatzprüfung nach Archiv ed45c41 zeigte Rücksprung im Wechseljahr. Korrektur 7a548fc4ba0ed7dbc6c1e53caf63bf7509d328dc und Regression in bridge.js. Erstes Archiv bleibt unter ed45c41 abrufbar. Nur den im Veröffentlichungsbericht genannten neu geprüften Stand für die Abnahme nutzen.

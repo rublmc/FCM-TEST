@@ -1,6 +1,6 @@
 # Technische Prüfung 4.9.2
 
-Basis 3db43fc, Spielcode fac15ae. Lokaler Server 127.0.0.1 auf Port 4811 mit test-v4901 und test-v4902 aus den jeweiligen Kandidaten sowie muster-v4901. Neutrale Karrieren. Node 24.22.3, Playwright 1.57, Chromium 156.0.8078.79 und WebKit-Build 2227. Skripte im Berichtsordner. Beispielaufrufe vom Repository-Stamm mit PW, WK und CHROMIUM_PATH für die installierten Werkzeuge.
+Basis 3db43fc, Spielcode 7a548fc4ba0ed7dbc6c1e53caf63bf7509d328dc. Lokaler Server 127.0.0.1 auf Port 4811 mit test-v4901 und test-v4902 aus den jeweiligen Kandidaten sowie muster-v4901. Neutrale Karrieren. Node 24.22.3, Playwright 1.57, Chromium 156.0.8078.79 und WebKit-Build 2227. Skripte im Berichtsordner. Beispielaufrufe vom Repository-Stamm mit PW, WK und CHROMIUM_PATH für die installierten Werkzeuge.
 
     D=reports/v4.9.2
     node $D/season.mjs
@@ -29,3 +29,7 @@ Basis 3db43fc, Spielcode fac15ae. Lokaler Server 127.0.0.1 auf Port 4811 mit tes
 Chromium 390 × 844, gleiche neutrale Daten nach Aufwärmen. bench.js mit jeweils 40 Feldaufbauten inklusive DOM-Ersatz und Layout, fünf Blockmittel in ms. 4901 mit umgestelltem Basispfad 4,305 / 4,333 / 4,690 / 6,485 / 5,395, Median 4,69. 4902 mit 3,380 / 3,550 / 4,790 / 4,965 / 3,175, Median 3,55. Streuung und Cloud-Last erlauben keine allgemeine Beschleunigungsaussage. Lighthouse 13.9.1 lokal, Barrierefreiheits-Snapshot Aufstellung 100, Navigation Performance 79 bei 470 ms Total Blocking Time unter paralleler Testlast. DevTools für Installierbarkeit. Keine Verbrauchsdaten.
 
 Keine physische iPhone-Prüfung, keine direkte Messung aller Scrollpositionen, Sondernamen, automatischen Rotationskonstellationen oder aller Transfer- und Finanzfälle. Keine privaten Pakete. Keine 20-Jahres-Simulation. Kalendergrenzen und offene fachliche Entscheidungen siehe Saisonbericht.
+
+## Übergangsprüfung nach zusätzlichem Befund
+
+Mit Seed 4701, fixtures/v2.3.0/neutral-database.zip und bash reports/v4.9.2/run.sh bridge chromium Wechsel, Laden, vollständige Restspielverarbeitung, Vergleich mit Abschlussdatum und Privatkalender, Prüfung aller neuen Ligatermine und erneutes Laden. DE→BR ab 03.01.2028, EN→US ab 17.01.2028, DE→NO ab 31.01.2028. BR→DE und US→EN nach 31.12.2027 jetzt beide ab 10.07.2028. Vorher zweimal Rücksprung auf Juli 2027. EN2 und US unverändert bestanden, Handbuch und Pakete erneut in beiden Browsern bestanden. Die neue Regel betrifft kommende Abschlüsse und repariert keine schon zurückgesprungenen Spielstände.
