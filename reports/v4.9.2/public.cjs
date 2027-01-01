@@ -38,7 +38,7 @@ const { chromium,webkit } = require(process.env.PW||'playwright');
   const settings={viewport:{width:390,height:844},hasTouch:true};
   const browser=engine==='webkit'?await webkit.launch({proxy,executablePath:process.env.WK}):null;
   const context=browser?await browser.newContext(settings):await chromium.launchPersistentContext('',{
-    ...settings,executablePath:'/usr/bin/chromium'
+    ...settings,proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY}:undefined,executablePath:'/usr/bin/chromium'
   });
   try {
     let page = await context.newPage();

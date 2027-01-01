@@ -3,10 +3,12 @@ console.log(await p.evaluate(async()=>{
  buyer.budget=500000000;
  const player=players()[0];ok(getTransferWindow().open&&!getTransferWindow(undefined,buyer.id).open,'jurisdiction');
  ok(finalizePlayerSale(player,buyer.id,100000)==='pending','registration');
- const pending=G.pendingTransfers[0];ok(pending.executeFrom==='2026-07-15','date');
+ const pending=G.pendingTransfers[0];ok(pending.executeFrom==='2026-07-13','date');
+ // Restore an older binding date without recomputing it from the new rule.
+ pending.executeFrom='2026-07-15';
  await core.save();await core.open(core.current);
  const B=g().clubs[buyer.id],start=B.budget;
- executePendingTransfers();ok(g().pendingTransfers.length===1,'early');
+ g().meta.currentDate="2026-07-13";executePendingTransfers();ok(g().pendingTransfers.length===1,'early');
  g().meta.currentDate=pending.executeFrom;executePendingTransfers();executePendingTransfers();
  ok(B.budget===start-100000&&players(B.id).some(p=>p.id===player.id),'once');
  const first=runAiTransferRound('summer',.35);

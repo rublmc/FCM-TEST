@@ -10,3 +10,12 @@ for(const [country,[start,rest,...windows]] of Object.entries(profiles)){
  }
  console.log('|',country,'|',calendarYear(country)?'Kalenderjahr':'überjährig','|',start,'|',rest,'|',windows.join(' | '),'|');
 }
+
+for(const [date,open,next] of [
+ ['2026-01-25',false,'2026-01-26'],['2026-01-26',true,null],
+ ['2026-03-26',true,null],['2026-03-27',false,'2026-07-13'],
+ ['2026-07-12',false,'2026-07-13'],['2026-07-13',true,null],
+ ['2026-09-02',true,null],['2026-09-03',false,'2027-01-25']
+]){
+ const w=registration('US',date);assert.equal(w.open,open);assert.equal(w.nextOpenISO,next);
+}

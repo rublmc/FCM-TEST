@@ -4,3 +4,5 @@ Basis 3db43fc. 4901 technisch abgeschlossen, siehe ../v4.9.1/VEROEFFENTLICHUNG.m
 
 4. b77ff20 als erster Zwischenstand. Große Ligen mit Mittwoch/Samstag, freie Pokaltermine und KI-Fensterkennung korrigiert. Fünf kontrollierte Trainerwechsel mit unverändertem Tagesdatum. Achtung bei Rhythmuswechseln, siehe SAISONPROFILE.md.
 5. Handbuch und Änderungsnachricht ergänzt. Importfehler der 4901-Muster behoben. Migration aktiv und beendet, Update im Postfach und Layout in beiden Browsern bestanden. Nächster Schritt Dokumentation und isolierte TEST-Bereitstellung.
+
+7f8b769 enthält Spielplan, Kompatibilität und Handbuch. Offizielle US-Fenster für das Jahr 2026 nach Quellenabgleich ergänzt. Die Erstkorrektur EN2 vom 22. Mai erhielt einen weiteren Mittwoch, um die Finalwochen freizuhalten. Stand der technischen Auslieferung in VEROEFFENTLICHUNG.md prüfen. Vor Wiederaufnahme Remote prüfen.
