@@ -20,3 +20,26 @@ webkit LIVE 4901 activated
 {"engine":"webkit","withinBuild":true,"packages":4,"updateCheck":true,"corruptionRejected":true,"missingAbortEvent":true,"saveFailureRejected":true,"otherTabRejected":true,"successfulReload":true,"offline":true}
 
 Die erste Probe verwendete versehentlich ein auf 4901 begrenztes Stadion-Muster; stattdessen kompatible neutrale 4.8.0-Fixture verwendet. Die zweite Probe aktivierte 4901 erfolgreich, aber der Prüfselektor wählte auf Mobilbreite ein verborgenes Versionslabel. Nach Korrektur des Prüfselektors beide vollständigen Läufe bestanden; keine Lockerung von Speicher-/Updateprüfungen. Kein persönliches iPhone und keine Originalpakete. Bekannter künstlicher WebKit-WAV-Decoderfehler bleibt dokumentiert. Keine Wiederholung der vollständigen Langzeitprüfung.
+
+## Öffentliche Auslieferung – erfolgreich
+GitHub Pages [Lauf 53215771683](https://github.com/rublmc/FCM/actions/runs/53215771683): build, deploy und Statusbericht erfolgreich. HTTPS: 190/190 Dateien einschließlich Einstieg, Worker und vier neutralen Mustern bytegleich mit dem vorbereiteten LIVE-Stand. Chromium und WebKit über HTTPS mit neutraler Karriere, Installation (Chromium ohne Installierbarkeitsfehler), manueller Updatesuche, Statuswechsel, Offline-Handbuch (26 Kapitel), 140 offline dekodierten WebP sowie vier einzelnen ZIP-Downloads bestanden. Alter Updateaufruf ohne Zielkennung nach erfolgter Freigabe in beiden Browsern abgewiesen. WebKit-Netztrennung absichtlich durch lokalen Proxy; Cache-Antwort 200. Keine persönliche iPhone-Abnahme.
+Chromium installability {"installabilityErrors":[]}
+Sample ZIP Datenbank 1886
+Sample ZIP Grafik 634
+Sample ZIP Sound 2447
+Sample ZIP Stadion 745
+Offline decode [ 140, 2997216 ]
+{"engine":"chromium","url":"https://rublmc.github.io/FCM/","status":200,"offline":true,"club":"SV Darenhain DE","scope":"https://rublmc.github.io/FCM/","databases":["fcm27-live-4","fcm27-live-4-packages"],"caches":["fcm-live-4:https://rublmc.github.io/FCM/:1f658adb15c8bb8a","fcm-approved:https://rublmc.github.io/FCM/"]}
+Sample ZIP Datenbank 1886
+Sample ZIP Grafik 634
+Sample ZIP Sound 2447
+Sample ZIP Stadion 745
+https://rublmc.github.io/missing-1798845862530 {
+  errorText: 'Could not connect to proxy server 127.0.0.1: Connection refused'
+}
+cached response 200 true
+Offline decode [ 140, 2997216 ]
+{"engine":"webkit","url":"https://rublmc.github.io/FCM/","status":200,"offline":true,"club":"SV Darenhain DE","scope":"https://rublmc.github.io/FCM/","databases":["fcm27-live-4","fcm27-live-4-packages"],"caches":["fcm-live-4:https://rublmc.github.io/FCM/:1f658adb15c8bb8a","fcm-approved:https://rublmc.github.io/FCM/"]}
+
+## Finales LIVE-ZIP
+[Programm-ZIP](https://raw.githubusercontent.com/rublmc/FCM-TEST/30129001625b1fb723217492e6154369d71db6cd/backups/live/v4.9.1/FC_Manager_27_v4.9.1.zip), 4.622.703 Bytes, SHA-256 `fcd88757a28914361e6a025dd52581c125e5946c3cc9eff1646976f7d868d5ce`. Integrität und Wiederherstellung aller 190 enthaltenen Dateien geprüft; Download bytegleich. Enthält Programm, KI-Übergabe zum Archivierungszeitpunkt und Prüfberichte. Muster separat, keine persönlichen Spielstände. Der öffentliche Nachweis wurde nach dem Archivieren ergänzt, das Archiv bleibt unverändert. Kein neuer Auftrag begonnen.
