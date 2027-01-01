@@ -35,7 +35,7 @@ await test(async()=>{
  for(const role of Object.keys(dev.roles)){
   const s=G.staff[role],token=staffCourse(role).token;
   c.staffEnroll(role,token);const end=s.workshop.due;s.untilYear++;
-  educationClock(end);educationClock(end);
+  attend(end);educationClock(end);educationClock(end);
   ok(s.education.length===1&&staffLevel(role,end)===1,'education '+role);
  }
  ok(club().budget===cash-Object.keys(dev.roles).length*2500&&w.cash===before,'separate');

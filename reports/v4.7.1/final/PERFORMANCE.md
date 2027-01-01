@@ -1,0 +1,4 @@
+# Lokale Messung
+Node 24.22.3, Chromium 156, Linux-Cloud, 390×844, Standardkarriere Seed 4600, ohne Worker. compare.cjs, eine Aufwärmrunde und drei Öffnungen bis zwei Frames nach Navigation. Median 4701 → 4701f in ms. Laden 232 → 162, Monatskalender 88 → 50, Woche 48 → 49, Liste 47 → 39, Lehrgänge 75 → 34, Einstellungen 58 → 37, Immobilien 32 → 29. Heap-Stichproben 52–59 und 52–85 MiB, keine isolierte Attribution. Streuung in zeiten.txt. Keine allgemeine Beschleunigung ableitbar.
+ 
+Lighthouse 13.9.1 mit bestehendem lokalem Skript unter reports/v4.7.1, BASE auf 4701f, Browserzugriff auf localhost beschränkt. Navigationszeitspanne 0,99 mit 71 ms Blockierzeit. Barrierefreiheit Kalender 100, Weiterbildung 96, Immobilien 100. Keine neue Bildlast. Keine physischen Geräte-, Akku- oder isolierten Dekodierzeitmessungen.

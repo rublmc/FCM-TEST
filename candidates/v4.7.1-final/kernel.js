@@ -4847,7 +4847,7 @@ function educationClock(date){
   const course=a?.workshop;
   if(!course||course.due>date)continue;
   delete a.workshop;
-  if(a.id!==course.id)continue;
+  if(a.id!==course.id||course.visit&&!course.visit.done){if(a.id===course.id)a.workshop=course;continue;}
   (a.education??=[]).push(course);
   privateMessage('Weiterbildung abgeschlossen',a.name+' · '+dev.stages[a.education.length],course.due);
  }
@@ -12122,7 +12122,7 @@ function processTrainingDays(fromISO, toISO) {
     days.forEach(d => {
         const co=GameState.staff?.co;
         const miss=co&&absenceOn(d.iso);
-        if(co&&miss&&!d.camp&&[d.am,d.pm].some(x=>x!=='frei')&&!co.missed?.some(a=>a.iso===d.iso)){
+        if(co&&miss&&!GameState.career.coDays?.some(x=>x.iso===d.iso)&&!d.camp&&[d.am,d.pm].some(x=>x!=='frei')&&!co.missed?.some(a=>a.iso===d.iso)){
           if(co.missed?.at(-1)?.i===miss.i)miss.i=(miss.i+1)%40;
           const {iso,i}=miss;
           GameState.career.coDays=[...(GameState.career.coDays||[]),{iso,i,season:GameState.meta.season}].slice(-12);
@@ -12510,6 +12510,15 @@ async function acceptCareerOffer(clubId) {
         if (gs.cups?.season !== season) throw Error('Der Pokalspielplan ist noch nicht initialisiert.');
         const oldLeague=gs.clubs[old].leagueId, newLeague=gs.clubs[clubId].leagueId;
         const foreign=getLeagueCountry(oldLeague)!==getLeagueCountry(newLeague);
+        // A new manager never moves the running world clock backwards. Align only an unplayed destination schedule.
+        if(gs.meta.profile&&foreign){
+            const destination=gs.schedule[newLeague];
+            const first=destination?.matchdays?.[0]?.date;
+            if(first&&first!==getPreseasonWeekDate(1)){
+                const shift=dayDiff(first,reminderDate(getPreseasonWeekDate(1),33));
+                if(Math.abs(shift)>6)for(const md of destination.matchdays)md.date=reminderDate(md.date,shift);
+            }
+        }
         if (oldLeague !== newLeague) rescheduleCareerCupCalendar();
         if (foreign) replaceCareerDomesticCup(getLeagueCountry(newLeague));
         ensureCareerInitialized();
@@ -14234,6 +14243,11 @@ function startWinterBreakIfNeeded() {
     const country = getLeagueCountry(lid);
     runSeasonFanEvents('winter');
     if (realWeeks <= 0) {
+        if(calendarYear(GameState.meta.profile)){
+            applyWinterDevelopment();
+            addInbox('⚽','Saisonmitte','Der Spielbetrieb läuft ohne Ligaunterbrechung weiter.','calendar');
+            return;
+        }
         applyWinterDevelopment();
         addInbox('🎄', 'Keine Winterpause', `In ${COUNTRY_LABELS[country] || country} gibt es keine Winterpause – der Spielbetrieb läuft über die Feiertage durch. Achte auf die Belastung deiner Spieler!`, 'calendar');
         return;
@@ -16185,7 +16199,7 @@ function finishSeasonAndAdvanceInner() {
             p.playEma = undefined;          // neue Saison: Einsatzzeit-Bilanz startet neutral
             p.unhappyWeeks = 0;
 
-            if ((p.contractUntil || seasonEnd + 1) <= seasonEnd) {
+            if ((p.contractUntil || seasonEnd + 1) <= seasonEnd && !GameState.pendingTransfers?.some(pt=>pt.playerId===p.id&&pt.fromId===p.clubId)) {
                 if (isUserPlayer) {
                     leftPlayersCount++;
                     addInbox('👋', `${p.name} verlässt den Verein`, `Der Vertrag von ${p.name} (${p.pos}, ${p.rating.toFixed(1)}) ist ausgelaufen. Er wechselt ablösefrei und steht jetzt auf dem Transfermarkt.`, 'squad');
@@ -19686,6 +19700,7 @@ function absenceOn(d){
  const begin=toISODate(getPreseasonStartDate());
  if(new Set(history.filter(x=>x.iso>=begin&&x.iso<=closeDate()).map(x=>x.iso)).size>=4||
     history.some(x=>Math.abs(dayDiff(x.iso,d))<35))return null;
+ if(d<begin||d>closeDate())return null;
  const next=absence(GameState,d,hashSeed32);
  if(next&&next.i===log.at(-1)?.i)next.i=(next.i+1)%40;
  return next;
@@ -19701,6 +19716,7 @@ function agendaConflict(d,slot,type,except,planned){
  for(const v of visits())if(v.id!==except&&v.iso===d&&v.slot===slot)occupied.push(v.role);
  if(people.includes('youth')&&youthGame(d))return {blocked:'Jugendspiel hat Vorrang.'};
  
+ if(people.includes('boss')&&people.includes('team')&&occupied.includes('team'))return {blocked:'Mannschaft bereits gebucht.'};
  const plan=planned||getUpcomingTrainingDays(14).find(a=>a.iso===d);
  const training=plan?plan[slot]&&plan[slot]!=='frei':GameState.training?.mode==='co'||manualPlanFor(d)[slot]!=='frei';
  const away=!!absenceOn(d);
@@ -19738,6 +19754,7 @@ function reschedule(id,d,slot){
  const a=ensureAgenda().find(x=>x.id===id&&!x.done);
  if(!a||!['am','pm'].includes(slot)||!/^\d{4}-\d\d-\d\d$/.test(d)||toISODate(fromISODate(d))!==d)throw Error('Ungültiger Termin.');
  if(a.type==='personalAd'&&personalPartner(a.playerId,d)?.start!==a.adStart)throw Error('Außerhalb des Sponsorvertrags.');
+ if(a.type==='contract'&&(!playerById(a.playerId)||isPlayerInjured(playerById(a.playerId))||isPlayerOnIntlDuty(playerById(a.playerId),d)))throw Error('Spieler nicht verfügbar.');
  const why=agendaDayBlockReason(d)||agendaTypeBlockReason(d,a.type,id)||agendaConflict(d,slot,a.type,id).blocked;
  if(why)throw Error(why);
  Object.assign(a,{iso:d,slot,reminded:false});ensureAgenda().sort((a,b)=>a.iso.localeCompare(b.iso));saveGame();
@@ -19773,6 +19790,7 @@ function addAgendaItem(iso, type, playerId = null,slot='pm') {
     const T = AGENDA_TYPES[type];
     const club = GameState.clubs[GameState.activeClubId];
     if (!T || !club) return false;
+    if(type==='contract'&&(!playerById(playerId)||isPlayerInjured(playerById(playerId))||isPlayerOnIntlDuty(playerById(playerId),iso))){alert('Spieler nicht verfügbar.');return false;}
     if (T.needsPlayer && !playerId) { alert('Bitte einen Spieler auswählen.'); return false; }
     if (T.pick === 'staff' && !playerId) { alert('Bitte einen Kandidaten auswählen.'); return false; }
     if (T.cost > 0 && club.budget < T.cost) { alert(`Nicht genügend Budget (${formatMoneyShort(T.cost)} nötig).`); return false; }
@@ -19802,7 +19820,7 @@ function processAgenda(fromISO, toISO) {
         a.done = true;
         const T = AGENDA_TYPES[a.type];
         if (!T) return;
-        const unavailable=a.type==='contract'&&(!getClubPlayers().some(p=>p.id===a.playerId)||isPlayerInjured(playerById(a.playerId)));
+        const unavailable=a.type==='contract'&&(!getClubPlayers().some(p=>p.id===a.playerId)||isPlayerInjured(playerById(a.playerId))||isPlayerOnIntlDuty(playerById(a.playerId),a.iso));
         const clash=unavailable?'Spieler nicht verfügbar':a.clash||((a.clubId&&a.clubId!==GameState.activeClubId)?'Vereinswechsel':
           agendaConflict(a.iso,a.slot||'pm',a.type,a.id,a.plan||{am:'frei',pm:'frei'}).blocked);
         if(clash){
