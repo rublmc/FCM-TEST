@@ -4131,7 +4131,7 @@ const PackageStore = (() => {
             'Manifest fehlt oder ist ungültig.');
         const type = manifest.packageType;
         requireValue(!expected || expected === type, 'Dieser Pakettyp passt hier nicht.');
-        const currentCompatibility=compatible(manifest.compatibleGameVersions,'4.7.0')||compatible(manifest.compatibleGameVersions,'4.6.0')||compatible(manifest.compatibleGameVersions)||compatible(manifest.compatibleGameVersions,'4.5.5')||
+        const currentCompatibility=compatible(manifest.compatibleGameVersions,'4.7.1')||compatible(manifest.compatibleGameVersions,'4.7.0')||compatible(manifest.compatibleGameVersions,'4.6.0')||compatible(manifest.compatibleGameVersions)||compatible(manifest.compatibleGameVersions,'4.5.5')||
             (type==='stadiums'&&['4.2.3','4.2.1','4.2.0'].some(version=>compatible(manifest.compatibleGameVersions,version)));
         const previousVersions=['4.3.0','4.2.3','4.2.1','4.2.0','4.1.1','4.0.2','4.0.1','4.0.0','3.6.3','3.6.2','3.6.1','3.6.0','3.5.0',
             '3.4.0','3.3.0','3.2.0','3.1.0','2.3.3','2.3.2','2.3.1','2.3.0','2.2.1','2.2.0','2.1.0'];
@@ -4852,10 +4852,28 @@ function educationClock(date){
   privateMessage('Weiterbildung abgeschlossen',a.name+' · '+dev.stages[a.education.length],course.due);
  }
 }
+function finishAiProjects(date){
+    for(const c of Object.values(GameState.clubs)){
+        const stand=c.aiFinanceHistory?.[0]?.stand;
+        if(!stand||stand.completed||stand.transferred||stand.eta>date||!c.stadium)continue;
+        c.stadium.capacity+=stand.amount;
+        c.stadium.seated=(c.stadium.seated||0)+stand.amount;
+        stand.completed=date;
+    }
+    for(const archive of Object.values(GameState.career?.clubArchives||{})){
+        if(archive.clubId===GameState.activeClubId)continue;
+        for(const a of Object.values(archive.staff||{})){
+            const course=a?.workshop;
+            if(!course||!course.visit?.done||!(course.cost>0)||course.id!==a.id||course.due>date)continue;
+            (a.education??=[]).push(course);
+            delete a.workshop;
+        }
+    }
+}
 function syncGameClock() {
     const newISO = getCurrentGameDate();
     const oldISO = GameState.meta.currentDate;
-    if(oldISO&&newISO>oldISO)attend(newISO);
+    if(oldISO&&newISO>oldISO){attend(newISO);finishAiProjects(newISO);}
     if(GameState.career)wealth.accrue(GameState,oldISO&&oldISO>newISO?oldISO:newISO,privateMessage);
     educationClock(newISO);
     if (oldISO && newISO > oldISO) processBirthdays(oldISO, newISO);
@@ -5466,7 +5484,13 @@ function replenishAiSquads(newSeasonEnd, retiredUser, retiredCount) {
         // Kader auf ca. 23 Spieler halten – mindestens 1 Talent, wenn Platz ist
         const n = Math.max(sq.length < MAX_SQUAD_SIZE - 1 ? 1 : 0, Math.min(3, 23 - sq.length));
         for (let i = 0; i < n; i++) {
-            appendIndexedPlayer(createGeneratedPlayer(club.id, YOUTH_POSITIONS[Math.floor(Math.random() * YOUTH_POSITIONS.length)], avg, newSeasonEnd, true));
+            // Do not recruit more prospects to a blocked position while alternatives exist.
+            const available=YOUTH_POSITIONS.filter(pos=>sq.filter(p=>p.pos===pos).length<(AI_POS_CAP[pos]||4));
+            const gaps=available.filter(pos=>!sq.some(p=>p.pos===pos&&p.age<32&&!p.loanFrom));
+            const pool=gaps.length?gaps:available.length?available:YOUTH_POSITIONS;
+            const talent=createGeneratedPlayer(club.id,pool[Math.floor(Math.random()*pool.length)],avg,newSeasonEnd,true);
+            appendIndexedPlayer(talent);
+            sq.push(talent);
             regenCount++;
         }
     });
@@ -9312,6 +9336,21 @@ function aiPayrollByClub() {
     }
     return payroll;
 }
+// Only allocate money already charged in the annual accounts. No second debit.
+function aiInvestmentUse(c,balance,previous) {
+    const details={};
+    if(balance.net<=0||!previous||previous.net<=0)return details;
+    const st=c.stadium;
+    if(st?.capacity>0 && balance.capitalInvestment>0 && !previous.stand &&
+       calculateStadiumForecast(c).occupancyPct>=95){
+        const offer=getUpgradeOffer(c,STADIUM_UPGRADES.find(u=>u.type==='seated'));
+        if(!offer.blocked&&offer.cost<=balance.capitalInvestment){
+            const eta=reminderDate(GameState.meta.currentDate,offer.days);
+            details.stand={amount:offer.amount,cost:offer.cost,start:GameState.meta.currentDate,days:offer.days,eta};
+        }
+    }
+    return details;
+}
 function settleAiSeasonFinances(payrollByClub=aiPayrollByClub()) {
     const uid = GameState.activeClubId;
     const stats = { clubs: 0, losses: 0, investment: 0, solidarity: 0, net: 0 };
@@ -9340,6 +9379,7 @@ function settleAiSeasonFinances(payrollByClub=aiPayrollByClub()) {
             if (net < 0) stats.losses++;
             // Record the actual season result; explicit solidarity remains part of net.
             c.aiFinanceHistory=[{season:GameState.meta.season,leagueId:lg.id,rank:i+1,
+                ...aiInvestmentUse(c,balance,history[0]),
                 opening,revenue:Math.round(revenue*noise),costs:Math.round(costs),
                 development:Math.round(developmentCosts),investment:Math.round(capitalInvestment),
                 solidarity:Math.round(solidarity),...(funding?{fanFunding:funding}:{}),net,closing:c.budget,adjustment:0},
@@ -12507,9 +12547,17 @@ async function acceptCareerOffer(clubId) {
         const oldStation=getCurrentStation();
         if (oldStation) {oldStation.to=season;oldStation.departure=c.dismissal?.clubId===old?'Vertragsende / Präsidium':'Vereinswechsel';}
         const returning=c.clubArchives[clubId];
+        const stand=gs.clubs[clubId].aiFinanceHistory?.[0]?.stand;
         // Restore durable club assets only; expired contracts and past-season balances are not resurrected.
         CAREER_CLUB_FIELDS.forEach(k=>{gs[k]=null;});
         gs.activeClubId=clubId;
+        if(stand&&!stand.completed&&!stand.transferred){
+            // Carry forward the funded construction instead of allowing an overlapping order.
+            const up=STADIUM_UPGRADES.find(u=>u.type==='seated');
+            gs.stadiumProject={clubId,type:up.type,title:up.title,amount:stand.amount,cost:stand.cost,
+                startISO:stand.start,totalDays:stand.days,etaISO:stand.eta,log:[]};
+            stand.transferred=true;
+        }
         gs.finance=null;gs.staff={};gs.staffOffers=[];gs.negoBlocks={};gs.inbox=[];gs.agenda=[];
         gs.transferOffers=[];gs.matchReports=[];gs.playerCommits={};
         gs.tactics={formation:'4-4-2',mentality:'normal',aggression:'normal',lineup:[],bench:[]};
@@ -15642,7 +15690,9 @@ function getAiLineup(clubId) {
     const tick = (GameState.meta.tick || 0) + ':' + (GameState.meta.currentDate || '');
     if (aiStrCacheTick !== tick) { aiStrCache.clear(); aiStrCacheTick = tick; }
     const vsKey = aiCounterTarget(clubId);
-    const cKey = vsKey ? clubId + '|' + vsKey.join(',') : clubId;
+    const live=liveMatchState?.userMatch;
+    const knockout=liveMatchState?.cupCtx && (live?.homeId===clubId||live?.awayId===clubId);
+    const cKey = (vsKey ? clubId + '|' + vsKey.join(',') : clubId)+(knockout?'|cup':'');
     if (aiStrCache.has(cKey)) return aiStrCache.get(cKey);
     const avail = getClubPlayers(clubId).filter(p => !isPlayerUnavailable(p));
     if (avail.length === 0) { const empty = { str: 1.0, formation: '4-4-2', xi: [], bench: [] }; aiStrCache.set(cKey, empty); return empty; }
@@ -15684,7 +15734,8 @@ function getAiLineup(clubId) {
     const inXi = new Set(xiPlayers.map(p => p.id));
     const bench = avail.filter(p => !inXi.has(p.id));
     const readiness = p => p.rating - fitnessPenalty(p) - aiRotationPenalty(p);
-    bench.sort((a,b) => readiness(b) - readiness(a));
+    // For equivalent substitutes favour development outside knockouts.
+    bench.sort((a,b) => readiness(b)-readiness(a) || (knockout?0:Number(b.age<=21)-Number(a.age<=21)));
     const keepers = bench.filter(p => p.pos === 'TW');
     const benchList = [...keepers.slice(0,1), ...bench.filter(p => p.pos !== 'TW'), ...keepers.slice(1)].slice(0, MAX_BENCH_SIZE);
     const res = { str, formation: best.formation, xi: best.xi, bench: benchList, counter: Boolean(vs) };
@@ -16230,7 +16281,9 @@ function finishSeasonAndAdvanceInner() {
                     p.clubId = "free";
                 } else {
                     // KI-Vereine verlängern einen Teil der auslaufenden Verträge
-                    const extendChance = (p.age || 25) <= 31 ? 0.7 : 0.4;
+                    const roster=getClubPlayers(p.clubId);
+                    const needed=!aiCanSparePlayer(roster,p);
+                    const extendChance = needed ? .9 : aiIsSurplus(roster,p) ? .15 : (p.age || 25) <= 31 ? 0.7 : 0.4;
                     const plan=wagePlans.get(p.clubId);
                     const years=Math.random()<extendChance ? 1+Math.floor(Math.random()*3) : 0;
                     const salary=years ? calculateAiRenewalSalary(p) : 0;

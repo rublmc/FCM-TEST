@@ -6,7 +6,9 @@ const [build,seed,country,level,count]=process.argv.slice(2);
  const page=await b.newPage({serviceWorkers:'block'});
  page.on('dialog',d=>d.accept());page.on('pageerror',e=>console.error(e));page.on('console',m=>{if(m.text().startsWith('QA '))console.log(m.text())});
  const root='candidates/'+(build==='4701g'?'v4.7.1-4701g':'v4.8.0');
- await page.route('**/kernel.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync(root+'/kernel.js','utf8')+'\nwindow.qa='+run.toString()}));
+ const code=fs.readFileSync(root+'/kernel.js','utf8');
+ console.log(build,seed,country,level,count,require('node:crypto').createHash('sha256').update(code).digest('hex'));
+ await page.route('**/kernel.js',r=>r.fulfill({contentType:'application/javascript',body:code+'\nwindow.qa='+run.toString()}));
  await page.goto('http://127.0.0.1:4811/test-v'+build+'/');await page.waitForSelector('[data-action=career]');
  await page.evaluate(args=>window.qa(...args),[+seed,country,+level,+count]);
  }finally{await b.close()}
@@ -22,15 +24,23 @@ async function run(seed,country,level,count){
  recordTransferNews=(...a)=>{transfers++;return record(...a)};
  reviewAiCoachSeason=(...a)=>{const w=ensureAiCoachWorld(),before={...w.jobs},result=coach(...a);coaches+=Object.keys(before).filter(k=>before[k]!==w.jobs[k]).length;return result};
  const start=performance.now();
+ const lid=G=>G.clubs[club.id].leagueId;
+ const initialLeague=lid(GameState);
+ const original=console.error;
+ console.error=(...args)=>{if(String(args[0]).includes('Saisonwechsel fehlgeschlagen'))throw Error(args.join(' '));original(...args)};
  function report(){
  const clubs=Object.values(GameState.clubs).filter(c=>c.id!==GameState.activeClubId&&getClubPlayers(c.id).length),ps=clubs.flatMap(c=>getClubPlayers(c.id));
  const mean=k=>+(ps.reduce((s,p)=>s+p[k],0)/ps.length).toFixed(3);
  const uncovered=clubs.filter(c=>Object.entries(GROUP_STARTERS).some(([g,num])=>getClubPlayers(c.id).filter(p=>POS_GROUP_OF[p.pos]===g).length<num));
- console.log('QA '+JSON.stringify({season:GameState.meta.season,n,clubs:clubs.length,uncovered:uncovered.length,age:mean('age'),rating:mean('rating'),young:ps.filter(p=>p.age<=21).length,players:ps.length,negative:clubs.filter(c=>c.budget<0).length,cash:clubs.reduce((s,c)=>s+c.budget,0),champion:GameState.prevStandings?.[league.id]?.[0],transfers,coaches,bytes:new TextEncoder().encode(serializeGameState()).length,ms:Math.round(performance.now()-start)}));
+ console.log('QA '+JSON.stringify({season:GameState.meta.season,n,clubs:clubs.length,uncovered:uncovered.length,age:mean('age'),rating:mean('rating'),young:ps.filter(p=>p.age<=21).length,players:ps.length,negative:clubs.filter(c=>c.budget<0).length,cash:clubs.reduce((s,c)=>s+c.budget,0),champion:GameState.prevStandings?.[initialLeague]?.[0],rank:GameState.prevStandings?.[initialLeague]?.indexOf(club.id)+1,stands:clubs.filter(c=>c.aiFinanceHistory?.[0]?.stand).length,transfers,coaches,bytes:new TextEncoder().encode(serializeGameState()).length,ms:Math.round(performance.now()-start)}));
  if(!clubs.length||new Set(ps.map(p=>p.id)).size!==ps.length||clubs.some(c=>!Number.isFinite(c.budget)||getClubPlayers(c.id).length<11))throw Error('Integrity');
  }
  report();
+ let previous='',idle=0;
  for(let i=0;i<350*count;i++){
+ const key=JSON.stringify([GameState.meta.currentDate,GameState.meta.tick,UI.currentView,GameState.meta.phase]);
+ if(key===previous){if(++idle>8)throw Error('Stalled '+key+' interview='+!!interviewState)}else idle=0;
+ previous=key;
  if(GameState.meta.season!==season){
  season=GameState.meta.season;n++;await core.save();await core.open(core.current);report();if(n===count)return;
  }

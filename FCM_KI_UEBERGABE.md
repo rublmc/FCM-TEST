@@ -1,4 +1,5 @@
 # 4.8.0 TEST · 4800 · 01.01.2027 · dev/v4.8.0
+Aktuell nach ea3df4d. Nachwuchs, Vertrag, Bank, Investition und Kurse siehe Fortschritt. Chromium focus bestanden. Weiter mit Migration, WebKit und vollständiger Matrix. Keine Freigabe.
 Ausgang 585cf3b / 4701g. Markt und Kaderplanung im ersten Zwischenstand, siehe [Fortschritt](reports/v4.8.0/FORTSCHRITT.md). Vergleich mit neutralen Seeds 4801 DE 0 fünf Saisons und 4802 BR 1 drei Saisons läuft. Kein Ergebnis vorwegnehmen. Weiter mit Auswertung, Rotation, Personal und Wirtschaft, Migration und Browserprüfungen. Kein ZIP, keine Abnahme, 4.9.0 gesperrt. LIVE 522e204 unverändert.
 
 # Auftragsoptimierung nach Dizzy Dot – 01.01.2027
