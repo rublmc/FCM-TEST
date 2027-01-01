@@ -1,3 +1,6 @@
+## 4.7.1 · 4701g · TEST
+[140 Privatleben-Bilder integriert](reports/v4.7.1/bilder/README.md). LIVE gesperrt.
+
 ## 4.7.1 · TEST-Revision 4701f in Arbeit
 [Fortschritt](reports/v4.7.1/final/FORTSCHRITT.md) zu Saisonprofilen, Registrierung, Präsenz und persönlichen Sponsorenterminen. 50 Motive und abschließende Prüfungen offen. Keine Folgeversion begonnen.
 

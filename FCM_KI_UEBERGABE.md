@@ -1,3 +1,8 @@
+# 4.7.1 TEST · 4701g · dev/v4.7.1
+Qualität statt Quantität. Nur FCM-TEST. Basis 7abde11, Spielcode a3b278e55e6d514929bbc4d172d969287337c755 in candidates/v4.7.1-4701g. Nach Michis ausdrücklicher Motivfreigabe sind die zuvor offenen 40 Fahrzeuge und zehn Uhren übernommen. 140 WebP mit 2.997.216 Bytes. Enthält Embleme bzw. Schriftzüge, keine Zusicherung der Markenfreiheit. [Zuordnung, Migration, Inventar und Browserprüfung](reports/v4.7.1/bilder/README.md). [TEST-Auslieferung, Archiv und aktueller Prüfstatus](reports/v4.7.1/bilder/VEROEFFENTLICHUNG.md). Getrennter Speicher, JSON-Kopie importieren. Stände 4701 und 4701f sowie Archive erhalten. Nach Remote-Abgleich verbleibende [fachliche Prüfgrenzen](reports/v4.7.1/final/TESTBERICHT.md) und iPhone-Abnahme beachten. Keine LIVE-Freigabe.
+
+## Historischer Stand vor der Bildfreigabe
+
 # 4.7.1 TEST · Revision 4701f · dev/v4.7.1 · Teilabnahme
 
 Qualität statt Quantität. Alle bisherigen Regeln bleiben gültig. Nur rublmc/FCM-TEST. Keine LIVE-Arbeiten. Vor Fortsetzung Remote abgleichen. Ausgangspunkt 1dc7e53, Spielcode 3771243f7f1fcf0807151caa57021318640c880d in candidates/v4.7.1-final. Build 4701 und dessen Archiv unverändert lassen. Eigener TEST-Speicher, Karrieren als JSON-Kopie übernehmen.

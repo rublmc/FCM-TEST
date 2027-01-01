@@ -16,3 +16,6 @@ Heap-Stichproben 60–73 bzw. 46–128 MiB, keine isolierte Speicherzuordnung. U
 
 
 [Fortsetzung 4701f · separater TEST-Kandidat](final/PERFORMANCE.md)
+
+
+[4701g · Nachtrag nach Motivfreigabe, 140 Privatleben-Bilder](bilder/README.md)

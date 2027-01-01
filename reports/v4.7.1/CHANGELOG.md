@@ -7,3 +7,6 @@
 
 
 [Fortsetzung 4701f · separater TEST-Kandidat](final/FORTSCHRITT.md)
+
+
+[4701g · Nachtrag nach Motivfreigabe, 140 Privatleben-Bilder](bilder/README.md)

@@ -9,3 +9,6 @@ K–L (49–63). Kombinierte Trainingswirkung höchstens 10 %, Boni und Ereignis
 
 
 [Fortsetzung 4701f · separater TEST-Kandidat](final/AUFTRAG.md)
+
+
+[4701g · Nachtrag nach Motivfreigabe, 140 Privatleben-Bilder](bilder/README.md)

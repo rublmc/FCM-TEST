@@ -11,3 +11,6 @@ Archiv 2cf9396 bestätigt. Nachprüfung restore.cjs, conflicts.cjs und legacy.mj
 
 
 [Fortsetzung 4701f · separater TEST-Kandidat](final/FORTSCHRITT.md)
+
+
+[4701g · Nachtrag nach Motivfreigabe, 140 Privatleben-Bilder](bilder/README.md)

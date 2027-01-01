@@ -20,3 +20,6 @@ Keine vollständige Abnahme der Abschnitte 53–63. Offen sind unter anderem all
 
 
 [Fortsetzung 4701f · separater TEST-Kandidat](final/TESTBERICHT.md)
+
+
+[4701g · Nachtrag nach Motivfreigabe, 140 Privatleben-Bilder](bilder/README.md)

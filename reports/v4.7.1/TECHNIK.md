@@ -18,3 +18,6 @@ Einstellungen nutzen mehrere details-Abschnitte, bestehende Schalter und Profil.
 
 
 [Fortsetzung 4701f · separater TEST-Kandidat](final/TECHNIK.md)
+
+
+[4701g · Nachtrag nach Motivfreigabe, 140 Privatleben-Bilder](bilder/README.md)
