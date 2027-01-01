@@ -1,3 +1,5 @@
+4.9.2 · TEST 4902 · Fitness und Reserven, internationale Spielpläne und Registrierung. [Offene Modellentscheidungen](reports/v4.9.2/SAISONPROFILE.md).
+
 ## 4.7.1 · 4701g · TEST
 [140 Privatleben-Bilder integriert](reports/v4.7.1/bilder/README.md). LIVE gesperrt.
 
