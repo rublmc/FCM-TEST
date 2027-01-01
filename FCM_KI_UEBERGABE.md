@@ -1,4 +1,4 @@
-# 4.7.1 TEST · Revision 4701f · dev/v4.7.1 · in Arbeit
+# 4.7.1 TEST · Revision 4701f · dev/v4.7.1 · Teilabnahme
 
 Qualität statt Quantität. Alle bisherigen Regeln bleiben gültig. Nur rublmc/FCM-TEST. Keine LIVE-Arbeiten. Vor Fortsetzung Remote abgleichen. Ausgangspunkt 1dc7e53, Spielcode 3771243f7f1fcf0807151caa57021318640c880d in candidates/v4.7.1-final. Build 4701 und dessen Archiv unverändert lassen. Eigener TEST-Speicher, Karrieren als JSON-Kopie übernehmen.
 
@@ -8,7 +8,7 @@ Modellprofile für alle 20 im neutralen Prüfstand angebotenen Länder, Kalender
 
 [Prüfbericht](reports/v4.7.1/final/TESTBERICHT.md) · [Balance](reports/v4.7.1/final/BALANCE.md) · [Performance](reports/v4.7.1/final/PERFORMANCE.md). Chromium und WebKit bestanden visits und roll einschließlich Ruhestandsimport und Saisonstichproben. Beispiel ab Projektstamm mit lokalem Prüfserver gemäß Bericht `bash reports/v4.7.1/final/run.sh visits webkit`. Node 24.22.3, Playwright 1.57, Chromium 156.0.8078.79, WebKit 2227, Lighthouse 13.9.1, Gitleaks 8.30.1. Fünf isolierte Profile mit je 170 vereinfachten Spielen ergaben je 279 Punkte. Keine belastbare Grundlage für KI-Finanzänderungen. Internationale Leihen, KI, langfristige Wechsel und Teilnehmerkombinationen nicht lückenlos geprüft. Physisches iPhone offen.
 
-**Nächster Schritt** ist die Prüfung des angekündigten Bild-ZIPs. [Bestand](reports/v4.7.1/final/BILDER.md) mit 90 WebP und 2.018.418 Bytes erhalten. 40 Fahrzeuge und 10 Uhren fehlen. Die Übersicht reicht dafür nicht aus. Danach Integration, Migration, Offline- und Größenprüfung, offene Regressionen sowie getrenntes Archiv und [TEST-Auslieferung](reports/v4.7.1/final/VEROEFFENTLICHUNG.md). Keine vollständige Abnahme.
+**Nächster Schritt** nach Prüfung des [Veröffentlichungsstands](reports/v4.7.1/final/VEROEFFENTLICHUNG.md) ist die Klärung markenfreier Motive. [Bestand und geprüfte Nachlieferung](reports/v4.7.1/final/BILDER.md) mit 90 übernommenen WebP und 2.018.418 Bytes. Alle 60 Kandidaten geprüft und wegen Markenrisiken bzw. unklaren Einzelmotiven zurückgestellt. Keine erneute Anforderung desselben ZIPs. 40 Fahrzeuge und 10 Uhren offen. Danach ID-Migration, Offline- und Größenprüfung sowie offene Regressionen. Separates Archiv FC_Manager_27_v4.7.1-final.zip für den Teilstand, keine vollständige Abnahme. Bestehende Archive nie überschreiben.
 
 ## Bisherige Übergabe
 

@@ -5,3 +5,4 @@ Profile und Empfangsfenster eingebaut. 21 × 2 Fenstergrenzen geprüft. conflict
 d8058dc Präsenz und persönliche Termine. 3771243 Vertragswechsel, fünf Vergleichsprofile und Langzeitstichprobe. Tests und Grenzen in TESTBERICHT.md, BALANCE.md und PERFORMANCE.md. Lokaler redigierter Verzeichnisscan ohne Fund. 90 von 140 Bildern. Michi bereitet das ZIP vor. Veröffentlichung bis zur Bildprüfung zurückgestellt.
 
 Wiedereinstieg nach Remote-Abgleich mit BILDER.md. Eingangsarchiv außerhalb des Repositories prüfen, nur geeignete Motive einbinden, Größen, Zuordnungen, Fallback, Cache, Offline und Wiederimport prüfen. Dann Übergabe aktualisieren, separates Archiv erstellen und Pages samt ZIP byteweise prüfen.
+Nachlieferung mit 60 Kandidaten geprüft, keine Übernahme. Siehe BILDER.md. Kandidat mit 90 Bildern für separaten TEST vorbereitet.
