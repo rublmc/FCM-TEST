@@ -1,5 +1,5 @@
 # TEST 4.9.2 · 4902 · dev/v4.9.2
-Basis 3db43fcc69521b9b75fa862ffbda9bf83057bba4. Aufstellung und Fitness eingebaut. [Fortschritt und Wiedereinstieg](reports/v4.9.2/FORTSCHRITT.md). Als Nächstes Überhang langer Spielpläne, KI-Wechsel und Regression prüfen. Keine LIVE-Arbeiten.
+Basis 3db43fcc69521b9b75fa862ffbda9bf83057bba4. Aufstellung und Fitness eingebaut. [Fortschritt und Wiedereinstieg](reports/v4.9.2/FORTSCHRITT.md). Lange Ligen, KI-Wechsel, Paketkompatibilität und Handbuch bearbeitet. Technische Nachweise und Auslieferung abschließen. Keine LIVE-Arbeiten.
 
 # TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 22:07 UTC
 Vorstand 0a4f4f0. 4901 Technische TEST-Prüfung abgeschlossen. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Code 0a4f4f0. [Bericht](reports/v4.9.1/TESTBERICHT.md). Backup backups/FC_Manager_27_v4.9.1.zip mit dieser Übergabe. Vor Wiedereinstieg [Auslieferung](https://github.com/rublmc/FCM-TEST/blob/dev/v4.9.1/reports/v4.9.1/VEROEFFENTLICHUNG.md) prüfen. Fehlt der Bericht, Archiv, Pages und öffentliche Tests abgleichen und nur Fehlendes nachholen. Danach persönliche Abnahme abwarten. LIVE unverändert. Ältere Stände folgen.

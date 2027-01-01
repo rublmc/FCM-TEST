@@ -90,12 +90,12 @@ function shirtLayout(coords, live, players){
     const player=players[i];
     const lines=Math.max(1,Math.ceil((player?.short.length||0)/5));
     const height=92+(lines-1)*12+Math.max(0,(player?.positions.length||1)-2)*11;
-    let top=height/2+y*4;
+    let top=Math.max(height/2,46+y*4);
     for(const other of placed)if(Math.abs(other.x-left)<19.8)top=Math.max(top,other.top+(height+other.height)/2);
     slots[i]={x:left,top,height};
     placed.push(slots[i]);
   }
-  // The ticker needs taller labels. Scale the entire pitch instead of
+  // The extra live grade needs room. Scale the entire pitch instead of
   // displacing only players with neighbours in the same lane.
   const scale=live?1.23:1;
   const height=Math.max(...placed.map(s=>s.top+s.height/2))+4;
@@ -113,13 +113,13 @@ export function pitch(t,players,{selected=view.selected, editing=view.editing, a
   const parts=t.coords.map(({x,y},i)=>{
     const p=players.get(t.lineup[i]);
     const kit=t.kits[i===0?1:0];
-    const note=status.get(p?.id)||(p?'Fit. '+Math.round(p.fitness)+' %':'');
+    const note=status.get(p?.id)||'';
     const fit=t.fit[i];
     const suitability=fit==='main'?'Hauptposition':fit==='second'?'Nebenposition':'Fremdposition';
     const mark=fit==='main'?'✓':fit==='second'?'◇':'!';
     const live=availability?.get(p?.id);
     const flag=live?.red?'🟥':live?.injured?'✚':live?.yellow?'🟨':p?.unavailable?'!':'';
-    const label=[p?.name||'Freier Platz',p?.positions.join(' / ')||t.positions[i],p&&[t.positions[i],suitability,strength(t.effective[i],2)].join(' '),note].filter(Boolean).join(' · ');
+    const label=[p?.name||'Freier Platz',p?.positions.join(' / ')||t.positions[i],p&&[t.positions[i],suitability,strength(t.effective[i],2)].join(' '),p&&'Fit. '+Math.round(live?.fitness??p.fitness)+' %',note].filter(Boolean).join(' · ');
     const sel=selected?.[0]==='pitch'&&selected[1]===String(i);
     const role=arrows?t.roles.find(r=>r.slot===i):null;
     return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${layout.slots[i].x}%;--y:${layout.slots[i].top}px;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b>${e(p?.number??t.positions[i])}</b><span class="kit-label" data-fit="${fit}"><small class="shirt-name">${e(p?.short??t.positions[i])}</small>${p?`<small class="slot-strength"><span>${mark}${e(t.positions[i])}</span> ${strength(t.effective[i],2)}</small><small class="listed">${e(p.positions.join('/'))}</small><small>${fitness(live?.fitness??p.fitness,true)}</small>${live?.grade==null?'':'<small>Note '+number(live.grade)+'</small>'}`:''}</span>${flag?'<span class="kit-flag">'+flag+'</span>':''}${p?.armband?'<span class="armband">©</span>':''}${role?.role?`<small class="role-arrow">${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;

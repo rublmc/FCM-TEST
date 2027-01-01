@@ -32,3 +32,18 @@ export function registration(c,iso){
   if(iso<=b)return {open:true,key:y+(i?'S':'W'),label:(calendarYear(c)?!i:i)?'Hauptfenster':'Zwischenfenster',nextOpenISO:null,closesISO:b};
  }
 }
+
+// Keep six weekends after the last league match for the existing cup finals.
+// Each Wednesday/Saturday pair saves one week. Leave the international gaps
+// after rounds 4, 8 and 12 and the middle break intact.
+export function midweekRounds(total,half,excessDays){
+ const rounds=new Set();
+ let needed=Math.ceil(excessDays/7);
+ for(let md=14;needed>0&&md<total;md+=4){
+  if(md===half||md===half+1)continue;
+  rounds.add(md);
+  needed--;
+ }
+ if(needed>0&&total>=46)rounds.add(44);
+ return rounds;
+}
