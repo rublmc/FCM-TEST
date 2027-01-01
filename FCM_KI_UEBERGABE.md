@@ -1,3 +1,7 @@
+# TEST 4.9.0 · 4900 · dev/v4.9.0 · 01.01.2027 21:02 UTC
+Technische Prüfung für getrennte TEST-Auslieferung abgeschlossen. Stand 972851b mit Spielcode d41f878, Basis f48bd55. [Prüfbericht](reports/v4.9.0/TESTBERICHT.md) und [Fortschritt](reports/v4.9.0/FORTSCHRITT.md) mit Umfang, Laufzeiten und Reproduktion. Seit der Unterbrechung nur Prüfungen und Dokumentation geändert. Dreijahreslauf 4801 DE abgeschlossen. Aktive und abgeschlossene JSON-Karrieren direkt und über 4800 in Chromium und WebKit, vier neutrale Pakete und Updates geprüft. Standardton bestanden, WebKit bei künstlicher Decoderablehnung offen. Keine Privatpaket- oder iPhone-Abnahme.
+Archiv backups/FC_Manager_27_v4.9.0.zip mit dieser Übergabe. Vor Fortsetzung [Auslieferungsnachweis](https://github.com/rublmc/FCM-TEST/blob/dev/v4.9.0/reports/v4.9.0/VEROEFFENTLICHUNG.md) für Commit, SHA und HTTPS prüfen. Fehlt er, vorhandenes Archiv, Pages-Lauf und öffentlichen Vergleich prüfen und nur fehlende Schritte nachholen. Danach Michis persönliche Abnahme abwarten. 4800 separat veröffentlicht. LIVE 4.7.1 unverändert, keine Folgeversion. Frühere Zwischenstände nachfolgend historisch.
+
 # AKTUELLER WIEDEREINSTIEG – Codex-Unterbrechung · 01.01.2027, 19:53 MEZ
 **Status: 4.8.0 technisch geprüft und separat veröffentlicht; 4.9.0 in Arbeit, Codex wegen Kontingentlimit unterbrochen. Keine erneute Entwicklung ab 4.8.0.**
 

@@ -3,7 +3,7 @@ const engine=process.argv[2]||'chromium';
 (async()=>{
 const browser=await require('playwright')[engine].launch(engine==='chromium'?{executablePath:'/usr/bin/chromium'}:{});
 try{
- for(const build of ['4800','4900']){
+ for(const build of (process.env.REVERSE?['4900','4800']:['4800','4900'])){
  const p=await browser.newPage({serviceWorkers:'block',viewport:{width:390,height:844}});
  await p.route('**/kernel.js',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('candidates/v4.'+build[1]+'.0/kernel.js','utf8')+'\nwindow.bench='+bench.toString()}));
  await p.goto('http://127.0.0.1:4811/test-v'+build+'/');await p.waitForSelector('[data-action=career]');
