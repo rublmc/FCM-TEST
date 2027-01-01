@@ -4352,7 +4352,7 @@ const PackageStore = (() => {
         a.remove();
         setTimeout(()=>URL.revokeObjectURL(href),30000);
     }
-    return { init, install, remove, inspect, image, url, stadiumPhoto, download, types, migrateLegacyCrests,
+    return { get busy(){return busy}, init, install, remove, inspect, image, url, stadiumPhoto, download, types, migrateLegacyCrests,
         clubColors:id=>records.get('graphics')?.data.clubColors?.[id] || null,
         all:()=>[...records.values()], get:key=>records.get(key) };
 })();
@@ -4867,6 +4867,7 @@ function finishAiProjects(date){
         }
     }
 }
+let pendingDayRun = null;
 function syncGameClock() {
     const newISO = getCurrentGameDate();
     const oldISO = GameState.meta.currentDate;
@@ -23051,12 +23052,12 @@ export const core={
     get current(){return sessionSlot},last:getActiveSlotId,slots:getSlotIndex,
     open:id=>activate(id),save:async()=>{if(sessionSlot)checked(await saveGameNow())},
     async saveBeforeAppUpdate(){
-        if(matchBusy()||activating)throw Error('Bitte schließe zuerst das Spiel oder den laufenden Vorgang ab.');
+        if(matchBusy()||activating||PackageStore.busy||saveInFlight)throw Error('Bitte schließe zuerst das Spiel oder den laufenden Vorgang ab.');
         const pendingSaved=saveInFlight?await saveInFlight.promise:true;
         const saved=sessionSlot?await saveGameNow():true;
         const settled=await storeFlush();
         checked(pendingSaved&&saved&&settled);
-        if(matchBusy()||activating||hasPendingSave())throw Error('Weitere Änderungen stehen noch aus. Bitte versuche es erneut.');
+        if(matchBusy()||activating||PackageStore.busy||hasPendingSave())throw Error('Weitere Änderungen stehen noch aus. Bitte versuche es erneut.');
     },
     async remove(id){if(matchBusy())throw Error('Bitte die aktuelle Begegnung abschließen.');await flush();checked(await deleteSlot(id));if(id===sessionSlot){sessionSlot=null;GameState=JSON.parse(initialState)}},
     async export(id, confirmSaved = () => false){

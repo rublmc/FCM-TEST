@@ -9,3 +9,5 @@
 2027-01-01 21:47 UTC · 4901 Über-Dialog und durchsuchbares Handbuch. 26 Kapitel angelegt. Weiter mit Paketdetails und vier Muster-ZIPs.
 
 2027-01-01 21:48 UTC · 4901 Paketbauanleitung und neutrale ZIP-Beispiele. Importprüfung folgt. Nächster Schritt Updatepost.
+
+2027-01-01 21:54 UTC · 4901 Updatepost mit Freigabe des geprüften Dateisatzes. Chromium Handbuch, Muster und Migrationen bestanden, 500 Regelprüfungen erfolgreich. Kalenderkorrektur im Gegenlauf. Vor Freigabe /tmp/season491b, /tmp/up491-*, /tmp/help491-* und Migrationen prüfen.

@@ -1,11 +1,11 @@
 const files={
-  "actions.js": "1a5ee2a3c6c0dfa0fcb9199e6c40e14ea166c1a5f41eb076816bc5e68515dd9d",
+  "actions.js": "423bf1332f17fbb37d1242457792cf29c984d90aa0cfb0da42e8454ac136f822",
   "app-icon-180.png": "4119a695c24bcc5b3c362b432104d2d16bfdc8a9aff479b838a3186e033f57f9",
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
   "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
-  "app-update.js": "ba37e85d87b0a3a0c9b3fa9280ac481ace7190c025ce3dcba21f59687c7e4bac",
-  "app.js": "dc3656620528fc42bcf8f8978b2eb7997b86bb77231173a397deff65f8e44d33",
+  "app-update.js": "14add5ff29311677353da84d169138d8b3cf9919404c573ea3140cb3d2482f46",
+  "app.js": "ba1410a686be2f89249d19174df1bdaf6fab7c7a4b1c402227d08dfadd1cc3be",
   "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
   "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
@@ -150,7 +150,7 @@ const files={
   "assets/privatleben/uhren/7.webp": "d35cb7fe725a28d15f01f0a60ab7bb735540fce4ff25d657424fd876ecc81f98",
   "assets/privatleben/uhren/8.webp": "4e6c9bef285be974829ae4f9585c49a874a9e02a683588d161944909ac4739f0",
   "assets/privatleben/uhren/9.webp": "de7b2d1d4df2ac070d76e89ff859b9658c0b798733676774bb58a73be6f3a0cb",
-  "career.js": "5864a62432743c55647213b65c2a17c6707adac0309190b53321f6690b52594f",
+  "career.js": "765c5862e90b9258361bb1c6ad09d05821319d4f28c63f21681ed6030e5ade27",
   "club.js": "c42ba8824a3708531f69127da915fb26661acc28ffc258919d4f6d87398e5c00",
   "contracts-display.js": "7d8c541832e554b17f478e6693fd4d51f239891b16f5888fcfc758be7bd100d5",
   "design.css": "53791585c312448f89ceab5cd87219b4dc4243b7558873fba924a63cf0a176a3",
@@ -159,7 +159,7 @@ const files={
   "fan-funding.js": "f9151023f5da9a6a32da28551eb91a76c56a7439892827a1ab7160cc14fc0cfd",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "e5075692c998773ac02d93a4db0fa3745d4fd83dcf4747930c65d5f2b4cba87d",
-  "kernel.js": "4978b9b671b99f481d792c12ab26b15b8a534cb9387ca74cd147ffe5706c1e4e",
+  "kernel.js": "ccafbf61cae379717e765cde5792f5a38c15c28835b39bccbd61a6acef0f441d",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
   "manifest.webmanifest": "b18af22bef97928af6eb84c819b90d23715406e271e380e69ffb8290611a5428",
@@ -168,6 +168,7 @@ const files={
   "office.js": "de20c2ce7b26e5ba21e615004a06797c10bd7b2399386fd0fc44ad1157fecf9c",
   "personal-view.js": "06cc033ef276b00ae9f56848a377406c15f6589a4672b8f95f859b149125ae06",
   "personal.js": "9e32f1fdcd3f8102264c262c661a8323cbdb9930d3243a330eafff66d84cf265",
+  "release.js": "120c5ede0aa00c806856ba45f40774a344af56e71fde313bace8145e7fa9bf50",
   "routes.js": "893c8a095388ec4ebcb995d57c879962e8fbc730b28f4655051da9d0006ebad0",
   "season.js": "760dda54214af947dcade893a01d514acea647afbe8a4f615fe92835b7ab7c40",
   "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
@@ -184,7 +185,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4901:"+self.registration.scope+":";
-const version=prefix+"f9f8fa8be96fd899";
+const version=prefix+"2986bde35aaee87c";
 const APP_VERSION='4.9.1';
 const scope=self.registration.scope;
 
@@ -217,37 +218,88 @@ function prepareOffline() {
   })().finally(()=>{preparation=null;});
 }
 
+const release={version:APP_VERSION,build:'4901',channel:'TEST',date:'2027-01-01',
+ changes:['Offline-Handbuch und vier Musterpakete','Updates direkt aus dem Postfach']};
+// A waiting worker may take control when all windows close. Keep serving the
+// approved shell until the user explicitly accepts the fully verified cache.
+const pointer=new URL('./.approved',scope).href;
+const registry=()=>caches.open('fcm-approved:'+scope);
+let selection;
+async function selected(){
+ if(!selection){
+  const saved=await (await registry()).match(pointer);
+  if(saved)selection=await saved.json();
+ }
+ return selection;
+}
+async function approve(){
+ const next={key:version,files,release};
+ await (await registry()).put(pointer,new Response(JSON.stringify(next)));
+ selection=next;
+}
+async function cleanup(){
+ const keep=(await selected())?.key;
+ if(keep)for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version&&key!==keep)await caches.delete(key);
+}
+async function intact(){
+ const cache=await caches.open(version);
+ for(const [path,digest] of Object.entries(files)){
+  const response=await cache.match(new URL(path,scope));
+  if(!response)return false;
+  const bytes=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+  if(Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')!==digest)return false;
+ }
+ return true;
+}
 self.addEventListener('install',event=>event.waitUntil(prepareOffline()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==version)await caches.delete(key);
-  await self.clients.claim();
+ if(!await selected())await approve();
+ await cleanup();
+ await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{
-  const url=new URL(event.request.url);
-  if(event.request.method!=='GET'||!url.href.startsWith(scope))return;
-  const path=url.pathname.slice(new URL(scope).pathname.length)||'index.html';
-  if(Object.hasOwn(files,path))
-    event.respondWith(caches.open(version).then(cache=>cache.match(new URL(path,scope))).then(hit=>hit||fetch(event.request)));
+ const url=new URL(event.request.url);
+ if(event.request.method!=='GET'||!url.href.startsWith(scope))return;
+ const path=url.pathname.slice(new URL(scope).pathname.length)||'index.html';
+ event.respondWith((async()=>{
+  const shell=await selected();
+  if(!shell||!Object.hasOwn(shell.files,path))return fetch(event.request);
+  const hit=await (await caches.open(shell.key)).match(new URL(path,scope));
+  if(hit)return hit;
+  if(shell.key!==version)return Response.error();
+  await prepareOffline();
+  return await (await caches.open(version)).match(new URL(path,scope))||Response.error();
+ })());
 });
 self.addEventListener('message',event=>{
-  const reply=result=>event.ports[0]?.postMessage(result);
-  const unavailable=()=>reply({version:APP_VERSION,complete:false});
-  if(event.data?.type==='FCM_OFFLINE_STATUS'){
-    event.waitUntil(cacheStatus().then(reply,unavailable));
-  } else if(event.data?.type==='FCM_PREPARE_OFFLINE'){
-    event.waitUntil(prepareOffline().then(reply,unavailable));
-  } else if(event.data?.type==='FCM_ACTIVATE_UPDATE'){
-    event.waitUntil((async()=>{
-      if(!(await cacheStatus()).complete)return reply({accepted:false,reason:'incomplete'});
-      const windows=(await self.clients.matchAll({type:'window',includeUncontrolled:true}))
-        .filter(client=>client.url.startsWith(scope));
-      if(windows.length>1)return reply({accepted:false,reason:'other-clients'});
-      // Some WebKit releases omit the sender on a waiting worker message.
-      // Activation still requires exactly one window in this registration's scope.
-      if(windows.length!==1||(event.source?.id&&windows[0].id!==event.source.id))
-        return reply({accepted:false,reason:'unknown-client'});
-      reply({accepted:true});
-      await self.skipWaiting();
-    })().catch(()=>reply({accepted:false,reason:'unavailable'})));
-  }
+ const reply=result=>event.ports[0]?.postMessage(result);
+ const fail=()=>reply({complete:false});
+ const type=event.data?.type;
+ if(type==='FCM_OFFLINE_STATUS'||type==='FCM_PREPARE_OFFLINE'){
+  event.waitUntil((async()=>{
+   const shell=await selected();
+   if(type==='FCM_PREPARE_OFFLINE'&&shell?.key===version)await prepareOffline();
+   if(!shell)return fail();
+   const cache=await caches.open(shell.key);
+   const names=new Set((await cache.keys()).map(r=>r.url));
+   reply({version:shell.release.version,complete:Object.keys(shell.files).every(p=>names.has(new URL(p,scope).href))});
+  })().catch(fail));
+ }else if(type==='FCM_RELEASE'){
+  event.waitUntil((async()=>{
+   const shell=await selected();
+   if(!shell||shell.key===version)return reply(null);
+   reply({...release,complete:(await cacheStatus()).complete});
+  })().catch(fail));
+ }else if(type==='FCM_ACTIVATE_UPDATE'){
+  event.waitUntil((async()=>{
+   if(event.data.target!==release.version+'-'+release.build||!await intact())return reply({accepted:false,reason:'incomplete'});
+   const windows=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>c.url.startsWith(scope));
+   if(windows.length>1)return reply({accepted:false,reason:'other-clients'});
+   if(windows.length!==1||(event.source?.id&&windows[0].id!==event.source.id))return reply({accepted:false,reason:'unknown-client'});
+   const active=self.registration.active?.state==='activated'&&!self.registration.waiting;
+   await approve();
+   if(active)await cleanup();else await self.skipWaiting();
+   reply({accepted:true,active});
+  })().catch(()=>reply({accepted:false,reason:'unavailable'})));
+ }
 });

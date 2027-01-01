@@ -1,5 +1,5 @@
 import {reminderKinds,snoozeOptions} from './manager-reminders.js';
-import {inspectApp,checkAppUpdate,prepareOffline,installAppUpdate} from './app-update.js';
+import {deferUpdate,inspectApp,checkAppUpdate,prepareOffline,installAppUpdate} from './app-update.js';
 import {selectInbox} from './career.js';
 import {core,clubOps} from './kernel.js';
 import {pressArticle} from './office.js';
@@ -114,7 +114,7 @@ export function connect({show,go,render}){
     const status=state?.ready?'Offline verfügbar.':'Offline-Status noch nicht bestätigt.';
     show('App & Offline','<p id="app-offline-status">'+status+'</p><p role="status" id="app-update-status">'+e(notice)+'</p>'+
       '<div class="toolbar">'+btn('Nach Updates suchen','app-check',{attrs})+
-      (state?.waiting?btn('Update installieren','app-install',{attrs,primary:true}):'')+
+      (state?.waiting?btn('Update installieren und neu starten','app-install',{attrs,primary:true}):'')+
       btn('Offline-Dateien vorbereiten','app-offline',{attrs})+'</div>');
   }
 
@@ -127,7 +127,7 @@ export function connect({show,go,render}){
   }
 
   async function appAction(action,installing=false){
-    appPanel(installing?'Spielstand wird gesichert …':'App-Speicher wird geprüft …',null,true);
+    appPanel(installing?'Update wird geprüft und Spielstand gesichert. Danach startet die App neu …':'App-Speicher wird geprüft …',null,true);
     const dialog=document.querySelector('#dialog');
     const close=dialog.querySelector('form button');
     const preventCancel=event=>event.preventDefault();
@@ -234,6 +234,7 @@ export function connect({show,go,render}){
     offline:()=>showAppPanel(),
     'app-check':()=>appAction(async()=>await checkAppUpdate()?'Ein Update steht zur Installation bereit.':'Die installierte Version ist aktuell.'),
     'app-offline':()=>appAction(async()=>{await prepareOffline();return 'Die App ist offline verfügbar.'}),
+    'app-later':deferUpdate,
     'app-install':()=>appAction(async()=>{
       await installAppUpdate(()=>core.saveBeforeAppUpdate());
       return 'Update aktiviert. Die App startet neu.';

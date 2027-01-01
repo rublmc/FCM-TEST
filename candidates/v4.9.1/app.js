@@ -1,5 +1,5 @@
 import {personalPage,connectPersonal} from './personal-view.js';
-import {registerAppWorker} from './app-update.js';
+import {monitorUpdates} from './app-update.js';
 import {statView,connectStatistics,statisticsPage} from './statistics.js';
 import {marketView,clubPage,clubRoutes,connectClub,negotiationAt} from './club.js';
 import {matchOps} from './kernel.js';
@@ -302,5 +302,5 @@ try{
   console.error(err);
   show('Start fehlgeschlagen','<p>'+escape(err.message)+'</p><a class="button" href="./">Erneut versuchen</a>');
 }
-registerAppWorker().catch(error=>console.warn(error));
+monitorUpdates();
 document.addEventListener('error',ev=>{if(ev.target.matches?.('img.object-preview'))ev.target.remove()},true);

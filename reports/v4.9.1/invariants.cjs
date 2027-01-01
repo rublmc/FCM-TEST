@@ -1,0 +1,22 @@
+const fs=require('node:fs'),fc=require('fast-check'),assert=require('node:assert/strict');
+const root='candidates/v4.9.1/';
+const {installed,newer,validOffer}=require('../../'+root+'release.js');
+const offer={...installed,build:'4901a',date:'2027-01-01',changes:['Probe'],complete:true};
+assert(validOffer(offer));
+for(const delta of [{channel:'LIVE'},{build:'4901'},{version:'4.9'},{version:'4.8.9',build:'5900'},{version:'<script>'},{date:'2026-02-29'},{complete:false},{changes:[]},{changes:[null]},{build:'4901/unsafe'}])assert(!validOffer({...offer,...delta}));
+const k=fs.readFileSync(root+'kernel.js','utf8');
+const body=k.slice(k.indexOf('    const eligible = id => {',k.indexOf('const oldBench = Array.isArray(GameState.tactics.bench)')),k.indexOf('    if (GameState.tactics.lineup.filter(Boolean).length',k.indexOf('const oldBench = Array.isArray(GameState.tactics.bench)')));
+const prepare=Function('GameState','squadMap','isPlayerUnavailable','const seen=new Set();'+body+';return GameState.tactics;');
+const opts={seed:4901,numRuns:500,path:process.env.REPLAY||''};
+fc.assert(fc.property(fc.integer({min:1,max:999999}),fc.integer({min:1,max:999999}),fc.array(fc.integer({min:0,max:32}),{minLength:21,maxLength:21}), (x,y,ids)=>{
+ const a={...installed,build:x+'a'},b={...installed,build:y+''};
+ assert.equal(newer(a,b),x>=y);
+ assert.equal(newer(b,a),y>x);
+ assert(!newer(a,a));
+ const valid=ids.filter(id=>id>0&&id<26&&id%5!==0);
+ const map=new Map(Array.from({length:25},(_,i)=>[i+1,{id:i+1}]));
+ const t=prepare({tactics:{lineup:ids.slice(0,11),bench:ids.slice(11)}},map,p=>p.id%5===0);
+ assert.equal(t.lineup.length,11);assert.equal(t.bench.length,10);
+ assert.deepEqual(t.lineup.concat(t.bench).filter(Boolean),[...new Set(valid)]);
+}),opts);
+console.log('OK',opts);
