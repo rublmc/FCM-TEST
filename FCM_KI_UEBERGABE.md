@@ -1,3 +1,6 @@
+# TEST 4.9.0 · Build 4900 · 01.01.2027 · dev/v4.9.0 · 16:54 UTC
+Ausgang f0ccfef. Aktueller [Fortschritt](reports/v4.9.0/FORTSCHRITT.md). Änderungen kernel.js, match.js, sw.js und Tests unter reports/v4.9.0. WebKit-WAV bei künstlicher Decoderablehnung offen. Vor Wiederaufnahme /tmp/final49de (career.cjs 4900 4801 DE 0 3), /tmp/chain49-* und /tmp/49-update-* prüfen. Weiter mit Performance, Sicherheitsprüfung und Archiv. LIVE unverändert. Ältere Stände folgen.
+
 # TEST 4.9.0 · Build 4900 · 01.01.2027 · dev/v4.9.0
 Ab f48bd55 nach bestätigtem 4800-TEST. [Fortschritt](reports/v4.9.0/FORTSCHRITT.md). Erster Zwischenstand Kandidat, noch kein Archiv. Weiter mit Karrierewechsel, Direktwegen, Langzeitdaten, Leistungsprüfung und WebKit. LIVE unverändert. Historie folgt.
 

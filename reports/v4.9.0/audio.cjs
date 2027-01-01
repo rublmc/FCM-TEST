@@ -68,7 +68,13 @@ export const probe={
   const browser=engine==='webkit'?await webkit.launch():await chromium.launch({executablePath:'/usr/bin/chromium'});
   try{
     const ctx=await browser.newContext({serviceWorkers:'block'});
-    await ctx.route('**/test-v4900/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:fs.readFileSync(root+'/kernel.js','utf8')+runner}));
+    let source=fs.readFileSync(root+'/kernel.js','utf8');
+    if(process.env.QA_BYPASS_MIXER){
+      const marker="if(output?.state==='running'){\n                try {\n                    const source=output.createMediaElementSource(audio);";
+      if(!source.includes(marker))throw Error('Missing media mixer hook');
+      source=source.replace(marker,marker.replace("output?.state==='running'","false"));
+    }
+    await ctx.route('**/test-v4900/kernel.js',route=>route.fulfill({contentType:'application/javascript',body:source+runner}));
     const page=await ctx.newPage();
     page.on('dialog',d=>d.accept());page.setDefaultTimeout(60000);page.on('console',m=>console.log(m.text()));
     await page.goto(base+'test-v4900/');

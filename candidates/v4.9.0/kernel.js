@@ -12516,13 +12516,19 @@ function getCareerContractOffersInner() {
                 options.push({clubId:c.id,name:c.name,league:GameState.leagues[c.leagueId].name,score:48,reason:'Neustart nach Vertragsende'});
             });
     }
+    // One ranking per league per query, never reuse it after a squad change.
+    const rankings=new Map();
     return options.filter(x=>getClubPlayers(x.clubId).length>=11).map(x=>{
         const club=GameState.clubs[x.clubId], tier=GameState.leagues[club.leagueId]?.tier || 1;
         const avg=getClubAverageRating(club.id);
         const base=tier===1?900000:tier===2?280000:90000;
         const salary=Math.max(10000,Math.round(base*Math.max(.5,Math.min(3,Math.pow(avg/7,5)))*(0.85+profile.rep/500)/10000)*10000);
-        const ordered=Object.values(GameState.clubs).filter(c=>c.leagueId===club.leagueId)
-            .sort((a,b)=>getClubTop11Strength(b.id)-getClubTop11Strength(a.id)||String(a.id).localeCompare(String(b.id)));
+        if(!rankings.has(club.leagueId)){
+            rankings.set(club.leagueId,Object.values(GameState.clubs).filter(c=>c.leagueId===club.leagueId)
+                .map(c=>({id:c.id,rating:getClubTop11Strength(c.id)}))
+                .sort((a,b)=>b.rating-a.rating||String(a.id).localeCompare(String(b.id))));
+        }
+        const ordered=rankings.get(club.leagueId);
         const expected=Math.max(1,ordered.findIndex(c=>c.id===club.id)+1);
         const frac=expected/Math.max(1,ordered.length);
         const goal=frac<=.2?'top':frac<=.4?'upper':frac<=.65?'mid':'none';
@@ -24152,7 +24158,7 @@ export const matchOps={
     },
     coachLineup(){if(!matchBusy()){coTrainerLineup();queueMatchUpdate()}},
     careerOffers(){return {block:careerSwitchBlockReason(),offers:getCareerContractOffers().map(o=>({
-        id:o.clubId,name:o.name,league:o.league,years:o.years,salary:formatMoneyShort(o.salary),goal:COACH_GOALS[o.goal]?.label
+        id:o.clubId,name:o.name,league:o.league,reason:o.reason,years:o.years,salary:formatMoneyShort(o.salary),goal:COACH_GOALS[o.goal]?.label
     }))}},
     async acceptOffer(id){
         const accepted=await acceptCareerOffer(id);
