@@ -1,3 +1,6 @@
+# TEST 4.9.0 · Build 4900 · 01.01.2027 · dev/v4.9.0
+Ab f48bd55 nach bestätigtem 4800-TEST. [Fortschritt](reports/v4.9.0/FORTSCHRITT.md). Erster Zwischenstand Kandidat, noch kein Archiv. Weiter mit Karrierewechsel, Direktwegen, Langzeitdaten, Leistungsprüfung und WebKit. LIVE unverändert. Historie folgt.
+
 # TEST 4.8.0 · Build 4800 · 01.01.2027 · dev/v4.8.0
 Technische Zwischenprüfung bestanden. Kandidat dd13abf, Nachweise ab f558813. [Prüfbericht](reports/v4.8.0/TESTBERICHT.md) und [Vergleich](reports/v4.8.0/VERGLEICH.md). Kaderplanung, Leihen, Gehaltsprüfung, Vertragsbedarf, Nachwuchs, Rotation, bezahlte Kurse und bedarfsgerechte Bauplanung im bestehenden Modell. Keine Änderung der Spielstärken. 16 Saisonabschlüsse, Chromium und WebKit, vier neutrale Pakete und 4701g-Kopien inkl. Karriereende. Keine physische iPhone-Prüfung. Programmarchiv backups/FC_Manager_27_v4.8.0.zip. [Status der TEST-Auslieferung](https://github.com/rublmc/FCM-TEST/blob/dev/v4.8.0/reports/v4.8.0/VEROEFFENTLICHUNG.md) vor Wiederaufnahme prüfen. Danach 4.9.0 gemäß Auftrag. LIVE 522e204 unverändert. Ältere Zwischenstände unten.
 
