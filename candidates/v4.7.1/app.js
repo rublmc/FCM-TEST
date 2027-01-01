@@ -300,3 +300,4 @@ try{
   show('Start fehlgeschlagen','<p>'+escape(err.message)+'</p><a class="button" href="./">Erneut versuchen</a>');
 }
 registerAppWorker().catch(error=>console.warn(error));
+document.addEventListener('error',ev=>{if(ev.target.matches?.('img.object-preview'))ev.target.remove()},true);

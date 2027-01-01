@@ -23931,6 +23931,7 @@ export const matchOps={
     },
     rotation(token,indices){
         requireClubAction();
+        if(!token||token!==rotationToken(JSON.parse(token).at(-1)))throw Error('Aufstellung geändert. Vorschläge erneut prüfen.');
         const t=GameState.tactics,now=getRotationSuggestions();
         if(token!==rotationToken(now)||!indices.length||indices.some(i=>!now[i]))throw Error('Aufstellung oder Verfügbarkeit geändert. Vorschläge erneut prüfen.');
         const patch=dev.rotate(t,indices.map(i=>now[i]),new Set(getClubPlayers().filter(p=>!isPlayerUnavailable(p)).map(p=>p.id)));
