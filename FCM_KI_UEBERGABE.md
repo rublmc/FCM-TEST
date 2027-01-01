@@ -1,3 +1,9 @@
+# TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 21:45 UTC
+Vorstand bac34f2. 4901 Bereinigung und gemeinsame Kaderprüfung. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Whitespace korrigiert. Weiter mit Handbuch und Über-Dialog. LIVE unverändert. Ältere Stände folgen.
+
+# TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 21:45 UTC
+Vorstand bac34f2. 4901 Bereinigung und gemeinsame Kaderprüfung. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). Syntaktisch geprüft, Regression folgt. Weiter mit Handbuch und Über-Dialog. LIVE unverändert. Ältere Stände folgen.
+
 # TEST 4.9.1 · Build 4901 · dev/v4.9.1 · 2027-01-01 21:44 UTC
 Vorstand 98553d1. 4901 Ausgangsmessung ab 98553d1. [Stand und Nachweise](reports/v4.9.1/FORTSCHRITT.md). 17 Duplikatpaare. Weiter mit geprüfter Bereinigung. LIVE unverändert. Ältere Stände folgen.
 
