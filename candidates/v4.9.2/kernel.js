@@ -16117,8 +16117,11 @@ function finishSeasonAndAdvanceInner() {
         season: finishedSeasonLabel,
         winners: GameState.cups ? Object.fromEntries(Object.values(GameState.cups.comps).map(c => [c.id, c.winner ? getAnyClubName(c.winner) : null])) : {}
     };
-    const nextStart = seasonEnd;
-    const nextEndShort = String(seasonEnd + 1).slice(-2);
+    // A calendar-year bridge closes in December. The July of that year
+    // is already past. Start the next complete cycle without a second settlement.
+    const nextProfile = getLeagueCountry(getUserLeagueId());
+    const nextStart = seasonEnd + Number(calendarYear(GameState.meta.profile) && !calendarYear(nextProfile));
+    const nextEndShort = String(nextStart + 1).slice(-2);
     const nextSeasonLabel = `${nextStart}/${nextEndShort}`;
 
     // 1. Tabellenplatz & TV-Prämie berechnen
@@ -16310,7 +16313,7 @@ function finishSeasonAndAdvanceInner() {
     ensureSquadsPlayable();
     // 5. Neue Saison in der SAISONVORBEREITUNG (4 Wochen) starten!
     GameState.meta.season = nextSeasonLabel;
-    GameState.meta.profile=getLeagueCountry(getUserLeagueId());
+    GameState.meta.profile=nextProfile;
     GameState.meta.phase = "preseason";
     GameState.meta.preseasonWeek = 1;
     GameState.meta.matchday = 1;
