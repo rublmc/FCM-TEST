@@ -8,3 +8,6 @@ Wiedereinstieg mit git fetch und Vergleich origin/dev/v4.7.1. Erst VEROEFFENTLIC
 
 Archiv 2cf9396 bestätigt. Nachprüfung restore.cjs, conflicts.cjs und legacy.mjs bestanden. Einzelheiten im Nachtrag zum TESTBERICHT. Kein Änderungsbedarf am getesteten Spielcode aus diesen Zusatzfällen.
 Öffentliche Prüfung abgeschlossen. Siehe VEROEFFENTLICHUNG.md und Nachträge im Testbericht. Keine Vollabnahme. Nächster Schritt wie oben beschrieben.
+
+
+[Fortsetzung 4701f · separater TEST-Kandidat](final/FORTSCHRITT.md)

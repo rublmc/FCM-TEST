@@ -1,3 +1,6 @@
+## 4.7.1 · TEST-Revision 4701f in Arbeit
+[Fortschritt](reports/v4.7.1/final/FORTSCHRITT.md) zu Saisonprofilen, Registrierung, Präsenz und persönlichen Sponsorenterminen. 50 Motive und abschließende Prüfungen offen. Keine Folgeversion begonnen.
+
 # Aktuelle Roadmap
 4.6.0 Vertragsverwaltung und Privatleben. 4.7.0 Investitionen und persönliche Karriere. 4.7.1 TEST Teilstand für Qualifikationen, Personalentwicklung, Kalender, Veranstaltungen, Saisonprüfung, Einstellungen, Objektbilder und individuelle Rotation. [Grenzen und nächste Schritte](reports/v4.7.1/FORTSCHRITT.md). 5.0.0 Online-Multiplayer bleibt zurückgestellt.
 

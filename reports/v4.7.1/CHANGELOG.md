@@ -4,3 +4,6 @@
 - Einstellungen gruppiert, Navigation und Schnellaktionsziele ergänzt.
 - Rotation je Vorschlag mit Auswahlprüfung und Bestandsschutz.
 - 90 lokale Objektbilder. Fahrzeuge und Uhren bleiben vorerst bei Symbolen.
+
+
+[Fortsetzung 4701f · separater TEST-Kandidat](final/FORTSCHRITT.md)

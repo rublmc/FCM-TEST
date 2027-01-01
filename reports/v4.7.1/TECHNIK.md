@@ -15,3 +15,6 @@ Mitarbeiterkurse über staffEnroll und educationClock am Mitarbeiter mit ID. Ver
 18 Bögen, davon 16 mit 4×3, zwei mit 5×3 Zellen. Auswahl nach Sichtprüfung mit ImageMagick ausgeschnitten und WebP Q83 ohne Hochskalieren. Immobilien nach Typ, weitere Gruppen nach Objektart und fortlaufendem Angebotsmonat. wealth.artwork leitet den Schlüssel reproduzierbar aus dem bestehenden Angebot ab. Nachtrag bei accrue, Fallback in club.js, keine Bilddaten im JSON. Vorschaubilder und Dialoge asynchron, lokale Integritätsliste im Worker. bilder.tsv liefert Auflösung, Größe, Hash. Sichtprüfung ist keine markenrechtliche Garantie. Keine privaten Originalbögen im Repository.
  
 Einstellungen nutzen mehrere details-Abschnitte, bestehende Schalter und Profil. routes.js für Schnellaktionen beibehalten. Rotation per Vorschlagsliste, Indexauswahl und Vergleich von Spielstand, Verein, Datum, Formation, Positionen, Bank und aktueller Verfügbarkeit. dev.rotate prüft gemeinsame Belegung und liefert erst dann den neuen Zustand. manualRotation schützt den Spielschlüssel vor delegierter Wochenplanung und Startautomatik. Der bisherige Vorschlagsgenerator erzeugt Entlastungen durch frische Spieler, keine neuen Wechselstrategien.
+
+
+[Fortsetzung 4701f · separater TEST-Kandidat](final/TECHNIK.md)

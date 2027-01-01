@@ -1,3 +1,17 @@
+# 4.7.1 TEST · Revision 4701f · dev/v4.7.1 · in Arbeit
+
+Qualität statt Quantität. Alle bisherigen Regeln bleiben gültig. Nur rublmc/FCM-TEST. Keine LIVE-Arbeiten. Vor Fortsetzung Remote abgleichen. Ausgangspunkt 1dc7e53, Spielcode 3771243f7f1fcf0807151caa57021318640c880d in candidates/v4.7.1-final. Build 4701 und dessen Archiv unverändert lassen. Eigener TEST-Speicher, Karrieren als JSON-Kopie übernehmen.
+
+[Fortsetzungsauftrag](reports/v4.7.1/final/AUFTRAG.md) · [Fortschritt](reports/v4.7.1/final/FORTSCHRITT.md) · [Technik](reports/v4.7.1/final/TECHNIK.md) · [Saison und Transferfenster](reports/v4.7.1/final/SAISON.md)
+
+Modellprofile für alle 20 im neutralen Prüfstand angebotenen Länder, Kalenderjahr für BR, US und NO. Bestandssaisons bleiben erhalten. Empfangsverband für Registrierungen beachten. Kurse mit einem Pflichttermin und flexibler Lernphase, erneute Konfliktprüfung vor Zahlung, kostenlose Verlegung. Vertretung durch Co- oder Konditionstrainer. Private Sponsorentreffen wirken auf die Verlängerungsverhandlung ohne Sonderzahlung. Höchstens vier ungeplante Co-Ausfälle je Saison mit 35 Tagen Abstand. Paket 72 unverändert.
+
+[Prüfbericht](reports/v4.7.1/final/TESTBERICHT.md) · [Balance](reports/v4.7.1/final/BALANCE.md) · [Performance](reports/v4.7.1/final/PERFORMANCE.md). Chromium und WebKit bestanden visits und roll einschließlich Ruhestandsimport und Saisonstichproben. Beispiel ab Projektstamm mit lokalem Prüfserver gemäß Bericht `bash reports/v4.7.1/final/run.sh visits webkit`. Node 24.22.3, Playwright 1.57, Chromium 156.0.8078.79, WebKit 2227, Lighthouse 13.9.1, Gitleaks 8.30.1. Fünf isolierte Profile mit je 170 vereinfachten Spielen ergaben je 279 Punkte. Keine belastbare Grundlage für KI-Finanzänderungen. Internationale Leihen, KI, langfristige Wechsel und Teilnehmerkombinationen nicht lückenlos geprüft. Physisches iPhone offen.
+
+**Nächster Schritt** ist die Prüfung des angekündigten Bild-ZIPs. [Bestand](reports/v4.7.1/final/BILDER.md) mit 90 WebP und 2.018.418 Bytes erhalten. 40 Fahrzeuge und 10 Uhren fehlen. Die Übersicht reicht dafür nicht aus. Danach Integration, Migration, Offline- und Größenprüfung, offene Regressionen sowie getrenntes Archiv und [TEST-Auslieferung](reports/v4.7.1/final/VEROEFFENTLICHUNG.md). Keine vollständige Abnahme.
+
+## Bisherige Übergabe
+
 # 4.7.1 TEST · Build 4701 · dev/v4.7.1 · Teilstand ohne LIVE-Freigabe
 Qualität statt Quantität gilt dauerhaft. Vor jeder Erweiterung reale Zuständigkeiten, Verfügbarkeit, Vertretung, Teilnehmer- und Terminkonflikte, Saisonphasen, Verein und Nationalteam, Wechsel, KI, sportliche und finanzielle Langzeitfolgen, Migration, Offline-Betrieb, Smartphone und Leistung prüfen. Bestehende Mechanismen bevorzugen. Nur tatsächlich wirksame, sinnvoll integrierte und gezielt geprüfte Funktionen als fertig melden. Bei grundlegenden fachlichen Konflikten Rücksprache halten.
 

@@ -17,3 +17,6 @@ Keine vollständige Abnahme der Abschnitte 53–63. Offen sind unter anderem all
 - node reports/v4.7.1/conflicts.cjs chromium. Testspiel am 07.07.2026 gebucht, zweite Buchung und kollidierendes Treffen blockiert. Nachträglich eingetragenes eigenes Nationalspiel führte zur kostenfreien Absage eines bereits gebuchten Treffens. BR und US mit neutralen 34 Spieltagen erzeugen im allgemeinen Spielplangenerator 08.08.2026 bis 15.05.2027, entgegen der Kalenderjahr-Anmerkung. Keine Veränderung der Wettbewerbsregeln.
 - node reports/v4.7.1/legacy.mjs. 4700-Finanzmodul erzeugte einen Trainingsabschluss und zwei laufende Altbelege sowie Wohnungskauf. Nach JSON-Übernahme in 4701 identische Abschlussdaten 29.07., 09.09. und 21.10.2026 sowie Saldo 449.186 € wie bei 4700, auch bei erneutem Verarbeitungsschritt. Wohnung mit immobilien/3, kein erneuter Abzug. Diese Nachprüfung schließt nur den isolierten Finanzfall.
 - Werkzeuge für Bildprüfung und Verarbeitung ImageMagick 7.1.1-43, Gitleaks 8.30.1 dir und git jeweils redigiert ohne Fund. Keine Reinstallation.
+
+
+[Fortsetzung 4701f · separater TEST-Kandidat](final/TESTBERICHT.md)

@@ -12,3 +12,6 @@ verify-pages.py bestätigte per HTTPS alle 133 Kandidatendateien. pages.sh mit C
  
 ## Persönliche Abnahme
 Nur TEST mit JSON-Kopie verwenden. Kalenderfilter und Terminverschiebung prüfen. Sprach- und Personalfortschritt vergleichen. Einzelne Entlastung auswählen, speichern und Startelf kontrollieren. Zwei Einstellungen öffnen und PWA neu starten. Nach vollständiger Installation offline Immobilien und Luxus öffnen. Fahrzeuge und Uhren vorerst mit Symbol. Offene Fälle im Testbericht. Keine LIVE-Empfehlung.
+
+
+[Fortsetzung 4701f · separater TEST-Kandidat](final/VEROEFFENTLICHUNG.md)
