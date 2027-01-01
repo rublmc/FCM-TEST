@@ -7,3 +7,8 @@ wealth.artwork verwendet den ursprünglichen Angebotsmonat und die Kategorie. Di
 
 ## Nachweise
 Spielcode a3b278e55e6d514929bbc4d172d969287337c755 auf dev/v4.7.1. Neutraler Prüfstand und Werkzeuge wie [4701f](../final/TESTBERICHT.md). Lokaler Server unter /test-v4701g/ auf Port 8471. Aus Projektstamm mit PW und WK wie dort beschrieben jeweils bash reports/v4.7.1/bilder/run.sh markt chromium und entsprechend webkit. Beide bestanden. 60 Angebotsmonate, 140 unterschiedliche Schlüssel, Markt, Bilddekodierung in Kaufdialogen, Kauf, Speichern, leere und fehlende Alt-IDs, JSON-Export und Wiederimport, Verkauf. Keine horizontale Seitenüberbreite in beiden Märkten bei 320/375/390/430/1280 px. Kein physisches iPhone. [Fahrzeuge](fahrzeuge.jpg) und [Uhren](uhren.jpg). Keine Wiederholung unabhängiger Langzeittests. [Veröffentlichungsnachweis](VEROEFFENTLICHUNG.md).
+
+### Detailprüfung
+[Automarkt](fahrzeuge-markt.jpg) · [Kaufdialog Fahrzeug](fahrzeuge-detail.jpg) · [Luxusmarkt](uhren-markt.jpg) · [Kaufdialog Uhr](uhren-detail.jpg)
+
+run.sh ansicht chromium bzw. webkit. Dialoge und Schaltflächen bei denselben fünf Breiten ohne horizontale Überbreite. Erster Prüfablauf in WebKit mit programmatischem Schließen und sofortigem Wechsel erreichte den zweiten Markt nicht innerhalb von 15 Sekunden. Über die sichtbare Schließen-Schaltfläche und nach dem Ansichtswechsel bestanden beide Browser. Dekodierung der 50 Motive lokal je einmal aus bereits abgerufenem Blob über Image.decode, Median Chromium 4,6 ms und WebKit 7,0 ms. Einschließlich Browserplanung, ohne Netzwerkzeit, keine iPhone-Messung.
