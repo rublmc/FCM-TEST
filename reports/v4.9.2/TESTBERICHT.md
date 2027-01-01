@@ -33,3 +33,5 @@ Keine physische iPhone-Prüfung, keine direkte Messung aller Scrollpositionen, S
 ## Übergangsprüfung nach zusätzlichem Befund
 
 Mit Seed 4701, fixtures/v2.3.0/neutral-database.zip und bash reports/v4.9.2/run.sh bridge chromium Wechsel, Laden, vollständige Restspielverarbeitung, Vergleich mit Abschlussdatum und Privatkalender, Prüfung aller neuen Ligatermine und erneutes Laden. DE→BR ab 03.01.2028, EN→US ab 17.01.2028, DE→NO ab 31.01.2028. BR→DE und US→EN nach 31.12.2027 jetzt beide ab 10.07.2028. Vorher zweimal Rücksprung auf Juli 2027. EN2 und US unverändert bestanden, Handbuch und Pakete erneut in beiden Browsern bestanden. Die neue Regel betrifft kommende Abschlüsse und repariert keine schon zurückgesprungenen Spielstände.
+
+Ergänzung zum Tabellenlayout mit bash reports/v4.9.2/run.sh reserves chromium sowie webkit. In beiden Engines 320 Pixel, 0, 1, 7 und 14 Tribünenspieler, identische berechnete Spaltenbreiten, zehn Bankplätze, Fitnessstufen an 49/50, 74/75, 89/90 und kein horizontaler Seitenüberlauf. Nur temporär veränderte neutrale Kader.
