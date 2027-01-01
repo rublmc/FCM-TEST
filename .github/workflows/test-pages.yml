@@ -1210,6 +1210,28 @@ jobs:
           test -z "$(find "$candidate" -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.zip' \) -print -quit)"
           mkdir site/test-v4701f
           cp -a "$candidate/." site/test-v4701f/
+      - name: Checkout verified v4.7.1 4701g candidate
+        uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM-TEST
+          ref: a2daddee765a3e5be38bf446f3f8b77694068862
+          persist-credentials: false
+          path: candidate-4701g
+          sparse-checkout: |
+            candidates/v4.7.1-4701g
+            backups/FC_Manager_27_v4.7.1-4701g.zip
+            backups/FC_Manager_27_v4.7.1-4701g.zip.sha256
+          sparse-checkout-cone-mode: false
+      - name: Stage v4.7.1 4701g in the isolated Pages directory
+        shell: bash
+        run: |
+          candidate=candidate-4701g/candidates/v4.7.1-4701g
+          (cd candidate-4701g/backups && sha256sum --check FC_Manager_27_v4.7.1-4701g.zip.sha256)
+          test -f "$candidate/sw.js"
+          grep -Fq 'FC Manager 27 · Test · 4.7.1' "$candidate/index.html"
+          test -z "$(find "$candidate" -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.zip' \) -print -quit)"
+          mkdir site/test-v4701g
+          cp -a "$candidate/." site/test-v4701g/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -1658,3 +1680,19 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: python3 candidate-4701f/reports/v4.7.1/final/verify.py "$PAGE_URL" candidate-4701f/candidates/v4.7.1-final --build 4701f
+
+      - name: Checkout exact v4.7.1 4701g files for HTTPS verification
+        uses: actions/checkout@v4
+        with:
+          repository: rublmc/FCM-TEST
+          ref: a2daddee765a3e5be38bf446f3f8b77694068862
+          persist-credentials: false
+          path: candidate-4701g
+          sparse-checkout: |
+            candidates/v4.7.1-4701g
+            reports/v4.7.1/bilder/verify.py
+          sparse-checkout-cone-mode: false
+      - name: Verify the deployed v4.7.1 4701g candidate over HTTPS
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 candidate-4701g/reports/v4.7.1/bilder/verify.py "$PAGE_URL" candidate-4701g/candidates/v4.7.1-4701g --build 4701g
