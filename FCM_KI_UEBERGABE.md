@@ -1,3 +1,6 @@
+# Auftragsoptimierung nach Dizzy Dot – 01.01.2027
+Michi bestätigt kompakte referenzbasierte Aufträge gemäß AGENTS.md. Fachlicher Umfang 4.8.0/4.9.0 bleibt erhalten. Nur relevante Code- und Testabschnitte lesen, bei Abhängigkeiten erweitern. Modell Sol Mittel für vergleichbare Messungen, Nutzerwerte vor/nach und Rahmenbedingungen dokumentieren; keine geschätzten Einsparquoten. Keine LIVE-Freigabe.
+
 # Beauftragte gemeinsame Roadmap 4.8.0 / 4.9.0 – 01.01.2027
 
 Michi beauftragt beide Versionen gebündelt, sequenziell in FCM-TEST mit getrennten versionierten Kandidaten und ZIPs; keine LIVE-Freigabe. Basis LIVE 4.7.1 gemäß nachfolgendem Releasebericht. Vor Beginn Remote und parallele Aufträge prüfen. Dauerhafte Richtung von Dizzy Dot: Fußball als Kern, freiwillige Finanz-/Bildungs-/Privatlebenmodule, normaler iPhone-Spieltag ohne diese Module, Routine delegierbar, relevante Aufgaben und sichere Schnellaktionen priorisieren. Qualität statt Quantität.
