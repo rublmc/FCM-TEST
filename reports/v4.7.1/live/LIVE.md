@@ -1,0 +1,36 @@
+# LIVE 4.7.1 / Build 4701g · 01.01.2027
+
+Michi hat die Veröffentlichung ausdrücklich freigegeben und am 01.01.2027 um 16:28 MEZ zusätzlich die vorhandenen 140 Motive einschließlich der möglicherweise erkennbaren Markenmerkmale bzw. Schriftzüge für LIVE freigegeben. Keine Zusicherung von Markenfreiheit oder rechtlicher Unbedenklichkeit. Keine Veröffentlichung des privaten Quellarchivs, keine neue Funktion.
+
+## Identität und Absicherung
+- LIVE vorher `49135676a7762ba343f2bb5e8f48d8c6041a1c7f` (4.7.0); Rückfallbranch `backup/live-v4.7.0-before-v4.7.1` exakt darauf gesichert. Vorheriges LIVE-ZIP SHA-256 `b112fb461b87af29f8a48f4be6ed87ea08c7074d0cf11290ffa6c585b5526dd4`, alle bisherigen LIVE-Dateien bytegleich bestätigt.
+- TEST-Code `a3b278e55e6d514929bbc4d172d969287337c755`, Archiv `a2daddee765a3e5be38bf446f3f8b77694068862`, SHA-256 `53ee59c7b4cf83848cd1cd4a88dd50e94a9b6b1ba6fd4fc6a1b73b303a59c4d6`. 184 Programmdateien und archivierte Übergabe bytegleich. TEST-Pages `b0ad388dcc262eecc41dbf9ad89409731dc9608f`, [Lauf 53136557505](https://github.com/rublmc/FCM-TEST/actions/runs/53136557505). Alte Archive unverändert.
+- Michis persönliche Abnahme 12/12 laut Nutzerbericht (Übergabe `7df370e61500e9312b20c64caa398590b9329888`). Keine unabhängige physische Geräteprüfung durch uns. Lokale TEST-Nachweise zu Kalender, Verträgen, Weiterbildung, Rotation, Bildmarkt, JSON/Offline, 140 Bildern und lokalen Performance- und Sicherheitsprüfungen wiederverwendet.
+- Ausschließlich LIVE-Modus, Titel, README, Manifest und Worker-Hashes gegenüber geprüftem Kandidaten angepasst. 182 Worker-Ressourcen, Revision `577f36a4599de6c5`; 140 WebP, 2.997.216 Bytes. JS-Syntax bestanden. LIVE-Manifest, relative Start-URL, Browser-Speicheridentität und Paketdatenbank erhalten. TEST-Gitleaks redigiert ohne Treffer; keine privaten Dateien oder Spielstände übernommen.
+
+## Internationale Leihen – gezielte Ergänzung
+Neue reproduzierbare Probe `loans.cjs` mit neutraler isolierter Karriere und kontrollierten Landeskennungen der beteiligten Testvereine. In Chromium und WebKit: KI-Leihen DE→EN (sofort 20.06.), DE→BR (erst 10.07.), DE→US (erst 15.07.), keine frühzeitige Registrierung, einmalige Leihgebühr, Gehaltsaufteilung an Stamm-/Leihverein, Speichern/Laden, Rückkehr mit ursprünglichem Gehalt. Nutzerleihe BR→DE vor geschlossenem Januarfenster, Vollzug am 01.01., einmalige Leihgebühr/Prämie und Gehaltsanteil. Tatsächlicher Saisonübergang mit Rückkehr und vereinbartem zukünftigen KI-Leihtransfer 15.07.; gespeicherter Vertrag erhalten. Keine Codesimulation pauschal wiederholt. Prüfgrenze: gemeinsame Weltsaison gemäß SAISON.md; keine vollständige unabhängige Weltkalendersimulation oder Prüfung sämtlicher Vertrags-/KI-Kombinationen.
+{"engine":"chromium","ai":[{"country":"EN","start":"2026-06-20","fee":100000,"share":0.4,"return":"2027-06-30","reload":true},{"country":"BR","start":"2026-07-10","fee":100000,"share":0.4,"return":"2027-06-30","reload":true},{"country":"US","start":"2026-07-15","fee":100000,"share":0.4,"return":"2027-06-30","reload":true}],"incoming":{"start":"2027-01-01","return":"2027-06-30","fee":80000,"bonus":20000,"share":0.5,"reload":true},"seasonRollover":{"next":"2027-07-12","future":"2027-07-15","retained":true},"model":"shared world season"}
+{"engine":"webkit","ai":[{"country":"EN","start":"2026-06-20","fee":100000,"share":0.4,"return":"2027-06-30","reload":true},{"country":"BR","start":"2026-07-10","fee":100000,"share":0.4,"return":"2027-06-30","reload":true},{"country":"US","start":"2026-07-15","fee":100000,"share":0.4,"return":"2027-06-30","reload":true}],"incoming":{"start":"2027-01-01","return":"2027-06-30","fee":80000,"bonus":20000,"share":0.5,"reload":true},"seasonRollover":{"next":"2027-07-12","future":"2027-07-15","retained":true},"model":"shared world season"}
+
+## LIVE-Migration
+Direkter Übergang von der tatsächlich veröffentlichten 4.7.0 zu 4.7.1 auf isolierter lokaler Origin /FCM/. Chromium 151.0.7922.34 und Playwright-WebKit Revision 2336. Vier neutrale Pakete, unabhängiger JSON-Export/Import und Vergleich wichtiger gespeicherter Felder (Verein, Spieler, Clubs, Spielplan, Finanzen, Stadionprojekt) und Paket-Hashes, Offline-Reparatur, beschädigtes Update, simulierter Schreibfehler und konkurrierender Tab sperren Installation, Aktivierung der neuen Worker-Version, fremder Cache erhalten und Offline-Wiederaufnahme. Kein persönlicher Spielstand oder private Originalpakete verwendet.
+chromium Kein Update und Offline-Reparatur geprüft.
+chromium Defekter Download und Speicherfehler abgefangen.
+{"engine":"chromium","previousCareer":true,"packages":4,"updateCheck":true,"corruptionRejected":true,"missingAbortEvent":false,"saveFailureRejected":true,"otherTabRejected":true,"successfulReload":true,"offline":true}
+webkit Kein Update und Offline-Reparatur geprüft.
+webkit Defekter Download und Speicherfehler abgefangen.
+{"engine":"webkit","previousCareer":true,"packages":4,"updateCheck":true,"corruptionRejected":true,"missingAbortEvent":true,"saveFailureRejected":true,"otherTabRejected":true,"successfulReload":true,"offline":true}
+
+## Öffentliche Auslieferung
+LIVE-Commit `522e204bbbe972e0f40eef878f294d6790b9aeb8`, Tree `acbdaf576e670961306032b114a26383b6b57f96` lokal/remote identisch. GitHub Pages [Lauf 53159262788](https://github.com/rublmc/FCM/actions/runs/53159262788) completed / success. HTTPS-Abgleich der 182 Worker-Ressourcen plus Worker und Root-Einstieg bytegleich. Chromium und WebKit mit frischen isolierten Karrieren, Aktienmarkt und Trainerprofil, Updateprüfung und Offline-Neustart erfolgreich; alle 140 WebP offline dekodiert. Chromium ohne Installierbarkeitsfehler. Alte öffentliche Prüfroutine für 4.7.0 um sichtbare Schaltfläche „Alle öffnen“ in 4.7.1 erweitert; keine Spielcodekorrektur.
+HTTPS byte-identical: 183 runtime resources including worker; root entry matches index.html
+Chromium headless installability {"installabilityErrors":[]}
+offline artwork {"count":140,"size":2997216}
+{"engine":"chromium","url":"https://rublmc.github.io/FCM/","status":200,"offline":true,"club":"SV Darenhain DE","scope":"https://rublmc.github.io/FCM/","databases":["fcm27-live-4","fcm27-live-4-packages"],"caches":["fcm-live-4:https://rublmc.github.io/FCM/:577f36a4599de6c5"]}
+cached response 200 true
+offline artwork {"count":140,"size":2997216}
+{"engine":"webkit","url":"https://rublmc.github.io/FCM/","status":200,"offline":true,"club":"SV Darenhain DE","scope":"https://rublmc.github.io/FCM/","databases":["fcm27-live-4","fcm27-live-4-packages"],"caches":["fcm-live-4:https://rublmc.github.io/FCM/:577f36a4599de6c5"]}
+
+## Sicherung und Fortsetzung
+Altes LIVE 4.7.0 über Rückfallbranch und geprüftes Archiv erhalten. Rollback ist keine Spielstand-Rückmigration; unabhängige JSON-Kopie sichern und bei Bedarf getrennt importieren, keine Browserdaten löschen. Neues LIVE-ZIP enthält Programmdateien und aktualisierte KI-Übergabe, keinen Spielstand und keine privaten Medien-/Quellpakete. Originalarchiv und TEST-Pfad unverändert. Die persönliche Abnahme durch Michi ersetzt keine lückenlose Geräte-, Audio- oder Balanceprüfung. Langfristige KI-Balance, Trainerwechsel und Weiterbildungskosten bleiben Beobachtungspunkte; kein erneuter Langzeitlauf, keine ungefragte Erweiterung. Keine weitere Veröffentlichung ohne Michis Freigabe.
