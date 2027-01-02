@@ -15,6 +15,14 @@ console.log(await p.evaluate(()=>{
   ok(!selected.blocked,key+' '+selected.blocked);
   ok(m.addAgenda(date,key,id,slot),key+' booking');
   ok(G.agenda.length===1,key+' length');
+  const item=G.agenda[0];
+  item.plan={am:'technik',pm:'frei'};
+  const wallet=G.career.wallet.cash;
+  processAgenda(G.meta.currentDate,date);
+  ok(item.done&&item.result&&!item.result.startsWith('Abgesagt'),key+' '+item.result);
+  const once=JSON.stringify([club().budget,G.inbox.length,G.sponsors.photoUntil,P.fanForm,item.result]);
+  processAgenda(G.meta.currentDate,date);
+  ok(G.career.wallet.cash===wallet&&JSON.stringify([club().budget,G.inbox.length,G.sponsors.photoUntil,P.fanForm,item.result])===once,key+' double');
   count.push(key);
  }
  G.agenda=[];

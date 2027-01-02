@@ -9,3 +9,6 @@ Der Sprung direkt zum Saisonende übernahm 53 leere Wochen in die nächste Stati
 
 ## Lokaler Kandidat
 Spielcode 8d4c812. Zusätzlicher Fünfsaisonlauf bestanden. Update- und Offlineprüfung mit 29 Kapiteln in beiden Engines erfolgreich. Siehe TESTBERICHT.md und BALANCE.md. Nächster Schritt Archivprüfung und separater TEST-Pfad.
+
+## Bereitstellung
+Archiv ae7fcc2 und TEST-main 2dc81a3 erfolgreich ausgeliefert. 189 HTTPS-Dateien bytegleich. Offline-Neustart in beiden Engines, Zusatznachweise für Vereinswechsel, Nationalkontext, Trikot-JSON und 37 Durchführungen bestanden. Siehe VEROEFFENTLICHUNG.md. Kein LIVE-Auftrag. Für eine spätere Fortsetzung Status und Branch erneut abgleichen, Nutzerabnahme und dokumentierte Grenzen berücksichtigen.
