@@ -159,14 +159,14 @@ const files={
   "fan-funding.js": "f9151023f5da9a6a32da28551eb91a76c56a7439892827a1ab7160cc14fc0cfd",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
   "index.html": "213d5c30ceceab7fdadf2474f2e2dcbf9b51fdfe59199bcc5f34be1234b31d17",
-  "kernel.js": "6ec1f8eb8936d714d43611ce8e3669803998e33433810da6ce653b1ff28eccee",
+  "kernel.js": "5ed23bcbdc77ade47fa77bc9d8ffb86e107a9525b4f3f6344836989a36c98b4d",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
   "manifest.webmanifest": "b4d7f8e9609290e53814af5e283665fdde068889b7c5690b4fbd0c04d0b0191e",
   "manual.js": "65e1f61d35834215a188819caf650aa93baf4b65c0456e3b00f410192663c831",
   "match.js": "6f83b5c844f86a84175ff6793920b6d30cc9f904eaa4379da6c68ec823c1d424",
   "office.js": "de20c2ce7b26e5ba21e615004a06797c10bd7b2399386fd0fc44ad1157fecf9c",
-  "personal-view.js": "df74fb06fa59481a12bef8f11eefae690c3aafbd5eca6b7074b03fce8f658ed1",
+  "personal-view.js": "e990aba88e467ce20cd77227a45a827291a3c1bdceba2fe659b938746d56a722",
   "personal.js": "9e32f1fdcd3f8102264c262c661a8323cbdb9930d3243a330eafff66d84cf265",
   "release.js": "eb5c293aac6ceb88f8d84ef4c78cb4d8954636383365edc194ecd06ee5cf7102",
   "routes.js": "893c8a095388ec4ebcb995d57c879962e8fbc730b28f4655051da9d0006ebad0",
@@ -185,7 +185,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-4903:"+self.registration.scope+":";
-const version=prefix+"d9375994c22b2287";
+const version=prefix+"85568c24c1776380";
 const APP_VERSION='4.9.3';
 const scope=self.registration.scope;
 

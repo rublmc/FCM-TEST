@@ -19763,7 +19763,7 @@ function youthGame(d){
 function agendaConflict(d,slot,type,except,planned){
  const people=peopleFor(type);
  const b=getBreakBookingOn(d)?.booking;
- const active=ensureAgenda().filter(a=>(!a.done||a.done&&!a.result?.startsWith('Abgesagt'))&&a.id!==except&&a.iso===d&&dev.overlaps(a,slot));
+ const active=ensureAgenda().filter(a=>!String(a.result||'').toLowerCase().startsWith('abgesagt')&&a.id!==except&&a.iso===d&&dev.overlaps(a,slot));
  const occupied=active.flatMap(a=>peopleFor(a.type));
  for(const v of visits())if(v.id!==except&&v.iso===d&&dev.overlaps(v,slot))occupied.push(v.role);
  if(people.includes('youth')&&youthGame(d))return {blocked:'Jugendspiel hat Vorrang.'};
@@ -19876,7 +19876,7 @@ function processAgenda(fromISO, toISO) {
         if (!T) return;
         const unavailable=a.type==='contract'&&(!getClubPlayers().some(p=>p.id===a.playerId)||isPlayerInjured(playerById(a.playerId))||isPlayerOnIntlDuty(playerById(a.playerId),a.iso));
         const clash=unavailable?'Spieler nicht verfügbar':a.clash||((a.clubId&&a.clubId!==GameState.activeClubId)?'Vereinswechsel':
-          agendaConflict(a.iso,a.slot||'pm',a.type,a.id,a.plan||undefined).blocked);
+          agendaConflict(a.iso,a.slot||'pm',a.type,a.id,a.plan||{am:'frei',pm:'frei'}).blocked);
         if(clash){
           a.result='Abgesagt ohne Kosten · '+clash;
           privateMessage(agendaTitle(a),a.result,a.iso);return;

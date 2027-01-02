@@ -132,7 +132,7 @@ export function connectPersonal({show,refresh,render,dialog}){
   if(a.days){
     q.half=slots[value('half')];
     const v=clubOps.visit('boss',q.half);q.visitDate=v.iso;
-    rows.push(['Pflichttermin',v.iso+' · '+(v.slot==='am'?'Vormittag':'Nachmittag')],['Training',v.sub||'Kein Vertretungsbedarf']);
+    rows.push(['Pflichttermin',v.iso+' · '+periodName(v.slot)],['Training',v.sub||'Kein Vertretungsbedarf']);
   }
   if(delta)rows.push(['Buchung',euro(delta)],['Verbleibend',euro(cash+delta)]);
   order={...q,token:JSON.stringify(a)};
