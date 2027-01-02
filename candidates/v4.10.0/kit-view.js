@@ -20,7 +20,7 @@ export function preview(q,live=false){
  (live?'':group(own.sets.map((k,i)=>{
   const pair=choose(q.h.sets,q.a.sets,q.ownHome,i);
   return btn(uniform(k,own)+names[i]+(pair.ok?'':' · Farbkonflikt'),'match-kit:'+i,{primary:i===idx,attrs:!pair.ok&&pair.alternative!==null?'disabled':''});
- })));
+ }))));
 }
 const field=(key,label,k,options)=>'<label class="field">'+label+(options?'<select name="'+key+'">'+options.map((v,i)=>'<option value="'+i+'" '+(k[key]===i?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input type="color" name="'+key+'" value="'+k[key]+'">')+'</label>';
 function read(el){
