@@ -1,0 +1,20 @@
+console.log(await p.evaluate(()=>{
+ const G=g(),iso='2026-07-07',plan={am:'technik',pm:'kondition'};
+ const [a,b]=players();G.staff={};G.sponsors.main={name:'Neutral',untilYear:2027};
+ for(const role of ['co','fitness','scout','fanrep','physio','youth','psych'])G.staff[role]={role,id:role,name:role,quality:2,untilYear:2027};
+ const test=(type,s,id)=>agendaConflict(iso,s,type,null,plan,id);
+ const add=(type,slot,playerId)=>ensureAgenda().push({iso,slot,type,playerId,id:type,v410:true});
+ ok(Object.keys(AGENDA_TYPES).length===37,'catalog');
+ ok(!test('fanday','am').blocked,'fanday');add('fanday','am');
+ ok(!test('scouting','am').blocked,'scout');add('scouting','am');
+ ok(test('sponsor','pm').sub,'sub');add('sponsor','pm');
+ ok(!test('medical','pm',a.id).blocked,'medical');add('medical','pm',a.id);
+ ok(test('playerInterview','pm',a.id).blocked&&!test('playerInterview','pm',b.id).blocked,'player');
+ ok(!test('teamevent','ev').blocked&&test('press','all').blocked,'evening');
+ G.agenda=[];ok(!test('fan_opentraining','am').blocked,'public');plan.am='taktik';ok(test('fan_opentraining','am').blocked,'private');
+ ok(m.addAgenda('2026-10-12','tour',null,'all'),'horizon');const ev=G.agenda[0];
+ for(const slot of ['am','pm','ev'])ok(agendaConflict(ev.iso,slot,'school',null,plan,a.id).blocked,'all');
+ ok(agendaTypeBlockReason('2027-01-03','opening'),'season');
+ const before=club().budget;processAgenda('2026-10-11',ev.iso);processAgenda('2026-10-11',ev.iso);ok(before-club().budget===ev.cost,'once');
+ return [ev.result,ev.cost];
+}));

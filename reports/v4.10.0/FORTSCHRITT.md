@@ -1,0 +1,2 @@
+# TEST 4.10.0 · Build 41000
+Basis dev/v4.9.3 4dcfb08, LIVE lesend eb63c5a, kein offener PR. Kalender mit 37 Arten, Zeitfenster all, Saisonhorizont, personengebundener Prüfung und Kostenvormerkung integriert. events.js mit neutralem Tagesprofil und einmaliger Abbuchung in Chromium bestanden. Fehler bei der Kostenprüfung während der Ausführung korrigiert. Keine Freigabe. Nächster Schritt Trikots und Umsatzauswertung.
