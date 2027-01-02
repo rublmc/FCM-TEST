@@ -1,5 +1,6 @@
-# TEST 4.9.3 / 4903 · dev/v4.9.3
-Basis 7517438. Kalender und Kurse um Abends ergänzt. [Fortschritt](reports/v4.9.3/FORTSCHRITT.md). Als Nächstes Konfliktabläufe und Installation prüfen. Keine LIVE-Arbeiten.
+# TEST 4.9.3 · Build 4903 · dev/v4.9.3
+Ausgang 7517438, Spielcode a10fbce4fd0a40b116375f920cf9d24a8e2dac4f. [Fortschritt](reports/v4.9.3/FORTSCHRITT.md) · [Kalender](reports/v4.9.3/KALENDER.md) · [Testbericht mit Werkzeugen](reports/v4.9.3/TESTBERICHT.md). Abendfenster ev ergänzt, am/pm erhalten. Konflikte, Altstände, Live-Fitness, fünf Wechsel, Handbuch und lokales Update geprüft. Profilgrenzen aus 4902 bleiben. Archiv backups/FC_Manager_27_v4.9.3.zip mit dieser Datei.
+Vor Fortsetzung Remote und [Veröffentlichungsbericht](https://github.com/rublmc/FCM-TEST/blob/dev/v4.9.3/reports/v4.9.3/VEROEFFENTLICHUNG.md) abgleichen. Fehlt der Bericht, Archiv, Pages, SHA-256 und öffentliche Offline-Prüfung abgleichen und nur Fehlendes abschließen. Sonst persönliche iPhone-Abnahme abwarten. Keine LIVE-Arbeiten oder Folgeversion. Keine privaten Daten. Historie folgt.
 
 # LIVE 4.9.2 / Build 4902 veröffentlicht · 02.01.2027 MEZ
 
