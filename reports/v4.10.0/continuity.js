@@ -1,0 +1,25 @@
+console.log(await p.evaluate(async()=>{
+ const G=g(),id=G.activeClubId,d=G.meta.currentDate,other=Object.keys(G.clubs).find(k=>k!==id);
+ const kit=c.uniforms(),designs=kit.sets.map((k,i)=>({...k,primary:['#012345','#eeeeee','#fff000'][i],trim:'#ff4212',shorts:'#845273',socks:'#123011',pattern:i+2,neck:1}));
+ c.saveKits(id,designs,false);
+ ok(JSON.stringify(outfit().sets)===JSON.stringify(designs),'designs');
+ G.sponsors.main={name:'Trikottest',untilYear:y(),startISO:d};
+ const w=kitLedger();
+ const q=kitPair(id,other,d,false,1);
+ ok(q.h.brand==='Trikottest'&&q.i===1,'sponsor');
+ ok(!kitPair(id,other,d,true).h.brand,'no national sponsor');
+ const match={homeId:id,awayId:other};
+ assignUniforms(match,q);const strip=match.strip;assignUniforms(match);
+ ok(match.strip===strip&&Math.floor(strip/3)===1,'frozen');
+ const report={key:'QA',match:{homeGoals:2,awayGoals:1,isHome:true},grades:[{id:players()[0].id,mins:90,grade:1}]};
+ finishKitMatch(report,q);G.matchReports=[report];finishKitMatch(report,q);
+ ok(w.sales.usage.join()==='0,1,0'&&players()[0].fanForm>0,'completed once');
+ const first=JSON.stringify(report.uniforms);G.sponsors.main=null;kitLedger();
+ ok(JSON.stringify(report.uniforms)===first&&w.sales.versions.some(x=>x.brand==='Trikottest'),'history');
+ w.choice={key:q.key,index:1};
+ const copy=JSON.stringify(w);await core.save();await core.open(core.current);
+ ok(copy===JSON.stringify(g().clubs[id].outfits),'save');
+ const before=performance.now();
+ for(let i=0;i<100;i++)c.uniforms();
+ return [Math.round(performance.now()-before),copy.length];
+}));

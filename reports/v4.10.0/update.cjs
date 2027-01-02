@@ -275,7 +275,7 @@ async function main(){
     await cached.locator('[data-action=settings-open]').click();
     await cached.locator('[data-action=manual]').click();
     await cached.waitForSelector('#chapters button');
-    assert.equal(await cached.locator('#chapters button').count(),26);
+    assert.equal(await cached.locator('#chapters button').count(),29);
     console.log(JSON.stringify({engine,withinBuild:true,packages:4,updateCheck:true,corruptionRejected:true,missingAbortEvent,
       saveFailureRejected:true,otherTabRejected:true,successfulReload:true,offline:true}));
   }finally{await browser.close();server.close();server.closeAllConnections();}

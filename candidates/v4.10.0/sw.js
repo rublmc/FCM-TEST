@@ -4,8 +4,8 @@ const files={
   "app-icon-192.png": "289a9e72a32b940f7911b08433064c8e2d0be416e94d2b98f68967c0500f17e5",
   "app-icon-512.png": "48ccdb08c2de227a92a574e9d96fb689a831b656763c0ccf089d9b21c9a040c2",
   "app-icon-maskable-512.png": "a8b2428f3886d56d241b6068d1d7f1cc32ca371813871fbc37f70994f7acd134",
-  "app-update.js": "10de7d4ee37e7235811559775226ce9cc8fd2ba4030e983129ec41ca6dbb9c1c",
-  "app.js": "62c28371353de617e0912cbb534472bc3ed8d177d8c2b35dbadf9cff69eba24f",
+  "app-update.js": "16d84b6e4b3ae4800f23a8afcca2f4ebc8fc57776522401b0a24e36a38f34aaf",
+  "app.js": "dcc8f7f483df6876f462cda33cb38d45f46c6f8fb7e452269a849f62cd9a02b3",
   "assets/CondBold.woff": "2957318ea20dc5c1686a49118caea7b019ebb44428bdd35f86603f19f836e3bd",
   "assets/ExtraBoldItalic.woff": "02e1c9ccac1d8bbc6c4dc77cc0c50afed8361cfae8bbe353697390963511c2bb",
   "assets/LICENSE.txt": "f80fe4ae92b3121c26e720dacd631316960a3d28ce3550d38fee934884e9ab84",
@@ -150,33 +150,36 @@ const files={
   "assets/privatleben/uhren/7.webp": "d35cb7fe725a28d15f01f0a60ab7bb735540fce4ff25d657424fd876ecc81f98",
   "assets/privatleben/uhren/8.webp": "4e6c9bef285be974829ae4f9585c49a874a9e02a683588d161944909ac4739f0",
   "assets/privatleben/uhren/9.webp": "de7b2d1d4df2ac070d76e89ff859b9658c0b798733676774bb58a73be6f3a0cb",
-  "career.js": "ee180c060b0fe1ff11b34d045db5a485ab41228997211174776320f9e290d3b1",
-  "club.js": "cc61f7184656401427dcd8367495176a8d17c9f608c4a68244a86a471d3b67b4",
+  "career.js": "581201e3a492189042fa4a30c90c1b04684dd22a36c2568ed55ef42825e6055b",
+  "club-life.js": "cf11e9c0de291a3474714d213af84ef5f80427373cf73a9e245cd648ea839d39",
+  "club.js": "60904f287c71d93ead0bd3546f25f873aa6f4c061fbe532cbf4d5314db0d7457",
   "contracts-display.js": "7d8c541832e554b17f478e6693fd4d51f239891b16f5888fcfc758be7bd100d5",
-  "design.css": "7579d1dacd5b6fb7207e02243e581d94d1375a11fe0ba7584f03ea3a82cb92b5",
-  "development.js": "2d8dfbbb6ece70a6aac91afe3992705f9718296ae94060dde55a8f466574432f",
+  "design.css": "9c553776a76bf911ff56b0a5e003d47f27034932cc66a0d64d28593f137b1a2a",
+  "development.js": "a0ee8f698254d9368f8ed56bc07a8f313b16154760bece3fbf1df3921706e8b7",
   "excuses.js": "1739489d29d2112d8e3df2d9b536149c9390bd3822d5521688ffcbd3c74f0986",
   "fan-funding.js": "f9151023f5da9a6a32da28551eb91a76c56a7439892827a1ab7160cc14fc0cfd",
   "formation-editor.js": "78169e6c78181d3904400548b1fc0a4f3a5204b00b56251c247c115d1df4c5a3",
-  "index.html": "213d5c30ceceab7fdadf2474f2e2dcbf9b51fdfe59199bcc5f34be1234b31d17",
-  "kernel.js": "5ed23bcbdc77ade47fa77bc9d8ffb86e107a9525b4f3f6344836989a36c98b4d",
+  "index.html": "8de1a167d1b1984be42c8bd8db55ab7dd0aa8701871c79e81b12bb97a55c0046",
+  "kernel.js": "735286d3b2b4bd5813c46fe3711ebae6aea8e9382dfebdd8c4cdc749db66242d",
+  "kit-view.js": "cfd1c70b873e464fdb2c0e4a0a1ea421c99186dbee396412756c389fb06253f1",
+  "kits.js": "8edaac7a019c8154470857710319d9f72e66583ef27d55d3c36f602ad7d2f111",
   "live-migration.js": "c8703b068d26089056af255ff38bd2422befde04e96c2b59062f3b38855fdf34",
   "manager-reminders.js": "2a9aae0b315cf557210c5cc7f9eaaafe7c1c39fff844c02cec86d41bbb92525f",
-  "manifest.webmanifest": "b4d7f8e9609290e53814af5e283665fdde068889b7c5690b4fbd0c04d0b0191e",
-  "manual.js": "65e1f61d35834215a188819caf650aa93baf4b65c0456e3b00f410192663c831",
-  "match.js": "6f83b5c844f86a84175ff6793920b6d30cc9f904eaa4379da6c68ec823c1d424",
+  "manifest.webmanifest": "4653f35f09b38d7ec273b35997dbabd00785e3a55b9b54f6347300bb40acc619",
+  "manual.js": "71c27781b872859f3ad6a5507f3e6cf41f73fba5e98a9c29405c828b86e36e3f",
+  "match.js": "8cdf43fc740097217c8e09270ddfc2c3688fc144b1a096d00bc285eeb59332c0",
   "office.js": "de20c2ce7b26e5ba21e615004a06797c10bd7b2399386fd0fc44ad1157fecf9c",
   "personal-view.js": "e990aba88e467ce20cd77227a45a827291a3c1bdceba2fe659b938746d56a722",
   "personal.js": "9e32f1fdcd3f8102264c262c661a8323cbdb9930d3243a330eafff66d84cf265",
-  "release.js": "eb5c293aac6ceb88f8d84ef4c78cb4d8954636383365edc194ecd06ee5cf7102",
-  "routes.js": "893c8a095388ec4ebcb995d57c879962e8fbc730b28f4655051da9d0006ebad0",
+  "release.js": "ffb45f1bee7d36d1898516f9f30bf709621c4b0d7007bb048d50d325eacb0b4e",
+  "routes.js": "f5bf8d0f97ab75f3fe0efe33f5c50e24014dc843987c486a908c3bd3e3b88dfb",
   "season.js": "8cec2f94ece950490d335578fc7d4e862d1b95b91eac4f40e36cc9f2cc52722c",
   "stadium-scene.js": "e92696fd98586801cfbe4d9c72ec2f892ca7697ddc8559c4493878eb42dad279",
   "stadium-viewer.js": "574191fe230a7b9c6bc52d614a3d0f3587fb09a7b1dd7df7ca7eaa8a026bad89",
-  "start.html": "213d5c30ceceab7fdadf2474f2e2dcbf9b51fdfe59199bcc5f34be1234b31d17",
+  "start.html": "8de1a167d1b1984be42c8bd8db55ab7dd0aa8701871c79e81b12bb97a55c0046",
   "statistics.js": "187ffafd44e3df30eebc96945cf2e48cc3e2613c0e8488174cd32c518510f4b5",
   "team-actions.js": "90fb22ca7893f66a167c8ddac09fab82f471efbdfe6088fbab7830cd4abaab46",
-  "team.js": "57ab097968998e2f3cc2c3168c892e793d8a4fcf798d0eb9a4db7e0eb794deea",
+  "team.js": "e8dd67c74a48cafd6f1d9c2673cae4a649d1342c7fa2fc34c20526c01921c7f7",
   "ui.js": "48349f596f0c1f68d52a5bb5055fa0fdaf3fc9d893f0e763fc86d3957a27961b",
   "vendor/pako-LICENSE.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
   "vendor/pako-inflate.js": "2ca27e9a8dae569cdeac42752ed1aed1afeff7f19282d3cc12c0aaa54a08bc04",
@@ -185,7 +188,7 @@ const files={
   "world-clubs.js": "422b8b661c542bf45839f292dfd36c02d327cdae46450e814b05b40951097145"
 };
 const prefix="fcm-test-41000:"+self.registration.scope+":";
-const version=prefix+"85568c24c1776380";
+const version=prefix+"444ac34111cd2c56";
 const APP_VERSION='4.10.0';
 const scope=self.registration.scope;
 
@@ -219,7 +222,7 @@ function prepareOffline() {
 }
 
 const release={version:APP_VERSION,build:'41000',channel:'TEST',date:'2027-01-02',
- changes:['Abendtermine in Kalender und Managerzentrale','Drei Zeitfenster für Veranstaltungen und Kurspräsenz','Spielzeiten und Vertretung bei Terminkonflikten']};
+ changes:['37 Veranstaltungen und Planung bis Saisonende','Trikots gestalten und am Spieltag auswählen','Fanbeliebtheit und Trikotverkäufe unter Finanzen']};
 // A waiting worker may take control when all windows close. Keep serving the
 // approved shell until the user explicitly accepts the fully verified cache.
 const pointer=new URL('./.approved',scope).href;

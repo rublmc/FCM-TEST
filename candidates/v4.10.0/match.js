@@ -1,3 +1,4 @@
+import {preview} from './kit-view.js';
 import {periods,overlaps,periodName} from './development.js';
 import {core, team, matchOps, restOps} from './kernel.js';
 import {pitch,benchHeader,benchCells} from './team.js';
@@ -26,7 +27,7 @@ function prep(){
   if(fixture&&next.isHome===false) fixture={homeName:next.opp,awayName:club.name,homeCrest:next.crest,awayCrest:club.crest};
   const form=items=>items.map(r=>e(r.res)+' '+e(r.txt)).join(' · ')||'–';
   return panel(p.week?'Wochenplanung':'Nächstes Spiel',result(fixture,next?[next.label,next.date,next.time].filter(Boolean).join(' · '):'Kein Gegner angesetzt'),{symbol:'calendar'})+
-    grid(panel('Taktische Hinweise',(p.warnings.length?p.warnings.map(w=>'<p>'+e(w)+'</p>').join(''):'<p>Keine Hinweise zur Aufstellung.</p>')+
+    preview(matchOps.kitPreview())+grid(panel('Taktische Hinweise',(p.warnings.length?p.warnings.map(w=>'<p>'+e(w)+'</p>').join(''):'<p>Keine Hinweise zur Aufstellung.</p>')+
       '<p>Formation '+e(t.formation)+' · Stärke '+strength(t.strength,2)+' · '+t.status.onPitch+'/'+t.status.required+'</p>'+
       link('Aufstellung und Taktik','tactics/Aufstellung',{icon:'pitch'}),{symbol:'pitch'}),
       panel('Formvergleich',`<p>${e(club.name)} · Platz ${e(p.rank||'–')}<br>${form(p.form)}</p>`+
@@ -87,7 +88,7 @@ function tacticsLive(live){
   });
   const departed=live.playerStatus.filter(([,state])=>state.subbed||state.red).map(([id])=>
     `<li>${e(name(id))} · ${e(details(id))}</li>`).join('');
-  return '<div class="live-team">'+panel('Spielfeld',pitch(t,players,{selected:sel?[sel.zone,sel.slot]:null,editing:false,arrows:false,
+  return '<div class="live-team">'+preview(matchOps.kitPreview(),true)+panel('Spielfeld',pitch(t,players,{selected:sel?[sel.zone,sel.slot]:null,editing:false,arrows:false,
     action:'match-pick',draggable:false,status,availability})+
     (sel?`<div class="toolbar"><p>${e(name(sel.id))} ausgewählt</p>${btn('Abbrechen','match-cancel-pick')}</div>`:''),
     {symbol:'pitch'})+
@@ -431,6 +432,7 @@ export function connectMatch({show,refresh}){
         }
         case 'match-nat-fixture':matchOps.nationalFixtureAction(arg);break;
         case 'match-go':matchOps.advance(arg).catch(err=>show('Spielbetrieb','<p>'+e(err.message)+'</p>'));break;
+        case 'match-kit':matchOps.kitSelection(Number(arg));break;
         case 'match-coach':matchOps.coachLineup();break;
         case 'match-offer':
           if(confirm('Den Trainervertrag annehmen?'))matchOps.acceptOffer(decodeURIComponent(arg)).catch(err=>show('Trainervertrag','<p>'+e(err.message)+'</p>'));

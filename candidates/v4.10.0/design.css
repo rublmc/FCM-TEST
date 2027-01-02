@@ -587,3 +587,20 @@ html{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .team-pitch .shirt-player .kit-label :is(.shirt-name,.listed,.slot-strength){white-space:normal;overflow-wrap:anywhere;max-height:none;overflow:visible}
 .team-pitch .kit-label .condition{font-size:clamp(9px,2.65vw,12px)}
 @media(max-width:370px){.team-pitch .shirt-player .kit-label small{font-size:9px}}
+
+.kit-grid,.kit-fields,.kit-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:center;margin:8px 0;overflow-wrap:anywhere}
+.kit-grid:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.kit-grid{text-align:center;font-size:.83rem}
+.kit-grid>*{min-width:0;padding:4px 1px;display:block;font:inherit;white-space:normal;height:auto}
+.kit-stat{grid-template-columns:minmax(56px,27%) minmax(0,1fr)}
+.strip{width:min(100%,108px);margin:4px auto;container-type:inline-size;filter:drop-shadow(0 1px 1px #8295a1)}
+.jersey,.socks,.shorts{position:relative;margin:auto}
+.jersey{height:82cqw;clip-path:polygon(35% 0,65% 0,87% 10%,100% 37%,84% 47%,78% 36%,79% 100%,21% 100%,22% 36%,16% 47%,0 37%,13% 10%)}
+.jersey .crest{position:absolute;top:17%;left:55%;width:16cqw;height:16cqw;min-width:0}
+.jersey i{display:block;width:28%;height:18%;background:var(--edge);margin:auto;border-radius:0 0 100% 100%}
+.jersey .neck1{clip-path:polygon(0 0,100% 0,50% 100%)}
+.jersey strong{position:absolute;top:40%;left:22%;width:56%;text-align:center;line-height:1.04;font-size:8cqw;overflow-wrap:anywhere}
+.shorts{background:var(--leg);width:62%;height:31cqw;border-top:3cqw solid var(--edge);clip-path:polygon(6% 0,94% 0,100% 100%,55% 100%,50% 65%,45% 100%,0 100%)}
+.socks{height:23cqw;width:49%;margin-top:5%;background:linear-gradient(90deg,var(--sock) 30%,transparent 30% 70%,var(--sock) 70%)}
+#studio summary{padding:10px 0;cursor:pointer}
+#studio input,#studio select{width:100%;min-width:0;height:40px}

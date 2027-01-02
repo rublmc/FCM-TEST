@@ -1,3 +1,5 @@
+import {preview} from './kit-view.js';
+import {fabric} from './kits.js';
 import {contractTerm} from './contracts-display.js';
 import {core, matchOps, team} from './kernel.js';
 import {strength,btn, crest, escape as e, flag, grid, icon, meter, moneyCell, panel, row, table} from './ui.js';
@@ -65,6 +67,7 @@ export function playerDialog(id, notice='') {
   const title=p.name;
   const overview=`<div class="profile-club">${crest(p.crest)}<span>${e(p.club)} · ${flag(p.nationCode)} ${e(p.nation)} · Nr. ${e(p.number)}</span></div>`;
   const state=facts([
+    ...(p.merch?[['Fanbeliebtheit',p.merch.score+'/100'],['Trikots · Heim / Auswärts / Ausweich',p.merch.units.join(' / ')+' · Gesamt '+p.merch.units.reduce((a,b)=>a+b,0)],...(p.merch.past.length?[['Frühere Verkäufe',p.merch.past.join(', ')]]:[])]:[]),
     ['Alter',p.age],['Geburtstag',p.birthday],...(p.generated?[['Herkunft','Generierter Nachwuchs']]:[]),['Entwicklung',p.development],['Positionen',p.positions.join(' / ')],['Stärke',strength(p.rating)],['Basis',number(p.base)],
     ['Potenzial',number(p.potential)],['Talent',p.talent],['Fitness',number(p.fitness,0)+' %'],['Form',number(p.form,2)],
     ['Moral',p.morale+' %'],['Status',[p.status,p.injuryReason,p.suspensionReason].filter(Boolean).join(' · ')],['Nominierung',p.selection+(p.captain?' · Kapitän':p.vice?' · Vize-Kapitän':'')],
@@ -122,7 +125,7 @@ export function pitch(t,players,{selected=view.selected, editing=view.editing, a
     const label=[p?.name||'Freier Platz',p?.positions.join(' / ')||t.positions[i],p&&[t.positions[i],suitability,strength(t.effective[i],2)].join(' '),p&&'Fit. '+Math.round(live?.fitness??p.fitness)+' %',note].filter(Boolean).join(' · ');
     const sel=selected?.[0]==='pitch'&&selected[1]===String(i);
     const role=arrows?t.roles.find(r=>r.slot===i):null;
-    return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${layout.slots[i].x}%;--y:${layout.slots[i].top}px;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b>${e(p?.number??t.positions[i])}</b><span class="kit-label" data-fit="${fit}"><small class="shirt-name">${e(p?.short??t.positions[i])}</small>${p?`<small class="slot-strength"><span>${mark}${e(t.positions[i])}</span> ${strength(t.effective[i],2)}</small><small class="listed">${e(p.positions.join('/'))}</small><small>${fitness(live?.fitness??p.fitness,true)}</small>${live?.grade==null?'':'<small>Note '+number(live.grade)+'</small>'}`:''}</span>${flag?'<span class="kit-flag">'+flag+'</span>':''}${p?.armband?'<span class="armband">©</span>':''}${role?.role?`<small class="role-arrow">${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;
+    return `<button class="shirt-player ${i===0?'keeper':''}" style="--x:${layout.slots[i].x}%;--y:${layout.slots[i].top}px;--kit:${kit.primary};--trim:${kit.trim};--number:${kit.number}" data-action="${action}:pitch:${i}" data-pitch-slot="${i}" draggable="${draggable&&Boolean(p)}" aria-label="${e(label)}" aria-pressed="${sel}" title="${e(label)}"><b style="${i?'background:'+fabric(kit)+';text-shadow:0 0 3px '+kit.primary:''}">${e(p?.number??t.positions[i])}</b><span class="kit-label" data-fit="${fit}"><small class="shirt-name">${e(p?.short??t.positions[i])}</small>${p?`<small class="slot-strength"><span>${mark}${e(t.positions[i])}</span> ${strength(t.effective[i],2)}</small><small class="listed">${e(p.positions.join('/'))}</small><small>${fitness(live?.fitness??p.fitness,true)}</small>${live?.grade==null?'':'<small>Note '+number(live.grade)+'</small>'}`:''}</span>${flag?'<span class="kit-flag">'+flag+'</span>':''}${p?.armband?'<span class="armband">©</span>':''}${role?.role?`<small class="role-arrow">${role.duty==='attack'?'↑':role.duty==='hold'?'↓':role.duty==='press'?'↗':''}</small>`:''}</button>`;
   });
   return `<p class="fit-key">✓ Hauptposition · ◇ Nebenposition · ! Fremdposition<br>Einsatz und wirksame Stärke · darunter alle Positionen</p><div style="height:${layout.height}px" class="pitch team-pitch ${availability?'live-pitch':''} ${editing?'editing':''}"><div class="midline"></div><div class="circle"></div><div class="box upper"></div><div class="box lower"></div>${parts.join('')}</div>`;
 }
@@ -184,7 +187,7 @@ function tactics(tab) {
       btn('Beste Elf','tactic-action:auto')+pitch(t,players),{symbol:'pitch'});
     const bench=panel('Ersatzbank',reserveTable('bench'),{symbol:'team'});
     const stands=panel('Tribüne',reserveTable('stands'),{symbol:'team'});
-    return fixture+pickText+'<div class="workspace team-workspace">'+lineup+bench+stands+'</div>';
+    return fixture+preview(matchOps.kitPreview())+pickText+'<div class="workspace team-workspace">'+lineup+bench+stands+'</div>';
   }
   const regionsOnPage = {
     lineup:panel('Startelf · '+t.status.onPitch+'/11',formation+

@@ -1,3 +1,5 @@
+import {designer,sales,bindStudio,studioCommand} from './kit-view.js';
+let sortFans=false;
 import {slots as visitSlots,periodName} from './development.js';
 import {stages} from './development.js';
 import {personalPage,investments} from './personal-view.js';
@@ -86,6 +88,7 @@ function market(tab){
 }
 const creditDrafts=new Map();
 function finances(tab){
+  if(tab==='Merchandising')return sales(clubOps.uniforms(),sortFans);
   const f=clubOps.finance(),a=f.credit.active;
   const draft=creditDrafts.get(core.current);
   const credits=a?items([['Kredit',money(a.amount)],['Restschuld',money(a.remaining)],['Monatsrate',money(a.inst)],
@@ -142,6 +145,7 @@ function stadium(tab){
   return overview+project+link('Ticketpreise und Einnahmen','stadium/Einnahmen');
 }
 function sponsor(tab){
+  if(tab==='Trikots')return designer(clubOps.uniforms());
   const s=clubOps.sponsors();
   const deal=(slot,d)=>d?items([['Sponsor',d.name],['Vertrag bis',d.renewal?.untilYear??d.untilYear],['Zahlung je Spiel',money(d.perMatch)],
       ['Siegprämie',money(d.winBonus)],['Erfolgsprämie',money(d.successBonus)],...(d.share!=null?[['Fanartikel',num(d.share*100)+' %']]:[]),
@@ -159,7 +163,7 @@ function sponsor(tab){
     offerList(slot)||'<p>Keine freien Angebote.</p>':deal(slot.id,slot.deal),{symbol:'hand'}));
   return '<div class="grid sponsor-grid">'+content.join('')+'</div>'+(tab==='Angebote'?panel('Sponsorenmarkt',
     action('Angebote einholen · 100.000 €','sponsor-refresh')+' '+link('Termin planen','calendar/Monat'),{symbol:'calendar'}):
-    panel('Sponsorenübersicht','<p>'+s.slots.filter(slot=>slot.deal).length+' von '+s.slots.length+' Plätzen belegt.</p>',
+    panel('Sponsorenübersicht',link('Trikots und Archiv','sponsor/Trikots')+'<p>'+s.slots.filter(slot=>slot.deal).length+' von '+s.slots.length+' Plätzen belegt.</p>',
       {symbol:'chart'}));
 }
 const enrollment=new Map(),visitDates=new Map();
@@ -326,6 +330,7 @@ export function clubPage(route,tab){
   return negotiationAt(route,tab)+views[route](tab);
 }
 export function connectClub({show,go,refresh,currentView}){
+  bindStudio(clubOps);
   let pending,debounce,lastSubmit=-Infinity,lastYouthScout=-Infinity;
   document.addEventListener('input',event=>{
     const input=event.target;
@@ -376,6 +381,8 @@ export function connectClub({show,go,refresh,currentView}){
     const [,key,encoded='',value='']=command.split(':');
     const id=decodeURIComponent(encoded);
     try{
+      if(key==='kits'){studioCommand(id,clubOps,refresh);return true}
+      if(key==='sales'){sortFans=id==='fans';refresh();return true}
       if(key==='educate'){
         const q=clubOps.staff().find(a=>a.id===id)?.course;
         if(!q||q.active||q.token!==enrollment.get(id))throw Error('Personalansicht bitte neu öffnen.');

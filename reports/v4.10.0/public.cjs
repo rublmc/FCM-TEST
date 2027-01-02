@@ -108,7 +108,7 @@ const { chromium,webkit } = require(process.env.PW||'playwright');
     }
     await action('continue');
     await page.waitForSelector('.club-hero');
-    await page.evaluate(()=>location.hash='settings');await action('settings-open');await action('manual');await page.waitForSelector('#chapters button');assert.equal(await page.locator('#chapters button').count(),26);
+    await page.evaluate(()=>location.hash='settings');await action('settings-open');await action('manual');await page.waitForSelector('#chapters button');assert.equal(await page.locator('#chapters button').count(),29);
     await page.locator('dialog form button').click();
     await page.waitForFunction(()=>!history.state?.modal&&!document.querySelector('dialog').open);
     await page.locator('.dock a[href="#home"]').click();

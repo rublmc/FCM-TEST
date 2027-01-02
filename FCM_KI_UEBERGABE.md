@@ -1,4 +1,4 @@
-# TEST 4.10.0 · dev/v4.10.0 · Zwischenstand
+# TEST 4.10.0 · dev/v4.10.0 · Trikots, Kalender und Merchandising in Prüfung
 Siehe [Fortschritt](reports/v4.10.0/FORTSCHRITT.md). Keine LIVE-Arbeiten.
 
 # LIVE 4.9.3 / Build 4903 veröffentlicht · 02.01.2027 MEZ

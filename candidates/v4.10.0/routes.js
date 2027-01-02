@@ -3,7 +3,7 @@ export const routes = {
   manager:['Karriere & Bildung','shield',{"category": "Persönliche Karriere", "tabs": ["Trainerlehrgänge", "Sprachkurse", "Karriereerfolge"]}], wealth:['Privatvermögen','coins',{"category": "Privatvermögen", "tabs": ["Immobilien", "Fahrzeuge", "Luxusgegenstände", "Kontoauszüge", "Verein unterstützen", "Festgeld", "Aktienmarkt", "Mein Depot", "Persönliche Sponsoren", "Spenden"]}], home:['Managerzentrale','home',{"category": "Verein", "label": "Zentrale"}], squad:['Kaderübersicht','team',{"category": "Mannschaft", "label": "Kader", "tabs": ["Verträge", "Status"]}], tactics:['Taktik & Aufstellung','pitch',{"category": "Mannschaft", "label": "Taktik", "tabs": ["Taktik", "Standards", "Kapitän"]}],
   training:['Training','training',{"category": "Mannschaft", "label": "Training", "tabs": ["Trainingsplan", "Spielerwerte", "Einheiten"]}], market:['Transfermarkt','arrows',{"category": "Transfers und Verträge", "label": "Transfers", "tabs": ["Beobachtung", "Verhandlungen", "Verträge", "Leihen", "Personal"]}], prep:['Spielvorbereitung','calendar',{"category": "Spielbetrieb", "label": "Spieltag"}],
   live:['Live-Spiel','play'], report:['Spielauswertung','chart'], league:['Wettbewerbe & Tabellen','cup',{"category": "Spielbetrieb", "label": "Wettbewerbe", "tabs": ["Tabelle", "Spielplan", "Ergebnisse", "Nationalteams"]}], statistics:['Statistikzentrum','chart',{"category": "Spielbetrieb", "label": "Statistik", "tabs": ["Saisonarchiv", "Vereinsrekorde", "Spielervergleich", "Trainerarchiv", "International", "Taktikbilanz"]}],
-  office:['Büro & Nachrichten','mail',{"category": "Verein", "label": "Büro", "tabs": ["Aufgaben", "Termine", "Berichte", "Presse", "Chronik"]}], finance:['Finanzen','coins',{"category": "Verein", "label": "Finanzen", "tabs": ["Einnahmen", "Ausgaben", "Gehälter", "Transfers"]}], sponsor:['Sponsoren','hand',{"category": "Transfers und Verträge", "label": "Sponsoren", "tabs": ["Angebote", "Verhandlungen"]}],
+  office:['Büro & Nachrichten','mail',{"category": "Verein", "label": "Büro", "tabs": ["Aufgaben", "Termine", "Berichte", "Presse", "Chronik"]}], finance:['Finanzen','coins',{"category": "Verein", "label": "Finanzen", "tabs": ["Einnahmen", "Ausgaben", "Gehälter", "Transfers", "Merchandising"]}], sponsor:['Sponsoren','hand',{"category": "Transfers und Verträge", "label": "Sponsoren", "tabs": ["Angebote", "Verhandlungen", "Trikots"]}],
   stadium:['Stadion & Infrastruktur','stadium',{"category": "Verein", "label": "Stadion", "tabs": ["Ausbau", "Einnahmen", "Wartung"]}], academy:['Jugend & Scouting','search',{"category": "Mannschaft", "label": "Jugend", "tabs": ["Jugend", "Scouting", "Talente"]}], calendar:['Kalender','calendar',{"category": "Spielbetrieb", "label": "Kalender", "tabs": ["Monat", "Woche", "Termine"]}],
   settings:['Einstellungen','gear',{"category": "Verein", "label": "Einstellungen"}], start:['Startbildschirm','power']
 };
@@ -25,8 +25,8 @@ export const tabs = {
   office:['Nachrichten','Aufgaben','Termine','Berichte','Presse','Chronik'],
   manager:['Trainerprofil','Trainerlehrgänge','Sprachkurse','Karriereerfolge'],
   wealth:['Übersicht','Immobilien','Fahrzeuge','Luxusgegenstände','Kontoauszüge','Verein unterstützen','Festgeld','Aktienmarkt','Mein Depot','Persönliche Sponsoren','Spenden'],
-  finance:['Übersicht','Einnahmen','Ausgaben','Gehälter','Transfers'],
-  sponsor:['Verträge','Angebote','Verhandlungen'],
+  finance:['Übersicht','Einnahmen','Ausgaben','Gehälter','Transfers','Merchandising'],
+  sponsor:['Verträge','Angebote','Verhandlungen','Trikots'],
   stadium:['Übersicht','Ausbau','Einnahmen','Wartung'],
   academy:['Übersicht','Jugend','Scouting','Talente'],
   calendar:['Monat','Woche','Termine']
