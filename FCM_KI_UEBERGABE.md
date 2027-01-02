@@ -1,5 +1,16 @@
-# TEST 4.10.0 · dev/v4.10.0 · Trikots, Kalender und Merchandising in Prüfung
-Siehe [Fortschritt](reports/v4.10.0/FORTSCHRITT.md). Keine LIVE-Arbeiten.
+# FC MANAGER 27 · TEST 4.10.0 · Build 41000
+
+Nur rublmc/FCM-TEST, dev/v4.10.0. Spielcode 8d4c812. Ausgang 4dcfb08, TEST-main zuvor 40b1b72, LIVE 4.9.3 eb63c5a ausschließlich gelesen. Keine LIVE-Freigabe. Eigene Datenbanken, Cache und Scope unter test-v41000/. Altkarrieren per JSON-Kopie übernehmen, die vier Pakete separat importieren. Keine Browserdaten löschen. Kein fünftes Paket.
+
+## Fortsetzung
+Start in reports/v4.10.0 mit FORTSCHRITT.md und VEROEFFENTLICHUNG.md für den nach Archivierung ergänzten Stand. AUFTRAG.md fasst die 21 Abschnitte zusammen. TECHNIK.md enthält Formeln und Grenzen, TESTBERICHT.md die Nachweise und Werkzeuge, BALANCE.md die drei Profile und Zusatzprüfung. Kein Folgeauftrag. Vor Änderungen Remote neu prüfen, bereits abgenommene Bereiche erhalten. Die bestehenden Sicherheits-, Sicherungs- und Schnellaktionsregeln bleiben gültig.
+
+## Änderungsorte und Prüfstand
+- kernel.js nutzt AGENDA_TYPES plus club-life.js, agendaConflict, processTrainingDays und processAgenda. Zeitfenster am, pm, ev und all. Personal und Teilnehmer statt pauschaler Trainingssperre. Entfall bei Konflikt ohne Zahlung. Slot- und Kostenfelder bestehender Termine erhalten.
+- kits.js kapselt Stofffarben, Kombination, Sponsorprüfung, Beliebtheit und Aufteilung. kit-view.js zeichnet lokal. club.js, team.js, match.js und routes.js binden die Unterseiten und Spielwahl ein. Im Vereinsobjekt outfits, in der Spielplanpartie strip, im Vereinsbericht uniforms, beim Spieler fanForm. Alte Daten benötigen keine rückwirkende Buchung. KI-Finanzen bleiben aggregiert. Keine erfundenen Assists oder öffentlichen Konflikte.
+- bookLeagueMatchdayIncome ist die einzige Quelle für die Nettoaufteilung. kitClock verteilt wöchentlich. Saisonarchiv vor Sponsorwechsel, neuer Beginn zum ersten Vorbereitungstag. 20 Saisonaggregate, Wochen nur laufend. Saisonabschluss und tatsächliche Heim-/Auswärtszuordnung beachten.
+- Lokale gezielte Prüfung bestanden, einschließlich Browser, JSON-Altdaten, vier neutralen Paketen, drei Vereinsprofilen, fünf Saisons für ein Profil, fast-check und ESLint. Kein physisches iPhone. Grenzen in TESTBERICHT.md. ZIP und öffentliche Nachweise stehen nach Auslieferung im Veröffentlichungsbericht, um das Archiv und diese Übergabe identisch zu halten.
+- Für Codeänderungen zuerst reports/v4.10.0/cache.py, danach betroffene Tests und redigierten Gitleaks-Scan. archive.py verweigert Überschreiben. Keine alten Archive oder LIVE ändern.
 
 # LIVE 4.9.3 / Build 4903 veröffentlicht · 02.01.2027 MEZ
 

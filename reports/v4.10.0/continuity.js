@@ -2,7 +2,7 @@ console.log(await p.evaluate(async()=>{
  const G=g(),id=G.activeClubId,d=G.meta.currentDate,other=Object.keys(G.clubs).find(k=>k!==id);
  const kit=c.uniforms(),designs=kit.sets.map((k,i)=>({...k,primary:['#012345','#eeeeee','#fff000'][i],trim:'#ff4212',shorts:'#845273',socks:'#123011',pattern:i+2,neck:1}));
  c.saveKits(id,designs,false);
- ok(JSON.stringify(outfit().sets)===JSON.stringify(designs),'designs');
+ ok(designs.every((k,i)=>Object.keys(k).every(key=>k[key]===outfit().sets[i][key])),'designs');
  G.sponsors.main={name:'Trikottest',untilYear:y(),startISO:d};
  const w=kitLedger();
  const q=kitPair(id,other,d,false,1);

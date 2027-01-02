@@ -6,3 +6,6 @@ Vereinsdaten, drei Entwürfe, Vorschau, Spielkleidung, Sponsorhistorie und Ligaa
 
 ## Saisonabschluss
 Der Sprung direkt zum Saisonende übernahm 53 leere Wochen in die nächste Statistik. Neue Abrechnung beginnt am ersten Vorbereitungstag. Drei neutrale deutsche Vereinsprofile über je drei Saisonwechsel mit Kontoabgleich, Wiederholungsversuch und Wiederöffnung bestanden. Ergänzender Fünfsaisonlauf zur Einordnung des Ligawechsels und abschließende Updateprüfung laufen.
+
+## Lokaler Kandidat
+Spielcode 8d4c812. Zusätzlicher Fünfsaisonlauf bestanden. Update- und Offlineprüfung mit 29 Kapiteln in beiden Engines erfolgreich. Siehe TESTBERICHT.md und BALANCE.md. Nächster Schritt Archivprüfung und separater TEST-Pfad.
